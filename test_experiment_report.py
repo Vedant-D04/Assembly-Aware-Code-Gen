@@ -7,7 +7,7 @@ from pathlib import Path
 
 from PIL import Image, ImageStat
 
-from create_experiment_report import median, reduction
+from create_experiment_report import median, reduction, savings_bins
 
 
 class ReportTests(unittest.TestCase):
@@ -20,6 +20,15 @@ class ReportTests(unittest.TestCase):
         self.assertIsNone(median([]))
         self.assertEqual(median([1, 3, 5]), 3)
         self.assertEqual(median([1, 3]), 2)
+
+    def test_savings_bins(self):
+        counts = savings_bins([-30, -1, 0, 9.99, 10, 72.6, 99.9, 100])
+        self.assertEqual(sum(counts), 8)
+        self.assertEqual(counts[0], 2)
+        self.assertEqual(counts[1], 2)
+        self.assertEqual(counts[2], 1)
+        self.assertEqual(counts[8], 1)
+        self.assertEqual(counts[10], 2)
 
     def test_saved_report(self):
         root = Path("reports/experiment_snapshot")
@@ -38,6 +47,9 @@ class ReportTests(unittest.TestCase):
         summary = json.loads((root / "baseline_summary.json").read_text())["all"]
         self.assertEqual(metrics["baseline_passed"], summary["correct"])
         self.assertAlmostEqual(metrics["minimum_count_gap_median_percent"], summary["median_headroom_percent"])
+        report = (root / "SUMMARY.md").read_text()
+        self.assertNotIn("Cumulative share", report)
+        self.assertIn("Number", (root / "figures/02_minimum_count_headroom.svg").read_text())
         images = list((root / "figures").glob("*.png"))
         self.assertEqual(len(images), 6)
         for path in images:

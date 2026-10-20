@@ -12,31 +12,31 @@ Earlier trials included the CodeNet-tuned Qwen7B adapter, official Qwen2.5-Coder
 We plan to train a **Qwen2.5-Coder-1.5B model** using GRPO-based reinforcement learning. The 14B results motivate the optimisation study but do not establish the 1.5B model's correctness or headroom; its own baseline before RL must be evaluated separately before measuring RL improvements.
 
 ## Baseline: All 746 Problems
-Median means the middle value after sorting the per-problem percentages, not a percentage calculated from pooled instruction totals.
+These comparisons assess whether human solutions provide evidence of optimisation headroom for the generated code.
 
 - Passed available tests: **313 (41.96%)**.
 - Test failures: **373**; compilation failures: **60**.
 - Minimum-count human lower than Qwen: **309 / 313**.
 - Median weighted count reduction to the minimum-count human: **72.60%**; mean: **69.40%**.
-  Across the 313 passing problems, the middle reduction corresponds to a minimum-count human using about 27.40 weighted instructions for every 100 used by Qwen.
+  Human code demonstrates substantial room to reduce Qwen's weighted instruction count, although choosing humans by count alone does not show that they run faster.
 
 ## Runtime Search: 182 Completed Problems
 - Human candidates evaluated: **356,279**.
 - Paired direction: **{'human_faster': 166, 'unclear': 16}**.
 - Fastest human reliably faster and lower-count: **150 / 182 (82.42%)**.
 - Within those 150 problems, median weighted count reduction versus Qwen: **56.49%**.
-  Among these 150 confirmed faster-and-lower-count cases, the middle reduction corresponds to the fastest human using about 43.51 weighted instructions per 100 Qwen instructions.
+  In these cases, lower instruction count accompanies a confirmed runtime advantage: human solutions show that code can be both faster and substantially lower-count than Qwen's output on the tested input.
 - Fastest-human count reduction median across all 182 problems: **51.86%** (different denominator).
-  Across all 182 completed problems, including cases where humans do not win on both measures, the middle reduction corresponds to about 48.14 human weighted instructions per 100 Qwen instructions.
+  The count advantage remains substantial across the full completed subset, rather than only when considering the cases where humans win on both measures.
 
 ## Near-Fastest Alternatives
 - Alternatives available: **170 problems**.
 - Median slowdown versus fastest human: **0.62%**.
-  Across the 170 problems with an alternative, the middle slowdown corresponds to the alternative taking about 100.62 ms for every 100 ms taken by the fastest human.
+  Lower-count human alternatives often stay very close to the fastest measured runtime, though these small timing differences have not been separately confirmed.
 - Median count reduction versus fastest human: **14.39%**.
-  Across those 170 problems, the middle reduction corresponds to the alternative using about 85.61 weighted instructions per 100 used by the fastest human.
+  The fastest human code is not always the lowest-count choice; alternatives offer additional instruction savings beyond simply selecting the fastest solution.
 - Median count reduction versus Qwen: **60.07%**.
-  Across those same 170 problems, the middle reduction corresponds to the alternative using about 39.93 weighted instructions per 100 used by Qwen.
+  These alternatives provide substantially lower-count human targets than Qwen overall, supporting a search for solutions that combine low instruction count with near-fastest runtime rather than optimising count alone.
 - Fastest human or its first lower-count alternative measured better on both axes: **171 / 182**. This is a screening observation, not paired confirmation of alternatives.
 - These are separate medians, not a single representative solution achieving all three values.
 
@@ -61,24 +61,24 @@ All 746 attempted problems. Passing the available suite is not proof of correctn
 ## Minimum-count human comparison
 ![Minimum-count human comparison](figures/02_minimum_count_headroom.png)
 
-Reduction = 100 x (Qwen count - human count) / Qwen count. The median 72.60% is the middle per-problem reduction across 313 passing problems: roughly half have smaller reductions and half larger. Negative values mean Qwen has fewer instructions. Humans here are selected by count, not runtime.
+Each bar counts problems in one savings range; for example, 70-80% means the human uses 70% to less than 80% fewer weighted instructions than Qwen. Ranges include their lower boundary; the final range includes 100%. The first bar counts problems where Qwen uses fewer instructions. The 72.60% median gap indicates substantial count headroom, not a guaranteed speedup: these humans were selected for lowest count, not runtime.
 
 ## Timing confirmation
 ![Timing confirmation](figures/03_timing_confirmation.png)
 
-Fastest screened human versus Qwen, using 25 paired measurements. Direction reflects within-run bootstrap uncertainty, not a search-adjusted significance claim.
+Each bar counts problems in one timing outcome, using 25 paired measurements of the fastest screened human versus Qwen. Unclear means there is not enough timing evidence to choose a winner, not that the times are exactly equal. Results reflect within-run uncertainty, not a search-adjusted significance claim.
 
 ## Runtime and instruction count
 ![Runtime and instruction count](figures/04_runtime_count_tradeoff.png)
 
-Upper right: human lower in both screening runtime and count. Coordinates use screening times; marker styles show separate paired timing confirmation. Each point is one problem.
+Each dot is one problem. Both panels compare actual values: Qwen horizontally and the fastest human vertically. Below the dashed line means the human has a lower value; above means Qwen has a lower value. Left: measured milliseconds. Right: weighted static instruction count. Times are from initial screening; marker styles show the separate paired timing result, which can differ from the screening order.
 
 ## Near-fastest alternatives
 ![Near-fastest alternatives](figures/05_near_fastest_alternatives.png)
 
-First lower-count record-breaker after the fastest human, not the maximum possible count reduction. No arbitrary closeness cutoff was applied. Alternatives have not received paired confirmation.
+Each dot is one human alternative. Left-to-right shows extra measured milliseconds beyond the fastest human; higher means more weighted instructions saved. The left panel measures savings versus the fastest human, the right versus Qwen. Negative savings mean the alternative uses more instructions than Qwen. Near the upper-left is desirable: more savings with little extra time. Alternatives are the first lower-count record-breakers, not maximum-savings choices, and have not received paired confirmation.
 
 ## Output tokens and compiled cost
 ![Output tokens and compiled cost](figures/06_tokens_and_static_cost.png)
 
-Passing Qwen solutions only. Descriptive association, not evidence that token count determines instruction count, compilation time, or inference latency.
+Each dot is one passing Qwen solution. Farther right means a longer response; higher means more compiled weighted instructions. Both axes use ordinary, evenly spaced numbers, not logarithms. Tokens are model text units, not words or lines. This association does not establish compilation time or inference latency.
