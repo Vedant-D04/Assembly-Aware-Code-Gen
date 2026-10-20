@@ -1,0 +1,46 @@
+# Local datasets and large preparation indexes (obtain separately).
+/Project_CodeNet/
+/data/accepted_manifest.jsonl
+/data/data_prep_index.jsonl
+
+# Environments, downloaded models, caches and build artifacts.
+.venv/
+venv/
+effy/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.cache/
+.matplotlib/
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.o
+*.so
+*.dylib
+*.exe
+*.tar
+*.tar.gz
+*.zip
+
+# Credentials and machine-local state.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.DS_Store
+*.log
+.lock
+*.tmp
+
+# Dataset problem statements are not redistributed in generated prompts.
+/data/**/prompt.txt
+
+# Server-scale audit streams and benchmark executables stay out of Git.
+/data/asm_audit.jsonl
+/data/weighted_asm_audit.jsonl
+/data/**/a.out
+/data/**/solution.s
+/data/**/solution.bin

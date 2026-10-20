@@ -1,0 +1,11 @@
+--- original.cpp
++++ repaired.cpp
+@@ -14,7 +14,7 @@
+     }
+     
+     // Find the maximum element in the array
+-    int max_element = *max_element(A.begin(), A.end());
++    int max_element = *std::max_element(A.begin(), A.end());
+     
+     // If all elements are the same, the maximum of the rest is the same as the current element
+     if (count(A.begin(), A.end(), max_element) == N) {

@@ -1,0 +1,42 @@
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+using namespace std;
+
+int main() {
+    int W, H;
+    cin >> W >> H;
+
+    vector<int> p(W - 1);
+    for (int i = 0; i < W - 1; ++i) {
+        cin >> p[i];
+    }
+
+    vector<int> q(H - 1);
+    for (int i = 0; i < H - 1; ++i) {
+        cin >> q[i];
+    }
+
+    // Sort the costs
+    sort(p.begin(), p.end());
+    sort(q.begin(), q.end());
+
+    long long min_cost = 0;
+
+    // Calculate the minimum cost
+    for (int i = 0; i < W - 1; ++i) {
+        min_cost += p[i];
+    }
+    for (int i = 0; i < H - 1; ++i) {
+        min_cost += q[i];
+    }
+
+    cout << min_cost << endl;
+
+    return 0;
+}
+```
+
+This solution reads the input values for `W`, `H`, the costs `p`, and the costs `q`. It then sorts the arrays `p` and `q` and calculates the minimum cost by summing up all the elements in both arrays. This approach ensures that we are using the minimum possible cost to pave the roads such that it is possible to travel between any two houses. The result is then printed to the standard output.

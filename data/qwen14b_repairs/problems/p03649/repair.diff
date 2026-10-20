@@ -1,0 +1,11 @@
+--- original.cpp
++++ repaired.cpp
+@@ -14,7 +14,7 @@
+ 
+     long long operations = 0;
+     while (true) {
+-        long long max_element = *max_element(a.begin(), a.end());
++        long long max_element = *std::max_element(a.begin(), a.end());
+         if (max_element <= N - 1) {
+             break;
+         }

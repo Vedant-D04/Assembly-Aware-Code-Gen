@@ -1,0 +1,16 @@
+{
+  "problem_id": "p02366",
+  "split": "train",
+  "adapter_training_overlap": null,
+  "adapter_validation_overlap": null,
+  "human_best_submission_id": "s403022008",
+  "human_best_weighted_count": 228.0,
+  "tests_passed": 0,
+  "tests_total": 20,
+  "input_tokens": 348,
+  "generated_tokens": 431,
+  "hit_token_limit": false,
+  "status": "compile_error",
+  "test_results": [],
+  "compiler_error": "/home/desabh/Vedant-projects/efficient_ai_project/data/qwen14b_baseline/problems/p02366/solution.cpp:7:5: error: \u2018int time\u2019 redeclared as different kind of entity\n    7 | int time = 0;\n      |     ^~~~\nIn file included from /usr/include/c++/11/ctime:42,\n                 from /usr/include/x86_64-linux-gnu/c++/11/bits/stdc++.h:49,\n                 from /home/desabh/Vedant-projects/efficient_ai_project/data/qwen14b_baseline/problems/p02366/solution.cpp:1:\n/usr/include/time.h:76:15: note: previous declaration \u2018time_t time(time_t*)\u2019\n   76 | extern time_t time (time_t *__timer) __THROW;\n      |               ^~~~\n/home/desabh/Vedant-projects/efficient_ai_project/data/qwen14b_baseline/problems/p02366/solution.cpp: In function \u2018void dfs(int, int)\u2019:\n/home/desabh/Vedant-projects/efficient_ai_project/data/qwen14b_baseline/problems/p02366/solution.cpp:11:26: warning: ISO C++ forbids incrementing a pointer of type \u2018time_t (*)(time_t*) noexcept\u2019 {aka \u2018long int (*)(long int*) noexcept\u2019} [-Wpointer-arith]\n   11 |     disc[u] = low[u] = ++time;\n      |                          ^~~~\n/home/desabh/Vedant-projects/efficient_ai_project/data/qwen14b_baseline/problems/p02366/solution.cpp:11:26: error: lvalue required as increment operand\n"
+}

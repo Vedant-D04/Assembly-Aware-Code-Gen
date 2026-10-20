@@ -1,0 +1,13 @@
+--- original.cpp
++++ repaired.cpp
+@@ -45,8 +45,8 @@
+         int a, b, c;
+         cin >> a >> b >> c;
+         --a; --b;
+-        graph[a].emplace_back(b, c);
+-        graph[b].emplace_back(a, c);
++        graph[a].push_back(Edge{b, c});
++        graph[b].push_back(Edge{a, c});
+     }
+ 
+     vector<int> count(M, 0);

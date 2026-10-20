@@ -1,0 +1,30 @@
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+using namespace std;
+
+int main() {
+    int Q;
+    cin >> Q;
+    
+    while (Q--) {
+        long long A, B;
+        cin >> A >> B;
+        
+        // Calculate the score of Takahashi
+        long long takahashi_score = A * B;
+        
+        // The maximum number of participants with a smaller score
+        // is the sum of the ranks in both contests minus 1 (Takahashi himself)
+        long long max_smaller_score_participants = (A - 1) + (B - 1);
+        
+        cout << max_smaller_score_participants << endl;
+    }
+    
+    return 0;
+}
+```
+
+This solution reads the number of queries `Q`, then for each query, it reads the ranks `A` and `B` of Takahashi in the two contests. It calculates the score of Takahashi as the product of these ranks. The maximum number of participants whose scores are smaller than Takahashi's is the sum of the ranks in both contests minus one (since Takahashi himself is not counted). This value is printed for each query.

@@ -1,0 +1,25 @@
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+using namespace std;
+
+int main() {
+    int m, n;
+    while (cin >> m >> n) {
+        if (m == 0 && n == 0) break;
+        
+        // Calculate the first dull year
+        int dull_year = m * n;
+        for (int i = m; i <= n; ++i) {
+            dull_year = lcm(dull_year, i);
+        }
+        
+        cout << dull_year - m << endl;
+    }
+    return 0;
+}
+```
+
+This C++17 program reads multiple datasets, each consisting of two integers `m` and `n`. It calculates the first "dull year" after the first `m` years when no bamboo will bloom in any block, given that the bamboo breeds have lifetimes of at least `m` years and there are `n` blocks. The program outputs the number of years from now until the first dull year for each dataset. The calculation involves finding the least common multiple (LCM) of all integers from `m` to `n`, which represents the first year when all possible blooming cycles align.

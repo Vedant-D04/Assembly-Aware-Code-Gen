@@ -1,0 +1,11 @@
+--- original.cpp
++++ repaired.cpp
+@@ -33,7 +33,7 @@
+         }
+         
+         // Update the current score to the highest score seen so far
+-        current_score = max(current_score, score);
++        current_score = max<long long>(current_score, score);
+     }
+     
+     cout << max_players << endl;

@@ -1,0 +1,11 @@
+--- original.cpp
++++ repaired.cpp
+@@ -14,7 +14,7 @@
+             long long B = N / i;
+             int digits_A = static_cast<int>(std::log10(A)) + 1;
+             int digits_B = static_cast<int>(std::log10(B)) + 1;
+-            min_digits = std::min(min_digits, std::max(digits_A, digits_B));
++            min_digits = std::min<long long>(min_digits, std::max(digits_A, digits_B));
+         }
+     }
+ 

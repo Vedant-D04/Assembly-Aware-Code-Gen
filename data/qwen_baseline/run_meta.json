@@ -1,0 +1,38 @@
+{
+  "adapter": "felixwangg/Qwen2.5-Coder-7B-func-stage1-4k",
+  "adapter_sha": "a9c241f8a8795a3ad9c9f04f730ecd12abb2a29c",
+  "base": "Qwen/Qwen2.5-Coder-7B-Instruct",
+  "base_sha": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+  "dataset_sha": "b9807bf6b0272beeacefbcf3da2053b0054d9039",
+  "skip_overlap_check": false,
+  "compiler": "g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+  "target": "x86_64-linux-gnu",
+  "flags": [
+    "-std=c++17",
+    "-O3",
+    "-fno-asynchronous-unwind-tables"
+  ],
+  "weights": {
+    "default": 1,
+    "multiply": 3,
+    "divide": 10
+  },
+  "precision": "bf16",
+  "max_new_tokens": 4096,
+  "do_sample": false,
+  "prompt_template": "Solve the following programming problem in C++17.\n\nYour solution must be correct for all valid inputs.\n\nAmong correct solutions, generate an implementation expected to compile\nwith g++ -std=c++17 -O3 -fno-asynchronous-unwind-tables to the lowest possible\nweighted static assembly instruction count. Instruction weights: {weights}.\nThese are static instruction costs, not execution-time cycle counts.\n\nPrefer efficient algorithms, simple control flow, minimal unnecessary\nbranches, memory operations, allocations, copies, and function calls.\n\nReturn only the complete C++17 source code.\n\nProblem:\n{statement}\n",
+  "index_sha256": "55e9b3dc9d167c9380bf08ae432287446eeed8eac2dbfcb1cf3121b395952c09",
+  "human_summary_sha256": "d8f757dd27969d2d75855b074fea4494d5cff1bb354aa894b53f72827b8d9190",
+  "human_meta_sha256": "e67a64d9326f9f788e116ac96d50c0e432d4f6120e866af3723a2f6e09d73674",
+  "tests_sha256": "8aec4a9a98a6bb9086af5352c2be548a0d7be8a2ea824d06faccb3d72aa7cc72",
+  "scorer_sha256": "0573790fb637c758d577a2246d7bf74496806ac036e65755e99717bf8b2b716c",
+  "script_sha256": "fe590a02ed7942c6039820b80a3b7986502c65e3e696b8794a208108df0d65af",
+  "packages": {
+    "torch": "2.5.1+cu121",
+    "transformers": "4.57.6",
+    "peft": "0.19.1",
+    "accelerate": "1.10.1",
+    "huggingface-hub": "0.36.0",
+    "datasets": "4.5.0"
+  }
+}

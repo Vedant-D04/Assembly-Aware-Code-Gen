@@ -1,0 +1,36 @@
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+using namespace std;
+
+int main() {
+    int N, L, T;
+    cin >> N >> L >> T;
+
+    vector<pair<int, int>> ants(N);
+    for (int i = 0; i < N; ++i) {
+        cin >> ants[i].first >> ants[i].second;
+    }
+
+    for (auto& ant : ants) {
+        int x = ant.first;
+        int w = ant.second;
+
+        // Calculate the effective distance traveled
+        int distance = T % L;
+        if (w == 2) {
+            distance = L - distance;
+        }
+
+        // Calculate the new position
+        int newX = (x + distance) % L;
+        cout << newX << endl;
+    }
+
+    return 0;
+}
+```
+
+This C++17 program reads the input values for the number of ants `N`, the circumference of the circle `L`, and the time `T`. It then reads the initial positions and directions of the ants. For each ant, it calculates the effective distance traveled based on its direction and the time `T`. The new position is computed by adding this distance to the initial position and taking modulo `L` to ensure the position stays within the circle's circumference. Finally, it outputs the new position of each ant.

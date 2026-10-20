@@ -1,0 +1,33 @@
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+using namespace std;
+
+int main() {
+    int N, K;
+    cin >> N >> K;
+
+    vector<pair<int, int>> operations(N);
+    for (int i = 0; i < N; ++i) {
+        cin >> operations[i].first >> operations[i].second;
+    }
+
+    // Sort operations based on the value of a_i
+    sort(operations.begin(), operations.end());
+
+    int count = 0;
+    for (const auto& op : operations) {
+        count += op.second;
+        if (count >= K) {
+            cout << op.first << endl;
+            return 0;
+        }
+    }
+
+    return 0;
+}
+```
+
+This C++17 program reads the number of operations `N` and the position `K` of the smallest element to find. It then reads each operation, which consists of an integer `a_i` and its frequency `b_i`. The operations are sorted based on the value of `a_i`. The program iterates through the sorted operations, accumulating the total number of elements added to the array until it reaches or exceeds `K`. At that point, it outputs the current `a_i`, which is the K-th smallest element.

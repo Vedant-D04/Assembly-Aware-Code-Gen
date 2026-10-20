@@ -1,0 +1,43 @@
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+using namespace std;
+
+int main() {
+    int N;
+    cin >> N;
+    
+    vector<pair<char, int>> files(N);
+    for (int i = 0; i < N; ++i) {
+        cin >> files[i].first >> files[i].second;
+    }
+    
+    // Sort files by their lengths
+    sort(files.begin(), files.end(), [](const pair<char, int>& a, const pair<char, int>& b) {
+        return a.second < b.second;
+    });
+    
+    int deletions = 0;
+    int currentHeight = 0;
+    
+    for (int i = 0; i < N; ++i) {
+        if (files[i].first == 'y') {
+            // If the file should be deleted, check if we need a new deletion operation
+            if (currentHeight + files[i].second > 1000) {
+                deletions++;
+                currentHeight = files[i].second;
+            } else {
+                currentHeight += files[i].second;
+            }
+        }
+    }
+    
+    cout << deletions << endl;
+    
+    return 0;
+}
+```
+
+This C++17 program reads the input, sorts the files by their lengths, and calculates the minimum number of deletion operations needed to delete all the files marked for deletion ('y'). It ensures that the total height of the selected region for deletion does not exceed 1000, which is a reasonable assumption based on typical screen sizes. The program outputs the minimum number of deletion operations required.

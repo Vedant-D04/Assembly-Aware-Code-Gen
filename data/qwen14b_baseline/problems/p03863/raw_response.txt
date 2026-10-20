@@ -1,0 +1,29 @@
+```cpp
+#include <iostream>
+#include <string>
+
+using namespace std;
+
+int main() {
+    string s;
+    cin >> s;
+    
+    int n = s.size();
+    
+    // If the length of the string is odd, Takahashi wins
+    if (n % 2 == 1) {
+        cout << "First" << endl;
+    } else {
+        cout << "Second" << endl;
+    }
+    
+    return 0;
+}
+```
+
+This solution works as follows:
+
+1. The game can be analyzed based on the parity (odd or even) of the length of the string `s`.
+2. If the length of `s` is odd, Takahashi will always win because he can always force Aoki into a position where the string length becomes even, and vice versa.
+3. If the length of `s` is even, Aoki will always win because he can always force Takahashi into a position where the string length becomes odd.
+4. Therefore, the solution simply checks the length of the string and prints "First" if it's odd, and "Second" if it's even.

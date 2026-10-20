@@ -1,0 +1,44 @@
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+using namespace std;
+
+const int MOD = 1e9 + 7;
+
+int main() {
+    int n, m;
+    cin >> n >> m;
+    
+    vector<long long> x(n), y(m);
+    for (int i = 0; i < n; ++i) {
+        cin >> x[i];
+    }
+    for (int i = 0; i < m; ++i) {
+        cin >> y[i];
+    }
+    
+    long long total_area = 0;
+    
+    // Calculate the contribution of each pair of x lines
+    for (int i = 0; i < n - 1; ++i) {
+        for (int j = i + 1; j < n; ++j) {
+            long long width = x[j] - x[i];
+            // Calculate the contribution of each pair of y lines
+            for (int k = 0; k < m - 1; ++k) {
+                for (int l = k + 1; l < m; ++l) {
+                    long long height = y[l] - y[k];
+                    total_area = (total_area + (width * height) % MOD) % MOD;
+                }
+            }
+        }
+    }
+    
+    cout << total_area << endl;
+    
+    return 0;
+}
+```
+
+This solution reads the input values for `n` and `m`, followed by the coordinates of the lines parallel to the x-axis and y-axis. It then calculates the total area of all possible rectangles formed by these lines, taking care to compute the result modulo \(10^9 + 7\) to handle large numbers. The nested loops iterate over all pairs of x and y lines to compute the area of each rectangle and accumulate the total area.

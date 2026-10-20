@@ -1,0 +1,34 @@
+```cpp
+#include <iostream>
+#include <vector>
+#include <numeric>
+
+int main() {
+    int K;
+    while (std::cin >> K) {
+        if (K == 0) break;
+        
+        std::vector<int> sums(K * (K - 1) / 2);
+        for (int i = 0; i < K * (K - 1) / 2; ++i) {
+            std::cin >> sums[i];
+        }
+        
+        // Calculate the total sales quantity
+        int total_sales = 0;
+        for (int i = 0; i < K; ++i) {
+            int sum = 0;
+            for (int j = 0; j < K - 1; ++j) {
+                sum += sums[j];
+            }
+            total_sales += sum;
+            // Remove the first element and shift the rest
+            sums.erase(sums.begin());
+        }
+        
+        std::cout << total_sales / 2 << std::endl;
+    }
+    return 0;
+}
+```
+
+This C++17 program reads multiple datasets from the input, processes each dataset to calculate the total sales quantity of all cakes, and outputs the result for each dataset. The program handles the constraints and edge cases as specified in the problem statement.

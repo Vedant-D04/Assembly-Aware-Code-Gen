@@ -1,0 +1,11 @@
+--- original.cpp
++++ repaired.cpp
+@@ -28,7 +28,7 @@
+     
+     // Check the rest of the columns
+     for (int j = 1; j < N; ++j) {
+-        if (grid[0][j] != grid[2][N - 1 - j]) || 
++        if (grid[0][j] != grid[2][N - 1 - j] || 
+             grid[1][j] != grid[1][N - 1 - j] || 
+             grid[2][j] != grid[0][N - 1 - j]) {
+             possible = false;

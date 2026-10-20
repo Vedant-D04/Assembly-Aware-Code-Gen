@@ -1,0 +1,11 @@
+--- original.cpp
++++ repaired.cpp
+@@ -45,7 +45,7 @@
+     for (int i = 0; i < E; ++i) {
+         int s, t, d;
+         cin >> s >> t >> d;
+-        graph[s].emplace_back(t, d);
++        graph[s].push_back(Edge{t, d});
+     }
+ 
+     vector<int> distances;

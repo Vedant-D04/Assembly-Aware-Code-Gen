@@ -1,0 +1,16 @@
+{
+  "problem_id": "p00695",
+  "split": "eval",
+  "adapter_training_overlap": null,
+  "adapter_validation_overlap": null,
+  "human_best_submission_id": "s898655567",
+  "human_best_weighted_count": 156.0,
+  "tests_passed": 0,
+  "tests_total": 20,
+  "input_tokens": 643,
+  "generated_tokens": 522,
+  "hit_token_limit": false,
+  "status": "compile_error",
+  "test_results": [],
+  "compiler_error": "/home/desabh/Vedant-projects/efficient_ai_project/data/qwen14b_baseline/problems/p00695/solution.cpp: In function \u2018int largestRectangle(std::vector<std::vector<int> >&)\u2019:\n/home/desabh/Vedant-projects/efficient_ai_project/data/qwen14b_baseline/problems/p00695/solution.cpp:22:9: error: \u2018stack\u2019 was not declared in this scope\n   22 |         stack<int> s;\n      |         ^~~~~\n/home/desabh/Vedant-projects/efficient_ai_project/data/qwen14b_baseline/problems/p00695/solution.cpp:4:1: note: \u2018std::stack\u2019 is defined in header \u2018<stack>\u2019; did you forget to \u2018#include <stack>\u2019?\n    3 | #include <algorithm>\n  +++ |+#include <stack>\n    4 | \n/home/desabh/Vedant-projects/efficient_ai_project/data/qwen14b_baseline/problems/p00695/solution.cpp:22:15: error: expected primary-expression before \u2018int\u2019\n   22 |         stack<int> s;\n      |               ^~~\n/home/desabh/Vedant-projects/efficient_ai_project/data/qwen14b_baseline/problems/p00695/solution.cpp:25:21: error: \u2018s\u2019 was not declared in this scope\n   25 |             while (!s.empty() && heights[s.top()] >= heights[j]) {\n      |                     ^\n/home/desabh/Vedant-projects/efficient_ai_project/data/qwen14b_baseline/problems/p00695/solution.cpp:28:17: error: \u2018s\u2019 was not declared in this scope\n   28 |             if (s.empty()) {\n      |                 ^\n/home/desabh/Vedant-projects/efficient_ai_project/data/qwen14b_baseline/problems/p00695/solution.cpp:33:13: error: \u2018s\u2019 was not declared in this scope\n   33 |             s.push(j);\n      |             ^\n/home/desabh/Vedant-projects/efficient_ai_project/data/qwen14b_baseline/problems/p00695/solution.cpp:36:17: error: \u2018s\u2019 was not declared in this scope\n   36 |         while (!s.empty()) {\n      |                 ^\n/home/desabh/Vedant-projects/efficient_ai_project/data/qwen14b_baseline/problems/p00695/solution.cpp:41:21: error: \u2018s\u2019 was not declared in this scope\n   41 |             while (!s.empty() && heights[s.top()] >= heights[j]) {\n      |                     ^\n/home/desabh/Vedant-projects/efficient_ai_project/data/qwen14b_baseline/problems/p00695/solution.cpp:44:17: error: \u2018s\u2019 was not declared in this scope\n   44 |             if (s.empty()) {\n      |                 ^\n/home/desabh/Vedant-projects/efficient_ai_project/data/qwen14b_baseline/problems/p00695/solution.cpp:49:13: error: \u2018s\u2019 was not declared in this scope\n   49 |             s.push(j);\n      |             ^\n"
+}

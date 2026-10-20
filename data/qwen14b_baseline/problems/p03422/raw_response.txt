@@ -1,0 +1,35 @@
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+using namespace std;
+
+int main() {
+    int N;
+    cin >> N;
+    
+    vector<pair<int, int>> piles(N);
+    for (int i = 0; i < N; ++i) {
+        cin >> piles[i].first >> piles[i].second;
+    }
+    
+    bool takahashi_wins = false;
+    
+    for (const auto& [A, K] : piles) {
+        if (A % K == 0) {
+            takahashi_wins = !takahashi_wins;
+        }
+    }
+    
+    if (takahashi_wins) {
+        cout << "Takahashi" << endl;
+    } else {
+        cout << "Aoki" << endl;
+    }
+    
+    return 0;
+}
+```
+
+This solution checks if the number of stones in each pile is divisible by the corresponding `K_i`. If it is, it toggles the `takahashi_wins` flag. The final state of this flag determines the winner. If `takahashi_wins` is true, Takahashi wins; otherwise, Aoki wins. This approach leverages the fact that if a pile's stone count is a multiple of its `K_i`, the player whose turn it is cannot make a move, effectively losing the game if they are forced to play from such a pile.

@@ -1,0 +1,31 @@
+{
+  "args": {
+    "root": "/Users/vedantdesai/Desktop/efficient_ai_project",
+    "codenet": null,
+    "derived_dir": null,
+    "target": 747,
+    "eval_size": 100,
+    "pool_size": 4000,
+    "seed": 0,
+    "workers": 1,
+    "allow_any_toolchain": true
+  },
+  "toolchain": {
+    "version": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+    "machine": "arm64-apple-darwin25.5.0"
+  },
+  "flags": [
+    "-std=c++17",
+    "-O3",
+    "-fno-asynchronous-unwind-tables"
+  ],
+  "tokenizer": "Qwen/Qwen2.5-Coder-1.5B",
+  "token_window": [
+    50,
+    350
+  ],
+  "tests": {
+    "public": 5,
+    "private": 15
+  }
+}

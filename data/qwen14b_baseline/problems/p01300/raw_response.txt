@@ -1,0 +1,31 @@
+```cpp
+#include <iostream>
+#include <string>
+#include <vector>
+
+using namespace std;
+
+int main() {
+    string number;
+    while (cin >> number && number != "0") {
+        int n = number.size();
+        vector<int> dp(n + 1, 0);
+        dp[0] = 1; // Base case: empty prefix has one way to be a multiple of 11 (0)
+
+        for (int i = 1; i <= n; ++i) {
+            int current_digit = number[i - 1] - '0';
+            for (int j = 0; j < i; ++j) {
+                int subsequence_value = (dp[j] * 10 + current_digit) % 11;
+                if (subsequence_value == 0) {
+                    dp[i]++;
+                }
+            }
+        }
+
+        cout << dp[n] - 1 << endl; // Subtract 1 to exclude the empty prefix
+    }
+    return 0;
+}
+```
+
+This C++17 program reads numbers from the input until it encounters a line with a single zero. For each number, it calculates the number of 11-sequences using dynamic programming. The `dp` array keeps track of the number of ways to form multiples of 11 up to each position in the string. The final result for each number is printed, excluding the empty prefix.

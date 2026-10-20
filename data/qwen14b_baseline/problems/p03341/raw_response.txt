@@ -1,0 +1,38 @@
+```cpp
+#include <iostream>
+#include <string>
+#include <algorithm>
+
+int main() {
+    int N;
+    std::cin >> N;
+    std::string S;
+    std::cin >> S;
+
+    int countE = 0, countW = 0;
+
+    // Count the number of 'E' and 'W' in the string
+    for (char c : S) {
+        if (c == 'E') {
+            countE++;
+        } else {
+            countW++;
+        }
+    }
+
+    // The minimum number of changes needed is the smaller of the two counts
+    int minChanges = std::min(countE, countW);
+
+    std::cout << minChanges << std::endl;
+
+    return 0;
+}
+```
+
+This solution works as follows:
+
+1. We read the input values `N` and `S`.
+2. We initialize two counters, `countE` and `countW`, to zero. These will keep track of the number of 'E' and 'W' characters in the string `S`.
+3. We iterate through the string `S` and update the counters accordingly.
+4. The minimum number of people who need to change their directions is the smaller of the two counts (`countE` or `countW`). This is because we can always choose to make everyone face the direction that appears more frequently in the string.
+5. Finally, we print the result.

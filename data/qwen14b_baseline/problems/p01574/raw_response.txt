@@ -1,0 +1,43 @@
+```cpp
+#include <iostream>
+#include <vector>
+#include <numeric>
+#include <algorithm>
+
+using namespace std;
+
+int main() {
+    long long N, M;
+    cin >> N >> M;
+    
+    vector<long long> L(M);
+    for(long long &li : L) {
+        cin >> li;
+    }
+    
+    // Calculate the greatest common divisor (GCD) of all Li
+    long long gcd_all = L[0];
+    for(long long i = 1; i < M; ++i) {
+        gcd_all = gcd(gcd_all, L[i]);
+    }
+    
+    // Check if the GCD of all Li is 1
+    if(gcd_all == 1) {
+        cout << "Yes";
+    } else {
+        cout << "No";
+    }
+    
+    return 0;
+}
+```
+
+This solution works as follows:
+
+1. **Input Reading**: It reads the values of `N` and `M`, followed by the list of `Li` values.
+
+2. **GCD Calculation**: It calculates the greatest common divisor (GCD) of all the `Li` values. This is done using the `gcd` function from the `<numeric>` library, which computes the GCD of two numbers. By iterating through all `Li` values, we compute the GCD of the entire list.
+
+3. **Decision Making**: If the GCD of all `Li` values is 1, it means that by pressing the buttons in some combination, we can turn on all the lights. Therefore, the output is "Yes". Otherwise, the output is "No".
+
+This approach leverages the mathematical property that if the GCD of the set of numbers is 1, then any number modulo N can be expressed as a linear combination of those numbers. This ensures that all lights can be turned on by pressing the buttons exactly N times.

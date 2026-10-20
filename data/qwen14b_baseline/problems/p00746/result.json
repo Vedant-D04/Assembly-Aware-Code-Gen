@@ -1,0 +1,16 @@
+{
+  "problem_id": "p00746",
+  "split": "train",
+  "adapter_training_overlap": null,
+  "adapter_validation_overlap": null,
+  "human_best_submission_id": "s334297751",
+  "human_best_weighted_count": 81.0,
+  "tests_passed": 0,
+  "tests_total": 20,
+  "input_tokens": 856,
+  "generated_tokens": 358,
+  "hit_token_limit": false,
+  "status": "compile_error",
+  "test_results": [],
+  "compiler_error": "/home/desabh/Vedant-projects/efficient_ai_project/data/qwen14b_baseline/problems/p00746/solution.cpp: In function \u2018int main()\u2019:\n/home/desabh/Vedant-projects/efficient_ai_project/data/qwen14b_baseline/problems/p00746/solution.cpp:37:20: error: \u2018INT_MAX\u2019 was not declared in this scope\n   37 |         int minX = INT_MAX, minY = INT_MAX, maxX = INT_MIN, maxY = INT_MIN;\n      |                    ^~~~~~~\n/home/desabh/Vedant-projects/efficient_ai_project/data/qwen14b_baseline/problems/p00746/solution.cpp:4:1: note: \u2018INT_MAX\u2019 is defined in header \u2018<climits>\u2019; did you forget to \u2018#include <climits>\u2019?\n    3 | #include <algorithm>\n  +++ |+#include <climits>\n    4 | \n/home/desabh/Vedant-projects/efficient_ai_project/data/qwen14b_baseline/problems/p00746/solution.cpp:40:13: error: \u2018minY\u2019 was not declared in this scope; did you mean \u2018minX\u2019?\n   40 |             minY = min(minY, pos.y);\n      |             ^~~~\n      |             minX\n/home/desabh/Vedant-projects/efficient_ai_project/data/qwen14b_baseline/problems/p00746/solution.cpp:41:13: error: \u2018maxX\u2019 was not declared in this scope\n   41 |             maxX = max(maxX, pos.x);\n      |             ^~~~\n/home/desabh/Vedant-projects/efficient_ai_project/data/qwen14b_baseline/problems/p00746/solution.cpp:42:13: error: \u2018maxY\u2019 was not declared in this scope\n   42 |             maxY = max(maxY, pos.y);\n      |             ^~~~\n/home/desabh/Vedant-projects/efficient_ai_project/data/qwen14b_baseline/problems/p00746/solution.cpp:45:21: error: \u2018maxX\u2019 was not declared in this scope\n   45 |         int width = maxX - minX + 1;\n      |                     ^~~~\n/home/desabh/Vedant-projects/efficient_ai_project/data/qwen14b_baseline/problems/p00746/solution.cpp:46:22: error: \u2018maxY\u2019 was not declared in this scope\n   46 |         int height = maxY - minY + 1;\n      |                      ^~~~\n/home/desabh/Vedant-projects/efficient_ai_project/data/qwen14b_baseline/problems/p00746/solution.cpp:46:29: error: \u2018minY\u2019 was not declared in this scope; did you mean \u2018minX\u2019?\n   46 |         int height = maxY - minY + 1;\n      |                             ^~~~\n      |                             minX\n"
+}

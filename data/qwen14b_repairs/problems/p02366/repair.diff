@@ -1,0 +1,16 @@
+--- original.cpp
++++ repaired.cpp
+@@ -4,11 +4,11 @@
+ vector<vector<int>> adj;
+ vector<int> disc, low;
+ vector<bool> visited, ap;
+-int time = 0;
++int dfs_time = 0;
+ 
+ void dfs(int u, int parent) {
+     visited[u] = true;
+-    disc[u] = low[u] = ++time;
++    disc[u] = low[u] = ++dfs_time;
+ 
+     int children = 0;
+     for (int v : adj[u]) {

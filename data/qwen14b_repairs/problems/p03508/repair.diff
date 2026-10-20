@@ -1,0 +1,16 @@
+--- original.cpp
++++ repaired.cpp
+@@ -1,3 +1,4 @@
++#include <functional>
+ #include <bits/stdc++.h>
+ using namespace std;
+ 
+@@ -13,7 +14,7 @@
+         parent[i] = i;
+     }
+     
+-    auto find = [&](int x) -> int {
++    std::function<int(int)> find = [&](int x) -> int {
+         if(parent[x] != x){
+             parent[x] = find(parent[x]);
+         }

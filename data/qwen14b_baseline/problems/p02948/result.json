@@ -1,0 +1,16 @@
+{
+  "problem_id": "p02948",
+  "split": "train",
+  "adapter_training_overlap": null,
+  "adapter_validation_overlap": null,
+  "human_best_submission_id": "s167861120",
+  "human_best_weighted_count": 352.0,
+  "tests_passed": 0,
+  "tests_total": 20,
+  "input_tokens": 458,
+  "generated_tokens": 295,
+  "hit_token_limit": false,
+  "status": "compile_error",
+  "test_results": [],
+  "compiler_error": "/home/desabh/Vedant-projects/efficient_ai_project/data/qwen14b_baseline/problems/p02948/solution.cpp: In function \u2018int main()\u2019:\n/home/desabh/Vedant-projects/efficient_ai_project/data/qwen14b_baseline/problems/p02948/solution.cpp:20:5: error: \u2018priority_queue\u2019 was not declared in this scope\n   20 |     priority_queue<int> maxHeap;\n      |     ^~~~~~~~~~~~~~\n/home/desabh/Vedant-projects/efficient_ai_project/data/qwen14b_baseline/problems/p02948/solution.cpp:4:1: note: \u2018std::priority_queue\u2019 is defined in header \u2018<queue>\u2019; did you forget to \u2018#include <queue>\u2019?\n    3 | #include <algorithm>\n  +++ |+#include <queue>\n    4 | \n/home/desabh/Vedant-projects/efficient_ai_project/data/qwen14b_baseline/problems/p02948/solution.cpp:20:20: error: expected primary-expression before \u2018int\u2019\n   20 |     priority_queue<int> maxHeap;\n      |                    ^~~\n/home/desabh/Vedant-projects/efficient_ai_project/data/qwen14b_baseline/problems/p02948/solution.cpp:32:13: error: \u2018maxHeap\u2019 was not declared in this scope\n   32 |             maxHeap.push(reward);\n      |             ^~~~~~~\n/home/desabh/Vedant-projects/efficient_ai_project/data/qwen14b_baseline/problems/p02948/solution.cpp:45:13: error: \u2018maxHeap\u2019 was not declared in this scope\n   45 |     while (!maxHeap.empty()) {\n      |             ^~~~~~~\n"
+}

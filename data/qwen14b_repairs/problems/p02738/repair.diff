@@ -1,0 +1,11 @@
+--- original.cpp
++++ repaired.cpp
+@@ -16,6 +16,8 @@
+ }
+ 
+ // Function to compute modular inverse using Fermat's little theorem
++long long power(long long base, int exp, int mod);
++
+ long long modInverse(long long a, int p) {
+     return power(a, p - 2, p);
+ }

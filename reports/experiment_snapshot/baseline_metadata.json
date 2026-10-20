@@ -1,0 +1,37 @@
+{
+  "base": "Qwen/Qwen2.5-Coder-14B-Instruct",
+  "base_sha": "aedcc2d42b622764e023cf882b6652e646b95671",
+  "adapter": null,
+  "device_map": {
+    "": 0
+  },
+  "compiler": "g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+  "target": "x86_64-linux-gnu",
+  "flags": [
+    "-std=c++17",
+    "-O3",
+    "-fno-asynchronous-unwind-tables"
+  ],
+  "weights": {
+    "default": 1,
+    "multiply": 3,
+    "divide": 10
+  },
+  "precision": "4bit",
+  "max_new_tokens": 4096,
+  "do_sample": false,
+  "prompt_template": "Solve the following programming problem in C++17.\n\nYour solution must be correct for all valid inputs.\nFollow the input and output formats exactly and handle all stated constraints.\n\nReturn only the complete C++17 source code.\n\nProblem:\n{statement}\n",
+  "index_sha256": "55e9b3dc9d167c9380bf08ae432287446eeed8eac2dbfcb1cf3121b395952c09",
+  "human_summary_sha256": "d8f757dd27969d2d75855b074fea4494d5cff1bb354aa894b53f72827b8d9190",
+  "human_meta_sha256": "e67a64d9326f9f788e116ac96d50c0e432d4f6120e866af3723a2f6e09d73674",
+  "tests_sha256": "8aec4a9a98a6bb9086af5352c2be548a0d7be8a2ea824d06faccb3d72aa7cc72",
+  "scorer_sha256": "0573790fb637c758d577a2246d7bf74496806ac036e65755e99717bf8b2b716c",
+  "script_sha256": "bd35a4cc4dad6d8ce566b3c453a21525b868fd5107e104cd4aa7762a98f0b1b4",
+  "packages": {
+    "torch": "2.5.1+cu121",
+    "transformers": "4.57.6",
+    "accelerate": "1.10.1",
+    "huggingface-hub": "0.36.0",
+    "bitsandbytes": "0.45.5"
+  }
+}

@@ -1,0 +1,40 @@
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+using namespace std;
+
+int main() {
+    int N, K;
+    cin >> N >> K;
+    vector<int> A(N);
+    for (int &a : A) {
+        cin >> a;
+    }
+
+    // Find the minimum value in the array
+    int min_val = *min_element(A.begin(), A.end());
+
+    // Check if K is achievable
+    if (K >= min_val && (K - min_val) % 2 == 0) {
+        cout << "POSSIBLE" << endl;
+    } else {
+        cout << "IMPOSSIBLE" << endl;
+    }
+
+    return 0;
+}
+```
+
+This solution works as follows:
+
+1. **Input Reading**: It reads the number of balls `N` and the target integer `K`. Then, it reads the integers written on the balls into a vector `A`.
+
+2. **Finding Minimum Value**: It finds the minimum value in the vector `A` using `min_element`.
+
+3. **Checking Possibility**:
+   - If `K` is greater than or equal to the minimum value in the array (`min_val`) and the difference `(K - min_val)` is even, then it is possible to achieve `K` by repeatedly taking the absolute difference of two numbers.
+   - Otherwise, it is impossible to achieve `K`.
+
+4. **Output**: Based on the above check, it prints "POSSIBLE" or "IMPOSSIBLE".

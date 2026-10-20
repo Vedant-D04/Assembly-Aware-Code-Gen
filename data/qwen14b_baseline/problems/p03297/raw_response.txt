@@ -1,0 +1,40 @@
+```cpp
+#include <iostream>
+#include <vector>
+
+using namespace std;
+
+int main() {
+    int T;
+    cin >> T;
+    vector<string> results(T);
+
+    for (int i = 0; i < T; ++i) {
+        long long A, B, C, D;
+        cin >> A >> B >> C >> D;
+
+        // Check if Snuke can buy juice indefinitely
+        if (B <= C) {
+            results[i] = "Yes";
+        } else if (D >= B - C) {
+            results[i] = "Yes";
+        } else {
+            results[i] = "No";
+        }
+    }
+
+    for (const auto& result : results) {
+        cout << result << endl;
+    }
+
+    return 0;
+}
+```
+
+This C++17 program reads the number of test cases `T` and then processes each test case to determine if Snuke can buy apple juice indefinitely. The logic is based on the conditions provided in the problem statement:
+
+1. If the number of cans Snuke buys each day `B` is less than or equal to the threshold `C`, Snuke can always buy juice indefinitely because the stock will never fall below `C`.
+2. If the number of new cans added each night `D` is greater than or equal to the difference between `B` and `C`, Snuke can also buy juice indefinitely because the stock will always be replenished enough to meet his daily demand.
+3. Otherwise, Snuke cannot buy juice indefinitely.
+
+The program outputs "Yes" or "No" for each test case based on these conditions.

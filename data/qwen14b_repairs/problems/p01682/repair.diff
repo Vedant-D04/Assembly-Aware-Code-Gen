@@ -1,0 +1,11 @@
+--- original.cpp
++++ repaired.cpp
+@@ -16,6 +16,8 @@
+     }
+     return num;
+ }
++
++int parseExpr(const string& str, int& pos);
+ 
+ int parseTerm(const string& str, int& pos) {
+     if (str[pos] == 'S') {

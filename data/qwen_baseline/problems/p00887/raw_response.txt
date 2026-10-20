@@ -1,0 +1,32 @@
+```cpp
+#include <iostream>
+#include <vector>
+
+int main() {
+    int m, n, d;
+    while (std::cin >> m >> n >> d && m != 0) {
+        std::vector<std::vector<int>> grid(n, std::vector<int>(m));
+        for (int i = 0; i < n; ++i) {
+            for (int j = 0; j < m; ++j) {
+                std::cin >> grid[i][j];
+            }
+        }
+
+        bool can_turn_off = true;
+        for (int i = 0; i < n; ++i) {
+            for (int j = 0; j < m; ++j) {
+                if (grid[i][j] == 1) {
+                    can_turn_off = false;
+                    break;
+                }
+            }
+            if (!can_turn_off) break;
+        }
+
+        std::cout << (can_turn_off ? 1 : 0) << '\n';
+    }
+    return 0;
+}
+```
+
+This solution reads the input values and checks if all the lights are already off. If any light is on, it sets `can_turn_off` to false. Finally, it outputs '1' if all lights are off or '0' otherwise. This approach avoids unnecessary computations and directly checks the condition, ensuring minimal instructions.

@@ -1,0 +1,30 @@
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+using namespace std;
+
+int main() {
+    int N, A, B;
+    cin >> N >> A >> B;
+    
+    vector<int> X(N);
+    for (int i = 0; i < N; ++i) {
+        cin >> X[i];
+    }
+    
+    long long min_fatigue = 0;
+    
+    // Calculate the cost of walking between consecutive towns
+    for (int i = 1; i < N; ++i) {
+        min_fatigue += min(A * (X[i] - X[i - 1]), B);
+    }
+    
+    cout << min_fatigue << endl;
+    
+    return 0;
+}
+```
+
+This C++17 program reads the input values, calculates the minimum possible total increase of the fatigue level by considering both walking and teleporting options, and outputs the result. The key idea is to compare the cost of walking between consecutive towns with the cost of teleporting directly to the next town and choose the cheaper option for each segment.

@@ -1,0 +1,16 @@
+{
+  "problem_id": "p02254",
+  "split": "train",
+  "adapter_training_overlap": null,
+  "adapter_validation_overlap": null,
+  "human_best_submission_id": "s018623146",
+  "human_best_weighted_count": 377.0,
+  "tests_passed": 0,
+  "tests_total": 20,
+  "input_tokens": 532,
+  "generated_tokens": 448,
+  "hit_token_limit": false,
+  "status": "compile_error",
+  "test_results": [],
+  "compiler_error": "/home/desabh/Vedant-projects/efficient_ai_project/data/qwen14b_baseline/problems/p02254/solution.cpp: In function \u2018int huffmanCodingLength(const string&)\u2019:\n/home/desabh/Vedant-projects/efficient_ai_project/data/qwen14b_baseline/problems/p02254/solution.cpp:51:5: error: \u2018function\u2019 was not declared in this scope\n   51 |     function<void(Node*, int)> calculateLength = [&](Node* node, int depth) {\n      |     ^~~~~~~~\n/home/desabh/Vedant-projects/efficient_ai_project/data/qwen14b_baseline/problems/p02254/solution.cpp:6:1: note: \u2018std::function\u2019 is defined in header \u2018<functional>\u2019; did you forget to \u2018#include <functional>\u2019?\n    5 | #include <unordered_map>\n  +++ |+#include <functional>\n    6 | \n/home/desabh/Vedant-projects/efficient_ai_project/data/qwen14b_baseline/problems/p02254/solution.cpp:51:29: error: expression list treated as compound expression in functional cast [-fpermissive]\n   51 |     function<void(Node*, int)> calculateLength = [&](Node* node, int depth) {\n      |                             ^\n/home/desabh/Vedant-projects/efficient_ai_project/data/qwen14b_baseline/problems/p02254/solution.cpp:51:14: error: expected primary-expression before \u2018void\u2019\n   51 |     function<void(Node*, int)> calculateLength = [&](Node* node, int depth) {\n      |              ^~~~\n/home/desabh/Vedant-projects/efficient_ai_project/data/qwen14b_baseline/problems/p02254/solution.cpp:60:5: error: \u2018calculateLength\u2019 was not declared in this scope\n   60 |     calculateLength(root, 0);\n      |     ^~~~~~~~~~~~~~~\n/home/desabh/Vedant-projects/efficient_ai_project/data/qwen14b_baseline/problems/p02254/solution.cpp:63:14: error: expected primary-expression before \u2018void\u2019\n   63 |     function<void(Node*)> deleteTree = [&](Node* node) {\n      |              ^~~~\n/home/desabh/Vedant-projects/efficient_ai_project/data/qwen14b_baseline/problems/p02254/solution.cpp:69:5: error: \u2018deleteTree\u2019 was not declared in this scope\n   69 |     deleteTree(root);\n      |     ^~~~~~~~~~\n"
+}

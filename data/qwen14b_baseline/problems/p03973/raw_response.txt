@@ -1,0 +1,45 @@
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+int main() {
+    int N;
+    std::cin >> N;
+    std::vector<int> A(N);
+    for (int i = 0; i < N; ++i) {
+        std::cin >> A[i];
+    }
+
+    // Sort the array in non-decreasing order
+    std::sort(A.begin(), A.end());
+
+    int max_products = 0;
+    for (int i = 0; i < N; ++i) {
+        // Set P to be the smallest value that hasn't been used yet
+        int P = max_products + 1;
+        if (A[i] >= P) {
+            ++max_products;
+        }
+    }
+
+    std::cout << max_products << std::endl;
+    return 0;
+}
+```
+
+This solution works as follows:
+
+1. **Input Reading**: Read the number of people `N` and their respective cash amounts into a vector `A`.
+
+2. **Sorting**: Sort the vector `A` in non-decreasing order. This allows us to efficiently determine the smallest available cash amount that can be used to sell a product.
+
+3. **Product Selling Logic**:
+   - Initialize `max_products` to 0, which keeps track of the number of products sold.
+   - Iterate through the sorted vector `A`.
+   - For each customer, set the price `P` to be `max_products + 1`. This ensures that each product has a unique price starting from 1.
+   - If the customer's cash is greater than or equal to `P`, increment `max_products` by 1, indicating that a product has been sold.
+
+4. **Output**: Print the value of `max_products`, which represents the maximum number of products that can be sold without any customer ending up with 0 cash.
+
+This approach ensures that we maximize the number of products sold while adhering to the constraint that no customer should end up with 0 cash. The time complexity of this solution is O(N log N) due to the sorting step, which is efficient given the constraints.

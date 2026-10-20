@@ -1,0 +1,30 @@
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+int main() {
+    int N, A, B;
+    std::cin >> N >> A >> B;
+
+    std::vector<int> classes(N);
+    for (int i = 0; i < N; ++i) {
+        std::cin >> classes[i];
+    }
+
+    // Sort the classes to process them in order
+    std::sort(classes.begin(), classes.end());
+
+    int count = 0;
+    for (int i = 0; i < N; ++i) {
+        if (classes[i] < A || classes[i] >= B) {
+            ++count;
+        }
+    }
+
+    std::cout << count << std::endl;
+    return 0;
+}
+```
+
+This C++17 program reads the input values, sorts the class periods, and then counts how many classes can be attended based on the given constraints. The program ensures that classes during the barricade period (from A to B-1) are not counted.

@@ -1,0 +1,42 @@
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+using namespace std;
+
+int main() {
+    int N, M;
+    cin >> N >> M;
+    
+    vector<int> prices(N);
+    for (int i = 0; i < N; ++i) {
+        cin >> prices[i];
+    }
+    
+    // Sort prices in descending order
+    sort(prices.begin(), prices.end(), greater<int>());
+    
+    long long total_cost = 0;
+    
+    for (int i = 0; i < N; ++i) {
+        int price = prices[i];
+        int tickets_used = 0;
+        
+        // Use tickets to minimize the cost
+        while (M > 0 && price / 2 > 0) {
+            price /= 2;
+            --M;
+            ++tickets_used;
+        }
+        
+        total_cost += price;
+    }
+    
+    cout << total_cost << endl;
+    
+    return 0;
+}
+```
+
+This C++17 program reads the number of items `N` and the number of discount tickets `M`, followed by the prices of the items. It then sorts the prices in descending order to maximize the benefit of using the discount tickets on the most expensive items first. For each item, it uses as many tickets as possible to reduce its price, ensuring that the total cost is minimized. Finally, it outputs the minimum amount of money required to buy all the items.

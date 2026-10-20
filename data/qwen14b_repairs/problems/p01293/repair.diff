@@ -1,0 +1,11 @@
+--- original.cpp
++++ repaired.cpp
+@@ -69,7 +69,7 @@
+         int nsScore = 0, ewScore = 0;
+         for (int i = 0; i < 13; ++i) {
+             vector<Card> trick = {hands[0][i], hands[1][i], hands[2][i], hands[3][i]};
+-            char winner = determineWinner(trick, trump);
++            char winner = determineWinner(trick, trump[0]);
+             if (winner == 'N' || winner == 'S') {
+                 ++nsScore;
+             } else {

@@ -1,0 +1,56 @@
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+using namespace std;
+
+int main() {
+    int N;
+    cin >> N;
+    
+    vector<int> a(N);
+    vector<int> b(N);
+    
+    for(int i = 0; i < N; ++i) {
+        cin >> a[i];
+    }
+    
+    for(int i = 0; i < N; ++i) {
+        cin >> b[i];
+    }
+    
+    // Sort both arrays
+    sort(a.begin(), a.end());
+    sort(b.begin(), b.end());
+    
+    // Check if we can make a equal to b
+    bool can_make_equal = true;
+    for(int i = 0; i < N; ++i) {
+        if(a[i] + 2 * (N - i - 1) < b[i]) {
+            can_make_equal = false;
+            break;
+        }
+    }
+    
+    if(can_make_equal) {
+        cout << "Yes" << endl;
+    } else {
+        cout << "No" << endl;
+    }
+    
+    return 0;
+}
+```
+
+This solution works as follows:
+
+1. **Input Reading**: We read the integer `N` which represents the length of the sequences. Then, we read the sequences `a` and `b`.
+
+2. **Sorting**: We sort both sequences `a` and `b`. Sorting helps us to compare elements in a way that allows us to determine if we can make the sequences equal using the allowed operations.
+
+3. **Checking Feasibility**: We iterate through the sorted sequences and check if for each element `a[i]`, we can make it equal to `b[i]` by adding `2 * (N - i - 1)` to `a[i]`. This is because we can add 2 to any element in `a` and 1 to any element in `b` up to `N` times.
+
+4. **Output**: If we can make all elements of `a` equal to the corresponding elements of `b`, we print "Yes". Otherwise, we print "No".
+
+This approach ensures that we handle all constraints and edge cases effectively.

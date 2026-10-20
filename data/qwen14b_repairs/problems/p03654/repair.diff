@@ -1,0 +1,22 @@
+--- original.cpp
++++ repaired.cpp
+@@ -12,15 +12,15 @@
+ void dfs(int node, int par, int d) {
+     depth[node] = d;
+     parent[node] = par;
+-    size[node] = 1;
++    ::size[node] = 1;
+     heavy[node] = -1;
+     int maxChildSize = 0;
+     for (auto &child : adj[node]) {
+         if (child.first != par) {
+             dfs(child.first, node, d + 1);
+-            size[node] += size[child.first];
+-            if (size[child.first] > maxChildSize) {
+-                maxChildSize = size[child.first];
++            ::size[node] += ::size[child.first];
++            if (::size[child.first] > maxChildSize) {
++                maxChildSize = ::size[child.first];
+                 heavy[node] = child.first;
+             }
+         }

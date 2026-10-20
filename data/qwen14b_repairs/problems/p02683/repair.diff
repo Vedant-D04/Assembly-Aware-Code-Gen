@@ -1,0 +1,11 @@
+--- original.cpp
++++ repaired.cpp
+@@ -21,7 +21,7 @@
+     }
+     
+     const int MAX_MASK = 1 << N;
+-    vector<array<int, M>> dp(MAX_MASK, array<int, M>{0});
++    vector<vector<int>> dp(MAX_MASK, vector<int>(M, 0));
+     vector<int> min_cost(MAX_MASK, INT_MAX);
+     min_cost[0] = 0;
+     
