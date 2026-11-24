@@ -147,17 +147,120 @@ def percentage_reduction(initial_score, final_score):
 
 
 def cumulative_tokens(baseline_result, iteration_results):
-    """Count tokens only for actual model calls; report skipped prompt tokens separately."""
-    totals = {"input_tokens": 0, "generated_tokens": 0, "skipped_prompt_tokens": 0, "model_calls": 0}
-    for result in [baseline_result, *iteration_results]:
-        input_count = result.get("input_tokens", 0)
-        if result.get("model_call", False):
-            totals["input_tokens"] += input_count
-            totals["generated_tokens"] += result.get("generated_tokens", 0)
-            totals["model_calls"] += 1
+    """Backward-compatible wrapper returning only cumulative fields for step5 CSV export.
+
+    For detailed baseline/iterative breakdown, use cumulative_tokens_detailed().
+
+    Returns: {
+        "input_tokens": int,  # = cumulative_input_tokens
+        "generated_tokens": int,  # = cumulative_generated_tokens
+        "model_calls": int,  # = cumulative_model_calls
+        "skipped_prompt_tokens": int,
+    }
+    """
+    detailed = cumulative_tokens_detailed(baseline_result, iteration_results)
+    return {
+        "input_tokens": detailed["cumulative_input_tokens"],
+        "generated_tokens": detailed["cumulative_generated_tokens"],
+        "model_calls": detailed["cumulative_model_calls"],
+        "skipped_prompt_tokens": detailed["skipped_prompt_tokens"],
+    }
+
+
+def cumulative_tokens_detailed(baseline_result, iteration_results):
+    """Count tokens with detailed baseline vs iterative breakdown.
+
+    Separates baseline (iteration 0) from additional refinement tokens.
+    Enforces strict validation: model_call must be boolean, token counts nonnegative integers,
+    and all required fields present.
+
+    Returns: {
+        "baseline_input_tokens": int,
+        "baseline_generated_tokens": int,
+        "iterative_input_tokens": int,
+        "iterative_generated_tokens": int,
+        "cumulative_input_tokens": int,
+        "cumulative_generated_tokens": int,
+        "skipped_prompt_tokens": int,
+        "baseline_model_calls": int,
+        "iterative_model_calls": int,
+        "cumulative_model_calls": int,
+        # Backward-compatible aliases for step5
+        "input_tokens": int,  # = cumulative_input_tokens
+        "generated_tokens": int,  # = cumulative_generated_tokens
+        "model_calls": int,  # = cumulative_model_calls
+    }
+    """
+    def validate_token_record(record, context):
+        """Validate that a token record has required fields with correct types and ranges."""
+        if not isinstance(record, dict):
+            raise TypeError(f"Token record must be dict: {context}")
+
+        # Require model_call to be boolean
+        if "model_call" not in record:
+            raise KeyError(f"Missing required field 'model_call': {context}")
+        if not isinstance(record["model_call"], bool):
+            raise TypeError(f"model_call must be boolean: {context}, got {type(record['model_call'])}")
+
+        # Require input_tokens and generated_tokens to be nonnegative integers
+        for field in ["input_tokens", "generated_tokens"]:
+            if field not in record:
+                raise KeyError(f"Missing required field '{field}': {context}")
+            value = record[field]
+            if type(value) is not int:
+                raise TypeError(f"{field} must be int: {context}, got {type(value)}")
+            if value < 0:
+                raise ValueError(f"{field} must be nonnegative: {context}, got {value}")
+
+    baseline_input = 0
+    baseline_generated = 0
+    baseline_calls = 0
+    iterative_input = 0
+    iterative_generated = 0
+    iterative_calls = 0
+    skipped_prompt = 0
+
+    # Process baseline (iteration 0)
+    validate_token_record(baseline_result, "baseline iteration_0")
+    input_count = baseline_result["input_tokens"]
+    if baseline_result["model_call"]:
+        baseline_input += input_count
+        baseline_generated += baseline_result["generated_tokens"]
+        baseline_calls += 1
+    else:
+        skipped_prompt += input_count
+
+    # Process refinement iterations (iteration 1+)
+    for i, result in enumerate(iteration_results):
+        validate_token_record(result, f"iteration_{i+1}")
+        input_count = result["input_tokens"]
+        if result["model_call"]:
+            iterative_input += input_count
+            iterative_generated += result["generated_tokens"]
+            iterative_calls += 1
         else:
-            totals["skipped_prompt_tokens"] += input_count
-    return totals
+            skipped_prompt += input_count
+
+    cumulative_input = baseline_input + iterative_input
+    cumulative_generated = baseline_generated + iterative_generated
+    cumulative_calls = baseline_calls + iterative_calls
+
+    return {
+        "baseline_input_tokens": baseline_input,
+        "baseline_generated_tokens": baseline_generated,
+        "iterative_input_tokens": iterative_input,
+        "iterative_generated_tokens": iterative_generated,
+        "cumulative_input_tokens": cumulative_input,
+        "cumulative_generated_tokens": cumulative_generated,
+        "skipped_prompt_tokens": skipped_prompt,
+        "baseline_model_calls": baseline_calls,
+        "iterative_model_calls": iterative_calls,
+        "cumulative_model_calls": cumulative_calls,
+        # Backward-compatible aliases for step5 analysis
+        "input_tokens": cumulative_input,
+        "generated_tokens": cumulative_generated,
+        "model_calls": cumulative_calls,
+    }
 
 
 def correctness_feedback(result):
@@ -424,7 +527,7 @@ def cached_public_evaluation(iteration_results, candidate_hash):
 
 def final_metrics(data, pid, best, best_source, iteration_results, full_result, output):
     initial = load_json(output / "problems" / pid / "iteration_0" / "result.json")
-    tokens = cumulative_tokens(initial, iteration_results)
+    tokens_detailed = cumulative_tokens_detailed(initial, iteration_results)
     initial_score = initial.get("weighted_instruction_count") if initial.get("status") == "correct" else None
     best_score = best.get("weighted_instruction_count") if best.get("status") == "correct" else None
     final_source = output / "problems" / pid / "final" / "solution.cpp"
@@ -456,10 +559,20 @@ def final_metrics(data, pid, best, best_source, iteration_results, full_result, 
         "human_reference_weighted_instruction_count": human_weighted,
         "accepted_improvements": sum(bool(item.get("accepted")) for item in iteration_results),
         "iterations_completed": len(iteration_results),
-        "total_model_calls": tokens["model_calls"],
-        "cumulative_input_tokens": tokens["input_tokens"],
-        "cumulative_generated_tokens": tokens["generated_tokens"],
-        "skipped_prompt_tokens": tokens["skipped_prompt_tokens"],
+        # Token accounting: use detailed breakdown
+        "baseline_generation_tokens": tokens_detailed["baseline_generated_tokens"],
+        "iterative_generation_tokens": tokens_detailed["iterative_generated_tokens"],
+        "cumulative_generation_tokens": tokens_detailed["cumulative_generated_tokens"],
+        "cumulative_generated_tokens": tokens_detailed["cumulative_generated_tokens"],
+        "baseline_input_tokens": tokens_detailed["baseline_input_tokens"],
+        "iterative_input_tokens": tokens_detailed["iterative_input_tokens"],
+        "cumulative_input_tokens": tokens_detailed["cumulative_input_tokens"],
+        "baseline_model_calls": tokens_detailed["baseline_model_calls"],
+        "iterative_model_calls": tokens_detailed["iterative_model_calls"],
+        "cumulative_model_calls": tokens_detailed["cumulative_model_calls"],
+        # Backward-compatible aliases for step5 analysis
+        "total_model_calls": tokens_detailed["cumulative_model_calls"],
+        "skipped_prompt_tokens": tokens_detailed["skipped_prompt_tokens"],
     }
 
 
@@ -508,20 +621,43 @@ def write_summary(output, data, completed):
         and r.get("original_sample_instruction_reduction_percent") is not None
     ]
 
-    # Calculate token totals
-    total_baseline_tokens = sum(
-        r.get("cumulative_input_tokens", 0) if r.get("iterations_completed", 0) == 0 else 0
-        for r in rows
-    )
-    total_iterative_tokens = sum(
-        r.get("cumulative_generated_tokens", 0) - r.get("cumulative_input_tokens", 0)
-        for r in rows if r.get("iterations_completed", 0) > 0
-    )
-    total_model_calls = sum(r.get("total_model_calls", 0) for r in rows)
+    # Calculate token totals from the new per-problem breakdown
+    total_baseline_generation_tokens = sum(r.get("baseline_generation_tokens", 0) for r in rows)
+    total_iterative_generation_tokens = sum(r.get("iterative_generation_tokens", 0) for r in rows)
+    total_cumulative_generation_tokens = sum(r.get("cumulative_generation_tokens", 0) for r in rows)
+
+    total_baseline_input_tokens = sum(r.get("baseline_input_tokens", 0) for r in rows)
+    total_iterative_input_tokens = sum(r.get("iterative_input_tokens", 0) for r in rows)
+    total_cumulative_input_tokens = sum(r.get("cumulative_input_tokens", 0) for r in rows)
+
+    total_baseline_model_calls = sum(r.get("baseline_model_calls", 0) for r in rows)
+    total_iterative_model_calls = sum(r.get("iterative_model_calls", 0) for r in rows)
+    total_cumulative_model_calls = sum(r.get("cumulative_model_calls", 0) for r in rows)
+
+    # Validate that baseline + iterative = cumulative (for both generation and input tokens)
+    for row in rows:
+        baseline_gen = row.get("baseline_generation_tokens", 0)
+        iterative_gen = row.get("iterative_generation_tokens", 0)
+        cumulative_gen = row.get("cumulative_generation_tokens", 0)
+        if baseline_gen + iterative_gen != cumulative_gen:
+            raise ValueError(
+                f"Token accounting mismatch in {row.get('problem_id')}: "
+                f"baseline_gen ({baseline_gen}) + iterative_gen ({iterative_gen}) != cumulative_gen ({cumulative_gen})"
+            )
+
+        baseline_inp = row.get("baseline_input_tokens", 0)
+        iterative_inp = row.get("iterative_input_tokens", 0)
+        cumulative_inp = row.get("cumulative_input_tokens", 0)
+        if baseline_inp + iterative_inp != cumulative_inp:
+            raise ValueError(
+                f"Input token mismatch in {row.get('problem_id')}: "
+                f"baseline_inp ({baseline_inp}) + iterative_inp ({iterative_inp}) != cumulative_inp ({cumulative_inp})"
+            )
 
     # Build status breakdowns
     all_statuses = Counter(r["best_original_sample_status"] for r in rows)
     final_statuses = Counter(r["final_full_evaluation_status"] for r in rows)
+
 
     summary = {
         "selected_problems": len(data["selected_ids"]),
@@ -543,10 +679,16 @@ def write_summary(output, data, completed):
         },
         "best_original_sample_statuses": dict(all_statuses),
         "final_full_evaluation_statuses": dict(final_statuses),
-        "baseline_generation_tokens": total_baseline_tokens,
-        "iterative_generation_tokens": total_iterative_tokens,
-        "cumulative_generation_tokens": total_baseline_tokens + total_iterative_tokens,
-        "total_model_calls": total_model_calls,
+        "baseline_generation_tokens": total_baseline_generation_tokens,
+        "iterative_generation_tokens": total_iterative_generation_tokens,
+        "cumulative_generation_tokens": total_cumulative_generation_tokens,
+        "baseline_input_tokens": total_baseline_input_tokens,
+        "iterative_input_tokens": total_iterative_input_tokens,
+        "cumulative_input_tokens": total_cumulative_input_tokens,
+        "baseline_model_calls": total_baseline_model_calls,
+        "iterative_model_calls": total_iterative_model_calls,
+        "cumulative_model_calls": total_cumulative_model_calls,
+        "total_model_calls": total_cumulative_model_calls,
         "per_problem": rows,
     }
     atomic_json(output / "summary.json", summary)
@@ -609,7 +751,7 @@ def run(args):
         if args.sample is not None:
             print(f"  Sample configuration: size={args.sample}, seed={args.seed}", flush=True)
         print(f"  Dataset: {len(data['problems'])} problems with original samples", flush=True)
-        print(f"  Human references: {len(data['humans'])} passing scores", flush=True)
+        print(f"  Human references: {len(data['humans'])} included in baseline", flush=True)
         print(f"  Baseline results: {len(data['rows'])} completed", flush=True)
         print(f"  Compiler: {data['metadata']['compiler']}", flush=True)
         print(f"  Weights: {data['metadata']['weights']}", flush=True)
@@ -848,9 +990,157 @@ def run(args):
         )
 
 
+def reconstruct_summary_from_iterations(output, baseline_path):
+    """Reconstruct corrected summary.json from saved iteration records (CPU-only, read-only).
+
+    Reads existing saved iteration records and final evaluations, recomputes token accounting
+    with correct logic, and writes a separate corrected summary file. Preserves all unrelated
+    fields from the original summary and uses the same aggregation logic.
+
+    Args:
+        output: Path to iterative output directory containing problems/*/iteration_*/result.json
+        baseline_path: Path to completed baseline (for split and human data)
+    """
+    output = Path(output)
+    baseline_path = Path(baseline_path)
+
+    # Load original summary (preserve all unrelated fields)
+    original_summary = load_json(output / "summary.json")
+    original_per_problem = {r["problem_id"]: r for r in original_summary.get("per_problem", [])}
+
+    # Load iteration run metadata
+    iteration_meta = load_json(output / "run_meta.json")
+    selected_ids = iteration_meta["selected_problem_ids"]
+    split = iteration_meta["split"]
+
+    # Recompute token accounting for each completed problem
+    rows_with_corrected_tokens = []
+    for pid in selected_ids:
+        problem_dir = output / "problems" / pid
+        iter0_path = problem_dir / "iteration_0" / "result.json"
+
+        if pid not in original_per_problem:
+            continue
+
+        if not iter0_path.is_file():
+            raise ValueError(f"Missing baseline record: {pid}")
+
+        saved_final = load_completed_final(problem_dir / "final")
+        if saved_final is None:
+            raise ValueError(f"Missing completed final: {pid}")
+
+        if saved_final != original_per_problem[pid]:
+            raise ValueError(f"Final metrics mismatch: {pid}")
+
+        metric = dict(saved_final)  # Copy all original fields
+
+        # Load iteration records to recompute tokens
+        initial = load_json(iter0_path)
+        iterations = load_iterations(output, {"split": split, "humans": {}}, pid, iteration_meta["iterations"])
+
+        if initial.get("problem_id") != pid or initial.get("iteration") != 0:
+            raise ValueError(f"Invalid baseline record: {pid}")
+
+        validate_saved_source(iter0_path.parent / "solution.cpp", initial)
+
+        if len(iterations) != metric["iterations_completed"]:
+            raise ValueError(f"Missing iteration records: {pid}")
+
+        tokens = cumulative_tokens_detailed(initial, iterations)
+
+        # Update only token-accounting fields
+        metric["baseline_generation_tokens"] = tokens["baseline_generated_tokens"]
+        metric["iterative_generation_tokens"] = tokens["iterative_generated_tokens"]
+        metric["cumulative_generation_tokens"] = tokens["cumulative_generated_tokens"]
+        metric["cumulative_generated_tokens"] = tokens["cumulative_generated_tokens"]
+        metric["baseline_input_tokens"] = tokens["baseline_input_tokens"]
+        metric["iterative_input_tokens"] = tokens["iterative_input_tokens"]
+        metric["cumulative_input_tokens"] = tokens["cumulative_input_tokens"]
+        metric["baseline_model_calls"] = tokens["baseline_model_calls"]
+        metric["iterative_model_calls"] = tokens["iterative_model_calls"]
+        metric["cumulative_model_calls"] = tokens["cumulative_model_calls"]
+        metric["total_model_calls"] = tokens["cumulative_model_calls"]
+        metric["skipped_prompt_tokens"] = tokens["skipped_prompt_tokens"]
+
+        rows_with_corrected_tokens.append(metric)
+
+    if len(original_per_problem) != len(original_summary["per_problem"]):
+        raise ValueError("Duplicate problem records")
+
+    if {r["problem_id"] for r in rows_with_corrected_tokens} != set(original_per_problem):
+        raise ValueError("Completed problem IDs mismatch")
+
+    if len(rows_with_corrected_tokens) != original_summary["completed_problems"]:
+        raise ValueError("Completed problem count mismatch")
+
+    if not rows_with_corrected_tokens:
+        raise ValueError(f"No completed problems found in {output}")
+
+    # Aggregate corrected tokens using the same logic as write_summary
+    total_baseline_generation_tokens = sum(r.get("baseline_generation_tokens", 0) for r in rows_with_corrected_tokens)
+    total_iterative_generation_tokens = sum(r.get("iterative_generation_tokens", 0) for r in rows_with_corrected_tokens)
+    total_cumulative_generation_tokens = sum(r.get("cumulative_generation_tokens", 0) for r in rows_with_corrected_tokens)
+
+    total_baseline_input_tokens = sum(r.get("baseline_input_tokens", 0) for r in rows_with_corrected_tokens)
+    total_iterative_input_tokens = sum(r.get("iterative_input_tokens", 0) for r in rows_with_corrected_tokens)
+    total_cumulative_input_tokens = sum(r.get("cumulative_input_tokens", 0) for r in rows_with_corrected_tokens)
+
+    total_baseline_model_calls = sum(r.get("baseline_model_calls", 0) for r in rows_with_corrected_tokens)
+    total_iterative_model_calls = sum(r.get("iterative_model_calls", 0) for r in rows_with_corrected_tokens)
+    total_cumulative_model_calls = sum(r.get("cumulative_model_calls", 0) for r in rows_with_corrected_tokens)
+
+    # Validate consistency
+    for row in rows_with_corrected_tokens:
+        baseline_gen = row.get("baseline_generation_tokens", 0)
+        iterative_gen = row.get("iterative_generation_tokens", 0)
+        cumulative_gen = row.get("cumulative_generation_tokens", 0)
+        if baseline_gen + iterative_gen != cumulative_gen:
+            raise ValueError(
+                f"Token accounting mismatch in {row.get('problem_id')}: "
+                f"baseline ({baseline_gen}) + iterative ({iterative_gen}) != cumulative ({cumulative_gen})"
+            )
+
+    # Create corrected summary, preserving all unrelated fields from original
+    corrected_summary = dict(original_summary)  # Preserve all original top-level fields
+    corrected_summary["baseline_generation_tokens"] = total_baseline_generation_tokens
+    corrected_summary["iterative_generation_tokens"] = total_iterative_generation_tokens
+    corrected_summary["cumulative_generation_tokens"] = total_cumulative_generation_tokens
+    corrected_summary["baseline_input_tokens"] = total_baseline_input_tokens
+    corrected_summary["iterative_input_tokens"] = total_iterative_input_tokens
+    corrected_summary["cumulative_input_tokens"] = total_cumulative_input_tokens
+    corrected_summary["baseline_model_calls"] = total_baseline_model_calls
+    corrected_summary["iterative_model_calls"] = total_iterative_model_calls
+    corrected_summary["cumulative_model_calls"] = total_cumulative_model_calls
+    corrected_summary["total_model_calls"] = total_cumulative_model_calls
+    corrected_summary["per_problem"] = rows_with_corrected_tokens
+
+    output_path = output / "summary_corrected.json"
+    atomic_json(output_path, corrected_summary)
+    print(f"Corrected summary written to: {output_path}")
+    print()
+    print("Corrected aggregate token counts:")
+    print(f"  Baseline generation tokens: {total_baseline_generation_tokens}")
+    print(f"  Iterative generation tokens: {total_iterative_generation_tokens}")
+    print(f"  Cumulative generation tokens: {total_cumulative_generation_tokens}")
+    print(f"  Baseline model calls: {total_baseline_model_calls}")
+    print(f"  Iterative model calls: {total_iterative_model_calls}")
+    print(f"  Cumulative model calls: {total_cumulative_model_calls}")
+
+    return corrected_summary
+
+
 if __name__ == "__main__":
     try:
-        run(build_parser().parse_args())
+        if sys.argv[1:2] == ["reconstruct"]:
+            parser = argparse.ArgumentParser(
+                description="Reconstruct token summary without GPU inference"
+            )
+            parser.add_argument("--output", type=Path, required=True)
+            parser.add_argument("--baseline", type=Path, required=True)
+            args = parser.parse_args(sys.argv[2:])
+            reconstruct_summary_from_iterations(args.output, args.baseline)
+        else:
+            run(build_parser().parse_args())
     except KeyboardInterrupt:
         sys.exit("Stopped. Completed iteration records are saved; restart with --resume.")
     except (OSError, ValueError, KeyError, subprocess.SubprocessError) as exc:
