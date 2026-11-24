@@ -98,6 +98,19 @@ def load_audit_outputs(root, split):
     for line in original_index.read_text().strip().split('\n'):
         if line.strip():
             row = json.loads(line)
+
+            original_sample = row.get("original_sample")
+            if not isinstance(original_sample, dict) or not all(
+                original_sample.get(key)
+                for key in ("input_path", "output_path")
+            ):
+                raise ValueError(
+                    f"{row['problem_id']}: missing or invalid original sample"
+                )
+
+            row["public_tests"] = [original_sample.copy()]
+            row["private_tests"] = []
+
             problems[row["problem_id"]] = row
     
     # Verify split problems exist in index

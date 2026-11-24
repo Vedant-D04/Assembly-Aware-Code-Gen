@@ -51,21 +51,44 @@ def create_fixture_audit_outputs(root):
     }
     (audit_dir / "split_manifest.json").write_text(json.dumps(split_manifest, indent=2))
     
-    # Create original_sample_index.jsonl with full problem data
+    # Create original_sample_index.jsonl with full problem data (HPC structure)
     original_index_lines = []
     for problem_id in split_manifest["validation"]["problems"]:
         idx = int(problem_id[1:])
+        
+        # Explicit original sample dictionary
+        original_sample = {
+            "input_path": f"Project_CodeNet/data/{problem_id}/input.txt",
+            "output_path": f"Project_CodeNet/data/{problem_id}/output.txt"
+        }
+        
+        # Public tests: 1 original + 4 generated
+        public_tests = [
+            original_sample.copy(),  # The original sample
+            {"input_path": f"Project_CodeNet/data/{problem_id}/pub_gen_1.txt",
+             "output_path": f"Project_CodeNet/data/{problem_id}/pub_gen_1_out.txt"},
+            {"input_path": f"Project_CodeNet/data/{problem_id}/pub_gen_2.txt",
+             "output_path": f"Project_CodeNet/data/{problem_id}/pub_gen_2_out.txt"},
+            {"input_path": f"Project_CodeNet/data/{problem_id}/pub_gen_3.txt",
+             "output_path": f"Project_CodeNet/data/{problem_id}/pub_gen_3_out.txt"},
+            {"input_path": f"Project_CodeNet/data/{problem_id}/pub_gen_4.txt",
+             "output_path": f"Project_CodeNet/data/{problem_id}/pub_gen_4_out.txt"},
+        ]
+        
+        # Private tests: 15 generated tests
+        private_tests = [
+            {"input_path": f"Project_CodeNet/data/{problem_id}/priv_{i}.txt",
+             "output_path": f"Project_CodeNet/data/{problem_id}/priv_{i}_out.txt"}
+            for i in range(1, 16)
+        ]
+        
         entry = {
             "problem_id": problem_id,
             "split": "validation",
             "problem_statement": f"Problem {problem_id}: Given N integers, find the sum.\n\nConstraints: 1 <= N <= 100",
-            "public_tests": [
-                {
-                    "input_path": f"Project_CodeNet/data/{problem_id}/input.txt",
-                    "output_path": f"Project_CodeNet/data/{problem_id}/output.txt"
-                }
-            ],
-            "private_tests": [],
+            "original_sample": original_sample,
+            "public_tests": public_tests,
+            "private_tests": private_tests,
             "time_limit": 2000,
             "memory_limit": 262144,
         }
@@ -122,8 +145,11 @@ def create_fixture_audit_outputs(root):
 
 
 def create_fixture_test_files(root):
-    """Create fixture test input/output files."""
-    test_data = [
+    """Create fixture test input/output files (original + generated public/private)."""
+    test_data = []
+    
+    # Original samples (1 per problem)
+    test_data.extend([
         ("Project_CodeNet/data/p00001/input.txt", "5\n1 2 3 4 5\n"),
         ("Project_CodeNet/data/p00001/output.txt", "15\n"),
         ("Project_CodeNet/data/p00002/input.txt", "3\n10 20 30\n"),
@@ -134,7 +160,19 @@ def create_fixture_test_files(root):
         ("Project_CodeNet/data/p00004/output.txt", "4\n"),
         ("Project_CodeNet/data/p00005/input.txt", "2\n100 200\n"),
         ("Project_CodeNet/data/p00005/output.txt", "300\n"),
-    ]
+    ])
+    
+    # Generated public tests (4 per problem)
+    for pid in [f"p{i:05d}" for i in range(1, 6)]:
+        for gen_idx in range(1, 5):
+            test_data.append((f"Project_CodeNet/data/{pid}/pub_gen_{gen_idx}.txt", f"{gen_idx}\n"))
+            test_data.append((f"Project_CodeNet/data/{pid}/pub_gen_{gen_idx}_out.txt", f"{gen_idx * 10}\n"))
+    
+    # Generated private tests (15 per problem)
+    for pid in [f"p{i:05d}" for i in range(1, 6)]:
+        for priv_idx in range(1, 16):
+            test_data.append((f"Project_CodeNet/data/{pid}/priv_{priv_idx}.txt", f"{priv_idx}\n"))
+            test_data.append((f"Project_CodeNet/data/{pid}/priv_{priv_idx}_out.txt", f"{priv_idx}\n"))
     
     for path_str, content in test_data:
         path = root / path_str
@@ -454,6 +492,148 @@ class DatasetValidationTests(unittest.TestCase):
         # validate_dataset should succeed (doesn't check weights)
         hash_result = prompting.validate_dataset(self.root, problems, humans, ["p00001"], audit_metadata_incomplete)
         self.assertIsInstance(hash_result, str)
+
+
+class OriginalSampleSelectionTests(unittest.TestCase):
+    """Test that the loader correctly selects original_sample and excludes generated tests."""
+    
+    def setUp(self):
+        self.temp_dir = tempfile.TemporaryDirectory()
+        self.root = Path(self.temp_dir.name)
+        create_fixture_audit_outputs(self.root)
+        create_fixture_test_files(self.root)
+    
+    def tearDown(self):
+        self.temp_dir.cleanup()
+    
+    def test_loader_selects_explicit_original_sample(self):
+        """Test that load_audit_outputs selects the explicit original_sample field."""
+        _, _, _, _, problems, _, eligible = prompting.load_audit_outputs(self.root, "validation")
+        
+        for pid in eligible:
+            problem = problems[pid]
+            # Should have exactly 1 public test (the original sample)
+            self.assertEqual(len(problem["public_tests"]), 1, f"{pid}: should extract 1 original sample")
+            # Extracted test should match the explicit original_sample from fixture
+            self.assertEqual(
+                problem["public_tests"][0]["input_path"],
+                f"Project_CodeNet/data/{pid}/input.txt",
+                f"{pid}: public_tests[0] should be the original sample"
+            )
+            self.assertEqual(
+                problem["public_tests"][0]["output_path"],
+                f"Project_CodeNet/data/{pid}/output.txt",
+                f"{pid}: public_tests[0] should be the original sample"
+            )
+    
+    def test_loader_excludes_generated_public_tests(self):
+        """Test that generated public tests (pub_gen_*) are excluded from evaluation."""
+        _, _, _, _, problems, _, eligible = prompting.load_audit_outputs(self.root, "validation")
+        
+        for pid in eligible:
+            problem = problems[pid]
+            # Only 1 public test (original) should be retained
+            self.assertEqual(len(problem["public_tests"]), 1)
+            # No generated public tests (pub_gen_*) should be present
+            for test in problem["public_tests"]:
+                self.assertNotIn("pub_gen", test.get("input_path", ""))
+    
+    def test_loader_excludes_all_private_tests(self):
+        """Test that all private tests are excluded from evaluation."""
+        _, _, _, _, problems, _, eligible = prompting.load_audit_outputs(self.root, "validation")
+        
+        for pid in eligible:
+            problem = problems[pid]
+            # All private tests should be excluded
+            self.assertEqual(len(problem["private_tests"]), 0, 
+                           f"{pid}: should have no private tests (all excluded)")
+            # Verify fixture had private tests (priv_* files exist)
+            self.root_has_private_test_files(pid)
+    
+    def root_has_private_test_files(self, problem_id):
+        """Helper: verify that fixture has private test files for this problem."""
+        priv_file = self.root / f"Project_CodeNet/data/{problem_id}/priv_1.txt"
+        self.assertTrue(priv_file.exists(), f"Fixture should have private test files for {problem_id}")
+    
+    def test_original_sample_field_required(self):
+        """Test that missing original_sample field raises ValueError."""
+        audit_dir = self.root / "data/dataset_audit_nyu"
+        
+        # Create index without original_sample field
+        problem_id = "p00001"
+        entry_no_original = {
+            "problem_id": problem_id,
+            "split": "validation",
+            "problem_statement": "Test problem",
+            "public_tests": [
+                {"input_path": "Project_CodeNet/data/p00001/input.txt",
+                 "output_path": "Project_CodeNet/data/p00001/output.txt"}
+            ],
+            "private_tests": [],
+            "time_limit": 2000,
+            "memory_limit": 262144,
+        }
+        
+        # Write malformed index (missing original_sample)
+        malformed_index = audit_dir / "original_sample_index.jsonl"
+        malformed_index.write_text(json.dumps(entry_no_original) + "\n")
+        
+        # Update split_manifest to only include this problem
+        manifest = json.loads((audit_dir / "split_manifest.json").read_text())
+        manifest["validation"]["problems"] = [problem_id]
+        (audit_dir / "split_manifest.json").write_text(json.dumps(manifest, indent=2))
+        
+        with self.assertRaises(ValueError) as cm:
+            prompting.load_audit_outputs(self.root, "validation")
+        # Error message: "{problem_id}: missing or invalid original sample"
+        self.assertIn("missing or invalid original sample", str(cm.exception))
+    
+    def test_malformed_original_sample_raises_error(self):
+        """Test that malformed original_sample raises ValueError."""
+        audit_dir = self.root / "data/dataset_audit_nyu"
+        
+        # Create index with malformed original_sample (not a dict)
+        problem_id = "p00001"
+        entry_malformed = {
+            "problem_id": problem_id,
+            "split": "validation",
+            "problem_statement": "Test problem",
+            "original_sample": "not_a_dict",  # MALFORMED
+            "public_tests": [
+                {"input_path": "Project_CodeNet/data/p00001/input.txt",
+                 "output_path": "Project_CodeNet/data/p00001/output.txt"}
+            ],
+            "private_tests": [],
+            "time_limit": 2000,
+            "memory_limit": 262144,
+        }
+        
+        # Write malformed index
+        malformed_index = audit_dir / "original_sample_index.jsonl"
+        malformed_index.write_text(json.dumps(entry_malformed) + "\n")
+        
+        # Update split_manifest
+        manifest = json.loads((audit_dir / "split_manifest.json").read_text())
+        manifest["validation"]["problems"] = [problem_id]
+        (audit_dir / "split_manifest.json").write_text(json.dumps(manifest, indent=2))
+        
+        with self.assertRaises(ValueError) as cm:
+            prompting.load_audit_outputs(self.root, "validation")
+        # Should indicate original_sample is missing or invalid
+        self.assertIn("missing or invalid original sample", str(cm.exception))
+    
+    def test_audit_index_remains_unchanged(self):
+        """Test that the fixture audit index file is not modified."""
+        audit_index_path = self.root / "data/dataset_audit_nyu/original_sample_index.jsonl"
+        original_content = audit_index_path.read_text()
+        
+        # Load audit outputs (should not modify the index file)
+        prompting.load_audit_outputs(self.root, "validation")
+        
+        # Verify file is unchanged
+        new_content = audit_index_path.read_text()
+        self.assertEqual(original_content, new_content, 
+                        "Audit index file should not be modified by loader")
 
 
 class PromptConstructionTests(unittest.TestCase):
