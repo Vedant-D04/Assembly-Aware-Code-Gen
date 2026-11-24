@@ -133,84 +133,34 @@ def validate_dataset(root, problems, humans, eligible, audit_metadata):
     """Validate that all problems use original samples only."""
     test_hasher = hashlib.sha256()
     
-    # Verify compiler compatibility
-    compiler = subprocess.run(
+    # Read and verify compiler info from audit metadata (nested schema)
+    if "compiler" not in audit_metadata or not isinstance(audit_metadata["compiler"], dict):
+        raise ValueError("Audit metadata missing or malformed 'compiler' section")
+    
+    audit_compiler_version = audit_metadata["compiler"].get("version", "unknown")
+    audit_target = audit_metadata["compiler"].get("target", "unknown")
+    audit_flags = audit_metadata["compiler"].get("flags", [])
+    
+    # Get current compiler info
+    compiler_version = subprocess.run(
         ["g++", "--version"], capture_output=True, text=True, timeout=10, check=True
     ).stdout.splitlines()[0]
     target = subprocess.run(
         ["g++", "-dumpmachine"], capture_output=True, text=True, timeout=10, check=True
     ).stdout.strip()
     
-    recorded_compiler = audit_metadata.get("compiler", "unknown")
-    recorded_target = audit_metadata.get("target", "unknown")
-    
-    if compiler != recorded_compiler or target != recorded_target:
+    # Verify compiler version and target match
+    if compiler_version != audit_compiler_version or target != audit_target:
         raise ValueError(
-            f"Compiler mismatch. Audit: {recorded_compiler} / {recorded_target}, "
-            f"Current: {compiler} / {target}. Use the original HPC compiler."
+            f"Compiler mismatch. Audit: {audit_compiler_version} / {audit_target}, "
+            f"Current: {compiler_version} / {target}. Use the original HPC compiler."
         )
     
-    # Validate problems and original samples
-    for pid in eligible:
-        if not re.fullmatch(r"p\d{5}", pid):
-            raise ValueError(f"Unexpected problem ID: {pid}")
-        
-        problem = problems[pid]
-        
-        # Verify problem has problem statement
-        if not problem.get("problem_statement"):
-            raise ValueError(f"{pid}: missing problem_statement")
-        
-        # Verify original sample exists
-        public_tests = problem.get("public_tests", [])
-        if not public_tests:
-            raise ValueError(f"{pid}: no original sample in public_tests")
-        
-        # For original sample evaluation, public_tests must have exactly 1 test (original)
-        # and private_tests must be empty
-        if len(public_tests) != 1:
-            raise ValueError(f"{pid}: expected 1 original sample, got {len(public_tests)}")
-        if problem.get("private_tests"):
-            raise ValueError(f"{pid}: should not have private_tests (only original sample)")
-        
-        # Verify original sample files exist
-        test = public_tests[0]
-        for key in ("input_path", "output_path"):
-            path = root / test[key]
-            if not path.is_file():
-                raise ValueError(f"Missing original sample test: {path}")
-            test_hasher.update(test[key].encode())
-            test_hasher.update(baseline.digest(path).encode())
-        
-        # Verify human reference is passing
-        human = humans[pid]
-        if human.get("status", "").lower() != "correct":
-            raise ValueError(f"{pid}: human reference status is {human.get('status')}, expected 'correct'")
-        if float(human["weighted_instruction_count"]) <= 0:
-            raise ValueError(f"{pid}: invalid human weighted score")
-    
-    return test_hasher.hexdigest()
-
-
-def validate_dataset(root, problems, humans, eligible, audit_metadata):
-    """Validate that all problems use original samples only."""
-    test_hasher = hashlib.sha256()
-    
-    # Verify compiler compatibility
-    compiler = subprocess.run(
-        ["g++", "--version"], capture_output=True, text=True, timeout=10, check=True
-    ).stdout.splitlines()[0]
-    target = subprocess.run(
-        ["g++", "-dumpmachine"], capture_output=True, text=True, timeout=10, check=True
-    ).stdout.strip()
-    
-    recorded_compiler = audit_metadata.get("compiler", "unknown")
-    recorded_target = audit_metadata.get("target", "unknown")
-    
-    if compiler != recorded_compiler or target != recorded_target:
+    # Verify compiler flags match
+    if audit_flags != baseline.FLAGS:
         raise ValueError(
-            f"Compiler mismatch. Audit: {recorded_compiler} / {recorded_target}, "
-            f"Current: {compiler} / {target}. Use the original HPC compiler."
+            f"Compiler flags mismatch. Audit: {audit_flags}, "
+            f"Current: {baseline.FLAGS}. Must use identical compilation flags."
         )
     
     # Validate problems and original samples
@@ -280,7 +230,10 @@ def run(args):
         ["g++", "-dumpmachine"], capture_output=True, text=True, timeout=10, check=True
     ).stdout.strip()
     
-    weights = audit_metadata.get("weights", {})
+    # Read weights from nested audit metadata schema
+    if "assembly" not in audit_metadata or "weights" not in audit_metadata["assembly"]:
+        raise ValueError("Audit metadata missing or malformed 'assembly.weights' section")
+    weights = audit_metadata["assembly"]["weights"]
     for key in ("default", "multiply", "divide"):
         if key not in weights:
             raise ValueError(f"Audit metadata is missing weight {key}")
@@ -339,8 +292,8 @@ def run(args):
         "baseline_script_sha256": baseline.digest(Path(baseline.__file__).resolve()),
         "script_sha256": baseline.digest(Path(__file__)),
         "packages": versions,
-        "audit_compiler": audit_metadata.get("compiler", "unknown"),
-        "audit_target": audit_metadata.get("target", "unknown"),
+        "audit_compiler": audit_metadata["compiler"]["version"],
+        "audit_target": audit_metadata["compiler"]["target"],
     }
     if previous is not None and previous != metadata:
         raise ValueError("Run configuration changed; use the original settings or another output")

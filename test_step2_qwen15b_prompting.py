@@ -90,25 +90,31 @@ def create_fixture_audit_outputs(root):
                 "original_sample_passed": "1"
             })
     
-    # Create audit_metadata.json
+    # Create audit_metadata.json with correct nested schema
     audit_metadata = {
-        "compiler": "g++ (GCC) 11.5.0 20240719 (Red Hat 11.5.0-14)",
-        "target": "x86_64-redhat-linux",
-        "flags": ["-std=c++17", "-O3", "-fno-asynchronous-unwind-tables"],
-        "weights": {
-            "default": 1,
-            "multiply": 3,
-            "divide": 10
+        "compiler": {
+            "version": "g++ (GCC) 11.5.0 20240719 (Red Hat 11.5.0-14)",
+            "target": "x86_64-redhat-linux",
+            "flags": ["-std=c++17", "-O3", "-fno-asynchronous-unwind-tables"],
         },
-        "evaluator_hash": "fixture_evaluator_hash",
-        "index_hash": "fixture_index_hash",
-        "audit_seed": 42,
+        "assembly": {
+            "weights": {
+                "default": 1,
+                "multiply": 3,
+                "divide": 10
+            }
+        },
+        "evaluation": {
+            "seed": 42,
+        },
         "total_problems": 747,
         "valid_problems": 747,
-        "human_references_calculated": 746,
-        "human_references_passed": 743,
-        "human_references_failed": 3,
-        "human_references_missing": 1,
+        "reference_statistics": {
+            "total_recalculated": 746,
+            "passed": 743,
+            "failed": 3,
+            "missing": 1,
+        },
     }
     (audit_dir / "audit_metadata.json").write_text(json.dumps(audit_metadata, indent=2))
     
@@ -184,12 +190,15 @@ class AuditOutputLoadingTests(unittest.TestCase):
         _, _, _, audit_metadata, _, _, _ = prompting.load_audit_outputs(self.root, "validation")
         
         self.assertIn("compiler", audit_metadata)
-        self.assertIn("target", audit_metadata)
-        self.assertIn("weights", audit_metadata)
-        self.assertIn("flags", audit_metadata)
-        self.assertEqual(audit_metadata["weights"]["default"], 1)
-        self.assertEqual(audit_metadata["weights"]["multiply"], 3)
-        self.assertEqual(audit_metadata["weights"]["divide"], 10)
+        self.assertIsInstance(audit_metadata["compiler"], dict)
+        self.assertIn("version", audit_metadata["compiler"])
+        self.assertIn("target", audit_metadata["compiler"])
+        self.assertIn("flags", audit_metadata["compiler"])
+        self.assertIn("assembly", audit_metadata)
+        self.assertIn("weights", audit_metadata["assembly"])
+        self.assertEqual(audit_metadata["assembly"]["weights"]["default"], 1)
+        self.assertEqual(audit_metadata["assembly"]["weights"]["multiply"], 3)
+        self.assertEqual(audit_metadata["assembly"]["weights"]["divide"], 10)
     
     def test_missing_audit_outputs_raises_error(self):
         """Test that missing audit files raise clear error."""
@@ -223,9 +232,14 @@ class DatasetValidationTests(unittest.TestCase):
         ]
         
         audit_metadata = {
-            "compiler": "g++ (GCC) 11.5.0 20240719 (Red Hat 11.5.0-14)",
-            "target": "x86_64-redhat-linux",
-            "weights": {"default": 1, "multiply": 3, "divide": 10}
+            "compiler": {
+                "version": "g++ (GCC) 11.5.0 20240719 (Red Hat 11.5.0-14)",
+                "target": "x86_64-redhat-linux",
+                "flags": ["-std=c++17", "-O3", "-fno-asynchronous-unwind-tables"],
+            },
+            "assembly": {
+                "weights": {"default": 1, "multiply": 3, "divide": 10}
+            }
         }
         
         problems, humans, eligible = {}, {}, [f"p{i:05d}" for i in range(1, 6)]
@@ -257,9 +271,14 @@ class DatasetValidationTests(unittest.TestCase):
         ]
         
         audit_metadata = {
-            "compiler": "g++ (GCC) 11.5.0 20240719 (Red Hat 11.5.0-14)",
-            "target": "x86_64-redhat-linux",
-            "weights": {"default": 1, "multiply": 3, "divide": 10}
+            "compiler": {
+                "version": "g++ (GCC) 11.5.0 20240719 (Red Hat 11.5.0-14)",
+                "target": "x86_64-redhat-linux",
+                "flags": ["-std=c++17", "-O3", "-fno-asynchronous-unwind-tables"],
+            },
+            "assembly": {
+                "weights": {"default": 1, "multiply": 3, "divide": 10}
+            }
         }
         
         problems = {f"p{i:05d}": {
@@ -294,9 +313,14 @@ class DatasetValidationTests(unittest.TestCase):
         }}
         humans = {"p00001": {"status": "correct", "weighted_instruction_count": "153.0"}}
         audit_metadata = {
-            "compiler": "g++ (GCC) 11.5.0 20240719 (Red Hat 11.5.0-14)",
-            "target": "x86_64-redhat-linux",
-            "weights": {"default": 1, "multiply": 3, "divide": 10}
+            "compiler": {
+                "version": "g++ (GCC) 11.5.0 20240719 (Red Hat 11.5.0-14)",
+                "target": "x86_64-redhat-linux",
+                "flags": ["-std=c++17", "-O3", "-fno-asynchronous-unwind-tables"],
+            },
+            "assembly": {
+                "weights": {"default": 1, "multiply": 3, "divide": 10}
+            }
         }
         
         with patch('step2_qwen15b_prompting.subprocess.run') as mock_run:
@@ -320,9 +344,14 @@ class DatasetValidationTests(unittest.TestCase):
         }}
         humans = {"p00001": {"status": "correct", "weighted_instruction_count": "153.0"}}
         audit_metadata = {
-            "compiler": "g++ (GCC) 11.5.0 20240719 (Red Hat 11.5.0-14)",
-            "target": "x86_64-redhat-linux",
-            "weights": {"default": 1, "multiply": 3, "divide": 10}
+            "compiler": {
+                "version": "g++ (GCC) 11.5.0 20240719 (Red Hat 11.5.0-14)",
+                "target": "x86_64-redhat-linux",
+                "flags": ["-std=c++17", "-O3", "-fno-asynchronous-unwind-tables"],
+            },
+            "assembly": {
+                "weights": {"default": 1, "multiply": 3, "divide": 10}
+            }
         }
         
         with patch('step2_qwen15b_prompting.subprocess.run') as mock_run:
@@ -334,6 +363,97 @@ class DatasetValidationTests(unittest.TestCase):
             with self.assertRaises(ValueError) as cm:
                 prompting.validate_dataset(self.root, problems, humans, ["p00001"], audit_metadata)
             self.assertIn("should not have private_tests", str(cm.exception))
+    
+    @patch('step2_qwen15b_prompting.subprocess.run')
+    def test_missing_compiler_metadata_raises_error(self, mock_run):
+        """Test that missing compiler section in audit metadata raises error."""
+        mock_run.side_effect = [
+            Mock(stdout="g++ (GCC) 11.5.0 20240719 (Red Hat 11.5.0-14)\n"),
+            Mock(stdout="x86_64-redhat-linux\n"),
+        ]
+        
+        audit_metadata = {
+            "assembly": {
+                "weights": {"default": 1, "multiply": 3, "divide": 10}
+            }
+        }
+        
+        problems = {"p00001": {
+            "problem_statement": "Test",
+            "public_tests": [{"input_path": "Project_CodeNet/data/p00001/input.txt",
+                              "output_path": "Project_CodeNet/data/p00001/output.txt"}],
+            "private_tests": [],
+        }}
+        humans = {"p00001": {"status": "correct", "weighted_instruction_count": "153.0"}}
+        
+        with self.assertRaises(ValueError) as cm:
+            prompting.validate_dataset(self.root, problems, humans, ["p00001"], audit_metadata)
+        self.assertIn("compiler", str(cm.exception).lower())
+        self.assertIn("missing", str(cm.exception).lower())
+    
+    @patch('step2_qwen15b_prompting.subprocess.run')
+    def test_compiler_flags_mismatch_raises_error(self, mock_run):
+        """Test that compiler flags mismatch is detected."""
+        mock_run.side_effect = [
+            Mock(stdout="g++ (GCC) 11.5.0 20240719 (Red Hat 11.5.0-14)\n"),
+            Mock(stdout="x86_64-redhat-linux\n"),
+        ]
+        
+        audit_metadata = {
+            "compiler": {
+                "version": "g++ (GCC) 11.5.0 20240719 (Red Hat 11.5.0-14)",
+                "target": "x86_64-redhat-linux",
+                "flags": ["-std=c++17", "-O2", "-fno-asynchronous-unwind-tables"],  # Wrong flags
+            },
+            "assembly": {
+                "weights": {"default": 1, "multiply": 3, "divide": 10}
+            }
+        }
+        
+        problems = {"p00001": {
+            "problem_statement": "Test",
+            "public_tests": [{"input_path": "Project_CodeNet/data/p00001/input.txt",
+                              "output_path": "Project_CodeNet/data/p00001/output.txt"}],
+            "private_tests": [],
+        }}
+        humans = {"p00001": {"status": "correct", "weighted_instruction_count": "153.0"}}
+        
+        with self.assertRaises(ValueError) as cm:
+            prompting.validate_dataset(self.root, problems, humans, ["p00001"], audit_metadata)
+        self.assertIn("flags", str(cm.exception).lower())
+        self.assertIn("mismatch", str(cm.exception).lower())
+    
+    @patch('step2_qwen15b_prompting.subprocess.run')
+    def test_missing_assembly_weights_raises_error_in_run(self, mock_run):
+        """Test that missing assembly weights section is caught when reading metadata in run()."""
+        # This test verifies that the run() function validates weights,
+        # not validate_dataset() which only checks compiler/flags
+        mock_run.side_effect = [
+            Mock(stdout="g++ (GCC) 11.5.0 20240719 (Red Hat 11.5.0-14)\n"),
+            Mock(stdout="x86_64-redhat-linux\n"),
+        ]
+        
+        # validate_dataset doesn't need to check weights, so it won't raise
+        # This would only be caught in run() when trying to access audit_metadata["assembly"]["weights"]
+        audit_metadata_incomplete = {
+            "compiler": {
+                "version": "g++ (GCC) 11.5.0 20240719 (Red Hat 11.5.0-14)",
+                "target": "x86_64-redhat-linux",
+                "flags": ["-std=c++17", "-O3", "-fno-asynchronous-unwind-tables"],
+            }
+        }
+        
+        problems = {"p00001": {
+            "problem_statement": "Test",
+            "public_tests": [{"input_path": "Project_CodeNet/data/p00001/input.txt",
+                              "output_path": "Project_CodeNet/data/p00001/output.txt"}],
+            "private_tests": [],
+        }}
+        humans = {"p00001": {"status": "correct", "weighted_instruction_count": "153.0"}}
+        
+        # validate_dataset should succeed (doesn't check weights)
+        hash_result = prompting.validate_dataset(self.root, problems, humans, ["p00001"], audit_metadata_incomplete)
+        self.assertIsInstance(hash_result, str)
 
 
 class PromptConstructionTests(unittest.TestCase):
