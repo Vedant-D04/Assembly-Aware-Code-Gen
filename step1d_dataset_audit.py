@@ -62,6 +62,23 @@ MUL = re.compile(r"^(?:i?mul[bwlq]?|v?mul(?:ss|sd|ps|pd)|v?pmul\w*|f(?:i)?mul\w*
 DIV = re.compile(r"^(?:i?div[bwlq]?|v?div(?:ss|sd|ps|pd)|f(?:i)?div\w*)$")
 
 
+def get_compiler_info():
+    """Get compiler version and target architecture."""
+    try:
+        version_output = subprocess.run(
+            ["g++", "--version"], capture_output=True, text=True, timeout=5
+        ).stdout
+        machine_output = subprocess.run(
+            ["g++", "-dumpmachine"], capture_output=True, text=True, timeout=5
+        ).stdout.strip()
+        
+        # Extract first line of version output
+        version = version_output.split("\n")[0] if version_output else "unknown"
+        return version, machine_output
+    except Exception:
+        return "unknown", "unknown"
+
+
 def atomic_json(path, value):
     """Write JSON atomically with flush and fsync."""
     temporary = path.with_suffix(path.suffix + ".tmp")
@@ -238,6 +255,7 @@ class DatasetAuditor:
         self.human_references = {}
         self.split_manifest = {}
         self.issues = defaultdict(list)
+        self.problems = {}  # Store for full data inclusion in outputs
         
         self.progress_file = self.output_dir / "audit_progress.jsonl"
         self.checkpoint_file = self.output_dir / "audit_checkpoint.json"
@@ -419,6 +437,9 @@ class DatasetAuditor:
         problems = self.load_index()
         weighted_summary = self.load_weighted_summary()
         
+        # Store problems for later use in save_outputs
+        self.problems = {p["problem_id"]: p for p in problems}
+        
         if limit:
             problems = problems[:limit]
         
@@ -448,14 +469,18 @@ class DatasetAuditor:
                 human_row = weighted_summary.get(problem_id, {})
                 submission_id = human_row.get("best_submission_id")
                 
-                # Special case for p03985
+                # Special case for p03985: fallback to baseline_submission_id from index
                 if not submission_id and problem_id == "p03985":
-                    submission_id = human_row.get("baseline_submission_id")
+                    submission_id = problem.get("baseline_submission_id")
+                    if submission_id:
+                        audit_result["p03985_fallback"] = True
                 
                 if submission_id:
                     if not dry_run:
                         ref_result = self.recalculate_human_reference(problem, submission_id, self.root)
                         self.human_references[problem_id] = ref_result
+                        # Track status even if evaluation failed
+                        audit_result["human_reference_status"] = ref_result.get("status", "unknown")
                 else:
                     self.issues["missing_references"].append(problem_id)
             
@@ -515,16 +540,39 @@ class DatasetAuditor:
 
     def save_outputs(self):
         """Save all audit results and splits."""
-        # Original-sample-only index
+        # Original-sample-only index with full problem data for inference
         original_index = []
         for audit in self.audit_results:
             if audit["valid"] and "original_sample" in audit:
-                original_index.append({
-                    "problem_id": audit["problem_id"],
+                problem_id = audit["problem_id"]
+                problem_data = self.problems.get(problem_id)
+                
+                # Build complete index entry
+                index_entry = {
+                    "problem_id": problem_id,
                     "original_sample": audit["original_sample"],
                     "split": audit.get("split"),
-                    "statement_hash": audit.get("statement_hash")
-                })
+                    "statement_hash": audit.get("statement_hash"),
+                    "original_input_hash": audit.get("original_input_hash"),
+                    "original_output_hash": audit.get("original_output_hash"),
+                }
+                
+                # Include full problem statement and test data for inference
+                if problem_data:
+                    try:
+                        stmt = statement_from_row(problem_data)
+                    except:
+                        stmt = problem_data.get("problem_statement", "")
+                    
+                    index_entry.update({
+                        "problem_statement": stmt,
+                        "public_tests": problem_data.get("public_tests", []),
+                        "private_tests": problem_data.get("private_tests", []),
+                        "time_limit": problem_data.get("time_limit"),
+                        "memory_limit": problem_data.get("memory_limit"),
+                    })
+                
+                original_index.append(index_entry)
         
         with (self.output_dir / "original_sample_index.jsonl").open("w") as f:
             for item in original_index:
@@ -533,12 +581,12 @@ class DatasetAuditor:
         # Split manifest
         atomic_json(self.output_dir / "split_manifest.json", self.split_manifest)
         
-        # Human references
+        # Human references - keep failed references in stats
         with (self.output_dir / "human_references.csv").open("w") as f:
             if self.human_references:
                 fieldnames = ["problem_id", "submission_id", "status", "tests_passed", 
                              "tests_total", "instruction_count", "weighted_instruction_count",
-                             "source_hash", "original_sample_only"]
+                             "source_hash", "original_sample_only", "error"]
                 writer = csv.DictWriter(f, fieldnames=fieldnames, restval="")
                 writer.writeheader()
                 for pid, ref in sorted(self.human_references.items()):
@@ -551,17 +599,39 @@ class DatasetAuditor:
             for audit in self.audit_results:
                 f.write(json.dumps(audit) + "\n")
         
-        # Metadata
+        # Metadata with compiler and architecture info
+        compiler_version, target_arch = get_compiler_info()
+        
+        # Compute evaluator and scorer hashes (from this script)
+        this_script = Path(__file__).resolve()
+        evaluator_hash = file_hash(this_script)
+        
         metadata = {
             "total_problems": len(self.audit_results),
             "valid_problems": sum(1 for a in self.audit_results if a["valid"]),
             "issues": dict(self.issues),
-            "compiler_flags": FLAGS,
-            "weights": self.weights,
-            "seed": self.seed,
-            "file_hashes": {
+            "compiler": {
+                "version": compiler_version,
+                "target": target_arch,
+                "flags": FLAGS,
+            },
+            "assembly": {
+                "weights": self.weights,
+            },
+            "evaluation": {
+                "seed": self.seed,
+                "evaluator_script": str(this_script),
+                "evaluator_hash": evaluator_hash,
+            },
+            "data_provenance": {
                 "index": file_hash(self.index_path) if self.index_path.exists() else None,
                 "weighted_summary": file_hash(self.weighted_summary_path) if self.weighted_summary_path.exists() else None,
+            },
+            "reference_statistics": {
+                "total_recalculated": len(self.human_references),
+                "passed": sum(1 for r in self.human_references.values() if r.get("status") == "correct"),
+                "failed": sum(1 for r in self.human_references.values() if r.get("status") in ("incorrect", "compile_error", "timeout")),
+                "missing": len(self.issues.get("missing_references", [])),
             }
         }
         atomic_json(self.output_dir / "audit_metadata.json", metadata)
@@ -640,6 +710,12 @@ def main():
     parser.add_argument("--dry-run", action="store_true", help="Validate without evaluation")
     parser.add_argument("--resume", action="store_true", help="Resume from checkpoint")
     parser.add_argument("--workers", type=int, default=1, help="Parallel workers (unused)")
+    parser.add_argument("--repair-p03985", action="store_true", 
+                        help="Repair missing p03985 reference without full re-audit")
+    parser.add_argument("--repair-problem", type=str,
+                        help="Repair specific problem ID (requires --submission-id)")
+    parser.add_argument("--submission-id", type=str,
+                        help="Submission ID for repair (with --repair-problem)")
     
     args = parser.parse_args()
     
@@ -650,6 +726,72 @@ def main():
     )
     
     try:
+        # Targeted repair mode
+        if args.repair_p03985 or args.repair_problem:
+            problems = auditor.load_index()
+            problems_dict = {p["problem_id"]: p for p in problems}
+            
+            if args.repair_p03985:
+                repair_id = "p03985"
+                repair_submission = problems_dict.get(repair_id, {}).get("baseline_submission_id")
+            else:
+                repair_id = args.repair_problem
+                repair_submission = args.submission_id
+            
+            if not repair_submission:
+                print(f"ERROR: Cannot find submission for {repair_id}", file=sys.stderr)
+                return 1
+            
+            if repair_id not in problems_dict:
+                print(f"ERROR: Problem {repair_id} not in index", file=sys.stderr)
+                return 1
+            
+            print(f"Repairing {repair_id} with submission {repair_submission}...")
+            ref_result = auditor.recalculate_human_reference(
+                problems_dict[repair_id], repair_submission, auditor.root
+            )
+            
+            # Load existing results and update
+            if (auditor.output_dir / "human_references.csv").exists():
+                with (auditor.output_dir / "human_references.csv").open() as f:
+                    reader = csv.DictReader(f)
+                    existing = {row["problem_id"]: row for row in reader}
+            else:
+                existing = {}
+            
+            # Update or insert
+            existing[repair_id] = {
+                "problem_id": repair_id,
+                "submission_id": ref_result.get("submission_id"),
+                "status": ref_result.get("status"),
+                "tests_passed": ref_result.get("tests_passed"),
+                "tests_total": ref_result.get("tests_total"),
+                "instruction_count": ref_result.get("instruction_count"),
+                "weighted_instruction_count": ref_result.get("weighted_instruction_count"),
+                "source_hash": ref_result.get("source_hash"),
+                "original_sample_only": ref_result.get("original_sample_only", True),
+                "error": ref_result.get("error", "")
+            }
+            
+            # Write back
+            if existing:
+                with (auditor.output_dir / "human_references.csv").open("w") as f:
+                    fieldnames = ["problem_id", "submission_id", "status", "tests_passed",
+                                 "tests_total", "instruction_count", "weighted_instruction_count",
+                                 "source_hash", "original_sample_only", "error"]
+                    writer = csv.DictWriter(f, fieldnames=fieldnames, restval="")
+                    writer.writeheader()
+                    for pid in sorted(existing.keys()):
+                        writer.writerow(existing[pid])
+            
+            print(f"✓ Repaired {repair_id}")
+            print(f"  Status: {ref_result.get('status')}")
+            print(f"  Tests: {ref_result.get('tests_passed')}/{ref_result.get('tests_total')}")
+            if ref_result.get("instruction_count") is not None:
+                print(f"  Instructions: {ref_result.get('instruction_count')} static, {ref_result.get('weighted_instruction_count')} weighted")
+            return 0
+        
+        # Full audit
         auditor.audit(limit=args.sample, resume=args.resume, dry_run=args.dry_run)
         auditor.propose_splits()
         auditor.save_outputs()
@@ -659,6 +801,8 @@ def main():
         return 0
     except Exception as e:
         print(f"ERROR: {e}", file=sys.stderr)
+        import traceback
+        traceback.print_exc()
         return 1
 
 
