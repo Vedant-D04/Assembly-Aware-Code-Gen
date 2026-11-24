@@ -1,9 +1,14 @@
 #!/usr/bin/env python3
-"""Iteratively optimize Qwen2.5-Coder-1.5B with public-test feedback.
+"""Iteratively optimize Qwen2.5-Coder-1.5B with original-sample-only feedback.
 
-The standard-prompting run is immutable input. Refinement and acceptance use
-public tests only. The selected final solution is evaluated once with the full
-suite after refinement; that private evaluation never affects selection.
+The standard-prompting baseline (from audited dataset) is immutable input.
+Refinement and acceptance use original samples only. The selected final
+solution is re-evaluated once with the full test suite after refinement; that
+full evaluation never affects selection but documents feasibility.
+
+Requires:
+  - Completed audited dataset in data/dataset_audit_nyu/
+  - Completed standard-prompting baseline in data/qwen15b_prompting/standard
 """
 
 import argparse
@@ -14,6 +19,7 @@ import importlib.metadata
 import json
 import math
 import os
+import random
 import shutil
 import statistics
 import subprocess
@@ -92,13 +98,21 @@ def public_problem_row(row):
 
 
 def evaluate_public(source, row, root, weights, evaluator=baseline.evaluate):
-    """Evaluate only public tests without mutating the dataset row."""
+    """Evaluate only original sample test without mutating the dataset row.
+
+    The audited dataset contains exactly 1 original sample (public test) and 0 private tests.
+    This function evaluates the original sample only.
+    """
     result = evaluator(source, public_problem_row(row), root, weights)
-    result["evaluation_scope"] = "public"
+    result["evaluation_scope"] = "original_sample"
     return result
 
 
 def evaluate_full(source, row, root, weights, evaluator=baseline.evaluate):
+    """Evaluate all tests: original sample + all private tests (from audited dataset: 1 original only).
+
+    This is a re-evaluation for feasibility checking only; never affects acceptance.
+    """
     result = evaluator(source, row, root, weights)
     result["evaluation_scope"] = "full"
     return result
@@ -202,52 +216,92 @@ def load_json(path):
 
 
 def load_baseline(root, baseline_dir):
+    """Load and validate audited dataset + standard-prompting baseline.
+
+    Integrates with the audited dataset loader to ensure original-sample-only
+    evaluation and consistent metadata schema.
+    """
     metadata_path = baseline_dir / "run_meta.json"
     metadata = load_json(metadata_path)
-    if metadata.get("mode") != "standard" or metadata.get("split") != "eval":
-        raise ValueError("Input baseline must be standard prompting on the held-out eval split")
+
+    # Validate baseline mode and derive split from run_meta
+    if metadata.get("mode") != "standard":
+        raise ValueError("Input baseline must use standard prompting mode")
+    baseline_split = metadata.get("split")
+    if baseline_split not in ("validation", "evaluation"):
+        raise ValueError(f"Input baseline split must be 'validation' or 'evaluation', got {baseline_split!r}")
+
     selected_ids = metadata.get("selected_problem_ids")
     if not isinstance(selected_ids, list) or not selected_ids:
         raise ValueError("Input baseline must record selected_problem_ids")
     if metadata.get("selected_count") != len(selected_ids):
         raise ValueError("Baseline selected_count does not match selected_problem_ids")
-    index, human_csv, human_meta, problems, humans, eligible = prompting.load_inputs(root, "eval")
-    if (len(set(selected_ids)) != len(selected_ids)
-            or selected_ids != sorted(selected_ids)
-            or not set(selected_ids).issubset(eligible)):
-        raise ValueError("Baseline IDs must be a sorted unique subset of held-out eval IDs")
-    tests_sha256 = prompting.validate_dataset(root, problems, humans, eligible)
+    if len(set(selected_ids)) != len(selected_ids) or selected_ids != sorted(selected_ids):
+        raise ValueError("Baseline IDs must be a sorted unique set")
+
+    # Load audited dataset using the prompting runner's loader
+    split_manifest, original_index_path, human_csv_path, audit_metadata, problems, humans, eligible = (
+        prompting.load_audit_outputs(root, baseline_split)
+    )
+
+    # Verify all baseline IDs belong to the audited split
+    missing_in_audit = set(selected_ids) - set(eligible)
+    if missing_in_audit:
+        raise ValueError(
+            f"Baseline problem IDs not in audited {baseline_split!r} split: {sorted(missing_in_audit)[:5]}"
+        )
+
+    # Validate dataset using the prompting runner's validator
+    tests_sha256 = prompting.validate_dataset(root, problems, humans, eligible, audit_metadata)
+
+    # Verify all provenance hashes match current state
     expected_hashes = {
-        "index_sha256": digest(index),
-        "human_summary_sha256": digest(human_csv),
-        "human_meta_sha256": digest(human_meta),
+        "split_manifest_sha256": baseline.digest(root / "data/dataset_audit_nyu/split_manifest.json"),
+        "original_index_sha256": baseline.digest(root / "data/dataset_audit_nyu/original_sample_index.jsonl"),
+        "human_references_sha256": baseline.digest(root / "data/dataset_audit_nyu/human_references.csv"),
+        "audit_metadata_sha256": baseline.digest(root / "data/dataset_audit_nyu/audit_metadata.json"),
         "tests_sha256": tests_sha256,
-        "scorer_sha256": digest(root / "step1c_weighted_asm.py"),
-        "baseline_script_sha256": digest(root / "step2_qwen15b_baseline.py"),
-        "script_sha256": digest(root / "step2_qwen15b_prompting.py"),
+        "scorer_sha256": baseline.digest(root / "step1c_weighted_asm.py"),
+        "baseline_script_sha256": baseline.digest(root / "step2_qwen15b_baseline.py"),
+        "script_sha256": baseline.digest(root / "step2_qwen15b_prompting.py"),
     }
     for key, expected in expected_hashes.items():
         if metadata.get(key) != expected:
-            raise ValueError(f"Baseline metadata hash mismatch: {key}")
+            raise ValueError(f"Baseline metadata hash mismatch: {key} (baseline={metadata.get(key)}, expected={expected})")
+
+    # Load baseline results for all selected problem IDs
     rows, result_hashes, source_hashes = {}, {}, {}
     for pid in selected_ids:
         directory = baseline_dir / "problems" / pid
         result_path = directory / "result.json"
         result = load_json(result_path)
-        if result.get("problem_id") != pid or result.get("split") != "eval":
-            raise ValueError(f"Invalid baseline result for {pid}")
+
+        # Validate result integrity
+        if result.get("problem_id") != pid or result.get("split") != baseline_split:
+            raise ValueError(f"Invalid baseline result for {pid}: problem_id or split mismatch")
         if "input_tokens" not in result or "generated_tokens" not in result:
             raise ValueError(f"Baseline token fields missing for {pid}")
+
         rows[pid] = result
-        result_hashes[pid] = digest(result_path)
+        result_hashes[pid] = baseline.digest(result_path)
+
+        # Optional: source code may not exist for context_limit or invalid_output
         if (directory / "solution.cpp").exists():
-            source_hashes[pid] = digest(directory / "solution.cpp")
+            source_hashes[pid] = baseline.digest(directory / "solution.cpp")
+
     return {
-        "metadata": metadata, "metadata_path": metadata_path, "problems": problems,
-        "humans": humans, "selected_ids": selected_ids, "rows": rows,
-        "baseline_dir": baseline_dir, "result_hashes": result_hashes,
+        "metadata": metadata,
+        "metadata_path": metadata_path,
+        "problems": problems,
+        "humans": humans,
+        "selected_ids": selected_ids,
+        "rows": rows,
+        "baseline_dir": baseline_dir,
+        "result_hashes": result_hashes,
         "source_hashes": source_hashes,
+        "split": baseline_split,  # Explicit split for downstream logic
     }
+
 
 
 def validate_toolchain(root, data):
@@ -284,6 +338,7 @@ def copy_if_present(source, destination):
 
 
 def public_iteration_zero(root, output, data, pid):
+    """Extract baseline result as iteration 0 for iterative refinement."""
     destination = output / "problems" / pid / "iteration_0"
     source_dir = data["baseline_dir"] / "problems" / pid
     destination.mkdir(parents=True, exist_ok=True)
@@ -293,27 +348,31 @@ def public_iteration_zero(root, output, data, pid):
     atomic_json(destination / "full_result.json", full_result)
     source = destination / "solution.cpp"
     if source.exists():
-        public_result = evaluate_public(
+        original_sample_result = evaluate_public(
             source, data["problems"][pid], root, data["metadata"]["weights"]
         )
     else:
-        public_result = {
+        original_sample_result = {
             "status": full_result.get("status", "no_source"),
             "tests_passed": 0,
             "tests_total": len(data["problems"][pid]["public_tests"]),
             "test_results": [],
-            "evaluation_scope": "public",
+            "evaluation_scope": "original_sample",
         }
-    public_result.update(
-        problem_id=pid, split="eval", iteration=0, source_sha256=digest(source) if source.exists() else None,
+    original_sample_result.update(
+        problem_id=pid,
+        split=data["split"],
+        iteration=0,
+        source_sha256=digest(source) if source.exists() else None,
         model_call=full_result.get("status") != "context_limit",
         input_tokens=full_result.get("input_tokens", 0),
         generated_tokens=full_result.get("generated_tokens", 0)
         if full_result.get("status") != "context_limit" else 0,
-        accepted=True, acceptance_reason="initial_standard_prompt_result",
+        accepted=True,
+        acceptance_reason="initial_standard_prompt_result",
     )
-    atomic_json(destination / "result.json", public_result)
-    return public_result
+    atomic_json(destination / "result.json", original_sample_result)
+    return original_sample_result
 
 
 def validate_saved_source(path, result):
@@ -357,7 +416,8 @@ def replay_states(output, data, pid, iteration_results):
 
 def cached_public_evaluation(iteration_results, candidate_hash):
     for result in iteration_results:
-        if result.get("source_sha256") == candidate_hash and result.get("evaluation_scope") == "public":
+        # Accept both "public" (legacy) and "original_sample" (current terminology)
+        if result.get("source_sha256") == candidate_hash and result.get("evaluation_scope") in ("public", "original_sample"):
             return result
     return None
 
@@ -369,20 +429,31 @@ def final_metrics(data, pid, best, best_source, iteration_results, full_result, 
     best_score = best.get("weighted_instruction_count") if best.get("status") == "correct" else None
     final_source = output / "problems" / pid / "final" / "solution.cpp"
     selected_iteration = best.get("iteration", 0)
+
+    # Get human reference score from audited dataset human references CSV
+    human_weighted = data["humans"][pid].get("weighted_instruction_count")
+    if human_weighted is not None:
+        try:
+            human_weighted = float(human_weighted)
+        except (ValueError, TypeError):
+            human_weighted = None
+
     return {
-        "problem_id": pid, "split": "eval", "selected_iteration": selected_iteration,
+        "problem_id": pid,
+        "split": data["split"],  # Use split from baseline metadata
+        "selected_iteration": selected_iteration,
         "selected_source_path": str(final_source.relative_to(output)) if final_source.exists() else None,
         "selected_source_sha256": digest(final_source) if final_source.exists() else None,
-        "initial_public_status": initial.get("status"),
-        "best_public_status": best.get("status"),
-        "initial_public_weighted_instruction_count": initial_score,
-        "best_public_weighted_instruction_count": best_score,
-        "public_instruction_reduction_percent": percentage_reduction(initial_score, best_score),
-        "final_full_status": full_result.get("status"),
-        "final_full_tests_passed": full_result.get("tests_passed", 0),
-        "final_full_tests_total": full_result.get("tests_total", 0),
-        "final_full_result_sha256": None,
-        "human_best_weighted_count": data["humans"][pid]["best_weighted_count"],
+        "initial_original_sample_status": initial.get("status"),
+        "best_original_sample_status": best.get("status"),
+        "initial_original_sample_weighted_instruction_count": initial_score,
+        "best_original_sample_weighted_instruction_count": best_score,
+        "original_sample_instruction_reduction_percent": percentage_reduction(initial_score, best_score),
+        "final_full_evaluation_status": full_result.get("status"),
+        "final_full_evaluation_tests_passed": full_result.get("tests_passed", 0),
+        "final_full_evaluation_tests_total": full_result.get("tests_total", 0),
+        "final_full_evaluation_result_sha256": None,
+        "human_reference_weighted_instruction_count": human_weighted,
         "accepted_improvements": sum(bool(item.get("accepted")) for item in iteration_results),
         "iterations_completed": len(iteration_results),
         "total_model_calls": tokens["model_calls"],
@@ -392,13 +463,19 @@ def final_metrics(data, pid, best, best_source, iteration_results, full_result, 
     }
 
 
+
 def load_completed_final(final_dir):
     metrics_path, result_path = final_dir / "final.json", final_dir / "result.json"
     if not metrics_path.exists() or not result_path.exists():
         return None
     metrics = load_json(metrics_path)
-    if metrics.get("final_full_result_sha256") != digest(result_path):
+
+    # Support both old and new hash key names for backward compatibility
+    expected_hash = digest(result_path)
+    actual_hash = metrics.get("final_full_evaluation_result_sha256") or metrics.get("final_full_result_sha256")
+    if actual_hash != expected_hash:
         raise ValueError(f"Final evaluation hash mismatch: {result_path}")
+
     validate_saved_source(final_dir / "solution.cpp", {
         "source_sha256": metrics.get("selected_source_sha256")
     })
@@ -407,50 +484,153 @@ def load_completed_final(final_dir):
 
 def write_summary(output, data, completed):
     rows = [completed[pid] for pid in data["selected_ids"] if pid in completed]
-    reductions = [row["public_instruction_reduction_percent"] for row in rows
-                  if row["public_instruction_reduction_percent"] is not None]
-    atomic_json(output / "summary.json", {
+
+    # Calculate pass rates
+    initial_original_sample_pass = sum(1 for r in rows if r.get("initial_original_sample_status") == "correct")
+    best_original_sample_pass = sum(1 for r in rows if r.get("best_original_sample_status") == "correct")
+    final_full_evaluation_pass = sum(1 for r in rows if r.get("final_full_evaluation_status") == "correct")
+
+    # Calculate recovered failures and lost successes
+    recovered_failures = sum(
+        1 for r in rows
+        if r.get("initial_original_sample_status") != "correct" and r.get("best_original_sample_status") == "correct"
+    )
+    lost_successes = sum(
+        1 for r in rows
+        if r.get("initial_original_sample_status") == "correct" and r.get("best_original_sample_status") != "correct"
+    )
+
+    # Calculate paired weighted reductions (for jointly passing problems)
+    paired_reductions = [
+        r.get("original_sample_instruction_reduction_percent") for r in rows
+        if r.get("initial_original_sample_status") == "correct"
+        and r.get("best_original_sample_status") == "correct"
+        and r.get("original_sample_instruction_reduction_percent") is not None
+    ]
+
+    # Calculate token totals
+    total_baseline_tokens = sum(
+        r.get("cumulative_input_tokens", 0) if r.get("iterations_completed", 0) == 0 else 0
+        for r in rows
+    )
+    total_iterative_tokens = sum(
+        r.get("cumulative_generated_tokens", 0) - r.get("cumulative_input_tokens", 0)
+        for r in rows if r.get("iterations_completed", 0) > 0
+    )
+    total_model_calls = sum(r.get("total_model_calls", 0) for r in rows)
+
+    # Build status breakdowns
+    all_statuses = Counter(r["best_original_sample_status"] for r in rows)
+    final_statuses = Counter(r["final_full_evaluation_status"] for r in rows)
+
+    summary = {
         "selected_problems": len(data["selected_ids"]),
         "completed_problems": len(rows),
         "pending_problems": len(data["selected_ids"]) - len(rows),
-        "best_public_statuses": dict(Counter(row["best_public_status"] for row in rows)),
-        "final_full_statuses": dict(Counter(row["final_full_status"] for row in rows)),
-        "median_public_instruction_reduction_percent": statistics.median(reductions) if reductions else None,
+        "initial_original_sample_pass_count": initial_original_sample_pass,
+        "initial_original_sample_pass_rate": f"{initial_original_sample_pass}/{len(rows)}" if rows else "N/A",
+        "best_original_sample_pass_count": best_original_sample_pass,
+        "best_original_sample_pass_rate": f"{best_original_sample_pass}/{len(rows)}" if rows else "N/A",
+        "final_full_evaluation_pass_count": final_full_evaluation_pass,
+        "final_full_evaluation_pass_rate": f"{final_full_evaluation_pass}/{len(rows)}" if rows else "N/A",
+        "recovered_baseline_failures": recovered_failures,
+        "retained_baseline_successes": initial_original_sample_pass - lost_successes,
+        "lost_baseline_successes": lost_successes,
+        "paired_weighted_instruction_reductions": {
+            "count": len(paired_reductions),
+            "median_percent": statistics.median(paired_reductions) if paired_reductions else None,
+            "mean_percent": statistics.mean(paired_reductions) if paired_reductions else None,
+        },
+        "best_original_sample_statuses": dict(all_statuses),
+        "final_full_evaluation_statuses": dict(final_statuses),
+        "baseline_generation_tokens": total_baseline_tokens,
+        "iterative_generation_tokens": total_iterative_tokens,
+        "cumulative_generation_tokens": total_baseline_tokens + total_iterative_tokens,
+        "total_model_calls": total_model_calls,
         "per_problem": rows,
-    })
+    }
+    atomic_json(output / "summary.json", summary)
 
 
 def build_parser():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parent)
-    parser.add_argument("--baseline", type=Path, default=Path("data/qwen15b_prompting/standard"))
-    parser.add_argument("--output", type=Path, default=Path("data/qwen15b_iterative"))
-    parser.add_argument("--iterations", type=int, default=3)
-    parser.add_argument("--resume", action="store_true")
+    parser.add_argument("--baseline", type=Path, default=Path("data/qwen15b_prompting/standard"),
+                        help="Path to completed standard-prompting baseline")
+    parser.add_argument("--output", type=Path, default=Path("data/qwen15b_iterative"),
+                        help="Iterative refinement output directory (must be separate from baseline)")
+    parser.add_argument("--iterations", type=int, default=3,
+                        help="Number of refinement iterations per problem")
+    parser.add_argument("--sample", type=int,
+                        help="Randomly select N problems from baseline for smoke test (requires seed)")
+    parser.add_argument("--seed", type=int, default=42,
+                        help="Random seed for deterministic smoke-test selection")
+    parser.add_argument("--dry-run", action="store_true",
+                        help="CPU-only validation of dataset, baseline, and toolchain (no model load, no GPU, no results)")
+    parser.add_argument("--resume", action="store_true",
+                        help="Resume from incomplete run; fail if configuration changed")
     return parser
 
 
 def run(args):
     if args.iterations < 1:
         raise ValueError("--iterations must be positive")
+    if args.sample is not None and (args.sample < 1 or args.sample > 100000):
+        raise ValueError("--sample must be a positive number")
+
     root = args.root.resolve()
     baseline_dir, output = (root / args.baseline).resolve(), (root / args.output).resolve()
     if baseline_dir == output or baseline_dir in output.parents or output in baseline_dir.parents:
         raise ValueError("Baseline and iterative output must be separate, non-nested directories")
+
+    # Load baseline and audited dataset
     data = load_baseline(root, baseline_dir)
     validate_toolchain(root, data)
+
+    # Apply smoke-test sampling if specified
+    selected_ids = data["selected_ids"]
+    if args.sample is not None:
+        if args.sample > len(selected_ids):
+            raise ValueError(f"--sample {args.sample} > baseline size {len(selected_ids)}")
+        selected_ids = sorted(random.Random(args.seed).sample(selected_ids, args.sample))
+
+    # Update data with sampled selection
+    data["selected_ids"] = selected_ids
+
+    # Dry-run mode: validate everything but don't proceed to GPU
+    if args.dry_run:
+        print("Dry-run mode: validating dataset, baseline, and toolchain...", flush=True)
+        print(f"  Baseline split: {data['split']}", flush=True)
+        print(f"  Selected problems: {len(selected_ids)}", flush=True)
+        if len(selected_ids) <= 20:
+            print(f"  Problem IDs: {selected_ids}", flush=True)
+        else:
+            print(f"  Problem IDs (first 10): {selected_ids[:10]} ... (last 10): {selected_ids[-10:]}", flush=True)
+        if args.sample is not None:
+            print(f"  Sample configuration: size={args.sample}, seed={args.seed}", flush=True)
+        print(f"  Dataset: {len(data['problems'])} problems with original samples", flush=True)
+        print(f"  Human references: {len(data['humans'])} passing scores", flush=True)
+        print(f"  Baseline results: {len(data['rows'])} completed", flush=True)
+        print(f"  Compiler: {data['metadata']['compiler']}", flush=True)
+        print(f"  Weights: {data['metadata']['weights']}", flush=True)
+        print("Dry-run complete: all checks passed. Use without --dry-run to run on GPU.", flush=True)
+        return
+
     output.mkdir(parents=True, exist_ok=True)
     lock = (output / ".lock").open("w")
     try:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
     except BlockingIOError as exc:
         raise ValueError(f"Another iterative run is using {output}") from exc
+
     precision = data["metadata"]["precision"]
     packages = package_versions(precision)
     baseline_packages = data["metadata"].get("packages", {})
     for name, version in packages.items():
         if name in baseline_packages and baseline_packages[name] != version:
             raise ValueError(f"Package version differs from baseline: {name}")
+
+    # Build metadata with audited dataset hashes (using prompting runner's keys)
     metadata = {
         "baseline_metadata_sha256": digest(data["metadata_path"]),
         "baseline_result_sha256": data["result_hashes"],
@@ -460,24 +640,40 @@ def run(args):
         "prompting_script_sha256": digest(root / "step2_qwen15b_prompting.py"),
         "scorer_sha256": digest(root / "step1c_weighted_asm.py"),
         "refinement_prompt_template": REFINEMENT_TEMPLATE,
-        "index_sha256": data["metadata"]["index_sha256"],
-        "human_summary_sha256": data["metadata"]["human_summary_sha256"],
-        "human_meta_sha256": data["metadata"]["human_meta_sha256"],
+        # Audited dataset hashes (from prompting metadata)
+        "split_manifest_sha256": data["metadata"]["split_manifest_sha256"],
+        "original_index_sha256": data["metadata"]["original_index_sha256"],
+        "human_references_sha256": data["metadata"]["human_references_sha256"],
+        "audit_metadata_sha256": data["metadata"]["audit_metadata_sha256"],
         "tests_sha256": data["metadata"]["tests_sha256"],
-        "iterations": args.iterations, "selected_problem_ids": data["selected_ids"],
-        "split": "eval", "base": data["metadata"]["base"], "base_sha": data["metadata"]["base_sha"],
-        "compiler": data["metadata"]["compiler"], "target": data["metadata"]["target"],
-        "flags": data["metadata"]["flags"], "weights": data["metadata"]["weights"],
-        "precision": precision, "max_new_tokens": data["metadata"]["max_new_tokens"],
-        "do_sample": False, "packages": packages,
+        # Experiment config
+        "iterations": args.iterations,
+        "sample_size": args.sample,
+        "seed": args.seed if args.sample is not None else None,
+        "selected_count": len(selected_ids),
+        "selected_problem_ids": selected_ids,
+        "split": data["split"],
+        # Baseline config (preserved)
+        "base": data["metadata"]["base"],
+        "base_sha": data["metadata"]["base_sha"],
+        "compiler": data["metadata"]["compiler"],
+        "target": data["metadata"]["target"],
+        "flags": data["metadata"]["flags"],
+        "weights": data["metadata"]["weights"],
+        "precision": precision,
+        "max_new_tokens": data["metadata"]["max_new_tokens"],
+        "do_sample": False,
+        "packages": packages,
     }
+
     metadata_path = output / "run_meta.json"
     if metadata_path.exists() and not args.resume:
-        raise ValueError(f"Results already exist: {output}; use --resume")
+        raise ValueError(f"Results already exist: {output}; use --resume or specify different output")
     if metadata_path.exists() and load_json(metadata_path) != metadata:
-        raise ValueError("Iterative configuration, prompt, packages, or baseline inputs changed")
+        raise ValueError("Iterative configuration, sample, packages, or baseline inputs changed")
     atomic_json(metadata_path, metadata)
 
+    # GPU inference: requires CUDA, model, and tokenizer
     try:
         import torch
         from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
@@ -487,18 +683,27 @@ def run(args):
         raise ValueError("CUDA GPU required; run inside the HPC GPU allocation")
     if precision == "bf16" and not torch.cuda.is_bf16_supported():
         raise ValueError("GPU does not support bf16")
+
     dtype = torch.bfloat16 if precision == "bf16" else torch.float16
-    options = {"dtype": dtype, "device_map": {"": 0}, "revision": data["metadata"]["base_sha"],
-               "use_safetensors": True}
+    options = {
+        "dtype": dtype,
+        "device_map": {"": 0},
+        "revision": data["metadata"]["base_sha"],
+        "use_safetensors": True,
+    }
     if precision == "4bit":
         options["quantization_config"] = BitsAndBytesConfig(
-            load_in_4bit=True, bnb_4bit_quant_type="nf4",
-            bnb_4bit_use_double_quant=True, bnb_4bit_compute_dtype=dtype)
+            load_in_4bit=True,
+            bnb_4bit_quant_type="nf4",
+            bnb_4bit_use_double_quant=True,
+            bnb_4bit_compute_dtype=dtype,
+        )
     tokenizer = AutoTokenizer.from_pretrained(data["metadata"]["base"], revision=data["metadata"]["base_sha"])
     model = AutoModelForCausalLM.from_pretrained(data["metadata"]["base"], **options)
     model.eval()
     context_limit = model.config.max_position_embeddings
     completed = {}
+
 
     for number, pid in enumerate(data["selected_ids"], 1):
         zero = public_iteration_zero(root, output, data, pid)
@@ -517,31 +722,49 @@ def run(args):
             problem_dir = output / "problems" / pid / f"iteration_{iteration}"
             problem_dir.mkdir(parents=True, exist_ok=True)
             prompt = build_refinement_prompt(
-                prompting.baseline.statement_from_row(data["problems"][pid]),
+                baseline.statement_from_row(data["problems"][pid]),
                 best, latest, latest_source, iteration)
             (problem_dir / "prompt.txt").write_text(prompt)
             chat = tokenizer.apply_chat_template(
                 [{"role": "user", "content": prompt}], tokenize=False, add_generation_prompt=True)
             inputs = tokenizer(chat, return_tensors="pt").to(model.get_input_embeddings().weight.device)
             input_tokens = inputs["input_ids"].shape[1]
+            # Evaluation is on original samples only: 1 public test, 0 private
+            original_sample_tests = len(data["problems"][pid]["public_tests"])
             result = {
-                "problem_id": pid, "iteration": iteration, "evaluation_scope": "public",
-                "input_tokens": input_tokens, "generated_tokens": 0, "model_call": False,
-                "skipped_prompt_tokens": 0, "accepted": False, "tests_passed": 0,
-                "tests_total": len(data["problems"][pid]["public_tests"]),
+                "problem_id": pid,
+                "iteration": iteration,
+                "evaluation_scope": "original_sample",
+                "input_tokens": input_tokens,
+                "generated_tokens": 0,
+                "model_call": False,
+                "skipped_prompt_tokens": 0,
+                "accepted": False,
+                "tests_passed": 0,
+                "tests_total": original_sample_tests,
             }
             if input_tokens + data["metadata"]["max_new_tokens"] > context_limit:
-                result.update(status="context_limit", skipped_prompt_tokens=input_tokens,
-                              acceptance_reason="candidate_context_limit")
+                result.update(
+                    status="context_limit",
+                    skipped_prompt_tokens=input_tokens,
+                    acceptance_reason="candidate_context_limit"
+                )
             else:
                 with torch.inference_mode():
                     generated = model.generate(
-                        **inputs, max_new_tokens=data["metadata"]["max_new_tokens"],
-                        do_sample=False, num_beams=1, pad_token_id=tokenizer.eos_token_id)
+                        **inputs,
+                        max_new_tokens=data["metadata"]["max_new_tokens"],
+                        do_sample=False,
+                        num_beams=1,
+                        pad_token_id=tokenizer.eos_token_id
+                    )
                 tokens = generated[0, input_tokens:]
                 text = tokenizer.decode(tokens, skip_special_tokens=True)
-                result.update(model_call=True, generated_tokens=len(tokens),
-                              hit_token_limit=len(tokens) >= data["metadata"]["max_new_tokens"])
+                result.update(
+                    model_call=True,
+                    generated_tokens=len(tokens),
+                    hit_token_limit=len(tokens) >= data["metadata"]["max_new_tokens"]
+                )
                 (problem_dir / "raw_response.txt").write_text(text)
                 try:
                     code = baseline.extract_code(text)
@@ -554,20 +777,28 @@ def run(args):
                     result["source_sha256"] = candidate_hash
                     cached = cached_public_evaluation([zero, *iterations], candidate_hash)
                     if cached:
-                        result.update({key: value for key, value in cached.items()
-                                       if key not in {"iteration", "accepted", "acceptance_reason",
-                                                      "input_tokens", "generated_tokens", "model_call",
-                                                      "source_sha256"}})
-                        result.update(duplicate_candidate=True,
-                                      duplicate_of_iteration=cached["iteration"],
-                                      cached_public_evaluation=True)
+                        result.update({
+                            key: value for key, value in cached.items()
+                            if key not in {
+                                "iteration", "accepted", "acceptance_reason",
+                                "input_tokens", "generated_tokens", "model_call",
+                                "source_sha256"
+                            }
+                        })
+                        result.update(
+                            duplicate_candidate=True,
+                            duplicate_of_iteration=cached["iteration"],
+                            cached_evaluation=True
+                        )
                     else:
                         result.update(evaluate_public(
-                            candidate_source, data["problems"][pid], root, data["metadata"]["weights"]))
+                            candidate_source, data["problems"][pid], root, data["metadata"]["weights"]
+                        ))
                         result["duplicate_candidate"] = False
                     accepted, reason = decide_acceptance(
                         best.get("status"), best.get("weighted_instruction_count"),
-                        result.get("status"), result.get("weighted_instruction_count"))
+                        result.get("status"), result.get("weighted_instruction_count")
+                    )
                     result.update(accepted=accepted, acceptance_reason=reason)
                 del generated, tokens
                 if "acceptance_reason" not in result:
@@ -579,23 +810,42 @@ def run(args):
             latest_source = candidate_source if candidate_source.exists() else None
             if result.get("accepted"):
                 best, best_source = result, latest_source
+
+        # Final evaluation: re-evaluate best solution on full test suite (original + all tests)
         final_dir = output / "problems" / pid / "final"
         final_dir.mkdir(parents=True, exist_ok=True)
-        full_result = {"status": "no_source", "evaluation_scope": "full", "tests_passed": 0,
-                       "tests_total": len(data["problems"][pid]["public_tests"])
-                       + len(data["problems"][pid]["private_tests"])}
+
+        # Reconstruct full evaluation row with all tests
+        full_problem = dict(data["problems"][pid])
+        full_evaluation_total = len(full_problem.get("public_tests", [])) + len(full_problem.get("private_tests", []))
+
+        full_result = {
+            "status": "no_source",
+            "evaluation_scope": "full",
+            "tests_passed": 0,
+            "tests_total": full_evaluation_total,
+        }
         if best_source and best_source.is_file():
             copy_if_present(best_source, final_dir / "solution.cpp")
-            full_result = evaluate_full(final_dir / "solution.cpp", data["problems"][pid],
-                                        root, data["metadata"]["weights"])
+            # Note: This re-evaluates the solution on all tests but doesn't affect selection
+            full_result = evaluate_full(
+                final_dir / "solution.cpp",
+                full_problem,
+                root,
+                data["metadata"]["weights"]
+            )
         atomic_json(final_dir / "result.json", full_result)
+
         metrics = final_metrics(data, pid, best, best_source, iterations, full_result, output)
-        metrics["final_full_result_sha256"] = digest(final_dir / "result.json")
+        metrics["final_full_evaluation_result_sha256"] = digest(final_dir / "result.json")
         atomic_json(final_dir / "final.json", metrics)
         completed[pid] = metrics
         write_summary(output, data, completed)
-        print(f"[{number}/{len(data['selected_ids'])}] {pid}: public={best.get('status')} "
-              f"full={full_result.get('status')}", flush=True)
+        print(
+            f"[{number}/{len(data['selected_ids'])}] {pid}: "
+            f"original_sample={best.get('status')} full={full_result.get('status')}",
+            flush=True
+        )
 
 
 if __name__ == "__main__":
