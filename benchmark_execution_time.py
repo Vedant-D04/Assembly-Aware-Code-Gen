@@ -2,8 +2,10 @@
 """Time a test-passing LLM solution against its same-problem human baseline.
 
 Standard library only. Run on the original Linux/GCC server; no GPU is used.
-By default select the available passing problem with the largest native input,
-and benchmark only its original public test (not generated fuzzed inputs).
+By default select the available passing problem with the largest original sample.
+Audited experiments time only that sample; historical generated-test modes remain
+available. Each run compares one model with its human reference, not other
+methods interleaved. The reference minimizes static weighted count, not runtime.
 """
 
 import argparse
@@ -14,6 +16,7 @@ import math
 import os
 import platform
 import random
+import re
 import resource
 import statistics
 import subprocess
@@ -23,6 +26,10 @@ import time
 from pathlib import Path
 
 FLAGS = ["-std=c++17", "-O3", "-fno-asynchronous-unwind-tables"]
+AUDIT_FINGERPRINTS = (
+    "split_manifest_sha256", "original_index_sha256", "human_references_sha256",
+    "audit_metadata_sha256", "tests_sha256",
+)
 
 
 class RunFailure(ValueError):
@@ -45,11 +52,81 @@ def normalized(data):
     return "\n".join(line.rstrip() for line in text.strip().splitlines())
 
 
-def select_problem(root, baseline, index, requested):
+def validate_audit_fingerprints(meta, actual):
+    for key in AUDIT_FINGERPRINTS:
+        value = meta.get(key)
+        if not isinstance(value, str) or not re.fullmatch(r"[0-9a-f]{64}", value):
+            raise ValueError(f"Missing or invalid required dataset fingerprint: {key}")
+        if value != actual[key]:
+            raise ValueError(f"Dataset fingerprint mismatch: {key}")
+
+
+def load_audited_dataset(root, meta):
+    import step2_qwen15b_prompting as prompting
+
+    manifest, index, human_csv, audit, problems, humans, eligible = prompting.load_audit_outputs(
+        root, meta.get("split")
+    )
+    tests_hash = prompting.validate_dataset(root, problems, humans, eligible, audit)
+    actual = {
+        "split_manifest_sha256": sha256(manifest),
+        "original_index_sha256": sha256(index),
+        "human_references_sha256": sha256(human_csv),
+        "audit_metadata_sha256": sha256(root / "data/dataset_audit_nyu/audit_metadata.json"),
+        "tests_sha256": tests_hash,
+    }
+    validate_audit_fingerprints(meta, actual)
+    compiler = audit.get("compiler")
+    assembly = audit.get("assembly")
+    if not isinstance(compiler, dict) or not isinstance(assembly, dict):
+        raise ValueError("Audit compiler or assembly metadata is missing")
+    for key, audit_key in (("compiler", "version"), ("target", "target"), ("flags", "flags")):
+        if audit_key not in compiler or meta.get(key) != compiler[audit_key]:
+            raise ValueError(f"Compiler configuration mismatch: {key}")
+    weights = assembly.get("weights")
+    if (not isinstance(weights, dict) or any(
+            key not in weights for key in ("default", "multiply", "divide"))
+            or any(not isinstance(value, (int, float)) or isinstance(value, bool)
+                   or not math.isfinite(value) or value <= 0 for value in weights.values())
+            or meta.get("weights") != weights):
+        raise ValueError("Assembly weights differ from or are invalid in human audit")
+    return problems, humans, eligible, actual
+
+
+def validate_audited_reference(root, pid, result, human):
+    sid = human.get("submission_id", "")
+    if not re.fullmatch(r"s\d+", sid) or result.get("human_best_submission_id") != sid:
+        raise ValueError(f"{pid}: human submission ID differs from audited reference")
+    try:
+        score = float(human["weighted_instruction_count"])
+        passed, total = int(human["tests_passed"]), int(human["tests_total"])
+    except (KeyError, TypeError, ValueError) as exc:
+        raise ValueError(f"{pid}: invalid audited human reference") from exc
+    saved = result.get("human_best_weighted_count")
+    if (human.get("status", "").lower() != "correct" or passed != 1 or total != 1
+            or not math.isfinite(score) or score <= 0
+            or not isinstance(saved, (int, float)) or isinstance(saved, bool)
+            or not math.isfinite(saved) or saved != score):
+        raise ValueError(f"{pid}: human reference status or weighted count mismatch")
+    source = root / "Project_CodeNet/data" / pid / "C++" / (sid + ".cpp")
+    expected_hash = human.get("source_hash", "")
+    if (not re.fullmatch(r"[0-9a-f]{64}", expected_hash) or not source.is_file()
+            or sha256(source) != expected_hash):
+        raise ValueError(f"{pid}: human source missing or source hash mismatch")
+    return source
+
+
+def select_problem(root, baseline, index, requested, selected_ids=None):
     candidates = []
     for path in sorted((baseline / "problems").glob("*/result.json")):
         result = json.loads(path.read_text())
         pid = result["problem_id"]
+        if selected_ids is not None and path.parent.name != pid:
+            raise ValueError(f"{path}: result problem ID does not match its directory")
+        if selected_ids is not None and pid not in selected_ids:
+            if requested == pid:
+                raise ValueError(f"{pid}: problem not selected by experiment")
+            continue
         if result["status"] != "correct" or requested and pid != requested:
             continue
         if pid not in index or not index[pid]["public_tests"]:
@@ -125,29 +202,51 @@ def main():
     parser.add_argument("--problem", help="Optional specific passing problem ID, e.g. p00101")
     parser.add_argument("--repeats", type=int, default=25)
     parser.add_argument("--warmups", type=int, default=3)
-    parser.add_argument("--all-tests", action="store_true", help="Also time generated public/private tests; default native input only")
-    parser.add_argument("--generated-valid", action="store_true", help="Add independently validated size/edge cases for p02089 or p02314")
+    parser.add_argument("--all-tests", action="store_true", help="Historical experiments only: also time generated public/private tests")
+    parser.add_argument("--generated-valid", action="store_true", help="Historical experiments only: add validated cases for p02089 or p02314")
     parser.add_argument("--cpu", type=int, help="CPU core; default first core allowed by your job allocation")
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--output", type=Path, help="New report directory; default data/runtime_benchmarks/PROBLEM_TIMESTAMP")
     args = parser.parse_args()
     if args.repeats < 3 or args.warmups < 0:
         parser.error("Use at least 3 repeats and a nonnegative warmup count")
-    if args.generated_valid and (args.all_tests or args.problem not in {"p02089", "p02314"}):
-        parser.error("Use --generated-valid with --problem p02089 or p02314, without --all-tests")
     if sys.platform != "linux":
         parser.error("Run on the original Linux/GCC server")
     root = args.root.resolve()
     baseline = (root / args.baseline).resolve()
     meta = json.loads((baseline / "run_meta.json").read_text())
-    index_path = root / "data/data_prep_index.jsonl"
-    if sha256(index_path) != meta["index_sha256"]:
-        parser.error("Problem index changed since the original evaluation")
-    with index_path.open() as handle:
-        index = {row["problem_id"]: row for row in map(json.loads, filter(str.strip, handle))}
-    pid, original, human_source, llm_source = select_problem(root, baseline, index, args.problem)
+    audited = (meta.get("split") in {"validation", "evaluation", "training"}
+               or any(key in meta for key in AUDIT_FINGERPRINTS if key != "tests_sha256"))
+    if audited:
+        if args.all_tests or args.generated_valid:
+            parser.error("Audited experiments support only the original sample; generated-test options are incompatible")
+        index, humans, eligible, _ = load_audited_dataset(root, meta)
+        ids = meta.get("selected_problem_ids")
+        if (not isinstance(ids, list) or not ids or ids != sorted(set(ids))
+                or meta.get("selected_count") != len(ids) or not set(ids).issubset(eligible)):
+            raise ValueError("Invalid selected problem IDs for audited split")
+        if args.problem and args.problem not in ids:
+            raise ValueError(f"{args.problem}: problem not selected by experiment")
+        pid, original, human_source, llm_source = select_problem(root, baseline, index, args.problem, set(ids))
+        human_source = validate_audited_reference(root, pid, original, humans[pid])
+        if (original.get("tests_passed") != 1 or original.get("tests_total") != 1
+                or not isinstance(original.get("weighted_instruction_count"), (int, float))
+                or isinstance(original["weighted_instruction_count"], bool)
+                or not math.isfinite(original["weighted_instruction_count"])
+                or original["weighted_instruction_count"] < 0):
+            raise ValueError(f"{pid}: invalid original-sample result")
+    else:
+        if args.generated_valid and (args.all_tests or args.problem not in {"p02089", "p02314"}):
+            parser.error("Use --generated-valid with --problem p02089 or p02314, without --all-tests")
+        index_path = root / "data/data_prep_index.jsonl"
+        if not isinstance(meta.get("index_sha256"), str) or sha256(index_path) != meta["index_sha256"]:
+            parser.error("Problem index changed since the original evaluation")
+        with index_path.open() as handle:
+            index = {row["problem_id"]: row for row in map(json.loads, filter(str.strip, handle))}
+        pid, original, human_source, llm_source = select_problem(root, baseline, index, args.problem)
     row = index[pid]
-    tests = row["public_tests"] + row["private_tests"] if args.all_tests else row["public_tests"][:1]
+    tests = ([row["original_sample"]] if audited else
+             row["public_tests"] + row["private_tests"] if args.all_tests else row["public_tests"][:1])
     compiler = subprocess.run(["g++", "--version"], capture_output=True, text=True, timeout=10, check=True).stdout.splitlines()[0]
     target = subprocess.run(["g++", "-dumpmachine"], capture_output=True, text=True, timeout=10, check=True).stdout.strip()
     if compiler != meta["compiler"] or target != meta["target"] or FLAGS != meta["flags"]:

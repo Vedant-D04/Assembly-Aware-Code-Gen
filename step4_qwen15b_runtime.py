@@ -5,9 +5,9 @@ The default comparison is standard, assembly-aware and iterative prompting.
 Additional saved-result directories can be registered with --extra-method
 NAME=PATH and selected with --methods. They must use the prompting result and
 metadata schema, including selected_problem_ids, selected_count, human-reference
-fields, full-suite results and the same split-wide test fingerprint.
+fields, original-sample results and the same split-wide test fingerprint.
 
-Only native public inputs are timed. Separate human-relative measurements are
+Only original samples are timed. Separate human-relative measurements are
 not paired comparisons between methods. Small inputs and process startup can
 dominate timings; the human reference minimizes static score, not runtime.
 Reports, logs and raw measurements are saved under --output. Resume preserves
@@ -39,9 +39,13 @@ import step3_qwen15b_iterative as iterative
 
 
 METHODS = ("standard", "assembly_aware", "iterative")
+# Step 5 imports the historical report keys; audited runs use the keys below.
 METADATA_KEYS = (
     "split", "index_sha256", "tests_sha256", "human_summary_sha256",
     "human_meta_sha256", "compiler", "target", "flags", "weights",
+)
+AUDITED_METADATA_KEYS = (
+    "split", *benchmark.AUDIT_FINGERPRINTS, "compiler", "target", "flags", "weights",
 )
 REPORT_FIELDS = (
     "problem_id", "method", "weighted_instruction_count",
@@ -66,17 +70,13 @@ def finite_number(value):
 def full_correct(result, row):
     total = len(row["public_tests"]) + len(row["private_tests"])
     return (total > 0 and result.get("status") == "correct"
+            and type(result.get("tests_total")) is int and type(result.get("tests_passed")) is int
             and result.get("tests_total") == total
             and result.get("tests_passed") == total)
 
 
-def validate_reference(result, human, pid):
-    sid = human["best_submission_id"]
-    if not re.fullmatch(r"s\d+", sid) or result.get("human_best_submission_id") != sid:
-        raise ValueError(f"{pid}: human submission ID differs from the human summary")
-    score = result.get("human_best_weighted_count")
-    if not finite_number(score) or score != float(human["best_weighted_count"]):
-        raise ValueError(f"{pid}: human weighted count differs from the human summary")
+def validate_reference(root, result, human, pid):
+    return benchmark.validate_audited_reference(root, pid, result, human)
 
 
 def validate_score(result, pid):
@@ -85,7 +85,7 @@ def validate_score(result, pid):
         raise ValueError(f"{pid}: missing or invalid weighted instruction count")
 
 
-def load_saved_experiment(directory, problems, humans):
+def load_saved_experiment(directory, problems, humans, root, eligible):
     """Load a prompting-schema experiment, retaining exclusions and fingerprints."""
     meta_path = directory / "run_meta.json"
     meta = read_json(meta_path)
@@ -95,7 +95,7 @@ def load_saved_experiment(directory, problems, humans):
         raise ValueError(f"{directory}: invalid selected_problem_ids or selected_count")
     entries, fingerprints = {}, {"run_meta.json": benchmark.sha256(meta_path)}
     for pid in ids:
-        if pid not in problems or pid not in humans or problems[pid].get("split") != meta.get("split"):
+        if pid not in problems or pid not in humans or pid not in eligible:
             raise ValueError(f"{directory}: invalid selected problem {pid}")
         folder = directory / "problems" / pid
         path, source = folder / "result.json", folder / "solution.cpp"
@@ -108,9 +108,9 @@ def load_saved_experiment(directory, problems, humans):
             fingerprints[str(source)] = benchmark.sha256(source)
         if result.get("problem_id") != pid:
             raise ValueError(f"{path}: problem ID mismatch")
-        validate_reference(result, humans[pid], pid)
+        validate_reference(root, result, humans[pid], pid)
         if not full_correct(result, problems[pid]):
-            entries[pid] = {"eligible": False, "reason": f"not full-suite correct: {result.get('status')}"}
+            entries[pid] = {"eligible": False, "reason": f"not original-sample correct: {result.get('status')}"}
             continue
         if not source.is_file():
             raise ValueError(f"{pid}: correct result has no source: {source}")
@@ -119,7 +119,7 @@ def load_saved_experiment(directory, problems, humans):
     return {"directory": directory, "meta": meta, "entries": entries, "fingerprints": fingerprints}
 
 
-def load_iterative_experiment(directory, standard, problems, humans):
+def load_iterative_experiment(directory, standard, problems, humans, root):
     """Validate step3 final artifacts and construct benchmark-compatible records."""
     meta_path = directory / "run_meta.json"
     meta = read_json(meta_path)
@@ -127,9 +127,11 @@ def load_iterative_experiment(directory, standard, problems, humans):
     if meta.get("baseline_metadata_sha256") != benchmark.sha256(std_dir / "run_meta.json"):
         raise ValueError("Iterative baseline metadata hash mismatch")
     ids = meta.get("selected_problem_ids")
-    if ids != standard["meta"].get("selected_problem_ids"):
-        raise ValueError("Iterative selected IDs differ from the standard baseline")
-    for key in METADATA_KEYS:
+    if (not isinstance(ids, list) or not ids or ids != sorted(set(ids))
+            or meta.get("selected_count") != len(ids)
+            or not set(ids).issubset(standard["meta"]["selected_problem_ids"])):
+        raise ValueError("Iterative selected IDs are not a valid subset of the standard baseline")
+    for key in AUDITED_METADATA_KEYS:
         if meta.get(key) != standard["meta"].get(key):
             raise ValueError(f"Iterative metadata mismatch: {key}")
     entries, fingerprints = {}, {"run_meta.json": benchmark.sha256(meta_path)}
@@ -159,23 +161,46 @@ def load_iterative_experiment(directory, standard, problems, humans):
             fingerprints[str(source)] = benchmark.sha256(source)
         if (metrics.get("problem_id") != pid or metrics.get("split") != meta["split"]
                 or result.get("evaluation_scope") != "full"
-                or metrics.get("final_full_status") != result.get("status")
-                or metrics.get("final_full_tests_passed") != result.get("tests_passed")
-                or metrics.get("final_full_tests_total") != result.get("tests_total")):
+                or not all(key in metrics for key in ("final_full_evaluation_status",
+                           "final_full_evaluation_tests_passed", "final_full_evaluation_tests_total",
+                           "initial_original_sample_status", "best_original_sample_status",
+                           "initial_original_sample_weighted_instruction_count",
+                           "best_original_sample_weighted_instruction_count",
+                           "original_sample_instruction_reduction_percent"))
+                or metrics["final_full_evaluation_status"] != result.get("status")
+                or metrics["final_full_evaluation_tests_passed"] != result.get("tests_passed")
+                or metrics["final_full_evaluation_tests_total"] != result.get("tests_total")
+                or not isinstance(result.get("status"), str) or not result["status"]
+                or any(not isinstance(result.get(key), int) or isinstance(result[key], bool)
+                       for key in ("tests_passed", "tests_total"))
+                or not 0 <= result["tests_passed"] <= result["tests_total"] == 1
+                or not isinstance(metrics["initial_original_sample_status"], str)
+                or not isinstance(metrics["best_original_sample_status"], str)
+                or not isinstance(metrics.get("selected_iteration"), int)
+                or isinstance(metrics["selected_iteration"], bool) or metrics["selected_iteration"] < 0):
             raise ValueError(f"{pid}: inconsistent iterative final evaluation")
+        original = read_json(std_result)
+        validate_reference(root, original, humans[pid], pid)
+        human_score = metrics.get("human_reference_weighted_instruction_count")
+        if not finite_number(human_score) or human_score != original["human_best_weighted_count"]:
+            raise ValueError(f"{pid}: iterative human weighted count mismatch")
+        expected_path = f"problems/{pid}/final/solution.cpp"
+        if source.is_file() and metrics.get("selected_source_path") != expected_path:
+            raise ValueError(f"{pid}: unexpected selected source path")
+        if not source.is_file() and metrics.get("selected_source_path") is not None:
+            raise ValueError(f"{pid}: unexpected selected source path")
         if not full_correct(result, problems[pid]):
-            entries[pid] = {"eligible": False, "reason": f"not full-suite correct: {result.get('status')}"}
+            entries[pid] = {"eligible": False, "reason": f"not original-sample correct: {result.get('status')}"}
             continue
         if not source.is_file() or metrics.get("selected_source_sha256") is None:
             raise ValueError(f"{pid}: correct final has no verified source")
-        expected_path = f"problems/{pid}/final/solution.cpp"
         if metrics.get("selected_source_path") != expected_path:
             raise ValueError(f"{pid}: unexpected selected source path")
         validate_score(result, pid)
-        original = read_json(std_result)
-        validate_reference(original, humans[pid], pid)
-        if float(metrics["human_best_weighted_count"]) != float(humans[pid]["best_weighted_count"]):
-            raise ValueError(f"{pid}: iterative human weighted count mismatch")
+        best_score = metrics["best_original_sample_weighted_instruction_count"]
+        if (metrics["best_original_sample_status"] != "correct" or not finite_number(best_score)
+                or best_score != result["weighted_instruction_count"]):
+            raise ValueError(f"{pid}: iterative best original-sample score mismatch")
         adapted = dict(result, problem_id=pid,
                        human_best_submission_id=original["human_best_submission_id"],
                        human_best_weighted_count=original["human_best_weighted_count"])
@@ -209,7 +234,7 @@ def select_cohort(experiments, sample, seed):
         else:
             common.append(pid)
     if not common:
-        raise ValueError("No problems are full-suite correct for every selected method")
+        raise ValueError("No problems are original-sample correct for every selected method")
     if sample is not None and (sample < 1 or sample > len(common)):
         raise ValueError(f"Sample size must be between 1 and {len(common)}")
     selected = sorted(random.Random(seed).sample(common, sample)) if sample is not None else common
@@ -391,8 +416,8 @@ def save_reports(output, config, rows):
         "limitations": [
             "Human reference minimizes weighted static assembly score; it is not necessarily fastest.",
             "Separate human-relative runs are not directly paired comparisons between methods.",
-            "Native samples may be small or unrepresentative; process startup and scheduling can dominate.",
-            "Correctness rates describe the available full suite, not proof on all valid inputs.",
+            "Original samples may be small or unrepresentative; process startup and scheduling can dominate.",
+            "Original-sample correctness is not proof on all valid inputs.",
         ],
     }
     write_json(output / "report.json", report)
@@ -413,7 +438,7 @@ def parse_args():
     parser.add_argument("--methods", nargs="+", default=list(METHODS),
                         help="Methods to compare; default: standard assembly_aware iterative")
     parser.add_argument("--output", type=Path, default=Path("data/qwen15b_runtime"))
-    parser.add_argument("--sample", type=int, help="Number sampled from the common correct cohort; default: all")
+    parser.add_argument("--sample", type=int, help="Number sampled from the common original-sample-passing cohort; default: all")
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--warmups", type=int, default=3)
     parser.add_argument("--repeats", type=int, default=25)
@@ -449,28 +474,21 @@ def run(args):
     first = "standard" if "iterative" in args.methods else args.methods[0]
     first_meta = read_json(dirs[first] / "run_meta.json")
     split = first_meta.get("split")
-    index, human_csv, human_meta, problems, humans, eligible = prompting.load_inputs(root, split)
-    tests_hash = prompting.validate_dataset(root, problems, humans, eligible)
-    human_config = read_json(human_meta)
-    actual = {"index_sha256": benchmark.sha256(index), "tests_sha256": tests_hash,
-              "human_summary_sha256": benchmark.sha256(human_csv),
-              "human_meta_sha256": benchmark.sha256(human_meta)}
+    problems, humans, eligible, actual = benchmark.load_audited_dataset(root, first_meta)
     compiler = subprocess.run(["g++", "--version"], capture_output=True, text=True, timeout=10, check=True).stdout.splitlines()[0]
     target = subprocess.run(["g++", "-dumpmachine"], capture_output=True, text=True, timeout=10, check=True).stdout.strip()
     for key, value in {"compiler": compiler, "target": target, "flags": benchmark.FLAGS}.items():
-        if first_meta.get(key) != value or human_config.get(key) != value:
-            raise ValueError(f"Compiler configuration mismatch: {key}")
-    if first_meta.get("weights") != human_config.get("weights"):
-        raise ValueError("Assembly weights differ from human audit")
-    for key, value in actual.items():
         if first_meta.get(key) != value:
-            raise ValueError(f"Dataset fingerprint mismatch: {key}")
-    standard = load_saved_experiment(dirs["standard"], problems, humans) if "iterative" in args.methods else None
+            raise ValueError(f"Compiler configuration mismatch: {key}")
+    standard = load_saved_experiment(dirs["standard"], problems, humans, root, eligible) if "iterative" in args.methods else None
+    if standard and standard["meta"].get("mode") != "standard":
+        raise ValueError("Iterative baseline must use standard prompting mode")
     experiments = {}
     for name in args.methods:
-        exp = (load_iterative_experiment(dirs[name], standard, problems, humans)
-               if name == "iterative" else load_saved_experiment(dirs[name], problems, humans))
-        for key in METADATA_KEYS:
+        benchmark.validate_audit_fingerprints(read_json(dirs[name] / "run_meta.json"), actual)
+        exp = (load_iterative_experiment(dirs[name], standard, problems, humans, root)
+               if name == "iterative" else load_saved_experiment(dirs[name], problems, humans, root, eligible))
+        for key in AUDITED_METADATA_KEYS:
             if exp["meta"].get(key) != first_meta.get(key):
                 raise ValueError(f"{name}: metadata mismatch: {key}")
         if name in ("standard", "assembly_aware") and exp["meta"].get("mode") != name:
@@ -484,9 +502,7 @@ def run(args):
     native = {}
     for pid in selected:
         test = problems[pid]["public_tests"][0]
-        human = root / "Project_CodeNet/data" / pid / "C++" / (humans[pid]["best_submission_id"] + ".cpp")
-        if not human.is_file():
-            raise ValueError(f"Missing human source: {human}")
+        human = validate_reference(root, experiments[args.methods[0]]["entries"][pid]["result"], humans[pid], pid)
         native[pid] = {"input_sha256": benchmark.sha256(root / test["input_path"]),
                        "output_sha256": benchmark.sha256(root / test["output_path"]),
                        "human_source_sha256": benchmark.sha256(human)}
@@ -498,6 +514,8 @@ def run(args):
         evaluated = len(entries) - pending
         correctness[name] = {
             "selected": len(entries), "pending": pending, "evaluated": evaluated,
+            "original_sample_correct": correct, "original_sample_incorrect": evaluated - correct,
+            "original_sample_correct_percent_of_evaluated": 100 * correct / evaluated if evaluated else None,
             "full_suite_correct": correct, "full_suite_incorrect": evaluated - correct,
             "full_suite_correct_percent_of_evaluated": 100 * correct / evaluated if evaluated else None,
         }
@@ -507,18 +525,19 @@ def run(args):
         "standard_reference": str(dirs["standard"]) if standard else None,
         "experiment_fingerprints": {name: exp["fingerprints"] for name, exp in experiments.items()},
         "standard_reference_fingerprints": standard["fingerprints"] if standard else None,
-        "dataset": actual, "metadata": {key: first_meta.get(key) for key in METADATA_KEYS},
+        "dataset": actual, "metadata": {key: first_meta.get(key) for key in AUDITED_METADATA_KEYS},
         "benchmark_script_sha256": benchmark.sha256(root / "benchmark_execution_time.py"),
         "runner_sha256": benchmark.sha256(Path(__file__)),
         "python": sys.version, "host": platform.node(), "platform": platform.platform(),
         "sample": args.sample, "seed": args.seed, "warmups": args.warmups, "repeats": args.repeats,
-        "cpu": cpu, "native": native, "common_eligible_problem_ids": common,
+        "cpu": cpu, "native": native, "correctness_scope": "original_sample_only",
+        "common_eligible_problem_ids": common,
         "selected_problem_ids": selected, "excluded": excluded, "correctness": correctness,
     }
     check_resume(output, config, args.resume)
     adapter = output / "iterative_adapter"
     if args.dry_run:
-        print(f"Common eligible: {len(common)}; selected: {len(selected)}; excluded: {len(excluded)}")
+        print(f"Common original-sample passing: {len(common)}; selected: {len(selected)}; excluded: {len(excluded)}")
         if args.resume and "iterative" in experiments and adapter.exists():
             verify_adapter(adapter, experiments["iterative"])
         _, completed = load_report_rows(output, selected, args.methods) if args.resume else ([], set())
