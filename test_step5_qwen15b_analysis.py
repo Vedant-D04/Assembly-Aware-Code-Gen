@@ -1,4 +1,5 @@
 import argparse
+import csv
 import hashlib
 import importlib.util
 import json
@@ -16,17 +17,103 @@ def save(path, value):
     path.write_text(json.dumps(value))
 
 
-def prompting_result(pid, status="correct", score=100, generated=20):
+def prompting_result(pid, status="correct", score=100, generated=20, tests_total=2):
     result = {
-        "problem_id": pid, "split": "eval", "status": status, "tests_total": 2,
-        "tests_passed": 2 if status == "correct" else 1,
+        "problem_id": pid, "split": "eval", "status": status, "tests_total": tests_total,
+        "tests_passed": tests_total if status == "correct" else 1,
         "human_best_submission_id": "s123", "human_best_weighted_count": 40.0,
         "input_tokens": 10, "generated_tokens": generated,
-        "test_results": [{"status": "passed"}, {"status": "passed" if status == "correct" else "wrong_answer"}],
+        "test_results": [{"status": "passed"} if i < tests_total - (0 if status == "correct" else 1)
+                         else {"status": "wrong_answer"} for i in range(tests_total)],
     }
     if status == "correct":
         result["weighted_instruction_count"] = score
     return result
+
+
+def create_audited_dataset(root, split="validation"):
+    """Create audited dataset structure under data/dataset_audit_nyu/."""
+    audit_dir = root / "data/dataset_audit_nyu"
+    audit_dir.mkdir(parents=True, exist_ok=True)
+
+    # Create split manifest with requested split
+    split_manifest = {
+        split: {"problems": ["p00001", "p00002", "p00003"]}
+    }
+    save(audit_dir / "split_manifest.json", split_manifest)
+
+    # Create original sample index (JSONL, 1 per line, 1 original sample each)
+    index_rows = []
+    for pid in ["p00001", "p00002", "p00003"]:
+        input_path = f"tests/{pid}/input.txt"
+        output_path = f"tests/{pid}/output.txt"
+        # Create the actual test files
+        (root / input_path).parent.mkdir(parents=True, exist_ok=True)
+        (root / input_path).write_text(f"input for {pid}\n")
+        (root / output_path).write_text(f"output for {pid}\n")
+
+        index_rows.append({
+            "problem_id": pid,
+            "split": split,
+            "original_sample": {
+                "input_path": input_path,
+                "output_path": output_path,
+            }
+        })
+
+    # Write as JSONL
+    index_path = audit_dir / "original_sample_index.jsonl"
+    index_path.write_text("\n".join(json.dumps(row) for row in index_rows) + "\n")
+
+    # Create human references CSV
+    human_csv = audit_dir / "human_references.csv"
+    with human_csv.open("w", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=["problem_id", "submission_id", "status",
+                                                 "tests_passed", "tests_total",
+                                                 "weighted_instruction_count", "source_hash"])
+        writer.writeheader()
+        for i, pid in enumerate(["p00001", "p00002", "p00003"]):
+            # Generate valid SHA-256 hex format source hashes
+            source_hash = hashlib.sha256(f"human_source_{pid}".encode()).hexdigest()
+            writer.writerow({
+                "problem_id": pid,
+                "submission_id": "s123",
+                "status": "correct",
+                "tests_passed": 1,
+                "tests_total": 1,
+                "weighted_instruction_count": 40.0,
+                "source_hash": source_hash,
+            })
+
+    # Create audit metadata
+    audit_metadata = {
+        "compiler": {
+            "version": "g++ (GCC) 11.5.0 20240719 (Red Hat 11.5.0-14)",
+            "target": "x86_64-redhat-linux",
+            "flags": ["-std=c++17", "-O3", "-fno-asynchronous-unwind-tables"],
+        },
+        "weights": {"default": 1, "multiply": 3, "divide": 10},
+    }
+    save(audit_dir / "audit_metadata.json", audit_metadata)
+
+    # Compute and return fingerprints
+    fingerprints = {
+        "split_manifest_sha256": analysis.baseline.digest(audit_dir / "split_manifest.json"),
+        "original_index_sha256": analysis.baseline.digest(index_path),
+        "human_references_sha256": analysis.baseline.digest(human_csv),
+        "audit_metadata_sha256": analysis.baseline.digest(audit_dir / "audit_metadata.json"),
+    }
+
+    # Compute tests_sha256 (hash of test file paths and contents)
+    test_hasher = hashlib.sha256()
+    for row in index_rows:
+        original = row.get("original_sample", {})
+        for key in ("input_path", "output_path"):
+            test_hasher.update(original[key].encode())
+            test_hasher.update(analysis.baseline.digest(root / original[key]).encode())
+    fingerprints["tests_sha256"] = test_hasher.hexdigest()
+
+    return fingerprints
 
 
 class AnalysisTests(unittest.TestCase):
@@ -67,7 +154,8 @@ class AnalysisTests(unittest.TestCase):
             self.write_iterations(pid, final_status=("incorrect" if pid == "p00001" else
                                                     None if pid == "p00002" else "correct"))
 
-    def write_iterations(self, pid, final_status):
+    def write_iterations(self, pid, final_status, evaluation_scope="public"):
+        """Write iteration records with optional evaluation_scope override."""
         original_dir = self.standard / "problems" / pid
         original = analysis.read_json(original_dir / "result.json")
         sources = [original_dir.joinpath("solution.cpp").read_text(), "// one\n", "// one\n", "// three\n"]
@@ -77,7 +165,7 @@ class AnalysisTests(unittest.TestCase):
             folder.mkdir(parents=True)
             (folder / "solution.cpp").write_text(sources[number])
             row = {
-                "problem_id": pid, "iteration": number, "evaluation_scope": "public",
+                "problem_id": pid, "iteration": number, "evaluation_scope": evaluation_scope,
                 "status": "correct", "weighted_instruction_count": [100, 80, 80, 60][number],
                 "tests_total": 1, "tests_passed": 1,
                 "accepted": number in (0, 1, 3), "source_sha256": analysis.baseline.digest(folder / "solution.cpp"),
@@ -302,7 +390,7 @@ class AnalysisTests(unittest.TestCase):
     @unittest.skipUnless(importlib.util.find_spec("matplotlib"), "matplotlib is not installed")
     def test_all_seven_plots_are_generated_when_data_is_available(self):
         data = {
-            "correctness": {"standard": {"correctness_percent_of_completed": 50}},
+            "correctness": {"standard": {"correctness_percent_of_completed": 50, "correctness_scope": "full_suite"}},
             "assembly": {"standard": {"median_paired_reduction_vs_standard_percent": 0}},
             "tokens": {"standard": {"median_generated_tokens": 10}},
             "runtime": {
@@ -318,6 +406,384 @@ class AnalysisTests(unittest.TestCase):
         self.assertEqual(len(plots), 7)
         self.assertFalse(skipped)
         self.assertTrue(all((self.root / name).is_file() for name in plots))
+
+    def test_audited_metadata_validation_accepts_strict_fingerprints(self):
+        """Audited experiments require all 5 fingerprint keys; rejects missing or invalid."""
+        fingerprints = create_audited_dataset(self.root, split="eval")
+
+        # Valid audited metadata - replace old legacy keys with audited keys
+        # Keep scorer_sha256 as it's required for audited experiments
+        audited_meta = {k: v for k, v in self.meta.items()
+                       if k not in ("index_sha256", "human_summary_sha256", "human_meta_sha256")}
+        audited_meta["mode"] = "standard"
+        audited_meta.update(fingerprints)
+
+        # This should validate without error
+        analysis.validate_metadata("audited_standard", audited_meta)
+
+        # Missing fingerprint should fail
+        bad = dict(audited_meta)
+        bad.pop("split_manifest_sha256")
+        with self.assertRaisesRegex(ValueError, "missing metadata"):
+            analysis.validate_metadata("bad", bad)
+
+        # Mismatched fingerprint should fail
+        bad = dict(audited_meta)
+        bad["original_index_sha256"] = "0" * 64
+        with self.assertRaisesRegex(ValueError, "mismatch"):
+            analysis.validate_metadata("bad", bad, audited_meta)
+
+        # Invalid format should fail
+        bad = dict(audited_meta)
+        bad["audit_metadata_sha256"] = "not_hex"
+        with self.assertRaisesRegex(ValueError, "invalid fingerprint format"):
+            analysis.validate_metadata("bad", bad)
+
+        # Missing scorer_sha256 should fail (required for audited)
+        bad = dict(audited_meta)
+        bad.pop("scorer_sha256")
+        with self.assertRaisesRegex(ValueError, "missing metadata"):
+            analysis.validate_metadata("bad", bad)
+
+    def test_audited_dataset_loading_validates_fingerprints(self):
+        """load_audited_dataset validates all fingerprints match expected files."""
+        fingerprints = create_audited_dataset(self.root, split="eval")
+        audited_meta = dict(self.meta, mode="standard", **fingerprints)
+        # Remove only the old historical keys, NOT the audited keys
+        for key in ("index_sha256", "human_summary_sha256", "human_meta_sha256"):
+            audited_meta.pop(key, None)
+
+        # Valid load should work (but skip compiler validation which calls subprocess)
+        # Mock validate_dataset to return the correct tests_sha256
+        with patch("step2_qwen15b_prompting.validate_dataset", return_value=fingerprints["tests_sha256"]):
+            problems, humans, eligible, audit_meta = analysis.load_audited_dataset(self.root, audited_meta)
+        self.assertEqual(set(eligible), {"p00001", "p00002", "p00003"})
+        self.assertEqual(len(problems), 3)
+        self.assertEqual(len(humans), 3)
+
+        # Mismatched fingerprint should fail
+        bad_meta = dict(audited_meta)
+        bad_meta["split_manifest_sha256"] = "0" * 64
+        with self.assertRaisesRegex(ValueError, "mismatch"):
+            with patch("step2_qwen15b_prompting.validate_dataset", return_value=fingerprints["tests_sha256"]):
+                analysis.load_audited_dataset(self.root, bad_meta)
+
+    def test_audited_experiments_validate_original_sample_only(self):
+        """Audited validation enforces exactly 1 test per problem."""
+        fingerprints = create_audited_dataset(self.root, split="eval")
+        # Create audited meta by merging fingerprints with base meta,
+        # but remove old historical keys that are incompatible with audited protocol
+        audited_meta = {k: v for k, v in self.meta.items()
+                       if k not in ("index_sha256", "tests_sha256", "human_summary_sha256", "human_meta_sha256")}
+        audited_meta.update(fingerprints)
+
+        # Create standard experiment with original samples (1 test each)
+        standard_dir = self.root / "audited_standard"
+        save(standard_dir / "run_meta.json", audited_meta)
+        for pid in self.meta["selected_problem_ids"]:
+            folder = standard_dir / "problems" / pid
+            save(folder / "result.json", prompting_result(pid, tests_total=1))
+            (folder / "solution.cpp").write_text(f"// {pid}\n")
+
+        # Create args and run with mocked dataset validation
+        args = argparse.Namespace(
+            root=self.root, standard_dir=standard_dir, assembly_aware_dir=self.root / "absent",
+            iterative_dir=self.root / "absent", grpo_dir=None, runtime_report=None,
+            output=self.root / "report", no_plots=True
+        )
+
+        # This should work - audited dataset validates successfully (skip compiler check)
+        with patch("step2_qwen15b_prompting.validate_dataset", return_value=fingerprints["tests_sha256"]):
+            analysis.run(args)
+        report = analysis.read_json(args.output / "analysis.json")
+        self.assertEqual(report["evaluation_protocol"], "audited")
+        self.assertEqual(report["correctness"]["standard"]["correctness_scope"], "original_sample")
+
+    def test_audited_human_references_match_csv_format(self):
+        """Audited validation uses submission_id and weighted_instruction_count from CSV."""
+        fingerprints = create_audited_dataset(self.root, split="eval")
+        audited_meta = {k: v for k, v in self.meta.items()
+                       if k not in ("index_sha256", "tests_sha256", "human_summary_sha256", "human_meta_sha256")}
+        audited_meta.update(fingerprints)
+
+        standard_dir = self.root / "audited_std"
+        save(standard_dir / "run_meta.json", audited_meta)
+        for pid in self.meta["selected_problem_ids"]:
+            folder = standard_dir / "problems" / pid
+            save(folder / "result.json", prompting_result(pid, tests_total=1))
+            (folder / "solution.cpp").write_text(f"// {pid}\n")
+
+        with patch("step2_qwen15b_prompting.validate_dataset", return_value=fingerprints["tests_sha256"]):
+            problems, humans, eligible, audit_meta = analysis.load_audited_dataset(self.root, audited_meta)
+
+        # Validate human references
+        args = argparse.Namespace(
+            root=self.root, standard_dir=standard_dir, assembly_aware_dir=self.root / "absent",
+            iterative_dir=self.root / "absent", grpo_dir=None, runtime_report=None,
+            output=self.root / "report", no_plots=True
+        )
+        with patch("step2_qwen15b_prompting.validate_dataset", return_value=fingerprints["tests_sha256"]):
+            analysis.run(args)
+        report = analysis.read_json(args.output / "analysis.json")
+        # Human references should be loaded from audited CSV
+        self.assertIn("p00001", report["human_references"])
+        self.assertEqual(report["human_references"]["p00001"]["submission_id"], "s123")
+        self.assertEqual(report["human_references"]["p00001"]["weighted_count"], 40.0)
+
+    def test_audited_mixed_protocols_rejected(self):
+        """Cannot mix audited and historical metadata keys in same run."""
+        fingerprints = create_audited_dataset(self.root, split="eval")
+
+        # Create metadata with both audited and historical keys (invalid)
+        mixed_meta = dict(self.meta, mode="standard", **fingerprints,
+                         index_sha256="should_not_be_here")
+
+        with self.assertRaisesRegex(ValueError, "mixed audited and historical"):
+            analysis.validate_metadata("mixed", mixed_meta, self.meta)
+
+    def test_audited_iterative_supports_new_final_field_names(self):
+        """Audited iterative records support final_full_evaluation_* field names."""
+        fingerprints = create_audited_dataset(self.root, split="eval")
+        audited_meta = {k: v for k, v in self.meta.items()
+                       if k not in ("index_sha256", "tests_sha256", "human_summary_sha256", "human_meta_sha256")}
+        audited_meta.update(fingerprints)
+
+        standard_dir = self.root / "std_audit"
+        save(standard_dir / "run_meta.json", audited_meta)
+        for pid in self.meta["selected_problem_ids"]:
+            folder = standard_dir / "problems" / pid
+            save(folder / "result.json", prompting_result(pid, tests_total=1))
+            (folder / "solution.cpp").write_text(f"// {pid}\n")
+
+        # Create iterative experiment with NO iterations (only final)
+        iter_dir = self.root / "iter_audit"
+        result_hashes = {pid: analysis.baseline.digest(standard_dir / "problems" / pid / "result.json")
+                        for pid in self.meta["selected_problem_ids"]}
+        source_hashes = {pid: analysis.baseline.digest(standard_dir / "problems" / pid / "solution.cpp")
+                        for pid in self.meta["selected_problem_ids"]}
+        iter_meta = dict(audited_meta, iterations=0,
+                        baseline_metadata_sha256=analysis.baseline.digest(standard_dir / "run_meta.json"),
+                        baseline_result_sha256=result_hashes, baseline_source_sha256=source_hashes)
+        save(iter_dir / "run_meta.json", iter_meta)
+
+        # Write iteration 0 for one problem - must have same source as standard
+        pid = "p00001"
+
+        folder = iter_dir / "problems" / pid / "iteration_0"
+        folder.mkdir(parents=True, exist_ok=True)
+        # Iteration 0 must have same source as standard
+        (folder / "solution.cpp").write_text(f"// {pid}\n")
+
+        row = {
+            "problem_id": pid, "iteration": 0, "evaluation_scope": "original_sample",
+            "status": "correct", "weighted_instruction_count": 100,
+            "tests_total": 1, "tests_passed": 1,
+            "accepted": True, "source_sha256": source_hashes[pid],
+            "input_tokens": 10, "generated_tokens": 0,
+            "model_call": False, "duplicate_candidate": False,
+        }
+        save(folder / "result.json", row)
+        save(folder / "full_result.json", prompting_result(pid, tests_total=1))
+
+        # Create final with audited field names
+        final_folder = iter_dir / "problems" / pid / "final"
+        final_folder.mkdir(parents=True, exist_ok=True)
+        (final_folder / "solution.cpp").write_text(f"// {pid}\n")
+        final_result = prompting_result(pid, tests_total=1)
+        final_result["evaluation_scope"] = "full"  # Required for validation
+        save(final_folder / "result.json", final_result)
+        final_metrics = {
+            "problem_id": pid,
+            "split": "eval",
+            "selected_iteration": 0,
+            "selected_source_sha256": source_hashes[pid],
+            "final_full_evaluation_status": "correct",  # Audited names
+            "final_full_evaluation_tests_passed": 1,
+            "final_full_evaluation_tests_total": 1,
+            "final_full_evaluation_result_sha256": analysis.baseline.digest(final_folder / "result.json"),
+            "human_reference_weighted_instruction_count": 40,  # Audited name
+            "iterations_completed": 0,
+            "accepted_improvements": 0,
+            "cumulative_model_calls": 0,  # Audited name
+            "cumulative_input_tokens": 0,  # No actual model calls
+            "cumulative_generated_tokens": 0,  # No actual model calls
+            "skipped_prompt_tokens": 10,  # Tokens from model_call=False
+        }
+        save(final_folder / "final.json", final_metrics)
+
+        # Load standard and iterative
+        standard = analysis.load_prompting("standard", standard_dir, audited_meta)
+        iterative = analysis.load_iterative(iter_dir, iter_meta, standard)
+
+        # Should parse successfully with audited field names
+        self.assertEqual(iterative["records"][pid]["status"], "correct")
+
+    def test_negative_incorrect_audited_iteration_scope(self):
+        """Negative test: iteration records must use correct evaluation_scope."""
+        root = Path(tempfile.mkdtemp())
+        self.addCleanup(lambda: __import__('shutil').rmtree(root, ignore_errors=True))
+
+        # Create audited dataset with fingerprints
+        fingerprints = create_audited_dataset(root)
+
+        # Create standard baseline
+        standard_dir = root / "standard"
+        standard_meta = {
+            "mode": "standard", "split": "validation", "selected_problem_ids": ["p00001"],
+            "selected_count": 1, "base": analysis.baseline.BASE, "base_sha": "base-sha",
+            "precision": "bf16", "max_new_tokens": 4096, "do_sample": False,
+            **fingerprints, "compiler": "gcc", "target": "target", "flags": ["-O3"],
+            "weights": {"default": 1, "multiply": 3, "divide": 10}, "scorer_sha256": "scorer",
+        }
+        result = {"problem_id": "p00001", "split": "validation", "status": "correct",
+                  "tests_total": 1, "tests_passed": 1,
+                  "human_best_submission_id": "s123", "human_best_weighted_count": 40.0,
+                  "input_tokens": 10, "generated_tokens": 20,
+                  "weighted_instruction_count": 100}
+        save(standard_dir / "run_meta.json", standard_meta)
+        save(standard_dir / "problems/p00001/result.json", result)
+        (standard_dir / "problems/p00001/solution.cpp").write_text("// p00001\n")
+
+        # Create iterative with WRONG evaluation_scope (public instead of original_sample)
+        iter_dir = root / "iterative"
+        result_hash = analysis.baseline.digest(standard_dir / "problems/p00001/result.json")
+        source_hash = analysis.baseline.digest(standard_dir / "problems/p00001/solution.cpp")
+        iter_meta = {
+            "mode": "standard", "split": "validation", "selected_problem_ids": ["p00001"],
+            "selected_count": 1, "base": analysis.baseline.BASE, "base_sha": "base-sha",
+            "precision": "bf16", "max_new_tokens": 4096, "do_sample": False,
+            **fingerprints, "compiler": "gcc", "target": "target", "flags": ["-O3"],
+            "weights": {"default": 1, "multiply": 3, "divide": 10}, "scorer_sha256": "scorer",
+            "iterations": 0,
+            "baseline_metadata_sha256": analysis.baseline.digest(standard_dir / "run_meta.json"),
+            "baseline_result_sha256": {"p00001": result_hash},
+            "baseline_source_sha256": {"p00001": source_hash},
+        }
+        save(iter_dir / "run_meta.json", iter_meta)
+
+        # Write iteration 0 with WRONG scope
+        iter_folder = iter_dir / "problems/p00001/iteration_0"
+        iter_folder.mkdir(parents=True)
+        (iter_folder / "solution.cpp").write_text("// p00001\n")
+        iter_result = {"problem_id": "p00001", "iteration": 0, "evaluation_scope": "public",  # WRONG
+                       "status": "correct", "tests_total": 1, "tests_passed": 1,
+                       "source_sha256": analysis.baseline.digest(iter_folder / "solution.cpp"),
+                       "input_tokens": 10, "generated_tokens": 20, "accepted": True, "model_call": True}
+        save(iter_folder / "result.json", iter_result)
+        save(iter_folder / "full_result.json", result)
+
+        standard = analysis.load_prompting("standard", standard_dir, standard_meta)
+        with self.assertRaisesRegex(ValueError, "evaluation_scope"):
+            analysis.load_iterative(iter_dir, iter_meta, standard)
+
+    def test_negative_missing_audited_scorer_fingerprint(self):
+        """Negative test: audited experiments must have scorer_sha256."""
+        meta_no_scorer = {
+            "split": "validation", "selected_problem_ids": ["p00001"], "selected_count": 1,
+            "split_manifest_sha256": "a" * 64, "original_index_sha256": "b" * 64,
+            "human_references_sha256": "c" * 64, "audit_metadata_sha256": "d" * 64,
+            "tests_sha256": "e" * 64, "compiler": "gcc", "target": "target",
+            "flags": ["-O3"], "weights": {"default": 1}
+        }
+        with self.assertRaisesRegex(ValueError, "scorer_sha256"):
+            analysis.validate_metadata("standard", meta_no_scorer)
+
+    def test_negative_fingerprint_mismatch_raises_error(self):
+        """Negative test: fingerprint mismatch must raise error, not downgrade."""
+        root = Path(tempfile.mkdtemp())
+        self.addCleanup(lambda: __import__('shutil').rmtree(root, ignore_errors=True))
+
+        fingerprints = create_audited_dataset(root)
+        # Corrupt the fingerprint
+        fingerprints["split_manifest_sha256"] = "0" * 64
+
+        standard_meta = {
+            "mode": "standard", "split": "validation", "selected_problem_ids": ["p00001"],
+            "selected_count": 1, "base": analysis.baseline.BASE, "base_sha": "base-sha",
+            "precision": "bf16", "max_new_tokens": 4096, "do_sample": False,
+            **fingerprints, "compiler": "gcc", "target": "target", "flags": ["-O3"],
+            "weights": {"default": 1, "multiply": 3, "divide": 10}, "scorer_sha256": "scorer",
+        }
+        with patch("step2_qwen15b_prompting.validate_dataset", return_value=fingerprints["tests_sha256"]):
+            with self.assertRaisesRegex(ValueError, "mismatch"):
+                analysis.verify_dataset(root, standard_meta)
+
+    def test_negative_missing_human_reference_field(self):
+        """Negative test: missing human reference field must raise error."""
+        root = Path(tempfile.mkdtemp())
+        self.addCleanup(lambda: __import__('shutil').rmtree(root, ignore_errors=True))
+
+        fingerprints = create_audited_dataset(root)
+        standard_dir = root / "standard"
+        standard_meta = {
+            "mode": "standard", "split": "validation", "selected_problem_ids": ["p00001"],
+            "selected_count": 1, "base": analysis.baseline.BASE, "base_sha": "base-sha",
+            "precision": "bf16", "max_new_tokens": 4096, "do_sample": False,
+            **fingerprints, "compiler": "gcc", "target": "target", "flags": ["-O3"],
+            "weights": {"default": 1, "multiply": 3, "divide": 10}, "scorer_sha256": "scorer",
+        }
+        result = {"problem_id": "p00001", "split": "validation", "status": "correct",
+                  "tests_total": 1, "tests_passed": 1,
+                  "human_best_submission_id": "s123", "human_best_weighted_count": 40.0,
+                  "input_tokens": 10, "generated_tokens": 20,
+                  "weighted_instruction_count": 100}
+        save(standard_dir / "run_meta.json", standard_meta)
+        save(standard_dir / "problems/p00001/result.json", result)
+        (standard_dir / "problems/p00001/solution.cpp").write_text("// p00001\n")
+
+        # Create iterative with missing human reference field
+        iter_dir = root / "iterative"
+        result_hash = analysis.baseline.digest(standard_dir / "problems/p00001/result.json")
+        source_hash = analysis.baseline.digest(standard_dir / "problems/p00001/solution.cpp")
+        iter_meta = {
+            "mode": "standard", "split": "validation", "selected_problem_ids": ["p00001"],
+            "selected_count": 1, "base": analysis.baseline.BASE, "base_sha": "base-sha",
+            "precision": "bf16", "max_new_tokens": 4096, "do_sample": False,
+            **fingerprints, "compiler": "gcc", "target": "target", "flags": ["-O3"],
+            "weights": {"default": 1, "multiply": 3, "divide": 10}, "scorer_sha256": "scorer",
+            "iterations": 0,
+            "baseline_metadata_sha256": analysis.baseline.digest(standard_dir / "run_meta.json"),
+            "baseline_result_sha256": {"p00001": result_hash},
+            "baseline_source_sha256": {"p00001": source_hash},
+        }
+        save(iter_dir / "run_meta.json", iter_meta)
+
+        iter_folder = iter_dir / "problems/p00001/iteration_0"
+        iter_folder.mkdir(parents=True)
+        (iter_folder / "solution.cpp").write_text("// p00001\n")
+        iter_result = {"problem_id": "p00001", "iteration": 0, "evaluation_scope": "original_sample",
+                       "status": "correct", "tests_total": 1, "tests_passed": 1,
+                       "weighted_instruction_count": 100,
+                       "source_sha256": analysis.baseline.digest(iter_folder / "solution.cpp"),
+                       "input_tokens": 10, "generated_tokens": 20, "accepted": True, "model_call": True}
+        save(iter_folder / "result.json", iter_result)
+        save(iter_folder / "full_result.json", result)
+
+        # Create final with missing human reference
+        final_folder = iter_dir / "problems/p00001/final"
+        final_folder.mkdir(parents=True)
+        (final_folder / "solution.cpp").write_text("// p00001\n")
+        final_result = {"problem_id": "p00001", "split": "validation", "status": "correct",
+                        "evaluation_scope": "full", "tests_total": 1,
+                        "tests_passed": 1, "weighted_instruction_count": 100}
+        save(final_folder / "result.json", final_result)
+        final_metrics = {
+            "problem_id": "p00001", "split": "validation", "selected_iteration": 0,
+            "selected_source_sha256": analysis.baseline.digest(final_folder / "solution.cpp"),
+            "final_full_evaluation_status": "correct",
+            "final_full_evaluation_tests_passed": 1,
+            "final_full_evaluation_tests_total": 1,
+            "final_full_evaluation_result_sha256": analysis.baseline.digest(final_folder / "result.json"),
+            # MISSING: human_reference_weighted_instruction_count
+            "iterations_completed": 0, "accepted_improvements": 0,
+            "cumulative_model_calls": 1, "cumulative_input_tokens": 10,
+            "cumulative_generated_tokens": 20, "skipped_prompt_tokens": 0,
+        }
+        save(final_folder / "final.json", final_metrics)
+
+        standard = analysis.load_prompting("standard", standard_dir, standard_meta)
+        with self.assertRaisesRegex(ValueError, "missing human_reference"):
+            analysis.load_iterative(iter_dir, iter_meta, standard)
 
 
 if __name__ == "__main__":

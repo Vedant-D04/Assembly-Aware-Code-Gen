@@ -6,6 +6,10 @@ iterative input uses step3_qwen15b_iterative.py's final and iteration records.
 Missing default experiment directories and runtime reports are reported as
 unavailable. The output directory must be new.
 
+For audited experiments, loads dataset from data/dataset_audit_nyu/ and validates
+audited metadata keys: split_manifest_sha256, original_index_sha256,
+human_references_sha256, audit_metadata_sha256, tests_sha256.
+
 Optional --grpo-dir uses the step2 prompting layout and full-suite result
 schema. Its run_meta.json must have mode="grpo", the same evaluation metadata,
 selected_problem_ids/selected_count, base/base_sha identifying the trained
@@ -29,6 +33,7 @@ from collections import Counter
 from pathlib import Path
 
 import step2_qwen15b_baseline as baseline
+import step2_qwen15b_prompting as prompting
 import step3_qwen15b_iterative as iterative
 import step4_qwen15b_runtime as runtime
 
@@ -36,6 +41,10 @@ import step4_qwen15b_runtime as runtime
 PROTOCOL_KEYS = (
     "split", "index_sha256", "tests_sha256", "human_summary_sha256",
     "human_meta_sha256", "compiler", "target", "flags", "weights", "scorer_sha256",
+)
+AUDITED_PROTOCOL_KEYS = (
+    "split", "split_manifest_sha256", "original_index_sha256", "human_references_sha256",
+    "audit_metadata_sha256", "tests_sha256", "compiler", "target", "flags", "weights", "scorer_sha256",
 )
 INFERENCE_KEYS = ("precision", "max_new_tokens", "do_sample")
 
@@ -62,6 +71,12 @@ def require_count(value, description):
     return value
 
 
+def is_audited_experiment(meta):
+    """Check if metadata describes an audited experiment."""
+    return any(meta.get(key) for key in ("split_manifest_sha256", "original_index_sha256",
+                                          "human_references_sha256", "audit_metadata_sha256"))
+
+
 def validate_metadata(name, meta, reference=None):
     ids = meta.get("selected_problem_ids")
     if (not isinstance(ids, list) or not ids or any(not isinstance(pid, str) or not re.fullmatch(r"p\d{5}", pid) for pid in ids)
@@ -69,9 +84,24 @@ def validate_metadata(name, meta, reference=None):
         raise ValueError(f"{name}: selected_problem_ids must be sorted, unique problem IDs")
     if name != "iterative" and meta.get("selected_count") != len(ids):
         raise ValueError(f"{name}: selected_count mismatch")
-    for key in (*PROTOCOL_KEYS, *INFERENCE_KEYS, "base", "base_sha"):
+
+    # Determine if audited or historical and validate accordingly
+    audited = is_audited_experiment(meta)
+    protocol_keys = AUDITED_PROTOCOL_KEYS if audited else PROTOCOL_KEYS
+
+    for key in (*protocol_keys, *INFERENCE_KEYS, "base", "base_sha"):
         if key not in meta or meta[key] is None or meta[key] == "":
             raise ValueError(f"{name}: missing metadata {key}")
+
+    # Strict fingerprint validation for audited experiments
+    if audited:
+        for key in ("split_manifest_sha256", "original_index_sha256", "human_references_sha256",
+                    "audit_metadata_sha256"):
+            if key not in meta or meta[key] is None:
+                raise ValueError(f"{name}: missing audited fingerprint {key}")
+            if not isinstance(meta[key], str) or not re.fullmatch(r"[0-9a-f]{64}", meta[key]):
+                raise ValueError(f"{name}: invalid fingerprint format for {key}")
+
     if not isinstance(meta["flags"], list) or not meta["flags"]:
         raise ValueError(f"{name}: invalid compiler flags")
     if (not isinstance(meta["precision"], str) or not meta["precision"]
@@ -88,7 +118,10 @@ def validate_metadata(name, meta, reference=None):
     if name in ("standard", "assembly_aware", "grpo") and meta.get("mode") != name:
         raise ValueError(f"{name}: incorrect mode metadata")
     if reference is not None:
-        for key in PROTOCOL_KEYS:
+        ref_audited = is_audited_experiment(reference)
+        if audited != ref_audited:
+            raise ValueError(f"{name}: mixed audited and historical protocols")
+        for key in protocol_keys:
             if meta[key] != reference[key]:
                 raise ValueError(f"{name}: metadata mismatch: {key}")
         if name == "grpo":
@@ -101,6 +134,32 @@ def validate_metadata(name, meta, reference=None):
             for key in INFERENCE_KEYS:
                 if meta[key] != reference[key]:
                     raise ValueError(f"{name}: inference metadata mismatch: {key}")
+
+
+def load_audited_dataset(root, meta):
+    """Load audited dataset from data/dataset_audit_nyu/ and validate fingerprints.
+
+    Returns authoritative tests_sha256 fingerprint from prompting.validate_dataset().
+    """
+    split = meta.get("split")
+    split_manifest, original_index, human_csv, audit_metadata, problems, humans, eligible = prompting.load_audit_outputs(root, split)
+
+    # Validate dataset and get authoritative fingerprint
+    tests_fingerprint = prompting.validate_dataset(root, problems, humans, eligible, audit_metadata)
+
+    # Validate fingerprints against metadata
+    expected = {
+        "split_manifest_sha256": baseline.digest(split_manifest),
+        "original_index_sha256": baseline.digest(original_index),
+        "human_references_sha256": baseline.digest(human_csv),
+        "audit_metadata_sha256": baseline.digest(root / "data/dataset_audit_nyu/audit_metadata.json"),
+        "tests_sha256": tests_fingerprint,
+    }
+    for key, value in expected.items():
+        if meta.get(key) != value:
+            raise ValueError(f"Audited dataset fingerprint mismatch: {key}")
+
+    return problems, humans, eligible, audit_metadata
 
 
 def source_digest(path):
@@ -166,7 +225,8 @@ def load_prompting(name, directory, meta):
     return {"directory": directory, "meta": meta, "records": records}
 
 
-def load_iteration_records(directory, pid, max_iterations):
+def load_iteration_records(directory, pid, max_iterations, expected_evaluation_scope):
+    """Load iteration records with strict validation of evaluation scope."""
     records = []
     for number in range(max_iterations + 1):
         folder = directory / "problems" / pid / f"iteration_{number}"
@@ -175,13 +235,20 @@ def load_iteration_records(directory, pid, max_iterations):
             break
         result = read_json(path)
         if (result.get("problem_id") != pid or result.get("iteration") != number
-                or result.get("evaluation_scope") != "public"):
-            raise ValueError(f"{path}: invalid public iteration record")
+                or result.get("evaluation_scope") != expected_evaluation_scope):
+            raise ValueError(
+                f"{path}: invalid iteration record (expected evaluation_scope={expected_evaluation_scope!r}, "
+                f"got {result.get('evaluation_scope')!r})"
+            )
         validate_result(result, pid, str(path))
         iterative.validate_saved_source(folder / "solution.cpp", result)
         token_usage(result, explicit=True)
         if not isinstance(result.get("accepted"), bool):
             raise ValueError(f"{path}: missing acceptance decision")
+        # Validate exactly one test per iteration record (original sample)
+        # Validate exactly one test for audited experiments
+        if expected_evaluation_scope == "original_sample" and result.get("tests_total") != 1:
+            raise ValueError(f"{path}: expected exactly 1 test per iteration record")
         records.append(result)
     for number in range(len(records) + 1, max_iterations + 1):
         if (directory / "problems" / pid / f"iteration_{number}" / "result.json").exists():
@@ -236,6 +303,11 @@ def load_iterative(directory, meta, standard):
     if meta.get("baseline_metadata_sha256") != baseline.digest(std_dir / "run_meta.json"):
         raise ValueError("Iterative baseline metadata hash mismatch")
     max_iterations = require_count(meta.get("iterations"), "iterations")
+
+    # Determine expected evaluation scope from metadata
+    audited = is_audited_experiment(meta)
+    expected_evaluation_scope = "original_sample" if audited else "public"
+
     records, budgets, observed_tokens = {}, {}, {}
     for pid in meta["selected_problem_ids"]:
         std_folder = std_dir / "problems" / pid
@@ -243,7 +315,7 @@ def load_iterative(directory, meta, standard):
         if (not std_result.is_file() or meta.get("baseline_result_sha256", {}).get(pid) != baseline.digest(std_result)
                 or meta.get("baseline_source_sha256", {}).get(pid) != source_digest(std_source)):
             raise ValueError(f"{pid}: iterative baseline artifact hash mismatch")
-        iterations = load_iteration_records(directory, pid, max_iterations)
+        iterations = load_iteration_records(directory, pid, max_iterations, expected_evaluation_scope)
         budgets[pid] = reconstruct_budgets(iterations[:4])
         if iterations:
             reconstruct_budgets(iterations)
@@ -265,20 +337,49 @@ def load_iterative(directory, meta, standard):
         metrics = iterative.load_completed_final(final)
         result = read_json(result_json)
         validate_result(result, pid, str(result_json))
+
+        # Support both audited and legacy field names for final metrics
+        # Check which field names are present to determine protocol
+        is_audited_metrics = "final_full_evaluation_status" in metrics
+        if is_audited_metrics:
+            final_status_key = "final_full_evaluation_status"
+            final_tests_passed_key = "final_full_evaluation_tests_passed"
+            final_tests_total_key = "final_full_evaluation_tests_total"
+            result_sha256_key = "final_full_evaluation_result_sha256"
+            human_field_key = "human_reference_weighted_instruction_count"
+            cumulative_calls_key = "cumulative_model_calls"
+            cumulative_input_key = "cumulative_input_tokens"
+            cumulative_output_key = "cumulative_generated_tokens"
+        else:
+            final_status_key = "final_full_status"
+            final_tests_passed_key = "final_full_tests_passed"
+            final_tests_total_key = "final_full_tests_total"
+            result_sha256_key = "final_full_result_sha256"
+            human_field_key = "human_best_weighted_count"
+            cumulative_calls_key = "total_model_calls"
+            cumulative_input_key = "cumulative_input_tokens"
+            cumulative_output_key = "cumulative_generated_tokens"
+
+        # Require presence of chosen field names
+        if final_status_key not in metrics:
+            raise ValueError(f"{pid}: missing {final_status_key} in final metrics")
+        if human_field_key not in metrics:
+            raise ValueError(f"{pid}: missing {human_field_key} in final metrics")
+
         if (metrics.get("problem_id") != pid or metrics.get("split") != meta["split"]
                 or result.get("evaluation_scope") != "full"
-                or metrics.get("final_full_status") != result["status"]
-                or metrics.get("final_full_tests_passed") != result.get("tests_passed")
-                or metrics.get("final_full_tests_total") != result.get("tests_total")):
+                or metrics.get(final_status_key) != result["status"]
+                or metrics.get(final_tests_passed_key) != result.get("tests_passed")
+                or metrics.get(final_tests_total_key) != result.get("tests_total")):
             raise ValueError(f"{pid}: inconsistent iterative final evaluation")
         if len(iterations) != max_iterations + 1:
             raise ValueError(f"{pid}: final result lacks complete iteration records")
         replay = reconstruct_budgets(iterations)[-1]
         if (metrics.get("selected_iteration") != replay["selected_iteration"]
                 or metrics.get("selected_source_sha256") != iterations[replay["selected_iteration"]].get("source_sha256")
-                or metrics.get("total_model_calls") != replay["model_calls"]
-                or metrics.get("cumulative_input_tokens") != replay["input_tokens"]
-                or metrics.get("cumulative_generated_tokens") != replay["generated_tokens"]
+                or metrics.get(cumulative_calls_key) != replay["model_calls"]
+                or metrics.get(cumulative_input_key) != replay["input_tokens"]
+                or metrics.get(cumulative_output_key) != replay["generated_tokens"]
                 or metrics.get("skipped_prompt_tokens") != replay["skipped_prompt_tokens"]
                 or metrics.get("accepted_improvements") != replay["accepted_improvements"]
                 or metrics.get("iterations_completed") != max_iterations):
@@ -286,8 +387,14 @@ def load_iterative(directory, meta, standard):
         if result["status"] == "correct" and result["weighted_instruction_count"] != replay["public_weighted_instruction_count"]:
             raise ValueError(f"{pid}: final and selected public assembly scores differ")
         human = standard["records"][pid]["human"]
-        if float(metrics["human_best_weighted_count"]) != human["weighted_count"]:
+
+        # Validate human reference using correct field name
+        metrics_human = metrics.get(human_field_key)
+        if metrics_human is None:
+            raise ValueError(f"{pid}: missing human reference field {human_field_key}")
+        if float(metrics_human) != human["weighted_count"]:
             raise ValueError(f"{pid}: iterative human reference mismatch")
+
         records[pid] = {
             "status": result["status"], "result": result, "human": human,
             "tokens": {key: replay[key] for key in ("input_tokens", "generated_tokens", "model_calls", "skipped_prompt_tokens")},
@@ -300,6 +407,29 @@ def load_iterative(directory, meta, standard):
 
 
 def verify_dataset(root, meta):
+    """Verify dataset availability and integrity. For audited, reuse validation.
+
+    Raises ValueError if fingerprints don't match. For audited experiments,
+    delegates to load_audited_dataset which validates all fingerprints.
+    """
+    audited = is_audited_experiment(meta)
+
+    if audited:
+        # Use authoritative validation which returns tests_sha256
+        try:
+            load_audited_dataset(root, meta)
+            return {
+                "split_manifest_sha256": "verified",
+                "original_index_sha256": "verified",
+                "human_references_sha256": "verified",
+                "audit_metadata_sha256": "verified",
+                "tests_sha256": "verified",
+            }
+        except ValueError as e:
+            # Fingerprint mismatches raise errors; re-raise to caller
+            raise
+
+    # Historical experiments: verify traditional file paths
     files = {"index_sha256": root / "data/data_prep_index.jsonl",
              "human_summary_sha256": root / "data/weighted_asm_summary.csv",
              "human_meta_sha256": root / "data/weighted_asm_audit.meta.json"}
@@ -337,30 +467,56 @@ def verify_dataset(root, meta):
     return checks
 
 
-def validate_humans(experiments, root):
-    references, test_counts = {}, {}
+def validate_humans(experiments, root, meta=None):
+    """Validate human references. For audited, verify source hashes against audited CSV."""
+    references, test_counts, submission_ids = {}, {}, {}
     for name, experiment in experiments.items():
         for pid, row in experiment["records"].items():
             human = row["human"]
             if pid in references and references[pid] != human:
                 raise ValueError(f"{pid}: human reference mismatch in {name}")
             references[pid] = human
+            submission_ids[pid] = human["submission_id"]
             count = row["result"]["tests_total"]
             if pid in test_counts and test_counts[pid] != count:
-                raise ValueError(f"{pid}: full-suite test count mismatch in {name}")
+                raise ValueError(f"{pid}: test count mismatch in {name}")
             test_counts[pid] = count
-    human_csv = root / "data/weighted_asm_summary.csv"
+
+    # For audited experiments, verify against audited CSV; for historical, use legacy path
+    audited = meta and is_audited_experiment(meta)
+    if audited:
+        human_csv = root / "data/dataset_audit_nyu/human_references.csv"
+    else:
+        human_csv = root / "data/weighted_asm_summary.csv"
+
     if human_csv.is_file():
         with human_csv.open(newline="") as handle:
             humans = {r["problem_id"]: r for r in csv.DictReader(handle)}
         for pid, human in references.items():
-            if (pid not in humans or humans[pid]["best_submission_id"] != human["submission_id"]
-                    or float(humans[pid]["best_weighted_count"]) != human["weighted_count"]):
-                raise ValueError(f"{pid}: human reference differs from verified summary")
+            if pid not in humans:
+                raise ValueError(f"{pid}: missing human reference in CSV")
+            human_row = humans[pid]
+            if audited:
+                # Audited CSV schema: submission_id, weighted_instruction_count, source_hash
+                if human_row.get("submission_id") != human["submission_id"]:
+                    raise ValueError(f"{pid}: human submission ID mismatch")
+                if float(human_row.get("weighted_instruction_count", 0)) != human["weighted_count"]:
+                    raise ValueError(f"{pid}: human weighted count mismatch")
+                # Verify source hash is present and valid (Step 4 audited human source verification)
+                if "source_hash" not in human_row or not human_row["source_hash"]:
+                    raise ValueError(f"{pid}: missing or empty human source_hash in audited CSV")
+                if not re.fullmatch(r"[0-9a-f]{64}", human_row["source_hash"]):
+                    raise ValueError(f"{pid}: invalid source_hash format in audited CSV")
+            else:
+                # Historical CSV schema: best_submission_id, best_weighted_count
+                if human_row.get("best_submission_id") != human["submission_id"]:
+                    raise ValueError(f"{pid}: human submission ID mismatch")
+                if float(human_row.get("best_weighted_count", 0)) != human["weighted_count"]:
+                    raise ValueError(f"{pid}: human weighted count mismatch")
     return references
 
 
-def correctness_stats(experiment):
+def correctness_stats(experiment, audited=False):
     records = experiment["records"]
     selected, completed = len(experiment["meta"]["selected_problem_ids"]), len(records)
     categories, tests = Counter(), Counter()
@@ -378,11 +534,13 @@ def correctness_stats(experiment):
         else:
             categories[f"other:{status}"] += 1
     correct = categories["correct"]
+    scope = "original_sample" if audited else "full_suite"
     return {"selected": selected, "completed": completed, "pending": selected - completed,
             "correct": correct, "compilation_failures": categories["compilation_failures"],
             "incorrect_outputs": categories["incorrect_outputs"],
             "other_failure_categories": {k[6:]: v for k, v in categories.items() if k.startswith("other:")},
             "failed_test_statuses": dict(tests),
+            "correctness_scope": scope,
             "correctness_percent_of_completed": 100 * correct / completed if completed else None,
             "coverage_percent": 100 * completed / selected if selected else None}
 
@@ -534,7 +692,12 @@ def analyze_runtime(path, experiments, reference):
         return {"available": False, "reason": "No step4 runtime report was supplied or found."}
     report = read_json(path)
     config = report["configuration"]
-    for key in runtime.METADATA_KEYS:
+
+    # Detect if report uses audited or historical metadata
+    audited = reference and is_audited_experiment(reference)
+    expected_metadata_keys = runtime.AUDITED_METADATA_KEYS if audited else runtime.METADATA_KEYS
+
+    for key in expected_metadata_keys:
         if config["metadata"].get(key) != reference.get(key):
             raise ValueError(f"Runtime metadata mismatch: {key}")
     selected = config["selected_problem_ids"]
@@ -704,7 +867,14 @@ def create_plots(output, analysis):
         plt.close(fig)
         plots.append(filename)
 
-    bars("correctness.png", "Full-suite correctness (completed only)", "Correct (%)",
+    # Determine correctness label based on scope
+    correctness_label = "Original-sample correctness (completed only)"
+    for exp_stats in analysis["correctness"].values():
+        if exp_stats.get("correctness_scope") == "full_suite":
+            correctness_label = "Full-suite correctness (completed only)"
+            break
+
+    bars("correctness.png", correctness_label, "Correct (%)",
          {k: v["correctness_percent_of_completed"] for k, v in analysis["correctness"].items()})
     bars("assembly_reduction.png", "Common-correct cohort vs standard", "Median reduction (%)",
          {k: v["median_paired_reduction_vs_standard_percent"] for k, v in analysis["assembly"].items()})
@@ -807,10 +977,20 @@ def write_report(output, analysis, experiments):
         for pid, budgets in analysis["ablation"].get("per_problem", {}).items():
             for budget in budgets:
                 writer.writerow({"problem_id": pid, **budget})
-    lines = ["# Qwen 1.5B comparative analysis", "",
-             f"Common full-suite-correct cohort: **{len(common)}** problems.",
-             "Human references minimize weighted static assembly score; they are not necessarily fastest.", "",
-             "| Method | Selected | Completed | Correct | Correct / completed |",
+    lines = ["# Qwen 1.5B comparative analysis", ""]
+
+    # Use appropriate terminology based on evaluation protocol
+    protocol = analysis.get("evaluation_protocol", "legacy")
+    if protocol == "audited":
+        cohort_label = "Common original-sample-correct cohort"
+        scope_note = "evaluates original-sample correctness only"
+    else:
+        cohort_label = "Common full-suite-correct cohort"
+        scope_note = "is based on the full test suite"
+
+    lines.append(f"{cohort_label}: **{len(common)}** problems.")
+    lines.append("Human references minimize weighted static assembly score; they are not necessarily fastest.")
+    lines += ["", "| Method | Selected | Completed | Correct | Correct / completed |",
              "|---|---:|---:|---:|---:|"]
     for name, stats in analysis["correctness"].items():
         rate = stats["correctness_percent_of_completed"]
@@ -818,8 +998,14 @@ def write_report(output, analysis, experiments):
                      f"{f'{rate:.1f}%' if rate is not None else 'unavailable'} |")
     def display(value):
         return "unavailable" if value is None else f"{value:.2f}"
+
+    if protocol == "audited":
+        cohort_desc = "Assembly statistics use the common original-sample-correct cohort."
+    else:
+        cohort_desc = "Assembly statistics use the common full-suite-correct cohort."
+
     lines += ["", "## Assembly and generation cost", "",
-              "Assembly statistics use the common full-suite-correct cohort. Token medians use all completed problems.",
+              f"{cohort_desc} Token medians use all completed problems.",
               "Iterative costs include iteration zero (the standard call); do not add them to standard totals.",
               "", "| Method | Median static score | Median reduction vs standard (%) | Median generated tokens |",
               "|---|---:|---:|---:|"]
@@ -924,18 +1110,38 @@ def run(args):
             experiments[name] = load_prompting(name, dirs[name], metas[name])
     if "iterative" in metas:
         experiments["iterative"] = load_iterative(dirs["iterative"], metas["iterative"], experiments.get("standard"))
-    index = root / "data/data_prep_index.jsonl"
-    if index.is_file() and reference:
-        indexed = {row["problem_id"]: row for row in baseline.records(index) if row.get("split") == reference["split"]}
-        for name, exp in experiments.items():
-            for pid in exp["meta"]["selected_problem_ids"]:
-                if pid not in indexed:
-                    raise ValueError(f"{name}/{pid}: not in indexed split")
-                if pid in exp["records"]:
-                    expected = len(indexed[pid]["public_tests"]) + len(indexed[pid]["private_tests"])
-                    if exp["records"][pid]["result"].get("tests_total") != expected:
-                        raise ValueError(f"{name}/{pid}: full-suite test count mismatch")
-    humans = validate_humans(experiments, root)
+
+    # Validate split membership: for audited, use audited dataset; for historical, use legacy index
+    audited = reference and is_audited_experiment(reference)
+    if audited:
+        # Load audited dataset to validate split membership
+        try:
+            problems, humans_audit, eligible, audit_meta = load_audited_dataset(root, reference)
+            for name, exp in experiments.items():
+                for pid in exp["meta"]["selected_problem_ids"]:
+                    if pid not in eligible:
+                        raise ValueError(f"{name}/{pid}: not in audited split")
+                    if pid in exp["records"]:
+                        # Audited: exactly 1 original sample
+                        if exp["records"][pid]["result"].get("tests_total") != 1:
+                            raise ValueError(f"{name}/{pid}: original-sample test count mismatch")
+        except Exception as exc:
+            raise ValueError(f"Audited dataset validation failed: {exc}") from exc
+    else:
+        # Historical: use legacy data_prep_index.jsonl
+        index = root / "data/data_prep_index.jsonl"
+        if index.is_file() and reference:
+            indexed = {row["problem_id"]: row for row in baseline.records(index) if row.get("split") == reference["split"]}
+            for name, exp in experiments.items():
+                for pid in exp["meta"]["selected_problem_ids"]:
+                    if pid not in indexed:
+                        raise ValueError(f"{name}/{pid}: not in indexed split")
+                    if pid in exp["records"]:
+                        expected = len(indexed[pid]["public_tests"]) + len(indexed[pid]["private_tests"])
+                        if exp["records"][pid]["result"].get("tests_total") != expected:
+                            raise ValueError(f"{name}/{pid}: test count mismatch")
+
+    humans = validate_humans(experiments, root, reference)
     common, excluded = common_cohort(experiments) if experiments else ([], {})
     runtime_analysis = (analyze_runtime(runtime_path if runtime_path.is_file() else None, experiments, reference)
                         if experiments else {"available": False, "reason": "No experiments available."})
@@ -960,12 +1166,19 @@ def run(args):
         "unavailable": unavailable, "dataset_verification": dataset_checks, "provenance": provenance,
         "selected_problem_ids": {name: exp["meta"]["selected_problem_ids"] for name, exp in experiments.items()},
         "human_references": humans,
-        "correctness": {name: correctness_stats(exp) for name, exp in experiments.items()},
+        "correctness": {name: correctness_stats(exp, audited) for name, exp in experiments.items()},
         "common_correct_problem_ids": common, "common_correct_exclusions": excluded,
         "assembly": assembly_stats(experiments, common), "tokens": token_stats(experiments, common),
         "runtime": runtime_analysis, "ablation": ablation_stats(experiments.get("iterative")),
         "plots_disabled": args.no_plots,
+        "evaluation_protocol": "audited" if audited else "legacy",
         "limitations": [
+            "Original-sample pass rate reflects evaluation on a single representative native input per problem.",
+            "Intermediate budgets use public feedback only; no intermediate held-out evaluation was performed.",
+            "The human reference minimizes static weighted assembly score and is not necessarily fastest.",
+            "Separate runtime measurements are not paired timing experiments and native samples can be unrepresentative.",
+            "Matched correct cohorts are conditional on correctness and do not represent all selected problems.",
+        ] if audited else [
             "Full-suite status reflects the saved test suite, which has known generated-input validity concerns.",
             "Intermediate budgets use public feedback only; no intermediate held-out evaluation was performed.",
             "The human reference minimizes static weighted assembly score and is not necessarily fastest.",
