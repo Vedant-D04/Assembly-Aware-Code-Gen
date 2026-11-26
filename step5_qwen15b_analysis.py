@@ -245,7 +245,7 @@ def load_iteration_records(directory, pid, max_iterations, expected_evaluation_s
         token_usage(result, explicit=True)
         if not isinstance(result.get("accepted"), bool):
             raise ValueError(f"{path}: missing acceptance decision")
-        # Validate exactly one test per iteration record (original sample)
+   
         # Validate exactly one test for audited experiments
         if expected_evaluation_scope == "original_sample" and result.get("tests_total") != 1:
             raise ValueError(f"{path}: expected exactly 1 test per iteration record")
