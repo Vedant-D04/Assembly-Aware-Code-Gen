@@ -124,12 +124,12 @@ did not perform further training or use the final evaluation split.
 | Generated tokens | 34,775 | 34,801 |
 
 The shared passing cohort contains 15 problems: every trained sample pass was
-also a base pass, implying two lost passes and no new passes. The identities
-and code changes of the two lost cases still need inspection. On those 15
+also a base pass, implying two lost passes and no new passes. The two lost
+cases were p03054 (wrong output) and p03086 (compilation error). On those 15
 matched passes, mean per-problem weighted-count reduction was 5.1925%, median
 0%. This conditional efficiency statistic excludes the lost passes and cannot
-be presented as an overall gain across 100 problems. The per-problem gain/loss
-distribution and runtime results are not yet transcribed into this record.
+be presented as an overall gain across 100 problems. Four had fewer weighted
+instructions, eleven were unchanged, and none had a higher weighted count.
 Generated tokens increased by 26; this run does not demonstrate token savings.
 
 These results support investigating instruction-count improvements, but do not
@@ -140,6 +140,47 @@ handoff's 20/100 standard-prompt result, which used a different software stack.
 
 Artifacts:
 `/scratch/vad6929/assembly-aware/grpo/validation/val100-pilot64-43513-v1/`.
+
+### Code review of the changes
+
+Review uses the pasted program diffs and original dataset problem statements.
+It is not a new execution or a full functional verification.
+
+| Problem | Weighted count | Change |
+|---|---:|---|
+| p02256 | 91 to 65 | Removes `std::endl`; numeric gcd computation is unchanged, while newline/flush behaviour changes |
+| p02258 | 183 to 118 | Replaces nested price comparisons with a running-minimum scan; important correctness caveat below |
+| p02836 | 322 to 302 | Removes an initial palindrome check; counting mismatched pairs already gives zero for palindromes |
+| p03543 | 145 to 134 | Removes a redundant all-digits-equal check and simplifies the No path within the stated four-digit input domain |
+
+**p02258 fails another original example in both versions.** The task requires
+the maximum later-minus-earlier price difference, which can be negative. The
+second provided example has prices 4, 3, 2 and expected output -1. Both programs
+initialise maximum profit to zero, so static inspection implies output 0 on
+that example. The trained scan also updates the minimum before computing the
+difference. Therefore the recorded 35.52% first-sample-passing count reduction
+cannot be presented as an optimisation of a generally correct solution.
+The existing first-sample results remain unchanged, with this limitation added.
+
+The lost p03054 program removed the second player's move processing and added
+a grid-occupancy check. It printed NO rather than the sample's YES. This is a
+substantive change of logic, not merely an assembly or formatting difference;
+the base program's first-sample pass does not establish general correctness.
+
+For p03086, the trained program calls `std::max` with an `int` and a `size_t`,
+which fails template type deduction. An explicit safe type conversion could
+be investigated in a separately reported repair experiment, but must not be
+silently applied to the primary baseline or trained results.
+
+Recorded times for the four improved cases changed from 6.904 to 6.791 ms
+(p02256), 6.720 to 6.816 ms (p02258), 7.109 to 6.955 ms (p02836), and 6.943
+to 6.908 ms (p03543). These rounded medians come from separate runs and include
+startup/I/O; they do not establish a general speedup or explain its cause.
+
+Before further training, assess using all available original statement
+examples, still excluding generated tests. This would be a new correctness
+protocol: rerun both arms consistently and keep the old first-sample reports
+separate. Do not tune the model on the validation examples themselves.
 
 ## Artifact locations
 
@@ -161,15 +202,16 @@ Keep checkpoints, full datasets and generated prompts outside Git.
 
 ## Next steps
 
-- [ ] Inspect p02256/p02258 before/after code and recorded runtimes. Check that
-  smaller assembly does not come from lost required behaviour. Use the problem
-  specification and available original examples; generated tests remain excluded
-  from training under the agreed protocol.
+- [x] Review supplied improved-program diffs, lost cases and rounded runtime
+  medians against the original specifications; document p02258's additional
+  original-example failure. No new executions were performed for this review.
 - [x] Evaluate the existing 64-step adapter on all 100 validation problems,
   comparing with the untrained model under the same environment. Job 47157
   completed this [validation-only run](README_GRPO_VALIDATION100.md).
-- [ ] Inspect both lost sample passes and the full per-problem instruction
-  distribution before selecting a wider training run or reward change.
+- [x] Record both lost sample passes and the full matched instruction
+  distribution: four reductions, eleven unchanged, no increases.
+- [ ] Agree on and validate an all-original-examples correctness protocol for
+  both arms before widening training; generated tests remain excluded.
 - [ ] Report overall sample-pass rate and matched instruction changes with
   cohort sizes, distributions, regressions, tokens and runtime limitations.
 - [ ] Decide on wider training, longer training or a controlled reward ablation

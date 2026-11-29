@@ -102,8 +102,40 @@
         "median_instruction_reduction_percent": 0.0,
         "derived_lost_sample_passes": 2, "derived_new_sample_passes": 0,
         "runtime_gain_established": false,
-        "lost_problem_ids": null,
-        "per_problem_instruction_changes": null
+        "lost_problem_ids": ["p03054", "p03086"],
+        "lost_case_review": {
+          "p03054": "Trained output NO versus expected YES; code removed T-player moves and added an occupancy check",
+          "p03086": "Trained program does not compile: std::max(int, size_t) type mismatch"
+        },
+        "instruction_change_counts": {"fewer": 4, "equal": 11, "more": 0},
+        "per_problem_instruction_changes": [
+          {"problem_id": "p02258", "base": 183, "trained": 118},
+          {"problem_id": "p02256", "base": 91, "trained": 65},
+          {"problem_id": "p03543", "base": 145, "trained": 134},
+          {"problem_id": "p02836", "base": 322, "trained": 302},
+          {"problem_id": "p00001", "base": 349, "trained": 349},
+          {"problem_id": "p01950", "base": 1006, "trained": 1006},
+          {"problem_id": "p02247", "base": 346, "trained": 346},
+          {"problem_id": "p02765", "base": 65, "trained": 65},
+          {"problem_id": "p02812", "base": 94, "trained": 94},
+          {"problem_id": "p02929", "base": 138, "trained": 138},
+          {"problem_id": "p03126", "base": 635, "trained": 635},
+          {"problem_id": "p03219", "base": 52, "trained": 52},
+          {"problem_id": "p03501", "base": 56, "trained": 56},
+          {"problem_id": "p03631", "base": 75, "trained": 75},
+          {"problem_id": "p03932", "base": 446, "trained": 446}
+        ],
+        "code_review": {
+          "p02256": "Removes std::endl, including its newline and flush; numeric gcd computation unchanged",
+          "p02258": "Replaces nested loops with running-minimum scan, but both versions initialise profit to zero and consequently fail the second original example requiring -1; inferred from code, not newly executed",
+          "p02836": "Removes redundant initial palindrome scan; mismatch-count loop already returns zero for palindromes",
+          "p03543": "Removes redundant all-digits-equal check and handles No in the common fallthrough; appears consistent with stated four-digit input constraints"
+        },
+        "additional_original_example_failure": {
+          "problem_id": "p02258", "example_number": 2, "input_prices": [4, 3, 2],
+          "expected": -1, "inferred_base_output": 0, "inferred_trained_output": 0,
+          "evidence": "Static code review against the original statement in the transferred dataset; no new execution performed"
+        }
       }
     }
   ],
