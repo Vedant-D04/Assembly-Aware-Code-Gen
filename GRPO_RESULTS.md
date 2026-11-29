@@ -1,5 +1,12 @@
 # GRPO experiment results
 
+**Correctness protocol correction:** historical runs below checked only the first
+original example, despite supplying the full statement to the model. Future
+training now requires an audited suite of all recoverable original examples.
+See [the corrected protocol](README_GRPO_ORIGINAL_EXAMPLES.md). The new CPU audit,
+saved-source recheck and fresh training have been prepared, not yet run on NYU.
+Historical numerical results have not been relabelled as all-example results.
+
 Updated 2026-11-29. Full validation of the 64-step checkpoint gave 17/100
 original-sample passes for the base model and 15/100 for the trained model.
 Mean instruction reduction was 5.19% on the 15 matched passing problems;

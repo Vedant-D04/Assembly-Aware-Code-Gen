@@ -13,6 +13,7 @@ from pathlib import Path
 
 from grpo_reference_preflight import inputs, load, save, sha
 from step2_qwen14b_baseline import PROMPT
+from original_example_suite import load_suite, training_selection
 
 MODEL = "Qwen/Qwen2.5-Coder-1.5B-Instruct"
 REVISION = "2e1fd397ee46e1388853d2af2c993145b0f1098a"
@@ -44,12 +45,19 @@ def main():
     parser.add_argument("--max-steps", type=int, default=1)
     parser.add_argument("--save-steps", type=int, default=1)
     parser.add_argument("--shuffle", action="store_true")
+    parser.add_argument("--example-suite", type=Path, required=True)
+    parser.add_argument("--training-count", type=int, default=16)
     args = parser.parse_args()
     if args.max_steps < 1 or args.save_steps < 1:
         parser.error("Step counts must be positive")
     root, ipc, output = args.dataset_root.resolve(), args.ipc.resolve(), args.output.resolve()
     index, humans, selected, audit_meta, audit = inputs(root, 16, 42)
+    suite_path = args.example_suite.resolve()
+    suite = load_suite(suite_path, audit)
+    selected = training_selection(suite, args.training_count, 42)
     worker = load(ipc / "ready.json")
+    if worker.get('example_suite_sha256') != sha(suite_path) or worker.get('correctness_scope') != 'all_original_examples_v2':
+        raise ValueError('Trainer requires a worker using the identical all-original-examples audit')
     hashes = {n: sha(audit / n) for n in ["split_manifest.json", "human_references.csv", "original_sample_index.jsonl", "audit_metadata.json"]}
     if worker["selected_training_ids"] != selected or worker["audit_hashes"] != hashes:
         raise ValueError("Trainer and host worker disagree on dataset/cohort")
