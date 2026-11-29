@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "updated": "2026-11-25",
+  "scope": "historical_initial_design_snapshot_not_current_run_status",
+  "completed_run_registry": "GRPO_RUN_LOG.json",
+  "results_document": "GRPO_RESULTS.md",
+  "experiments": [
+    {
+      "id": "instruction_kl_v1",
+      "status": "planned_calibration_required",
+      "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "model_revision": "2e1fd397ee46e1388853d2af2c993145b0f1098a",
+      "precision": "bf16",
+      "reference": "audited_sample_passing_human_minimum_weighted_count",
+      "correctness_scope": "original_sample_only",
+      "train_count_before_exclusions": 547,
+      "excluded_training_ids": ["p02431", "p02437", "p02802"],
+      "eligible_train_count": 544,
+      "validation_count": 100,
+      "evaluation_count": 100,
+      "weights": {"default": 1, "multiply": 3, "divide": 10},
+      "reward": {
+        "model_failure": -1,
+        "runtime_rejection": 0,
+        "eligible_passing": "1 + alpha * tanh(log(I_human / I_candidate))",
+        "alpha": 0.5,
+        "alpha_status": "experimental_starting_value",
+        "runtime_allowance": null,
+        "inconclusive_timing_policy": null,
+        "explicit_token_penalty": 0,
+        "infrastructure_error": "skip_or_retry_not_model_failure"
+      },
+      "kl": {"enabled": true, "placement": "trainer_loss", "reference": "frozen_starting_policy", "beta": null},
+      "diagnostic_proposal": {"training_problems": 16, "candidates_per_problem": 4, "seed": 42, "temperature": 0.8, "top_p": 0.95, "max_new_tokens": 4096, "warmups": 3, "timing_repeats": 25},
+      "compiler_environment": null,
+      "training_configuration": null,
+      "input_hashes": null,
+      "code_revision": null,
+      "slurm_job_id": null,
+      "result_path": null
+    }
+  ]
+}

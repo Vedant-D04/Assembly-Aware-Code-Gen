@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "updated": "2026-11-29",
+  "provenance": "User-pasted NYU console outputs; full raw remote artifacts have not been downloaded into this checkout",
+  "shared_settings": {
+    "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+    "model_revision": "2e1fd397ee46e1388853d2af2c993145b0f1098a",
+    "precision": "bf16",
+    "splits": {"training": 547, "validation": 100, "evaluation": 100},
+    "excluded_training_references": ["p02431", "p02437", "p02802"],
+    "eligible_training_problems": 544,
+    "pilot_training_problems": 16,
+    "pilot_validation_problems": 20,
+    "selection_seed": 42,
+    "compiler": "g++ (GCC) 11.5.0 20240719 (Red Hat 11.5.0-14)",
+    "target": "x86_64-redhat-linux",
+    "flags": ["-std=c++17", "-O3", "-fno-asynchronous-unwind-tables"],
+    "weights": {"default": 1, "multiply": 3, "divide": 10},
+    "correctness_scope": "one_original_sample_per_problem",
+    "reward": {
+      "failure": -1,
+      "sample_passing_over_time_limit": 0,
+      "eligible_pass": "1 + 0.5 * tanh(log(I_human / I_candidate))",
+      "runtime_constraint": "dataset_stated_time_limit_not_human_speedup_or_nonregression",
+      "explicit_token_penalty": 0,
+      "infrastructure_failure": "abort"
+    },
+    "kl_beta": 0.02,
+    "lora": {"rank": 8, "alpha": 16, "dropout": 0},
+    "learning_rate": 0.00001,
+    "scheduler": "constant",
+    "batch_size": 1,
+    "gradient_accumulation": 4,
+    "candidates_per_prompt": 4,
+    "training_sampling": {"temperature": 0.8, "top_p": 0.95, "max_new_tokens": 4096},
+    "validation_decoding": "greedy_max_4096_new_tokens",
+    "loss_reduction": "dapo",
+    "reward_scaling": "group"
+  },
+  "runs": [
+    {
+      "id": "diagnostic64_v1", "status": "completed", "generation_job": 43361, "evaluation_job": 43452,
+      "weights_updated": false, "candidates": 64,
+      "statuses": {"sample_pass": 17, "compile_error": 31, "sample_fail": 14, "runtime_error": 2},
+      "problems_with_pass": 8, "groups_with_different_instruction_only_scores": 8,
+      "passing_time_ratio_range_approximately": [0.995, 1.018],
+      "artifact": "/home/vad6929/projects/Assembly-Aware-Code-Gen/data/grpo_diagnostic_v1/evaluation_summary.json"
+    },
+    {
+      "id": "grpo_environment_setup", "status": "completed_cpu_smoke", "job": 43469,
+      "overlay": "/scratch/vad6929/assembly-aware/env/overlay-grpo.ext3",
+      "artifact": "/scratch/vad6929/assembly-aware/grpo/setup/cpu_smoke.json"
+    },
+    {
+      "id": "instruction_kl_smoke_v1", "status": "completed", "job": 43475,
+      "optimizer_steps": 1, "adapter_parameters_changed": true,
+      "max_gpu_memory_allocated_gib": 4.060063362121582, "training_loop_seconds": 37.9455,
+      "artifact": "/scratch/vad6929/assembly-aware/grpo/runs/smoke-43475/training/smoke_metadata.json"
+    },
+    {
+      "id": "instruction_kl_pilot16_v1", "status": "completed", "job": 43498,
+      "optimizer_steps": 16, "checkpoint_interval": 4, "adapter_parameters_changed": true,
+      "base_passes": 5, "trained_passes": 4, "validation_selected": 20, "matched_passes": 4,
+      "mean_instruction_reduction_percent": 0.0, "median_instruction_reduction_percent": 0.0,
+      "base_generated_tokens": 6846, "trained_generated_tokens": 6753, "lost_passes": ["p03932"],
+      "training_statuses": {"sample_pass": 24, "compile_error": 18, "sample_fail": 19, "runtime_error": 3},
+      "reward_groups": {"no_pass": 7, "mixed_pass_fail": 5, "all_pass": 4, "different_rewards": 9},
+      "passing_reward_min_median_max": [0.5031055230865449, 0.5588235294117647, 0.7298448332783096],
+      "kl_min_median_max": [0.0, 0.0001830306291594752, 0.0003077449400734622],
+      "artifact": "/scratch/vad6929/assembly-aware/grpo/runs/pilot16-43498-r0/validation/comparison_summary.json"
+    },
+    {
+      "id": "instruction_kl_pilot64_v1", "status": "completed", "job": 43513,
+      "optimizer_steps": 64, "checkpoint_interval": 16, "adapter_parameters_changed": true, "initial_adapter": null,
+      "base_passes": 5, "trained_passes": 5, "validation_selected": 20, "matched_passes": 5,
+      "mean_instruction_reduction_percent": 12.818110850897737, "median_instruction_reduction_percent": 0.0,
+      "matched_instruction_counts": [
+        {"problem_id": "p02256", "base": 91, "trained": 65},
+        {"problem_id": "p02258", "base": 183, "trained": 118},
+        {"problem_id": "p03501", "base": 56, "trained": 56},
+        {"problem_id": "p03631", "base": 75, "trained": 75},
+        {"problem_id": "p03932", "base": 446, "trained": 446}
+      ],
+      "base_generated_tokens": null, "trained_generated_tokens": null, "runtime_gain_established": false,
+      "artifact": "/scratch/vad6929/assembly-aware/grpo/runs/pilot64-43513-r0/validation/comparison_summary.json"
+    },
+    {
+      "id": "validation100_pilot64_43513_v1",
+      "status": "prepared_not_submitted",
+      "job": null,
+      "training_steps_in_this_run": 0,
+      "selected_validation_problems": 100,
+      "final_evaluation_used": false,
+      "adapter": "/scratch/vad6929/assembly-aware/grpo/runs/pilot64-43513-r0/training/adapter",
+      "artifact": "/scratch/vad6929/assembly-aware/grpo/validation/val100-pilot64-43513-v1/comparison_summary.json",
+      "results": null
+    }
+  ],
+  "startup_failures": [{"job": 43474, "reason": "user environment retrieval failed; held job cancelled before resubmission"}],
+  "limitations": [
+    "Original-sample passing is not proof of general correctness",
+    "Instruction reductions are conditional on matched passing cohorts",
+    "Pilots train on 16 problems, not the full eligible 544",
+    "No full 100-problem GRPO validation or final evaluation result is recorded",
+    "No claim of beating Qwen14B or fastest human runtime is established"
+  ]
+}

@@ -2,7 +2,9 @@
 
 Assembly-Aware Code Generation through Reinforcement Learning
 
-Last reviewed: 2026-11-23. Update this shared checklist as work progresses.
+Last reviewed: 2026-11-25. Update this shared checklist as work progresses.
+See [GRPO results](GRPO_RESULTS.md) and the [run log](GRPO_RUN_LOG.json) for
+completed pilot results and exact job/artifact paths.
 
 ## Completed
 
@@ -12,16 +14,22 @@ Last reviewed: 2026-11-23. Update this shared checklist as work progresses.
 - [x] Set up NYU containers, Python environment, GPU jobs and dataset transfer.
 - [x] Recompile and benchmark 182 saved human/14B pairs on NYU; produce reports. Human references were selected as fastest on Jackal, not by a new NYU search.
 - [x] Run the initial 10-problem Qwen1.5B-Instruct standard-prompt trial; retain its failures for diagnosis. This is not the full baseline.
+- [x] Verify the transferred 547/100/100 split lists, source/sample hashes and zero split overlap; exclude three failed training human references (544 eligible).
+- [x] Reproduce sample outputs and audited instruction counts for 16 training human references using host GCC 11.5.
+- [x] Run the 64-candidate reward diagnostic and create a separate GRPO environment.
+- [x] Complete one real GPU GRPO/LoRA step and confirm adapter parameters changed.
+- [x] Complete 16- and 64-step pilots on 16 training problems with a fixed 20-problem validation subset; record positive and negative outcomes.
 
 ## Remaining
 
-- [ ] Audit dataset quality and freeze problem-level train/validation/test splits; use original dataset samples only and document their limited correctness coverage.
+- [ ] Resolve historical pilot overlap and document remaining dataset-quality and original-sample correctness limitations.
 - [ ] Establish the fixed Qwen1.5B starting baseline: correctness/sample-pass rate, weighted count, runtime and generated tokens.
 - [ ] Run controlled standard versus assembly-aware prompting on the same problems and model revision.
 - [ ] Implement and evaluate iterative compiler-feedback optimisation without weight updates.
 - [ ] Finalise and validate the reward: correctness, runtime, instruction count and generation-token penalty; specify the human reference and timing rule.
-- [ ] Implement GRPO with checkpointing, resume and diagnostics; check that sampled candidates provide a useful learning signal before scaling.
-- [ ] Run a small training pilot, review results and complete the agreed training run.
+- [ ] Verify checkpoint/optimizer resume; checkpoint saving and diagnostics are implemented, but resume has not been demonstrated.
+- [ ] Inspect the two improved pilot programs and runtime results; evaluate the 64-step checkpoint on all 100 validation problems.
+- [ ] Use validation evidence to select settings and complete the wider training run; the 16-problem pilots are not full training.
 - [ ] Evaluate held-out problems: starting 1.5B, both prompt approaches, iterative optimisation and RL; compare with available human/14B references.
 - [ ] Complete reward ablations and analyse correctness, runtime, instruction-count and token-cost tradeoffs.
 - [ ] Finish final plots, report, limitations and presentation.

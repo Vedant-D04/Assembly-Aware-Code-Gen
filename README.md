@@ -1,14 +1,16 @@
 # Assembly-Aware-Code-Gen
 
 Research project on assembly-aware C++ code generation using post-compilation
-feedback. The planned approach uses GRPO-based reinforcement learning to
-prioritise correctness and reliable runtime improvement while encouraging a
-lower weighted static assembly instruction count.
+feedback. GRPO-based fine-tuning targets lower weighted static assembly
+instruction counts while preserving correctness and acceptable runtime.
 
-**Current stage:** dataset preparation, compilation audits, model baseline
-evaluation and human/LLM runtime comparisons. GRPO training is not implemented
-yet. Planned training target: **Qwen2.5-Coder-1.5B**, with the exact checkpoint
-and training configuration still to be fixed.
+**Current stage:** Qwen2.5-Coder-1.5B-Instruct GRPO/LoRA pilots completed on
+NYU. The 64-step pilot preserved 5/20 original-sample passes and reduced
+weighted count on two of the five matched passing problems: mean reduction
+12.82%, median 0%. Full validation and final evaluation remain pending.
+See the [GRPO results](GRPO_RESULTS.md), [shared run log](GRPO_RUN_LOG.json)
+and [project checklist](PROJECT_CHECKLIST.md). These are small-cohort results,
+not a demonstrated improvement over Qwen14B or general correctness guarantees.
 
 ## Model Trials and Selection
 

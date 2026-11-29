@@ -1,0 +1,146 @@
+# GRPO experiment results
+
+Updated 2026-11-25. The 64-step pilot reduced weighted instruction count on
+two of five matched sample-passing validation problems. Its sample-pass count
+remained 5/20; the other three weighted counts were unchanged. This is a small
+pilot result, not evidence of a general improvement or of beating Qwen14B.
+
+Machine-readable records: [GRPO_RUN_LOG.json](GRPO_RUN_LOG.json).
+Results were transcribed from NYU console outputs shared in the project chat.
+Full raw artifacts remain at the recorded HPC paths; they have not been
+downloaded or independently reanalysed in this Git checkout.
+
+## Shared settings
+
+| Setting | Value |
+|---|---|
+| Starting model | Qwen/Qwen2.5-Coder-1.5B-Instruct |
+| Revision | `2e1fd397ee46e1388853d2af2c993145b0f1098a` |
+| Precision | BF16 |
+| Splits | 547 training / 100 validation / 100 final evaluation |
+| Eligible human-relative training | 544; exclude p02431, p02437, p02802 because their audited references failed |
+| Pilot cohorts | 16 training problems; fixed 20-problem validation subset; seed 42 |
+| Compiler | Red Hat GCC 11.5.0, target `x86_64-redhat-linux` |
+| Flags | `-std=c++17 -O3 -fno-asynchronous-unwind-tables` |
+| Weights | default 1, multiply 3, divide 10 |
+| LoRA | rank 8, alpha 16, zero dropout; attention and MLP projections |
+| Training | learning rate 1e-5, constant schedule, batch 1, accumulation 4 |
+| Rollouts | 4 candidates per prompt; temperature 0.8, top-p 0.95; up to 4096 new tokens |
+| Validation | One greedy solution per problem, same 4096-token cap |
+| Algorithm | TRL GRPOTrainer, DAPO loss reduction, group reward scaling |
+| KL | beta 0.02 against the frozen starting policy |
+| Explicit token penalty | None; token use is logged |
+
+Each pilot starts from the original model with a fresh adapter, not from the
+smoke adapter. The 64-step run changes duration and checkpoint interval while
+retaining the other settings and cohort definitions.
+
+```text
+Reward = -1 for compilation failure, invalid output, wrong sample, crash or timeout
+Reward =  0 for a sample-passing run measured above the dataset time limit
+Reward =  1 + 0.5 * tanh(log(I_human / I_candidate)) for an eligible sample pass
+```
+
+Runtime is constrained by the dataset's stated limit. This does not require
+speedup or prove human-relative runtime nonregression. Human references were
+selected for weighted count, not fastest runtime. Infrastructure faults abort
+training. KL belongs to the trainer loss, not a second scalar-reward penalty.
+
+## Completed runs
+
+| Run | Job | Result |
+|---|---|---|
+| 64-candidate diagnostic | 43361 generation; 43452 evaluation | 17/64 sample passes; 8/16 problems had a pass; 8/16 groups had differing diagnostic scores |
+| Separate environment | 43469 | Dependency checks, imports and tiny CPU LoRA backward passed |
+| One-step GPU smoke | 43475 | Adapter parameters changed; peak allocated GPU memory 4.06 GiB |
+| 16-step pilot | 43498 | 5/20 base passes, 4/20 trained passes; zero instruction reduction on 4 matched passing problems |
+| 64-step pilot | 43513 | 5/20 base passes, 5/20 trained passes; mean reduction 12.82%, median 0% on 5 matched passing problems |
+
+The smoke training loop took 37.95 seconds, excluding other job startup and
+teardown costs. Job 43474 was held after environment retrieval failed and
+cancelled before resubmission. Successful submission clears `SBATCH_EXPORT`,
+`SBATCH_GET_USER_ENV`, `SLURM_GET_USER_ENV`, and sets `SLURM_EXPORT_ENV=ALL`
+with `sbatch --export=ALL`, following the working LIBERO submission pattern.
+The projects retain separate environments and overlays.
+
+## Sixteen step pilot
+
+Validation passes changed from 5/20 to 4/20. The four shared passing problems
+had unchanged weighted counts. Total generated validation tokens changed from
+6,846 to 6,753, despite no explicit token penalty.
+
+The lost sample pass was p03932. Generated tokens remained 437, but the trained
+program changed which grid rows it summed and printed 17 instead of 21. The
+original passed this sample; general correctness was not established.
+
+Training produced 64 candidates: 24 sample passes, 18 compilation errors,
+19 sample failures and 3 runtime errors. Seven groups had no passes and
+identical rewards; five mixed passing/failing candidates; four had all candidates
+pass, with reward ranges of approximately 0.04 to 0.21. Nine groups therefore
+had task-reward variation. Seven had zero relative task advantage; KL is separate.
+
+Passing rewards ranged from 0.5031 to 0.7298 (median 0.5588). Candidate/human
+instruction ratios ranged from 1.83 to 17.92 (median 4.0). Logged KL ranged from
+0 to 0.000308 (median 0.000183). These observations do not identify a single
+cause of the unchanged efficiency results or lost sample pass.
+
+## Sixty four step pilot
+
+| Problem | Base count | Trained count | Reduction |
+|---|---:|---:|---:|
+| p02256 | 91 | 65 | 28.57% |
+| p02258 | 183 | 118 | 35.52% |
+| p03501 | 56 | 56 | 0.00% |
+| p03631 | 75 | 75 | 0.00% |
+| p03932 | 446 | 446 | 0.00% |
+
+Two of five matched passing problems improved, three were unchanged and none
+had a higher weighted count. Both models passed the same five of 20 samples.
+The mean per-problem reduction was 12.8181%; the median was 0%. The median is
+zero because three problems had no reduction. This is not an average over all
+20 problems and does not imply a 12.82% runtime or inference-cost reduction.
+
+The run completed 64 optimizer steps and reported changed adapter parameters.
+Runtime results, token totals and code-level explanations of the two gains
+are still pending in this record. Two single-seed runs do not establish
+duration as the sole cause of their different outcomes.
+
+## Artifact locations
+
+NYU repository: `/home/vad6929/projects/Assembly-Aware-Code-Gen`.
+
+```text
+data/grpo_diagnostic_v1/evaluation_summary.json
+/scratch/vad6929/assembly-aware/grpo/setup/cpu_smoke.json
+/scratch/vad6929/assembly-aware/grpo/runs/smoke-43475/training/
+/scratch/vad6929/assembly-aware/grpo/runs/pilot16-43498-r0/
+/scratch/vad6929/assembly-aware/grpo/runs/pilot64-43513-r0/
+```
+
+Pilot folders contain `training/smoke_metadata.json`, `training/checkpoint-*/`,
+`training/adapter/`, `worker.log`, `ipc/`, `configuration_record.json` and
+`validation/comparison_summary.json`. The metadata filename is inherited from
+the smoke runner; its scope and step count distinguish actual pilot runs.
+Keep checkpoints, full datasets and generated prompts outside Git.
+
+## Next steps
+
+- [ ] Inspect p02256/p02258 before/after code and recorded runtimes. Check that
+  smaller assembly does not come from lost required behaviour. Use the problem
+  specification and available original examples; generated tests remain excluded
+  from training under the agreed protocol.
+- [ ] Evaluate the existing 64-step adapter on all 100 validation problems,
+  comparing with the untrained model under the same environment. Reuse saved
+  results only when cohort/provenance match; no retraining is needed.
+  A [validation-only launcher](README_GRPO_VALIDATION100.md) is prepared as of
+  2026-11-29; no full-validation outcome has been recorded yet.
+- [ ] Report overall sample-pass rate and matched instruction changes with
+  cohort sizes, distributions, regressions, tokens and runtime limitations.
+- [ ] Decide on wider training, longer training or a controlled reward ablation
+  from validation evidence. Verify optimizer/checkpoint resume before a long run.
+- [ ] Freeze the settings/checkpoint before using the final 100 evaluation IDs.
+
+Original samples provide weak correctness evidence; timing includes startup/I/O.
+No completed full training run, confirmed runtime gain, or improvement over the
+14B reference is claimed. Register each new reward/training configuration before
+launch with its seed, job ID and artifact paths to distinguish parallel runs.
