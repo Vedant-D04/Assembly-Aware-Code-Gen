@@ -86,14 +86,25 @@
     },
     {
       "id": "validation100_pilot64_43513_v1",
-      "status": "prepared_not_submitted",
-      "job": null,
+      "status": "completed",
+      "job": 47157,
       "training_steps_in_this_run": 0,
       "selected_validation_problems": 100,
       "final_evaluation_used": false,
       "adapter": "/scratch/vad6929/assembly-aware/grpo/runs/pilot64-43513-r0/training/adapter",
       "artifact": "/scratch/vad6929/assembly-aware/grpo/validation/val100-pilot64-43513-v1/comparison_summary.json",
-      "results": null
+      "results": {
+        "attempted": 200, "expected_attempts": 200,
+        "base": {"sample_pass": 17, "compile_error": 32, "sample_fail": 45, "timeout": 2, "runtime_error": 4, "generated_tokens": 34775},
+        "trained": {"sample_pass": 15, "compile_error": 30, "sample_fail": 48, "timeout": 3, "runtime_error": 4, "generated_tokens": 34801},
+        "matched_passing_problems": 15,
+        "mean_instruction_reduction_percent": 5.192529418350934,
+        "median_instruction_reduction_percent": 0.0,
+        "derived_lost_sample_passes": 2, "derived_new_sample_passes": 0,
+        "runtime_gain_established": false,
+        "lost_problem_ids": null,
+        "per_problem_instruction_changes": null
+      }
     }
   ],
   "startup_failures": [{"job": 43474, "reason": "user environment retrieval failed; held job cancelled before resubmission"}],
@@ -101,7 +112,7 @@
     "Original-sample passing is not proof of general correctness",
     "Instruction reductions are conditional on matched passing cohorts",
     "Pilots train on 16 problems, not the full eligible 544",
-    "No full 100-problem GRPO validation or final evaluation result is recorded",
+    "Full validation is complete for the 64-step checkpoint; final held-out evaluation is not recorded",
     "No claim of beating Qwen14B or fastest human runtime is established"
   ]
 }

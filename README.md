@@ -5,9 +5,10 @@ feedback. GRPO-based fine-tuning targets lower weighted static assembly
 instruction counts while preserving correctness and acceptable runtime.
 
 **Current stage:** Qwen2.5-Coder-1.5B-Instruct GRPO/LoRA pilots completed on
-NYU. The 64-step pilot preserved 5/20 original-sample passes and reduced
-weighted count on two of the five matched passing problems: mean reduction
-12.82%, median 0%. Full validation and final evaluation remain pending.
+NYU. Full validation of the 64-step adapter gave 17/100 original-sample passes
+for the base model and 15/100 for the trained model. Mean weighted-count
+reduction was 5.19% on the 15 matched passes; median 0%. This is a mixed
+result, not an overall improvement. Final held-out evaluation remains pending.
 See the [GRPO results](GRPO_RESULTS.md), [shared run log](GRPO_RUN_LOG.json)
 and [project checklist](PROJECT_CHECKLIST.md). These are small-cohort results,
 not a demonstrated improvement over Qwen14B or general correctness guarantees.

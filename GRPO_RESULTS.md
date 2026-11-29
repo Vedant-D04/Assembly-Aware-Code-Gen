@@ -1,9 +1,11 @@
 # GRPO experiment results
 
-Updated 2026-11-25. The 64-step pilot reduced weighted instruction count on
-two of five matched sample-passing validation problems. Its sample-pass count
-remained 5/20; the other three weighted counts were unchanged. This is a small
-pilot result, not evidence of a general improvement or of beating Qwen14B.
+Updated 2026-11-29. Full validation of the 64-step checkpoint gave 17/100
+original-sample passes for the base model and 15/100 for the trained model.
+Mean instruction reduction was 5.19% on the 15 matched passing problems;
+the median was 0%. This is a mixed result, not an overall improvement: fewer
+samples passed after training. Earlier 20-problem pilot results are retained
+below and are not substituted for the larger comparison.
 
 Machine-readable records: [GRPO_RUN_LOG.json](GRPO_RUN_LOG.json).
 Results were transcribed from NYU console outputs shared in the project chat.
@@ -55,6 +57,7 @@ training. KL belongs to the trainer loss, not a second scalar-reward penalty.
 | One-step GPU smoke | 43475 | Adapter parameters changed; peak allocated GPU memory 4.06 GiB |
 | 16-step pilot | 43498 | 5/20 base passes, 4/20 trained passes; zero instruction reduction on 4 matched passing problems |
 | 64-step pilot | 43513 | 5/20 base passes, 5/20 trained passes; mean reduction 12.82%, median 0% on 5 matched passing problems |
+| Full validation of 64-step adapter | 47157 | 17/100 base passes, 15/100 trained passes; mean reduction 5.19%, median 0% on 15 matched passing problems; no new training |
 
 The smoke training loop took 37.95 seconds, excluding other job startup and
 teardown costs. Job 43474 was held after environment retrieval failed and
@@ -105,6 +108,39 @@ Runtime results, token totals and code-level explanations of the two gains
 are still pending in this record. Two single-seed runs do not establish
 duration as the sole cause of their different outcomes.
 
+## Full validation of the sixty four step checkpoint
+
+Job 47157 completed all 200 attempts: one base and one trained generation on
+each of the 100 validation problems. It reused the fixed 64-step adapter and
+did not perform further training or use the final evaluation split.
+
+| Metric | Base | Trained |
+|---|---:|---:|
+| Original-sample passes | 17/100 | 15/100 |
+| Compilation errors | 32 | 30 |
+| Sample failures | 45 | 48 |
+| Timeouts | 2 | 3 |
+| Runtime errors | 4 | 4 |
+| Generated tokens | 34,775 | 34,801 |
+
+The shared passing cohort contains 15 problems: every trained sample pass was
+also a base pass, implying two lost passes and no new passes. The identities
+and code changes of the two lost cases still need inspection. On those 15
+matched passes, mean per-problem weighted-count reduction was 5.1925%, median
+0%. This conditional efficiency statistic excludes the lost passes and cannot
+be presented as an overall gain across 100 problems. The per-problem gain/loss
+distribution and runtime results are not yet transcribed into this record.
+Generated tokens increased by 26; this run does not demonstrate token savings.
+
+These results support investigating instruction-count improvements, but do not
+show preserved validation correctness or a broad improvement. They also do not
+identify why the two sample passes were lost. The untrained baseline for this
+controlled comparison is 17/100; do not silently substitute the separate
+handoff's 20/100 standard-prompt result, which used a different software stack.
+
+Artifacts:
+`/scratch/vad6929/assembly-aware/grpo/validation/val100-pilot64-43513-v1/`.
+
 ## Artifact locations
 
 NYU repository: `/home/vad6929/projects/Assembly-Aware-Code-Gen`.
@@ -129,11 +165,11 @@ Keep checkpoints, full datasets and generated prompts outside Git.
   smaller assembly does not come from lost required behaviour. Use the problem
   specification and available original examples; generated tests remain excluded
   from training under the agreed protocol.
-- [ ] Evaluate the existing 64-step adapter on all 100 validation problems,
-  comparing with the untrained model under the same environment. Reuse saved
-  results only when cohort/provenance match; no retraining is needed.
-  A [validation-only launcher](README_GRPO_VALIDATION100.md) is prepared as of
-  2026-11-29; no full-validation outcome has been recorded yet.
+- [x] Evaluate the existing 64-step adapter on all 100 validation problems,
+  comparing with the untrained model under the same environment. Job 47157
+  completed this [validation-only run](README_GRPO_VALIDATION100.md).
+- [ ] Inspect both lost sample passes and the full per-problem instruction
+  distribution before selecting a wider training run or reward change.
 - [ ] Report overall sample-pass rate and matched instruction changes with
   cohort sizes, distributions, regressions, tokens and runtime limitations.
 - [ ] Decide on wider training, longer training or a controlled reward ablation

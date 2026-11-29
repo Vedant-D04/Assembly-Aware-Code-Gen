@@ -2,7 +2,7 @@
 
 Assembly-Aware Code Generation through Reinforcement Learning
 
-Last reviewed: 2026-11-25. Update this shared checklist as work progresses.
+Last reviewed: 2026-11-29. Update this shared checklist as work progresses.
 See [GRPO results](GRPO_RESULTS.md) and the [run log](GRPO_RUN_LOG.json) for
 completed pilot results and exact job/artifact paths.
 
@@ -19,6 +19,7 @@ completed pilot results and exact job/artifact paths.
 - [x] Run the 64-candidate reward diagnostic and create a separate GRPO environment.
 - [x] Complete one real GPU GRPO/LoRA step and confirm adapter parameters changed.
 - [x] Complete 16- and 64-step pilots on 16 training problems with a fixed 20-problem validation subset; record positive and negative outcomes.
+- [x] Evaluate the saved 64-step adapter on all 100 validation problems: base 17/100 passes, trained 15/100; mean count reduction 5.19% on 15 matched passes, median 0%.
 
 ## Remaining
 
@@ -28,7 +29,7 @@ completed pilot results and exact job/artifact paths.
 - [ ] Implement and evaluate iterative compiler-feedback optimisation without weight updates.
 - [ ] Finalise and validate the reward: correctness, runtime, instruction count and generation-token penalty; specify the human reference and timing rule.
 - [ ] Verify checkpoint/optimizer resume; checkpoint saving and diagnostics are implemented, but resume has not been demonstrated.
-- [ ] Inspect the two improved pilot programs and runtime results; evaluate the 64-step checkpoint on all 100 validation problems.
+- [ ] Inspect improved programs, the two lost full-validation sample passes, the per-problem instruction distribution and runtime results.
 - [ ] Use validation evidence to select settings and complete the wider training run; the 16-problem pilots are not full training.
 - [ ] Evaluate held-out problems: starting 1.5B, both prompt approaches, iterative optimisation and RL; compare with available human/14B references.
 - [ ] Complete reward ablations and analyse correctness, runtime, instruction-count and token-cost tradeoffs.
