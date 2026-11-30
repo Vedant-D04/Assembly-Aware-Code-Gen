@@ -3,6 +3,7 @@
 import argparse
 import math
 import subprocess
+import statistics
 import tempfile
 from collections import Counter
 from pathlib import Path
@@ -10,6 +11,24 @@ from pathlib import Path
 from grpo_reference_preflight import inputs, load, save, sha
 from grpo_diagnostic import compile_source, run_once
 from original_example_suite import load_suite, verified_cases
+
+
+def summarize_originals(records, suite_hash):
+    by_method = {method: {r['problem_id']: r for r in records if r['method'] == method}
+                 for method in ['base', 'trained']}
+    passing = {method: {pid for pid, row in rows.items() if row['status'] == 'sample_pass'}
+               for method, rows in by_method.items()}
+    common = sorted(passing['base'] & passing['trained'])
+    reductions = [100 * (by_method['base'][pid]['weighted_instruction_count'] - by_method['trained'][pid]['weighted_instruction_count'])
+                  / by_method['base'][pid]['weighted_instruction_count'] for pid in common]
+    return {'protocol': 'all_original_examples_v2', 'example_suite_sha256': suite_hash,
+            'results': records, 'per_method': {m: dict(Counter(r['status'] for r in records if r['method'] == m)) for m in ['base', 'trained']},
+            'common_passing_ids': common, 'common_passing_count': len(common),
+            'lost_passing_ids': sorted(passing['base'] - passing['trained']),
+            'new_passing_ids': sorted(passing['trained'] - passing['base']),
+            'mean_paired_instruction_reduction_percent': statistics.mean(reductions) if reductions else None,
+            'median_paired_instruction_reduction_percent': statistics.median(reductions) if reductions else None,
+            'comparison_scope': 'Instruction reduction conditional on both models passing every provided original example; not a general correctness guarantee'}
 
 
 def main():
@@ -28,6 +47,11 @@ def main():
         raise ValueError('Use the audited NYU host compiler')
     args.output.mkdir(parents=True, exist_ok=False)
     records = []
+    base_meta = load(args.validation_root / 'base/run_meta.json')
+    trained_meta = load(args.validation_root / 'trained/run_meta.json')
+    for key in ['model', 'revision', 'seed', 'do_sample', 'max_new_tokens', 'precision', 'prompt', 'split_manifest_sha256', 'original_index_sha256', 'packages']:
+        if base_meta[key] != trained_meta[key]:
+            raise ValueError(f'Base/trained generation settings differ: {key}')
     with tempfile.TemporaryDirectory(prefix='original-recheck-') as temporary:
         work = Path(temporary)
         selected = None
@@ -60,8 +84,7 @@ def main():
                                           tests_passed=sum(c['status'] == 'sample_pass' for c in checks),
                                           status='sample_pass' if all(c['status'] == 'sample_pass' for c in checks) else 'original_example_fail')
                 records.append(result)
-                summary = {'protocol': 'all_original_examples_v2', 'example_suite_sha256': sha(suite_path),
-                           'results': records, 'per_method': {m: dict(Counter(r['status'] for r in records if r['method'] == m)) for m in ['base', 'trained']}}
+                summary = summarize_originals(records, sha(suite_path))
                 save(args.output / 'comparison_summary.json', summary)
                 print(f"{method}/{pid}: {result['status']} ({result.get('tests_passed', 0)}/{result.get('tests_total', 0)})", flush=True)
     print(f"Saved {args.output / 'comparison_summary.json'}", flush=True)

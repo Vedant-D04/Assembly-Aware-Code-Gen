@@ -3,8 +3,12 @@
 **Correctness protocol correction:** historical runs below checked only the first
 original example, despite supplying the full statement to the model. Future
 training now requires an audited suite of all recoverable original examples.
-See [the corrected protocol](README_GRPO_ORIGINAL_EXAMPLES.md). The new CPU audit,
-saved-source recheck and fresh training have been prepared, not yet run on NYU.
+See [the corrected protocol](README_GRPO_ORIGINAL_EXAMPLES.md). NYU job 47449
+completed the CPU audit: 738 reference suites ready, 9 needing review, and 538
+eligible training problems. Rechecking all original validation examples gave
+base 10/100 and the legacy trained model 9/100 passes (user-pasted results).
+The [full 538-problem training experiment](README_GRPO_FULL_TRAINING.md) is
+prepared, not yet submitted.
 Historical numerical results have not been relabelled as all-example results.
 
 Updated 2026-11-29. Full validation of the 64-step checkpoint gave 17/100
@@ -217,12 +221,14 @@ Keep checkpoints, full datasets and generated prompts outside Git.
   completed this [validation-only run](README_GRPO_VALIDATION100.md).
 - [x] Record both lost sample passes and the full matched instruction
   distribution: four reductions, eleven unchanged, no increases.
-- [ ] Agree on and validate an all-original-examples correctness protocol for
-  both arms before widening training; generated tests remain excluded.
+- [x] Validate all-original-examples checks on both arms: job 47449 completed;
+  base 10/100 and legacy trained 9/100 pass all originals. Generated tests excluded.
 - [ ] Report overall sample-pass rate and matched instruction changes with
   cohort sizes, distributions, regressions, tokens and runtime limitations.
-- [ ] Decide on wider training, longer training or a controlled reward ablation
-  from validation evidence. Verify optimizer/checkpoint resume before a long run.
+- [x] Choose wider training on all 538 eligible problems for one epoch; prepare
+  the configuration and checkpoint validation. No new training run completed yet.
+- [ ] Complete the registered full-training experiment and evaluate checkpoints.
+  Automatic optimizer resume remains unverified; preserve saved checkpoints.
 - [ ] Freeze the settings/checkpoint before using the final 100 evaluation IDs.
 
 Original samples provide weak correctness evidence; timing includes startup/I/O.

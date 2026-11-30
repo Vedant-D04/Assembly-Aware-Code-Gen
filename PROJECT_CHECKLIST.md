@@ -21,6 +21,7 @@ completed pilot results and exact job/artifact paths.
 - [x] Complete 16- and 64-step pilots on 16 training problems with a fixed 20-problem validation subset; record positive and negative outcomes.
 - [x] Evaluate the saved 64-step adapter on all 100 validation problems: base 17/100 passes, trained 15/100; mean count reduction 5.19% on 15 matched passes, median 0%.
 - [x] Review supplied program diffs: four count reductions, eleven unchanged; identify the two lost passes and p02258's failure on another original example by static inspection.
+- [x] Audit all recoverable original examples and recheck both saved validation arms (job 47449): 738 reference suites ready, 538 eligible training problems; base 10/100 and legacy trained 9/100 pass all originals.
 
 ## Remaining
 
@@ -30,7 +31,6 @@ completed pilot results and exact job/artifact paths.
 - [ ] Implement and evaluate iterative compiler-feedback optimisation without weight updates.
 - [ ] Finalise and validate the reward: correctness, runtime, instruction count and generation-token penalty; specify the human reference and timing rule.
 - [ ] Verify checkpoint/optimizer resume; checkpoint saving and diagnostics are implemented, but resume has not been demonstrated.
-- [ ] Validate a consistent correctness check using all available original examples for both arms; keep generated tests excluded and old first-sample statistics separate.
 - [ ] Use validation evidence to select settings and complete the wider training run; the 16-problem pilots are not full training.
 - [ ] Evaluate held-out problems: starting 1.5B, both prompt approaches, iterative optimisation and RL; compare with available human/14B references.
 - [ ] Complete reward ablations and analyse correctness, runtime, instruction-count and token-cost tradeoffs.

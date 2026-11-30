@@ -79,7 +79,7 @@ def main():
     args = parser.parse_args()
     root, ipc = args.dataset_root.resolve(), args.ipc.resolve()
     ipc.mkdir(parents=True, exist_ok=True)
-    index, humans, selected, meta, audit = inputs(root, args.count, args.seed)
+    index, humans, selected, meta, audit = inputs(root, 1, args.seed)
     suite_path = args.example_suite.resolve()
     suite = load_suite(suite_path, audit)
     selected = training_selection(suite, args.count, args.seed)
@@ -91,7 +91,7 @@ def main():
         raise ValueError("Scorer hash mismatch")
     with tempfile.TemporaryDirectory(prefix="grpo-worker-") as temp:
         work = Path(temp)
-        for pid in selected:
+        for number, pid in enumerate(selected, 1):
             human = humans[pid]
             source = safe_path(root, f"Project_CodeNet/data/{pid}/C++/{human['submission_id']}.cpp")
             binary, score = compile_source(source, work, "reference", meta["assembly"]["weights"])
@@ -103,6 +103,8 @@ def main():
                                    max(64, math.ceil(float(index[pid].get("memory_limit", 262144)) / 1024)))
                 if checked["status"] != "sample_pass":
                     raise ValueError(f"Human reference fails an original example: {pid}")
+            if number % 25 == 0 or number == len(selected):
+                print(f'Checked human references: {number}/{len(selected)}; all original examples', flush=True)
         save(ipc / "ready.json", {"pid": os.getpid(), "host": platform.node(), "selected_training_ids": selected,
              "compiler": compiler, "target": target, "flags": FLAGS, "weights": meta["assembly"]["weights"],
              "audit_hashes": {n: sha(audit / n) for n in ["split_manifest.json", "human_references.csv", "original_sample_index.jsonl", "audit_metadata.json"]},

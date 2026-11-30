@@ -1,13 +1,36 @@
 {
   "schema_version": 1,
-  "updated": "2026-11-29",
+  "updated": "2026-11-30",
+  "all_original_examples_audit": {
+    "job_id": 47449,
+    "status": "COMPLETED",
+    "elapsed": "00:07:07",
+    "exit_code": "0:0",
+    "provenance": "User-pasted NYU outputs; raw manifest and recheck artifacts remain remote",
+    "human_reference_suites": {"ready": 738, "needs_review": 9},
+    "eligible_training_problems": 538,
+    "validation_recheck": {
+      "base": {"sample_pass": 10, "compile_error": 32, "original_example_fail": 58},
+      "trained_pilot64": {"sample_pass": 9, "compile_error": 30, "original_example_fail": 61}
+    },
+    "manifest": "/scratch/vad6929/assembly-aware/grpo/original-examples-v2/manifest.json",
+    "recheck": "/scratch/vad6929/assembly-aware/grpo/validation/originals-recheck-47449/comparison_summary.json"
+  },
+  "next_full_training": {
+    "status": "prepared_not_submitted",
+    "config": "grpo_full538_config.json",
+    "training_problems": 538,
+    "epochs": 1,
+    "fresh_base_and_adapter": true,
+    "validation_checkpoints": [200, 400, "final"]
+  },
   "pending_protocol_correction": {
     "protocol": "all_original_examples_v2",
     "reason": "First-example-only rewards missed failures on other provided examples, including p02258",
-    "status": "implemented_and_locally_tested_not_run_on_nyu",
+    "status": "nyu_human_audit_and_saved_source_recheck_completed_job47449",
     "local_extraction": {"problems": 745, "examples": 1751, "needs_review": ["p03751", "p03929"]},
-    "human_certification": "pending_nyu_cpu_audit",
-    "fresh_training": "pending_audit_not_resumed_from_legacy_checkpoint",
+    "human_certification": "completed_job47449_738_ready_9_needs_review",
+    "fresh_training": "prepared_full538_not_submitted",
     "generated_tests_used": false,
     "documentation": "README_GRPO_ORIGINAL_EXAMPLES.md"
   },

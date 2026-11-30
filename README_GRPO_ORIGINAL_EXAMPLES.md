@@ -26,7 +26,10 @@ come from `split_manifest.json`, not the older index's train/eval field.
 
 Local extraction-only inspection: 745/747 statements yielded 1,751 examples.
 p03751 and p03929 end with an input lacking its output and require review.
-**NYU human-reference certification has not yet been run for this protocol.**
+**NYU certification completed in job 47449:** 738 reference suites ready,
+9 needing review and 538 eligible training problems. Rechecked validation
+passes: base 10/100, legacy trained 9/100. These figures are user-pasted remote
+results; the complete remote manifest has not been downloaded locally.
 The number of eligible training problems is determined by that audit, not
 assumed to remain 544. Original split memberships stay unchanged.
 
@@ -57,7 +60,11 @@ Inspect all `needs_review` entries. Do not fabricate expected outputs for them.
 The fixed exact-output comparator is the historical whitespace-normalized
 comparator; tasks needing special judges or numeric tolerances need review.
 
-## Fresh corrected pilot, after the audit completes
+## Superseded small pilot
+
+Use [full training](README_GRPO_FULL_TRAINING.md) for the next experiment.
+The following command remains available only to reproduce the small-pilot plan;
+it is not the recommended next submission.
 
 ```bash
 env -u SBATCH_EXPORT -u SBATCH_GET_USER_ENV -u SLURM_GET_USER_ENV \

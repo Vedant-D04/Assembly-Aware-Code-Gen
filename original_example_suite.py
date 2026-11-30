@@ -93,6 +93,11 @@ def load_suite(path, audit):
     for name, expected in manifest["audit_hashes"].items():
         if digest(audit / name) != expected:
             raise ValueError("Suite belongs to a different dataset audit")
+    splits = json.loads((audit / 'split_manifest.json').read_text())
+    authoritative = {pid: split for split in ['training', 'validation', 'evaluation'] for pid in splits[split]['problems']}
+    if set(manifest['problems']) != set(authoritative) or any(
+            row['split'] != authoritative[pid] for pid, row in manifest['problems'].items()):
+        raise ValueError('Suite split memberships differ from the authoritative split manifest')
     return manifest
 
 
@@ -100,6 +105,10 @@ def training_selection(manifest, count, seed):
     import random
     eligible = sorted(pid for pid, row in manifest["problems"].items()
                       if row["status"] == "ready" and row["split"] == "training")
+    if count == 0:
+        if not eligible:
+            raise ValueError('No fully audited training problems')
+        return eligible
     if not 1 <= count <= len(eligible):
         raise ValueError(f"Need 1..{len(eligible)} fully audited training problems")
     return sorted(random.Random(seed).sample(eligible, count))
