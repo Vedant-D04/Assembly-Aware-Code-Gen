@@ -1,8 +1,12 @@
 # Train on all 538 eligible problems
 
-Prepared 2026-11-30. This is the first broader training experiment using all
-certified original examples, not another 16-problem pilot. No new GPU run has
-been submitted from this local checkout.
+Prepared 2026-11-30; results recorded 2026-12-01. NYU job **48213 completed** in
+7h06m52s with all 538 training problems covered and 2,152 candidates scored.
+Final validation: base 10/100 passes, trained 9/100; mean count reduction 33.55%
+and median 35.62% on eight matched passing problems only. See
+[the results and limitations](GRPO_RESULTS.md). The instructions below document
+the experiment and start a fresh run if submitted again; they are not a request
+to rerun the completed job.
 
 ## Verified remote prerequisites
 

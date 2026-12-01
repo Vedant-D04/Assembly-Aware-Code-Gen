@@ -1,14 +1,57 @@
 # GRPO experiment results
 
-**Correctness protocol correction:** historical runs below checked only the first
+## Full training with all original examples — job 48213
+
+Recorded 2026-12-01 from user-pasted NYU output. Job completed in 7h06m52s,
+exit 0. All 538 eligible training problems were covered: 538 optimizer updates,
+2,152 scored candidates, no missing training IDs, adapter changed, no completion
+warning. Each reward required passing all certified original examples.
+
+Validation uses the same 100 held-out validation problems for every checkpoint.
+The final evaluation split remains unused.
+
+| Model | Pass all originals /100 | Matched passing problems | Mean count reduction vs base | Median count reduction vs base |
+|---|---:|---:|---:|---:|
+| Base 1.5B | 10 | — | — | — |
+| Step 200 | 10 | 9 | 4.78% | 0.00% |
+| Step 400 | 9 | 8 | 16.92% | 7.45% |
+| Final, step 538 | 9 | 8 | 33.55% | 35.62% |
+
+Count reductions apply **only to problems both the base and that checkpoint
+pass on every original example**. They are not savings across all 100 problems.
+The final median means the middle reduction among those eight paired problems
+is 35.62%; it does not describe a typical arbitrary generated solution.
+Per-problem count changes are not yet available in the pasted summary, so the
+number of improved/unchanged/worsened pairs is not inferred from these medians.
+
+Step 200 gains p03060 and loses p03086, preserving the total pass count while
+changing which problems pass. Step 400 and final both gain p03060 and lose
+p00001 and p03543. Their matched cohort is the same eight problems. Final
+compilation errors decrease from 32 to 27, but additional compilable solutions
+do not translate into a higher total pass count.
+
+This is a promising conditional static-efficiency signal with a correctness
+tradeoff, not an overall improvement or a runtime speedup claim. Inspect the
+eight paired programs and the gained/lost problems before selecting settings.
+Do not substitute the historical 14B evaluation, with different tests and
+cohorts, for a controlled comparison.
+
+Remote artifacts:
+`/scratch/vad6929/assembly-aware/grpo/runs/full538-48213-r0/validation_checkpoints/checkpoint_summary.json`.
+Full raw artifacts remain remote; the local record is transcribed from console
+output, not independently reproduced.
+
+## Historical pilots and protocol correction
+
+**Correctness protocol correction:** historical pilot runs below checked only the first
 original example, despite supplying the full statement to the model. Future
 training now requires an audited suite of all recoverable original examples.
 See [the corrected protocol](README_GRPO_ORIGINAL_EXAMPLES.md). NYU job 47449
 completed the CPU audit: 738 reference suites ready, 9 needing review, and 538
 eligible training problems. Rechecking all original validation examples gave
 base 10/100 and the legacy trained model 9/100 passes (user-pasted results).
-The [full 538-problem training experiment](README_GRPO_FULL_TRAINING.md) is
-prepared, not yet submitted.
+The [full 538-problem training experiment](README_GRPO_FULL_TRAINING.md) has
+now completed as job 48213; its all-example results are reported above.
 Historical numerical results have not been relabelled as all-example results.
 
 Updated 2026-11-29. Full validation of the 64-step checkpoint gave 17/100
@@ -227,7 +270,9 @@ Keep checkpoints, full datasets and generated prompts outside Git.
   cohort sizes, distributions, regressions, tokens and runtime limitations.
 - [x] Choose wider training on all 538 eligible problems for one epoch; prepare
   the configuration and checkpoint validation. No new training run completed yet.
-- [ ] Complete the registered full-training experiment and evaluate checkpoints.
+- [x] Complete the registered full-training experiment and evaluate checkpoints
+  (job 48213; all 538 training problems covered; results above).
+- [ ] Audit the full-run paired sources and correctness regressions before selecting a checkpoint.
   Automatic optimizer resume remains unverified; preserve saved checkpoints.
 - [ ] Freeze the settings/checkpoint before using the final 100 evaluation IDs.
 

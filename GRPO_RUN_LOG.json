@@ -1,6 +1,51 @@
 {
   "schema_version": 1,
-  "updated": "2026-11-30",
+  "updated": "2026-12-01",
+  "full538_result": {
+    "job_id": 48213,
+    "status": "COMPLETED",
+    "elapsed": "07:06:52",
+    "exit_code": "0:0",
+    "provenance": "User-pasted NYU console results; raw remote artifacts have not been independently reanalysed locally",
+    "run_root": "/scratch/vad6929/assembly-aware/grpo/runs/full538-48213-r0",
+    "optimizer_steps": 538,
+    "seen_training_problems": 538,
+    "candidates_scored": 2152,
+    "missing_training_ids": [],
+    "adapter_parameters_changed": true,
+    "warning": null,
+    "protocol": "all_original_examples_v2",
+    "validation_problems": 100,
+    "base_statuses": {"sample_pass": 10, "compile_error": 32, "original_example_fail": 58},
+    "checkpoints": {
+      "step200": {
+        "statuses": {"sample_pass": 10, "compile_error": 29, "original_example_fail": 61},
+        "common_passing_count": 9,
+        "new_passing_ids": ["p03060"],
+        "lost_passing_ids": ["p03086"],
+        "mean_paired_instruction_reduction_percent": 4.783798576902026,
+        "median_paired_instruction_reduction_percent": 0.0
+      },
+      "step400": {
+        "statuses": {"sample_pass": 9, "compile_error": 30, "original_example_fail": 61},
+        "common_passing_count": 8,
+        "new_passing_ids": ["p03060"],
+        "lost_passing_ids": ["p00001", "p03543"],
+        "mean_paired_instruction_reduction_percent": 16.921962095875138,
+        "median_paired_instruction_reduction_percent": 7.453416149068323
+      },
+      "final": {
+        "statuses": {"sample_pass": 9, "compile_error": 27, "original_example_fail": 64},
+        "common_passing_count": 8,
+        "new_passing_ids": ["p03060"],
+        "lost_passing_ids": ["p00001", "p03543"],
+        "mean_paired_instruction_reduction_percent": 33.54805623220512,
+        "median_paired_instruction_reduction_percent": 35.61904761904762
+      }
+    },
+    "interpretation": "Conditional instruction savings on a small matched cohort; final validation pass count falls from 10 to 9. No overall correctness improvement, runtime improvement, general correctness or superiority to 14B established.",
+    "final_evaluation_split_used": false
+  },
   "all_original_examples_audit": {
     "job_id": 47449,
     "status": "COMPLETED",
@@ -17,7 +62,7 @@
     "recheck": "/scratch/vad6929/assembly-aware/grpo/validation/originals-recheck-47449/comparison_summary.json"
   },
   "next_full_training": {
-    "status": "prepared_not_submitted",
+    "status": "completed_job48213",
     "config": "grpo_full538_config.json",
     "training_problems": 538,
     "epochs": 1,
@@ -30,7 +75,7 @@
     "status": "nyu_human_audit_and_saved_source_recheck_completed_job47449",
     "local_extraction": {"problems": 745, "examples": 1751, "needs_review": ["p03751", "p03929"]},
     "human_certification": "completed_job47449_738_ready_9_needs_review",
-    "fresh_training": "prepared_full538_not_submitted",
+    "fresh_training": "completed_full538_job48213",
     "generated_tests_used": false,
     "documentation": "README_GRPO_ORIGINAL_EXAMPLES.md"
   },
