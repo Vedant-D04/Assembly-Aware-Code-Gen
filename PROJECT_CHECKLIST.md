@@ -23,6 +23,7 @@ completed pilot results and exact job/artifact paths.
 - [x] Review supplied program diffs: four count reductions, eleven unchanged; identify the two lost passes and p02258's failure on another original example by static inspection.
 - [x] Audit all recoverable original examples and recheck both saved validation arms (job 47449): 738 reference suites ready, 538 eligible training problems; base 10/100 and legacy trained 9/100 pass all originals.
 - [x] Complete one-epoch GRPO on all 538 eligible problems and validate steps 200, 400 and final (job 48213): final 9/100 vs base 10/100 passes; mean instruction reduction 33.55% on eight matched passing problems only.
+- [x] Review all eight final matched program pairs and gained/lost cases from the uploaded bundle; verify 22 source hashes. All eight remove endl; one also removes a redundant check. Identify the wrong-index and missing-header regressions.
 
 ## Remaining
 
@@ -32,7 +33,7 @@ completed pilot results and exact job/artifact paths.
 - [ ] Implement and evaluate iterative compiler-feedback optimisation without weight updates.
 - [ ] Finalise and validate the reward: correctness, runtime, instruction count and generation-token penalty; specify the human reference and timing rule.
 - [ ] Verify checkpoint/optimizer resume; checkpoint saving and diagnostics are implemented, but resume has not been demonstrated.
-- [ ] Audit full-training paired programs and use validation evidence to select settings/checkpoint; the full 538-problem run is complete, but checkpoint selection remains open.
+- [ ] Run the output-cleanup compiler ablation and use validation evidence to select settings/checkpoint; full training and static source review are complete, but checkpoint selection remains open.
 - [ ] Evaluate held-out problems: starting 1.5B, both prompt approaches, iterative optimisation and RL; compare with available human/14B references.
 - [ ] Complete reward ablations and analyse correctness, runtime, instruction-count and token-cost tradeoffs.
 - [ ] Finish final plots, report, limitations and presentation.

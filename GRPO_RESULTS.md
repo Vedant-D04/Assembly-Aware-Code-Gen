@@ -21,8 +21,12 @@ Count reductions apply **only to problems both the base and that checkpoint
 pass on every original example**. They are not savings across all 100 problems.
 The final median means the middle reduction among those eight paired problems
 is 35.62%; it does not describe a typical arbitrary generated solution.
-Per-problem count changes are not yet available in the pasted summary, so the
-number of improved/unchanged/worsened pairs is not inferred from these medians.
+The subsequently uploaded source-review bundle confirms all eight matched
+pairs have lower counts (none unchanged or higher). All eight remove `endl`;
+seven retain the same computational algorithm. One also removes a redundant
+palindrome check. See [the actual source review](GRPO_FULL538_CODE_REVIEW.md).
+An NYU compiler ablation is prepared to quantify savings beyond simple output
+cleanup; its results are not yet available.
 
 Step 200 gains p03060 and loses p03086, preserving the total pass count while
 changing which problems pass. Step 400 and final both gain p03060 and lose
@@ -30,9 +34,11 @@ p00001 and p03543. Their matched cohort is the same eight problems. Final
 compilation errors decrease from 32 to 27, but additional compilable solutions
 do not translate into a higher total pass count.
 
-This is a promising conditional static-efficiency signal with a correctness
-tradeoff, not an overall improvement or a runtime speedup claim. Inspect the
-eight paired programs and the gained/lost problems before selecting settings.
+This is a conditional static-efficiency signal dominated in source-change
+pattern by output cleanup, with a correctness tradeoff. It is not an overall
+improvement or a runtime speedup claim. The review identifies a wrong-output
+index regression and a missing-header compilation regression; no repaired
+results replace the official model outputs.
 Do not substitute the historical 14B evaluation, with different tests and
 cohorts, for a controlled comparison.
 
@@ -272,7 +278,10 @@ Keep checkpoints, full datasets and generated prompts outside Git.
   the configuration and checkpoint validation. No new training run completed yet.
 - [x] Complete the registered full-training experiment and evaluate checkpoints
   (job 48213; all 538 training problems covered; results above).
-- [ ] Audit the full-run paired sources and correctness regressions before selecting a checkpoint.
+- [x] Audit the full-run paired sources and correctness regressions from the
+  uploaded bundle; all 22 program-source hashes verified. Findings above.
+- [ ] Run the deterministic output-cleanup compiler ablation before selecting
+  the next training method or claiming gains beyond this simple baseline.
   Automatic optimizer resume remains unverified; preserve saved checkpoints.
 - [ ] Freeze the settings/checkpoint before using the final 100 evaluation IDs.
 

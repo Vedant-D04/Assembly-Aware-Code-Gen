@@ -70,7 +70,7 @@
     "validation_checkpoints": [200, 400, "final"]
   },
   "next_code_review": {
-    "status": "inspector_prepared_remote_report_pending",
+    "status": "completed_static_review_of_uploaded_bundle",
     "run_job": 48213,
     "checkpoint": "final",
     "matched_pairs": 8,
@@ -78,7 +78,21 @@
     "new_passing_ids": ["p03060"],
     "script": "inspect_grpo_full_run.py",
     "documentation": "README_GRPO_FULL_INSPECTION.md",
-    "new_training_required": false
+    "new_training_required": false,
+    "review_document": "GRPO_FULL538_CODE_REVIEW.md",
+    "bundle_sha256": "adccbeb4c3ab9f75ec4c382450c394684bbd6d25b417f5620f5006870254c0c4",
+    "verified_source_hashes": 22,
+    "matched_pairs_lower_count": 8,
+    "matched_pairs_removing_endl": 8,
+    "matched_pairs_same_computational_algorithm": 7,
+    "additional_redundant_check_removal": "p02836",
+    "regressions": {
+      "p00001": "Sorts descending but outputs indices 9,8,7 instead of 0,1,2",
+      "p03543": "Recorded std::pow declaration errors; source is missing cmath; no repair substituted"
+    },
+    "gained_case": {"p03060": "Corrected value/cost input grouping; exhaustive subset algorithm unchanged"},
+    "compiler_ablation": "prepared_not_run_on_nyu",
+    "ablation_script": "ablate_grpo_endl.py"
   },
   "pending_protocol_correction": {
     "protocol": "all_original_examples_v2",
