@@ -2,7 +2,7 @@
   "schema_version": 1,
   "updated": "2026-12-01",
   "supervised_warmup_plan": {
-    "status": "tokenizer_fix_prepared_retry_pending",
+    "status": "completed_job50570",
     "first_attempt": {"job_id": 50544, "outcome": "stopped_before_training", "problem_id": "p02413", "cause": "tokenized chat prefix differed at the prompt and solution boundary"},
     "retry_check": "CPU tokenizer audit of all 538 references before GPU submission",
     "config": "sft_human538_config.json",
@@ -16,6 +16,36 @@
     "final_evaluation_problems_used": 0,
     "reward_function": null,
     "existing_grpo_outputs_modified": false
+  },
+  "supervised_warmup_result": {
+    "job_id": 50570,
+    "provenance": "User-pasted NYU training and validation output",
+    "run_root": "/scratch/vad6929/assembly-aware/sft/runs/human538-50570-r0",
+    "optimizer_steps": 405,
+    "epochs": 3,
+    "training_problems_covered": 538,
+    "training_example_exposures": 1614,
+    "adapter_parameters_changed": true,
+    "base_statuses": {"sample_pass": 10, "compile_error": 32, "original_example_fail": 58},
+    "checkpoints": {
+      "epoch1": {
+        "passes": 10, "matched_passes": 6, "mean_matched_weighted_count_reduction_percent": 61.269709584456464,
+        "new_passes": ["p00003", "p02247", "p03075", "p03834"],
+        "lost_passes": ["p00001", "p02836", "p03086", "p03501"]
+      },
+      "epoch2": {
+        "passes": 9, "matched_passes": 6, "mean_matched_weighted_count_reduction_percent": 59.54557165342199,
+        "new_passes": ["p00003", "p03126", "p03227"],
+        "lost_passes": ["p00001", "p02836", "p03086", "p03501"]
+      },
+      "epoch3": {
+        "passes": 10, "matched_passes": 7, "mean_matched_weighted_count_reduction_percent": 52.92075322437649,
+        "new_passes": ["p00003", "p03227", "p03785"],
+        "lost_passes": ["p00001", "p03086", "p03501"],
+        "compile_errors": 22, "original_example_failures": 68
+      }
+    },
+    "checkpoint_selected_for_grpo": null
   },
   "reward_literature_review": {
     "date": "2026-12-01",

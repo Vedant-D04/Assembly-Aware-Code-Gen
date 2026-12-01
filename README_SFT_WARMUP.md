@@ -6,6 +6,26 @@ of the full conversation to assign loss labels. An offset that crosses into
 only leading solution whitespace is masked. A coverage check requires every
 non-whitespace character in the solution to remain supervised.
 
+## Results from NYU job 50570
+
+The tokenizer check passed all 538 references and masked boundary whitespace
+on two. Training completed 405 optimizer updates in 10m30s, with all 538
+references covered in each of three epochs. All four generation arms were
+evaluated on the same 100 validation problems using every original example.
+
+| Model | Passed all original examples | Shared passes with base | Mean weighted-count reduction on shared passes |
+|---|---:|---:|---:|
+| Base | 10/100 | — | — |
+| Epoch 1 | 10/100 | 6 | 61.27% |
+| Epoch 2 | 9/100 | 6 | 59.55% |
+| Epoch 3 | 10/100 | 7 | 52.92% |
+
+Epoch 3 reduced compile errors from 32 to 22. Compiled solutions that failed
+the examples rose from 58 to 68, leaving the all-example pass count at 10.
+Each epoch's instruction figures use its own small group of shared passes.
+The SFT outputs still need the cleanup comparison before attributing savings
+beyond output handling. Checkpoint selection for GRPO is open.
+
 ## What this experiment does
 
 Start from the pinned original `Qwen/Qwen2.5-Coder-1.5B-Instruct`, with fresh
