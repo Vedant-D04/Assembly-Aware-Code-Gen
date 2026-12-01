@@ -69,6 +69,17 @@
     "fresh_base_and_adapter": true,
     "validation_checkpoints": [200, 400, "final"]
   },
+  "next_code_review": {
+    "status": "inspector_prepared_remote_report_pending",
+    "run_job": 48213,
+    "checkpoint": "final",
+    "matched_pairs": 8,
+    "lost_passing_ids": ["p00001", "p03543"],
+    "new_passing_ids": ["p03060"],
+    "script": "inspect_grpo_full_run.py",
+    "documentation": "README_GRPO_FULL_INSPECTION.md",
+    "new_training_required": false
+  },
   "pending_protocol_correction": {
     "protocol": "all_original_examples_v2",
     "reason": "First-example-only rewards missed failures on other provided examples, including p02258",
