@@ -27,6 +27,7 @@ completed pilot results and exact job/artifact paths.
 
 ## Remaining
 
+- [ ] Complete supervised warm-up on the 538 audited training references; compare epochs 1, 2 and 3 against the fresh base on all 100 validation problems before selecting a checkpoint for further RL.
 - [ ] Resolve historical pilot overlap and document remaining dataset-quality and original-sample correctness limitations.
 - [ ] Establish the fixed Qwen1.5B starting baseline: correctness/sample-pass rate, weighted count, runtime and generated tokens.
 - [ ] Run controlled standard versus assembly-aware prompting on the same problems and model revision.

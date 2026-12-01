@@ -1,6 +1,20 @@
 {
   "schema_version": 1,
   "updated": "2026-12-01",
+  "supervised_warmup_plan": {
+    "status": "prepared_not_submitted_not_gpu_validated",
+    "config": "sft_human538_config.json",
+    "documentation": "README_SFT_WARMUP.md",
+    "training_problems": 538,
+    "accepted_human_targets_per_problem": 1,
+    "epochs_to_compare": [1, 2, 3],
+    "loss": "assistant-only cross entropy",
+    "initialization": "original pinned 1.5B with fresh LoRA",
+    "validation_problems": 100,
+    "final_evaluation_problems_used": 0,
+    "reward_function": null,
+    "existing_grpo_outputs_modified": false
+  },
   "reward_literature_review": {
     "date": "2026-12-01",
     "document": "LITERATURE_REVIEW_CODE_RL_REWARDS.md",
