@@ -26,6 +26,25 @@ Each epoch's instruction figures use its own small group of shared passes.
 The SFT outputs still need the cleanup comparison before attributing savings
 beyond output handling. Checkpoint selection for GRPO is open.
 
+The sampling pilot compares base 1.5B and epoch 3 on the same 20 validation
+problems selected with seed 42. Each model gets four attempts per problem with
+temperature 0.8 and top-p 0.95. The pilot reports how many problems produce at
+least one pass and how many produce a mix of passes and failures. All generated
+solutions are checked against the audited original examples.
+
+Upload `nyu_sft_sampling_pilot.zip` to the NYU repository folder and run:
+
+```bash
+cd "$HOME/projects/Assembly-Aware-Code-Gen" &&
+python3 -m zipfile -e nyu_sft_sampling_pilot.zip . &&
+mkdir -p logs &&
+env -u SBATCH_EXPORT -u SBATCH_GET_USER_ENV -u SLURM_GET_USER_ENV \
+  SLURM_EXPORT_ENV=ALL sbatch --export=ALL nyu_sft_sampling_pilot.sbatch
+```
+
+The job saves `summary.json` under
+`/scratch/vad6929/assembly-aware/sft/pilots/sample20-JOBID-r0/`.
+
 ## What this experiment does
 
 Start from the pinned original `Qwen/Qwen2.5-Coder-1.5B-Instruct`, with fresh

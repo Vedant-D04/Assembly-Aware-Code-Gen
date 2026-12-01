@@ -74,6 +74,10 @@ def generate(args, root, output, index, selected, config):
     tokenizer = AutoTokenizer.from_pretrained(MODEL, revision=REVISION)
     model = AutoModelForCausalLM.from_pretrained(MODEL, revision=REVISION, use_safetensors=True,
                                                dtype=torch.bfloat16, device_map={"": 0})
+    adapter = getattr(args, "adapter", None)
+    if adapter is not None:
+        from peft import PeftModel
+        model = PeftModel.from_pretrained(model, str(adapter), is_trainable=False)
     model.eval()
     generation = copy.deepcopy(model.generation_config)
     generation.do_sample = True
