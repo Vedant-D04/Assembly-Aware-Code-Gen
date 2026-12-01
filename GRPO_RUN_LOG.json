@@ -91,8 +91,33 @@
       "p03543": "Recorded std::pow declaration errors; source is missing cmath; no repair substituted"
     },
     "gained_case": {"p03060": "Corrected value/cost input grouping; exhaustive subset algorithm unchanged"},
-    "compiler_ablation": "prepared_not_run_on_nyu",
+    "compiler_ablation": "completed_user_pasted_nyu_results",
     "ablation_script": "ablate_grpo_endl.py"
+  },
+  "endl_ablation_result": {
+    "provenance": "User-pasted NYU ablate_grpo_endl.py output; not independently recompiled locally",
+    "output": "/scratch/vad6929/assembly-aware/grpo/reviews/full538-48213-endl-ablation/summary.json",
+    "rows_columns": ["problem_id", "base", "base_no_endl", "base_newline", "trained"],
+    "rows": [
+      ["p02256", 91, 65, 70, 65],
+      ["p02765", 65, 33, 36, 33],
+      ["p02812", 94, 70, 75, 70],
+      ["p02836", 322, 292, 302, 278],
+      ["p03086", 179, 157, 162, 157],
+      ["p03219", 52, 26, 31, 26],
+      ["p03501", 56, 30, 35, 30],
+      ["p03631", 75, 43, 46, 43]
+    ],
+    "trained_lower_than_cleanup": 1,
+    "trained_equal_to_cleanup": 7,
+    "trained_higher_than_cleanup": 0,
+    "mean_residual_reduction_percent": 0.5993150684931506,
+    "median_residual_reduction_percent": 0,
+    "p02836_residual_instructions_saved": 14,
+    "p02836_residual_reduction_percent": 4.794520547945205,
+    "all_variants_passed_original_examples": true,
+    "official_outputs_unchanged": true,
+    "interpretation": "Simple endl removal reproduces all count savings on seven of eight pairs. Additional reduction is confined to redundant-check removal on p02836; no broad algorithmic efficiency improvement established."
   },
   "pending_protocol_correction": {
     "protocol": "all_original_examples_v2",

@@ -2,7 +2,7 @@
 
 Assembly-Aware Code Generation through Reinforcement Learning
 
-Last reviewed: 2026-11-29. Update this shared checklist as work progresses.
+Last reviewed: 2026-12-01. Update this shared checklist as work progresses.
 See [GRPO results](GRPO_RESULTS.md) and the [run log](GRPO_RUN_LOG.json) for
 completed pilot results and exact job/artifact paths.
 
@@ -33,7 +33,8 @@ completed pilot results and exact job/artifact paths.
 - [ ] Implement and evaluate iterative compiler-feedback optimisation without weight updates.
 - [ ] Finalise and validate the reward: correctness, runtime, instruction count and generation-token penalty; specify the human reference and timing rule.
 - [ ] Verify checkpoint/optimizer resume; checkpoint saving and diagnostics are implemented, but resume has not been demonstrated.
-- [ ] Run the output-cleanup compiler ablation and use validation evidence to select settings/checkpoint; full training and static source review are complete, but checkpoint selection remains open.
+- [x] Complete output-cleanup compiler ablation: seven trained counts match simple cleanup; one saves 14 more instructions. Mean residual reduction 0.60%, median 0%; all variants pass original examples.
+- [ ] Use validation and cleanup-adjusted evidence to select settings/checkpoint; full training, source review and cleanup ablation are complete, but checkpoint selection remains open.
 - [ ] Evaluate held-out problems: starting 1.5B, both prompt approaches, iterative optimisation and RL; compare with available human/14B references.
 - [ ] Complete reward ablations and analyse correctness, runtime, instruction-count and token-cost tradeoffs.
 - [ ] Finish final plots, report, limitations and presentation.

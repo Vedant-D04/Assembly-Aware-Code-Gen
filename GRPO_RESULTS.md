@@ -25,8 +25,20 @@ The subsequently uploaded source-review bundle confirms all eight matched
 pairs have lower counts (none unchanged or higher). All eight remove `endl`;
 seven retain the same computational algorithm. One also removes a redundant
 palindrome check. See [the actual source review](GRPO_FULL538_CODE_REVIEW.md).
-An NYU compiler ablation is prepared to quantify savings beyond simple output
-cleanup; its results are not yet available.
+The subsequent NYU compiler ablation reproduces the trained count by removing
+`endl` from the base code on **seven of eight** problems. On p02836 the cleaned
+base costs 292 and trained costs 278: 14 additional weighted instructions saved,
+or 4.79%. Mean residual reduction versus the cleaned base is **0.60%** across
+eight pairs; median **0%**. Every ablation variant passed the verified original
+examples. Results are user-pasted NYU output; official model outputs and pass
+counts remain unchanged. This comparison does not imply byte-identical output
+or runtime improvements.
+
+Thus the original 33.55% mean reduction versus raw base output remains the
+recorded metric, but almost all observed savings are reproduced by a simple
+output cleanup. It should not be presented as broad algorithmic improvement
+or as a benefit beyond that deterministic baseline. The one additional source
+simplification is p02836's redundant palindrome-check removal.
 
 Step 200 gains p03060 and loses p03086, preserving the total pass count while
 changing which problems pass. Step 400 and final both gain p03060 and lose
@@ -280,8 +292,10 @@ Keep checkpoints, full datasets and generated prompts outside Git.
   (job 48213; all 538 training problems covered; results above).
 - [x] Audit the full-run paired sources and correctness regressions from the
   uploaded bundle; all 22 program-source hashes verified. Findings above.
-- [ ] Run the deterministic output-cleanup compiler ablation before selecting
-  the next training method or claiming gains beyond this simple baseline.
+- [x] Run the deterministic output-cleanup compiler ablation: seven equal
+  counts, one lower; mean residual 0.60%, median 0%, all variants sample-passing.
+- [ ] Choose the next training method using correctness and the cleanup-adjusted
+  result; do not repeat the same longer-training experiment without a new hypothesis.
   Automatic optimizer resume remains unverified; preserve saved checkpoints.
 - [ ] Freeze the settings/checkpoint before using the final 100 evaluation IDs.
 

@@ -31,8 +31,8 @@ operations from those output expressions. The evaluator strips trailing
 whitespace, so the missing newline is accepted by this protocol; exact-byte
 output equivalence has not been established. This is an output/library-cost
 simplification, not evidence of better core algorithms across these tasks.
-The compiler attribution needs a controlled ablation before quantitatively
-assigning the 33.55% mean reduction to this change.
+The subsequent controlled compiler ablation is recorded below; it confirms
+that simple output cleanup reproduces the full saving on seven pairs.
 
 The correct description is: **the final model passed all original examples on
 eight shared validation problems and generated lower static weighted counts in
@@ -90,4 +90,34 @@ python3 ablate_grpo_endl.py \
 Compare the trained count with the deterministic-cleanup count. This tests how
 much remains beyond a trivial cleanup baseline. Residual percentages use the
 cleaned-base denominator and must not be added to or subtracted directly from
-the original percentages. No ablation results have been run on NYU yet.
+the original percentages.
+
+## Completed NYU compiler ablation
+
+Recorded from user-pasted NYU output on 2026-12-01. Original base/trained counts
+reproduced; all four variants passed every certified original example. No
+official source or recorded model result was replaced.
+
+| Problem | Raw base | Base without endl | Base with newline, no forced flush | Trained |
+|---|---:|---:|---:|---:|
+| p02256 | 91 | 65 | 70 | 65 |
+| p02765 | 65 | 33 | 36 | 33 |
+| p02812 | 94 | 70 | 75 | 70 |
+| p02836 | 322 | 292 | 302 | 278 |
+| p03086 | 179 | 157 | 162 | 157 |
+| p03219 | 52 | 26 | 31 | 26 |
+| p03501 | 56 | 30 | 35 | 30 |
+| p03631 | 75 | 43 | 46 | 43 |
+
+Seven trained programs have exactly the cleaned base count. Only p02836 has
+additional savings: 292 → 278 (14 weighted instructions, 4.79%). Across eight
+pairs, residual mean reduction is 0.60% and median is 0%. Preserving newlines
+also saves instructions compared with endl, though it retains more than
+removing both newline and flush. Do not equate its score with the no-newline
+trained programs without accounting for that output difference.
+
+The raw-base 33.55% mean reduction is real under the chosen scorer and checker,
+but it is largely reproduced by deterministic output cleanup. The evidence
+supports a simple output-cost pattern and one redundant-check removal, with
+the already recorded correctness regressions. It does not establish a broad
+efficiency improvement beyond cleanup or a runtime speedup.
