@@ -32,6 +32,14 @@ temperature 0.8 and top-p 0.95. The pilot reports how many problems produce at
 least one pass and how many produce a mix of passes and failures. All generated
 solutions are checked against the audited original examples.
 
+Job 50667 completed the pilot. The base passed 14/80 attempts, covered 5/20
+problems with at least one pass, and had 3/20 mixed pass/fail groups. Epoch 3
+passed 6/80 attempts, covered 2/20 problems, and had 2/20 mixed groups. Both
+covered p02256 and p03631. Only the base covered p00836, p00946, and p03501.
+Each model had 31 compile errors. On this sample, epoch 3 supplied fewer
+passing candidates for GRPO. The summary excerpt does not give the number of
+groups with distinct passing assembly costs.
+
 Upload `nyu_sft_sampling_pilot.zip` to the NYU repository folder and run:
 
 ```bash
