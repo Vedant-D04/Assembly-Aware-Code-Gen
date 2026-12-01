@@ -33,15 +33,17 @@ def summarize(groups):
     }
 
 
-def evaluate(args, index, selected, meta, suite, config):
+def evaluate(args, index, selected, meta, suite, config, methods=METHODS, saved_base=None):
     compiler = subprocess.check_output(["g++", "--version"], text=True).splitlines()[0]
     target = subprocess.check_output(["g++", "-dumpmachine"], text=True).strip()
     if (compiler, target) != (meta["compiler"]["version"], meta["compiler"]["target"]):
         raise ValueError("Use the audited NYU host compiler")
     if sha(Path(scorer.__file__)) != SCORER_SHA:
         raise ValueError("Weighted scorer hash mismatch")
-    results = {}
-    for method in METHODS:
+    results = {} if saved_base is None else {"base": saved_base}
+    for method in methods:
+        if method in results:
+            continue
         folder = args.output / method
         if load(folder / "pilot_config.json") != {**config, "method": method}:
             raise ValueError(f"Generation settings mismatch for {method}")
@@ -76,11 +78,12 @@ def evaluate(args, index, selected, meta, suite, config):
     passing = {method: {pid for pid, attempts in result["problems"].items()
                         if any(r["status"] == "sample_pass" for r in attempts)}
                for method, result in results.items()}
-    base, trained = (passing[method] for method in METHODS)
+    base, trained = (passing[method] for method in methods)
+    other_only = "sft_only" if methods == METHODS else f"{methods[1]}_only"
     paired = {"both": sorted(base & trained), "base_only": sorted(base - trained),
-              "sft_only": sorted(trained - base), "neither": sorted(set(selected) - (base | trained))}
+              other_only: sorted(trained - base), "neither": sorted(set(selected) - (base | trained))}
     save(args.output / "summary.json", {"configuration": config, "results": results, "paired": paired})
-    for method in METHODS:
+    for method in methods:
         print(method, results[method]["metrics"], flush=True)
     print("Paired coverage", paired, flush=True)
     print(f"Saved {args.output / 'summary.json'}", flush=True)

@@ -70,9 +70,10 @@ def generate(args, root, output, index, selected, config):
     save(output / f"generation_session_{time.time_ns()}.json", {
         "host": platform.node(), "gpu": torch.cuda.get_device_name(0), "python": sys.version,
         "packages": {p: importlib.metadata.version(p) for p in ["torch", "transformers", "accelerate"]}})
-    print(f"Loading {MODEL}@{REVISION}; {len(pending)} new attempts; no training", flush=True)
-    tokenizer = AutoTokenizer.from_pretrained(MODEL, revision=REVISION)
-    model = AutoModelForCausalLM.from_pretrained(MODEL, revision=REVISION, use_safetensors=True,
+    model_id, revision = config["model"], config["revision"]
+    print(f"Loading {model_id}@{revision}; {len(pending)} new attempts; no training", flush=True)
+    tokenizer = AutoTokenizer.from_pretrained(model_id, revision=revision)
+    model = AutoModelForCausalLM.from_pretrained(model_id, revision=revision, use_safetensors=True,
                                                dtype=torch.bfloat16, device_map={"": 0})
     adapter = getattr(args, "adapter", None)
     if adapter is not None:
