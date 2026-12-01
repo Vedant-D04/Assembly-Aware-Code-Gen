@@ -9,7 +9,23 @@
     "base": {"passing_attempts": 14, "at_least_one_pass": 5, "mixed_pass_fail": 3, "all_four_pass": 2, "none_pass": 15, "compile_error": 31, "original_example_fail": 35},
     "qwen14b": {"passing_attempts": 35, "at_least_one_pass": 12, "mixed_pass_fail": 5, "all_four_pass": 7, "none_pass": 8, "compile_error": 5, "original_example_fail": 40},
     "paired": {"both": ["p00836", "p00946", "p02256", "p03501", "p03631"], "base_only": [], "qwen14b_only": ["p00101", "p00803", "p01151", "p02258", "p02457", "p03546", "p03733"]},
-    "newline_cleanup_results": null,
+    "newline_cleanup_results": {
+      "provenance": "User-pasted NYU cleanup evaluation output",
+      "groups_checked": 7,
+      "gap_remains": 7,
+      "gap_disappears": 0,
+      "inconclusive": 0,
+      "base_1_5b_groups_with_remaining_gaps": 3,
+      "raw_to_cleaned_counts": {
+        "p00101": [[137, 140], [115, 118]],
+        "p00836": [[407, 430, 433], [383, 408, 409]],
+        "p02258": [[124, 125, 127], [107, 108, 110]],
+        "p02457": [[445, 448, 458, 498], [442, 445, 448, 458]],
+        "p03501": [[31, 56, 61], [31, 35, 36]],
+        "p03631": [[43, 75], [43, 46]],
+        "p03733": [[138, 139, 140], [120, 121, 123]]
+      }
+    },
     "summary": "/scratch/vad6929/assembly-aware/sft/pilots/qwen14b-sample20-51695-r0/summary.json"
   },
   "updated": "2026-12-01",
