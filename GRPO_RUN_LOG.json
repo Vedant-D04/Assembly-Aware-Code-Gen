@@ -26,7 +26,11 @@
     "base": {"passing_attempts": 14, "at_least_one_pass": 5, "mixed_pass_fail": 3, "all_four_pass": 2, "none_pass": 15, "compile_error": 31, "original_example_fail": 35},
     "sft_epoch3": {"passing_attempts": 6, "at_least_one_pass": 2, "mixed_pass_fail": 2, "all_four_pass": 0, "none_pass": 18, "compile_error": 31, "original_example_fail": 43},
     "paired": {"both": ["p02256", "p03631"], "base_only": ["p00836", "p00946", "p03501"], "sft_only": []},
-    "distinct_passing_assembly_cost_groups": null
+    "distinct_passing_assembly_cost_groups": {
+      "count_scope": "Raw weighted assembly before newline-preserving cleanup",
+      "base": {"p00946": [321, 346], "p02256": [65, 78, 91], "p03501": [56, 61], "p03631": [75, 81, 87, 108]},
+      "sft_epoch3": {"p02256": [36, 59], "p03631": [21, 54, 61]}
+    }
   },
   "supervised_warmup_result": {
     "job_id": 50570,
