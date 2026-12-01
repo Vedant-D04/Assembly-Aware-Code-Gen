@@ -1,6 +1,15 @@
 {
   "schema_version": 1,
   "updated": "2026-12-01",
+  "reward_literature_review": {
+    "date": "2026-12-01",
+    "document": "LITERATURE_REVIEW_CODE_RL_REWARDS.md",
+    "status": "review_complete_no_training_changes",
+    "recommendation": "Supervised correctness warm-up and validation first; graded execution feedback as first reward alternative; raw test fractions only as a controlled ablation, not an assumed improvement",
+    "diagnostic_requirement": "Replay every original example before computing pass fractions: current worker stops at first failure",
+    "partial_rewards_selected_for_production": false,
+    "new_jobs_submitted": false
+  },
   "full538_result": {
     "job_id": 48213,
     "status": "COMPLETED",
