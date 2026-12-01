@@ -1,8 +1,10 @@
 # Supervised correctness warm-up on human solutions
 
-Prepared 2026-12-01. The package is locally tested but has not been submitted
-or GPU-validated on NYU. It leaves the existing baseline, GRPO runs and both
-environment overlays unchanged.
+NYU job 50544 stopped at tokenization on p02413, before loading model weights
+or training. The retry package uses character offsets from a single encoding
+of the full conversation to assign loss labels. An offset that crosses into
+only leading solution whitespace is masked. A coverage check requires every
+non-whitespace character in the solution to remain supervised.
 
 ## What this experiment does
 
@@ -62,26 +64,27 @@ improve the starting policy, do not automatically proceed to more GRPO.
 
 ## Upload and submit
 
-Upload `nyu_sft_warmup_kit.zip` into the NYU repository folder. From an ordinary
+Upload `nyu_sft_warmup_kit_v2.zip` into the NYU repository folder. From an ordinary
 host terminal, outside Singularity:
 
 ```bash
 cd "$HOME/projects/Assembly-Aware-Code-Gen"
-python3 -m zipfile -e nyu_sft_warmup_kit.zip .
+python3 -m zipfile -e nyu_sft_warmup_kit_v2.zip .
 mkdir -p logs
 
-python3 grpo_tools/sft_warmup.py preflight \
-  --dataset-root grpo_inputs \
-  --example-suite /scratch/vad6929/assembly-aware/grpo/original-examples-v2/manifest.json &&
+check_dir=$(mktemp -d /scratch/vad6929/assembly-aware/sft-tokenize.XXXXXX) &&
+bash nyu_grpo_run.sh python -u grpo_tools/sft_warmup.py tokenize-check \
+  --dataset-root "$PWD/grpo_inputs" \
+  --example-suite /scratch/vad6929/assembly-aware/grpo/original-examples-v2/manifest.json \
+  --output "$check_dir/audit" &&
 env -u SBATCH_EXPORT -u SBATCH_GET_USER_ENV -u SLURM_GET_USER_ENV \
   SLURM_EXPORT_ENV=ALL sbatch --export=ALL nyu_sft_warmup.sbatch
 ```
 
-Preflight prints before checking the shared-storage files; it can take time.
-It verifies source/sample hashes, all training/validation suite files, split
-separation and the host compiler. It does not import ML libraries, request a GPU
-or download a model. Token-boundary and context checks happen inside the job
-using the existing cached tokenizer before loading model weights.
+The CPU check verifies source and sample hashes, split membership, and loss
+labels for all 538 references with the pinned tokenizer and model config.
+The shell submits the GPU job only after the check succeeds. The job still
+verifies the host compiler and repeats tokenization before loading model weights.
 
 The batch job uses the existing `nyu_grpo_run.sh` and read-only GRPO overlay.
 No pip/Conda installation, environment upgrade or model-family change is needed.

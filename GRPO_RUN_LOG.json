@@ -2,7 +2,9 @@
   "schema_version": 1,
   "updated": "2026-12-01",
   "supervised_warmup_plan": {
-    "status": "prepared_not_submitted_not_gpu_validated",
+    "status": "tokenizer_fix_prepared_retry_pending",
+    "first_attempt": {"job_id": 50544, "outcome": "stopped_before_training", "problem_id": "p02413", "cause": "tokenized chat prefix differed at the prompt and solution boundary"},
+    "retry_check": "CPU tokenizer audit of all 538 references before GPU submission",
     "config": "sft_human538_config.json",
     "documentation": "README_SFT_WARMUP.md",
     "training_problems": 538,

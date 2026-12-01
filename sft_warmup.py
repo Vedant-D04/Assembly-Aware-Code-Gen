@@ -31,21 +31,9 @@ def make_training_checks(callback_base, collator, output):
     return Checks()
 
 
-def train(args, records, provenance):
-    print('Importing SFT libraries in the existing GRPO environment...', flush=True)
-    import torch
-    from datasets import Dataset
-    from peft import LoraConfig, get_peft_model
-    from transformers import AutoConfig, AutoModelForCausalLM, AutoTokenizer, Trainer, TrainerCallback, TrainingArguments, set_seed
-    expected = {'torch': '2.5.1+cu121', 'transformers': '4.57.6', 'accelerate': '1.10.1', 'peft': '0.17.1', 'datasets': '3.6.0'}
-    actual = {k: importlib.metadata.version(k) for k in expected}
-    if actual != expected:
-        raise ValueError(f'Environment changed: {actual}; do not silently change the training stack')
-    if not torch.cuda.is_available() or not torch.cuda.is_bf16_supported():
-        raise ValueError('SFT requires the allocated BF16 GPU')
-    args.output.mkdir(parents=True, exist_ok=False)
-    set_seed(42)
-    tokenizer = AutoTokenizer.from_pretrained(MODEL, revision=REVISION)
+def tokenize_references(records, output):
+    from transformers import AutoConfig, AutoTokenizer
+    tokenizer = AutoTokenizer.from_pretrained(MODEL, revision=REVISION, use_fast=True)
     tokenizer.padding_side = 'right'
     if tokenizer.pad_token_id is None:
         tokenizer.pad_token = tokenizer.eos_token
@@ -57,11 +45,35 @@ def train(args, records, provenance):
         labels = sum(v != -100 for v in feature['labels'])
         lengths.append({k: row[k] for k in ['problem_id', 'human_submission_id', 'source_sha256', 'statement_sha256', 'original_examples']})
         lengths[-1].update(total_tokens=len(feature['input_ids']), supervised_tokens=labels,
-                           prompt_tokens=len(feature['input_ids']) - labels)
+                           prompt_or_boundary_masked_tokens=len(feature['input_ids']) - labels,
+                           boundary_masked_tokens=feature['boundary_masked_tokens'])
         if number % 100 == 0 or number == len(records):
             print(f'Full statement/solution encoded: {number}/{len(records)}; no truncation', flush=True)
-    save(args.output / 'tokenization_audit.json', {'context_limit': context, 'assistant_only_loss': True,
+    save(output / 'tokenization_audit.json', {'context_limit': context, 'assistant_only_loss': True,
+         'masking_protocol': 'full_conversation_character_offsets_v2',
+         'boundary_policy': 'mask tokens crossing prompt boundary only when answer overlap is whitespace',
+         'non_whitespace_code_supervision_complete': True,
+         'data_script_sha256': sha(Path(__file__).with_name('sft_data.py')),
          'truncated': 0, 'excluded': 0, 'examples': lengths})
+    print(f"Tokenization passed: {len(records)} references; boundary-spanning whitespace tokens masked in {sum(r['boundary_masked_tokens'] > 0 for r in lengths)} references", flush=True)
+    return encoded, tokenizer
+
+
+def train(args, records, provenance):
+    print('Importing SFT libraries in the existing GRPO environment...', flush=True)
+    import torch
+    from datasets import Dataset
+    from peft import LoraConfig, get_peft_model
+    from transformers import AutoModelForCausalLM, Trainer, TrainerCallback, TrainingArguments, set_seed
+    expected = {'torch': '2.5.1+cu121', 'transformers': '4.57.6', 'accelerate': '1.10.1', 'peft': '0.17.1', 'datasets': '3.6.0'}
+    actual = {k: importlib.metadata.version(k) for k in expected}
+    if actual != expected:
+        raise ValueError(f'Environment changed: {actual}; do not silently change the training stack')
+    if not torch.cuda.is_available() or not torch.cuda.is_bf16_supported():
+        raise ValueError('SFT requires the allocated BF16 GPU')
+    args.output.mkdir(parents=True, exist_ok=False)
+    set_seed(42)
+    encoded, tokenizer = tokenize_references(records, args.output)
     model = AutoModelForCausalLM.from_pretrained(MODEL, revision=REVISION, torch_dtype=torch.bfloat16,
                                                attn_implementation='sdpa', use_safetensors=True)
     model.config.use_cache = False
@@ -177,7 +189,7 @@ def validate(args, provenance):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('phase', choices=['preflight', 'train', 'generate', 'validate'])
+    parser.add_argument('phase', choices=['preflight', 'tokenize-check', 'train', 'generate', 'validate'])
     parser.add_argument('--dataset-root', type=Path, required=True)
     parser.add_argument('--example-suite', type=Path, required=True)
     parser.add_argument('--output', type=Path)
@@ -191,7 +203,7 @@ def main():
             setattr(args, field, getattr(args, field).resolve())
     if args.epochs < 1:
         parser.error('Epoch count must be positive')
-    if args.phase in ['train', 'generate'] and args.output is None:
+    if args.phase in ['tokenize-check', 'train', 'generate'] and args.output is None:
         parser.error('--output is required')
     if args.phase == 'generate' and not args.method:
         parser.error('--method is required')
@@ -204,6 +216,10 @@ def main():
         if compiler != provenance['compiler']['version'] or target != provenance['compiler']['target']:
             raise ValueError('Run preflight on the NYU host with audited GCC, outside Singularity')
         print('SFT preflight passed. No model imported/downloaded or GPU used.', flush=True)
+    elif args.phase == 'tokenize-check':
+        args.output.mkdir(parents=True, exist_ok=False)
+        tokenize_references(records, args.output)
+        print('CPU tokenizer check complete; no model weights loaded or updated.', flush=True)
     elif args.phase == 'train':
         train(args, records, provenance)
     elif args.phase == 'generate':

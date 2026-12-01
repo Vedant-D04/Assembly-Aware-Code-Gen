@@ -12,11 +12,26 @@ from sft_warmup import make_training_checks
 
 
 class ToyTokenizer:
+    is_fast = True
+    eos_token_id = 2
+
     def apply_chat_template(self, messages, tokenize, add_generation_prompt):
-        prompt = [11, 12, 13]
+        assert tokenize is False
+        prompt = 'USER:' + messages[0]['content'] + '\nASSISTANT:\n'
         if len(messages) == 1:
             return prompt
-        return prompt + [21, 22, 2]
+        return prompt + messages[-1]['content'] + '<END>\n'
+
+    def __call__(self, text, add_special_tokens, return_offsets_mapping, truncation):
+        assert not add_special_tokens and return_offsets_mapping and not truncation
+        ids, offsets = [], []
+        i = 0
+        while i < len(text):
+            width = 5 if text.startswith('<END>', i) else 1
+            ids.append(2 if width == 5 else ord(text[i]) + 10)
+            offsets.append((i, i + width))
+            i += width
+        return {'input_ids': ids, 'offset_mapping': offsets}
 
 
 class SFTDataTests(unittest.TestCase):
@@ -39,18 +54,54 @@ class SFTDataTests(unittest.TestCase):
 
     def test_prompt_masked_full_answer_and_eos_supervised(self):
         r = {'problem_id': 'p1', 'prompt': 'Statement and constraints', 'solution': 'int main(){}'}
-        encoded = encode_reference(ToyTokenizer(), r, 100)
-        self.assertEqual(encoded['labels'], [-100, -100, -100, 21, 22, 2])
-        self.assertEqual(encoded['attention_mask'], [1] * 6)
+        tokenizer = ToyTokenizer()
+        encoded = encode_reference(tokenizer, r, 1000)
+        prefix = tokenizer.apply_chat_template([{'role': 'user', 'content': r['prompt']}], tokenize=False, add_generation_prompt=True)
+        self.assertEqual(encoded['labels'][:len(prefix)], [-100] * len(prefix))
+        self.assertEqual(encoded['labels'][len(prefix):], [ord(c) + 10 for c in r['solution']] + [2, 20])
+        self.assertEqual(encoded['attention_mask'], [1] * len(encoded['input_ids']))
         with self.assertRaises(ValueError):
             encode_reference(ToyTokenizer(), r, 5)
 
     def test_template_boundary_mismatch_is_not_silently_mislabelled(self):
         class Broken(ToyTokenizer):
             def apply_chat_template(self, messages, **kwargs):
-                return [1, 2] if len(messages) == 1 else [1, 99, 3]
+                return 'PREFIX' if len(messages) == 1 else 'CHANGED PREFIX ANSWER'
         with self.assertRaises(ValueError):
-            encode_reference(Broken(), {'problem_id': 'p1', 'prompt': '', 'solution': ''}, 100)
+            encode_reference(Broken(), {'problem_id': 'p1', 'prompt': '', 'solution': 'code'}, 100)
+
+    def test_merged_prompt_and_answer_newlines_preserve_all_code(self):
+        class MergeNewlines(ToyTokenizer):
+            def __call__(self, text, **kwargs):
+                basic = super().__call__(text, **kwargs)
+                boundary = text.index('\n\n')
+                first = next(i for i, span in enumerate(basic['offset_mapping']) if span[0] == boundary)
+                basic['input_ids'][first:first + 2] = [999]
+                basic['offset_mapping'][first:first + 2] = [(boundary, boundary + 2)]
+                return basic
+        r = {'problem_id': 'p02413', 'prompt': 'Problem', 'solution': '\n#include <iostream>\nint main(){}\n'}
+        tokenizer = MergeNewlines()
+        full_text = tokenizer.apply_chat_template([{'role': 'user', 'content': r['prompt']},
+                     {'role': 'assistant', 'content': r['solution']}], tokenize=False, add_generation_prompt=False)
+        raw = tokenizer(full_text, add_special_tokens=False, return_offsets_mapping=True, truncation=False)
+        encoded = encode_reference(tokenizer, r, 1000)
+        self.assertEqual(encoded['input_ids'], raw['input_ids'])
+        self.assertEqual(encoded['boundary_masked_tokens'], 1)
+        self.assertEqual(encoded['labels'][encoded['input_ids'].index(999)], -100)
+        self.assertIn(ord('#') + 10, encoded['labels'])
+        self.assertIn(2, encoded['labels'])
+
+    def test_nonwhitespace_boundary_overlap_is_rejected(self):
+        class MergeCode(ToyTokenizer):
+            def __call__(self, text, **kwargs):
+                raw = super().__call__(text, **kwargs)
+                boundary = text.index('\n#')
+                first = next(i for i, span in enumerate(raw['offset_mapping']) if span[0] == boundary)
+                raw['input_ids'][first:first + 2] = [999]
+                raw['offset_mapping'][first:first + 2] = [(boundary, boundary + 2)]
+                return raw
+        with self.assertRaises(ValueError):
+            encode_reference(MergeCode(), {'problem_id': 'p1', 'prompt': 'Problem', 'solution': '#include <iostream>'}, 1000)
 
     def test_padding_masks_by_position_not_by_eos_token_value(self):
         short = {'input_ids': [11, 2], 'attention_mask': [1, 1], 'labels': [-100, 2]}

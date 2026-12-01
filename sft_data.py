@@ -47,18 +47,46 @@ def prepare_references(root, suite_path, expected_count=538):
 
 
 def encode_reference(tokenizer, record, context_limit):
+    if not getattr(tokenizer, 'is_fast', False):
+        raise ValueError('Assistant masking requires a fast tokenizer with character offsets')
     user = [{'role': 'user', 'content': record['prompt']}]
-    prefix = tokenizer.apply_chat_template(user, tokenize=True, add_generation_prompt=True)
-    full = tokenizer.apply_chat_template(user + [{'role': 'assistant', 'content': record['solution']}],
-                                         tokenize=True, add_generation_prompt=False)
-    if not prefix or full[:len(prefix)] != prefix:
-        raise ValueError(f"Chat template boundary is not prefix-stable: {record['problem_id']}")
+    prefix_text = tokenizer.apply_chat_template(user, tokenize=False, add_generation_prompt=True)
+    full_text = tokenizer.apply_chat_template(user + [{'role': 'assistant', 'content': record['solution']}],
+                                             tokenize=False, add_generation_prompt=False)
+    if not prefix_text or not record['solution'].strip() or not full_text.startswith(prefix_text + record['solution']):
+        raise ValueError(f"Chat rendering changed the prompt or reference text: {record['problem_id']}")
+    encoded = tokenizer(full_text, add_special_tokens=False, return_offsets_mapping=True, truncation=False)
+    full, offsets = encoded['input_ids'], encoded['offset_mapping']
+    if len(full) != len(offsets):
+        raise ValueError('Tokenizer offsets and IDs differ in length')
     if len(full) > context_limit:
         raise ValueError(f"{record['problem_id']}: {len(full)} tokens exceeds {context_limit}; refusing truncation or silent exclusion")
-    if len(full) <= len(prefix):
+    boundary, code_end = len(prefix_text), len(prefix_text) + len(record['solution'])
+    labels, crossing = [], 0
+    covered = bytearray(len(record['solution']))
+    for token, (start, end) in zip(full, offsets):
+        if not 0 <= start <= end <= len(full_text):
+            raise ValueError('Invalid tokenizer character offsets')
+        if start < boundary < end:
+            crossing += 1
+            if full_text[boundary:min(end, code_end)].strip():
+                raise ValueError(f"Boundary token overlaps non-whitespace solution text: {record['problem_id']}")
+        supervised = start >= boundary and end > start
+        labels.append(token if supervised else -100)
+        if supervised:
+            lo, hi = max(start, boundary) - boundary, min(end, code_end) - boundary
+            if lo < hi:
+                covered[lo:hi] = b'\x01' * (hi - lo)
+    if any(not char.isspace() and not covered[i] for i, char in enumerate(record['solution'])):
+        raise ValueError(f"Non-whitespace solution content lacks supervised coverage: {record['problem_id']}")
+    if not any(label != -100 for label in labels):
         raise ValueError('Supervised answer has no tokens')
+    if tokenizer.eos_token_id is not None and not any(
+            label == tokenizer.eos_token_id and start >= code_end
+            for label, (start, _) in zip(labels, offsets)):
+        raise ValueError('Assistant end token is not supervised')
     return {'problem_id': record['problem_id'], 'input_ids': full, 'attention_mask': [1] * len(full),
-            'labels': [-100] * len(prefix) + full[len(prefix):]}
+            'labels': labels, 'boundary_masked_tokens': crossing}
 
 
 def padded_batch(features, pad_id):
