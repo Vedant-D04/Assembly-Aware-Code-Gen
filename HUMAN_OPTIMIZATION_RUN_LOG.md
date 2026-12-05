@@ -19,19 +19,22 @@ The teacher is GPT-OSS-120B through Groq or the official MXFP4 checkpoint throug
 | Groq higher-count Batch 1 | 50 | 22 | 55.10% | 8 |
 | Groq higher-count Batch 2 | 50 | 25 | 32.06% | 7 |
 | NYU five-program pilot, 58291 and 58292 | 5 | 2 | 46.62% | 0 |
+| NYU higher-count Batch 4, 58306 and 58307 | 50 | 25 | 34.57% | 9 |
 
 The **55 verified Groq higher-count pairs** are the eight pilot wins plus Batches 1 and 2. Reductions in the table are measured against each run's starting programs. The fastest-seed pilot and NYU pilot stay separate from that total. The NYU pilot's other three rewrites had two original-example failures and one count increase. Its GPU job took 12m 54s including startup, and CPU verification took 20s.
 
 The NYU CPU build and GPU smoke jobs **58246** and **58247** prepared the container and verified sequential local inference on the longest screened prompt (21,615 input tokens) at the full completion budget. The actual smoke rewrite produced 5,050 tokens in 305.5 seconds. For the shared pilot seed **p00788**, Groq passed all examples and lowered the count from 736 to 107, an 85.46% reduction. Its runtime ratio interval was [0.9865, 1.0133]. The NYU rewrite failed an original example. This is one matched problem.
 
-## Submitted runs and follow-up
+## Full batch outcomes and follow-up
 
 | Slurm job | Work | Last reported state |
 | --- | --- | --- |
-| 58295 | Groq overnight batches | Batch 2 verified and Batch 3 started |
-| 58306 | NYU Batch 4 GPU generation | Submitted |
-| 58307 | NYU Batch 4 CPU verification | Submitted with a dependency on 58306 |
-| 58330 | Groq Batch 5 generation and verification | Submitted |
+| 58295 | Groq overnight batches | Cancelled by Slurm under UID 0 after 33m 19s. Batch 2 verified and Batch 3 logged 2/50 responses. |
+| 58306 | NYU Batch 4 GPU generation | Completed in 1h 9m 44s with 50/50 responses. |
+| 58307 | NYU Batch 4 CPU verification | Completed in 1m 50s with 25 verified pairs. |
+| 58330 | Groq Batch 5 generation and verification | Cancelled by Slurm under UID 0 after 39m 19s with 35/50 responses logged. |
+
+NYU Batch 4 generated 75,748 tokens. Besides the 25 verified pairs, it had 19 count increases, four original-example failures, one compile error, and one truncated response. The completed higher-count Groq and NYU runs now account for **80 verified training pairs across distinct seeds** (55 Groq and 25 NYU). Final CPU verification results for Groq Batches 3 and 5 are pending.
 
 Each implementation checkpoints generation by problem. An interrupted run can skip saved responses on restart. The Groq logs confirmed a daily token quota and retry delays. A Slurm cancellation can interrupt that wait independently of the API.
 
