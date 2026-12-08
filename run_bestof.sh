@@ -29,7 +29,7 @@ case "$phase" in
     singularity exec --cleanenv --nv --bind "$scratch:$scratch" --bind "$HOME:$HOME" "$image" \
       python3 -u "$script" generate "${args[@]}" "$@"
     ;;
-  check|prepare|score|summary)
+  check|prepare|prepare-from|score|summary)
     export PYTHONPATH="$PWD/human_rewrite_sft182_tools:$PWD/bestof_tools/vendor:$PWD"
     python3 -u "$script" "$phase" "${args[@]}" "$@"
     ;;

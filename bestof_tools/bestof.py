@@ -171,6 +171,36 @@ def prepare(args):
           f"({ready} with human-agreement tests). Skipped: {dict(Counter(skipped.values()))}", flush=True)
 
 
+def prepare_from(args):
+    """Reuse a finished run's seeds but take each prompt verbatim from an earlier run's prompt.txt.
+
+    Used for a prompt A/B test with the engine, adapter, seeds and scoring held fixed.
+    """
+    source = load(args.source_run / "prepared.json")
+    if any(source[key] != value for key, value in fingerprints(args).items()):
+        raise ValueError("Source run used different inputs")
+    args.run.mkdir(parents=True, exist_ok=False)
+    (args.run / "seeds").mkdir()
+    problems = {}
+    for folder in sorted(args.prompt_dir.glob("p[0-9]*")):
+        pid = folder.name
+        if pid not in source["problems"] or not (folder / "prompt.txt").is_file():
+            continue
+        seed = args.source_run / "seeds" / f"{pid}.cpp"
+        (args.run / "seeds" / f"{pid}.cpp").write_bytes(seed.read_bytes())
+        row = dict(source["problems"][pid])
+        if sha(args.run / "seeds" / f"{pid}.cpp") != row["seed_sha256"]:
+            raise ValueError(f"Seed changed: {pid}")
+        row["prompt_options"] = [{"assembly": "earlier_run_prompt", "prompt": (folder / "prompt.txt").read_text()}]
+        problems[pid] = row
+    if not problems:
+        raise ValueError(f"No prompts found under {args.prompt_dir}")
+    save(args.run / "prepared.json", {**{k: v for k, v in source.items() if k != "problems"},
+                                      "problems": problems, "prompt_source": str(args.prompt_dir),
+                                      "source_run": str(args.source_run)})
+    print(f"Prepared {len(problems)} problems with prompts from {args.prompt_dir}", flush=True)
+
+
 # ---------------------------------------------------------------------------
 # generate (vLLM container)
 
@@ -495,10 +525,12 @@ def check(args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("phase", choices=("check", "prepare", "generate", "score", "summary"))
+    parser.add_argument("phase", choices=("check", "prepare", "prepare-from", "generate", "score", "summary"))
     parser.add_argument("--run", type=Path, required=True)
     for name in ("dataset-root", "example-suite", "seeds", "difftest", "adapter"):
         parser.add_argument("--" + name, type=Path)
+    parser.add_argument("--source-run", type=Path, help="prepare-from: finished best-of run to copy seeds from")
+    parser.add_argument("--prompt-dir", type=Path, help="prepare-from: folder of <pid>/prompt.txt to reuse")
     parser.add_argument("--tensor-parallel", type=int, default=2)
     parser.add_argument("--chunk", type=int, default=25, help="Problems per vLLM batch (resume granularity)")
     parser.add_argument("--shard", type=int, default=0)
@@ -507,7 +539,9 @@ def main():
     if args.phase not in ("summary", "check") and None in (args.dataset_root, args.example_suite, args.seeds,
                                             args.difftest, args.adapter):
         parser.error("prepare, generate and score need every input path")
-    {"check": check, "prepare": prepare, "generate": generate, "score": score,
+    if args.phase == "prepare-from" and None in (args.source_run, args.prompt_dir):
+        parser.error("prepare-from needs --source-run and --prompt-dir")
+    {"check": check, "prepare": prepare, "prepare-from": prepare_from, "generate": generate, "score": score,
      "summary": summary}[args.phase](args)
 
 
