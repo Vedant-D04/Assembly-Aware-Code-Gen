@@ -36,6 +36,7 @@ DRAWS = 8
 TEMPERATURE = 0.7
 TOP_P = 0.95
 BUDGETS = (1, 2, 4, 8)
+LARGE_SEED = 50  # seeds below this weighted count are usually already near-minimal
 EXCERPT_PREFIX = "Selected excerpts from the original assembly. Other regions omitted.\n\n"
 PROJECT = Path(__file__).resolve().parent.parent
 
@@ -490,9 +491,13 @@ def summary(args):
 
     strong_greedy = {pid for pid in strong_ids if passes_strong(greedy[pid][0])}
     strong_any8 = {pid for pid in strong_ids if any(map(passes_strong, samples[pid]))}
+    large = {pid for pid, rec in records.items() if rec["seed_count"] >= LARGE_SEED}
+    arms_large = {"greedy": arm_summary({p: greedy[p] for p in large}, strong_ids & large)}
+    for k in BUDGETS:
+        arms_large[f"best_of_{k}"] = arm_summary({p: samples[p][:k] for p in large}, strong_ids & large)
     report = {
         "problems_scored": len(records), "prompt_too_long": plan["prompt_too_long"],
-        "arms": arms,
+        "arms": arms, f"arms_seed_count_{LARGE_SEED}_plus": arms_large,
         "per_candidate": {"greedy": per_candidate(greedy_rows), "samples": per_candidate(sample_rows),
                           "all": per_candidate(every)},
         "strong_correct_greedy_only": sorted(strong_greedy - strong_any8),
@@ -500,7 +505,8 @@ def summary(args):
         "run_meta": load(args.run / "run_meta.json"),
     }
     save(args.run / "bestof_summary.json", report)
-    print(json.dumps({"problems_scored": len(records), "arms": arms}, indent=2), flush=True)
+    print(json.dumps({"problems_scored": len(records), "arms": arms,
+                      f"arms_seed_count_{LARGE_SEED}_plus": arms_large}, indent=2), flush=True)
     print(f"Saved {args.run / 'bestof_summary.json'}", flush=True)
 
 
@@ -512,7 +518,8 @@ def check(args):
              "grpo_reference_preflight": ["SCORER_SHA", "inputs"], "original_example_suite": ["load_suite",
              "verified_cases"], "step1c_weighted_asm": ["FLAGS", "score_assembly"],
              "ablate_sampled_endl": ["replace_endl"], "best_of_four_human_rewrite": ["verify_candidate"],
-             "optimize_human_solutions": ["tested_build"], "difftest": ["check_program"]}
+             "optimize_human_solutions": ["tested_build"], "difftest": ["check_program"],
+             "sft_data": ["encode_reference", "coverage_status"], "sft_warmup": ["train"]}
     for name, attrs in needs.items():
         module = importlib.import_module(name)
         missing = [a for a in attrs if not hasattr(module, a)]

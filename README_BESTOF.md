@@ -39,3 +39,13 @@ reduction. A strong win is a verified win whose program also passes the human-ag
 The earlier greedy and sample runs used Hugging Face `generate`; this one uses vLLM with the same model,
 adapter, prompts, sampling settings and seeds. Greedy answers can differ slightly between engines, so compare
 arms within this run, not against the 16-problem HF calibration.
+
+# Step 3: train on the model's own wins
+
+Status: **prepared, not submitted.** `bash submit_rs_step3.sh` checks imports, then chains 9 jobs:
+
+1. Best-of-8 with 62577 on the 538 training problems (prepare, generate on 2×A100 up to 10h, score as a 30-task CPU array, summary).
+2. `nyu_rs_train.sbatch` → `bestof_tools/train_rs.py` (1×A100, up to 12h). For each problem, keep the best real win: a verified win that also passes the human-agreement tests, with a runtime bound ≤1.01 and prompt plus answer within 4,096 tokens. Train a fresh LoRA from the base model on those plus the 167 records of 62577, with the same recipe (2e-5, 3 epochs, rank 8). Writes `sft/selection.json`, `sft/dataset.json` and `sft/training/adapter`.
+3. Greedy vs best-of-8 with the new adapter on the 100 validation problems, with the same prompts and scoring as run L4BKru. The summary also has `arms_seed_count_50_plus`, which leaves out tiny seeds that are usually already near-minimal.
+
+Compare `val-bestof/bestof_summary.json` with L4BKru: greedy 32/28/9 and best-of-8 76/70/26 (originals / strong tests / real wins).
