@@ -1,0 +1,37 @@
+#!/bin/bash
+# Shared paths for the step 2 best-of-8 jobs. Usage: bash run_bestof.sh PHASE RUN_DIR [extra args]
+set -euo pipefail
+umask 077
+cd "$SLURM_SUBMIT_DIR"
+scratch="${SCRATCH:-/scratch/$(id -un)}"
+work="$scratch/assembly-aware"
+phase="${1:?Pass prepare, generate, score or summary}"
+run="${2:?Pass the run directory}"
+shift 2
+args=(--run "$run" --dataset-root "$PWD/grpo_inputs"
+      --example-suite "$work/grpo/original-examples-v2/manifest.json"
+      --seeds "$work/grpo/human-optimization-training/seeds-56067/validation"
+      --difftest "$work/difftest/human-agreement-v1"
+      --adapter "$work/sft/runs/rewrite-ordered167-62577/training/adapter")
+script="$PWD/bestof_tools/bestof.py"
+case "$phase" in
+  generate)
+    image="$work/gptoss120b/vllm-openai-v0.15.1.sif"
+    mkdir -p "$work/cache/vllm"
+    export SINGULARITYENV_CUDA_VISIBLE_DEVICES="${CUDA_VISIBLE_DEVICES:?Slurm did not set GPU visibility}"
+    export SINGULARITYENV_HF_HOME="$work/cache/huggingface"
+    export SINGULARITYENV_HF_HUB_OFFLINE=1
+    export SINGULARITYENV_VLLM_CACHE_ROOT="$work/cache/vllm"
+    export SINGULARITYENV_VLLM_WORKER_MULTIPROC_METHOD=spawn
+    export SINGULARITYENV_OMP_NUM_THREADS="${SLURM_CPUS_PER_TASK:-4}"
+    export SINGULARITYENV_PYTHONNOUSERSITE=1
+    export SINGULARITYENV_TOKENIZERS_PARALLELISM=false
+    singularity exec --cleanenv --nv --bind "$scratch:$scratch" --bind "$HOME:$HOME" "$image" \
+      python3 -u "$script" generate "${args[@]}" "$@"
+    ;;
+  prepare|score|summary)
+    export PYTHONPATH="$PWD/human_rewrite_sft182_tools:$PWD:$PWD/rewrite_assisted_full_tools"
+    python3 -u "$script" "$phase" "${args[@]}" "$@"
+    ;;
+  *) printf 'Unknown phase: %s\n' "$phase" >&2; exit 2 ;;
+esac

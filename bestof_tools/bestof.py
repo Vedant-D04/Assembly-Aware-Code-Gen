@@ -1,0 +1,492 @@
+"""Step 2: greedy versus best-of-8 for adapter 62577 on the validation split.
+
+Phases
+  prepare   NYU host CPU. Copies the audited validation seeds, rebuilds their counts with host
+            GCC, and builds the prompt options (full assembly first, then excerpts) exactly as
+            the RL calibration did.
+  generate  vLLM container on A100s. Picks the first prompt option that fits 3,072 tokens,
+            then writes one greedy answer and eight sampled answers per problem.
+  score     NYU host CPU, one pinned core per shard. Scores every candidate on the original
+            examples, the weighted count and the runtime gate (the frozen verifier), then on
+            the human-agreement tests. Writes one file per problem, so it can resume.
+  summary   Merges the shard files into bestof_summary.json.
+
+The generate phase imports only the standard library, vllm and transformers, so it runs in the
+vLLM image without the project's host modules.
+"""
+
+import argparse
+import hashlib
+import json
+import os
+import re
+import statistics
+import subprocess
+import sys
+import tempfile
+import time
+from collections import Counter
+from pathlib import Path
+
+MODEL = "Qwen/Qwen2.5-Coder-14B-Instruct"
+REVISION = "aedcc2d42b622764e023cf882b6652e646b95671"
+PROMPT_LIMIT = 3072
+COMPLETION_LIMIT = 4096
+DRAWS = 8
+TEMPERATURE = 0.7
+TOP_P = 0.95
+BUDGETS = (1, 2, 4, 8)
+EXCERPT_PREFIX = "Selected excerpts from the original assembly. Other regions omitted.\n\n"
+PROJECT = Path(__file__).resolve().parent.parent
+
+
+def sha(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def load(path):
+    return json.loads(Path(path).read_text())
+
+
+def save(path, value):
+    path = Path(path)
+    temp = path.with_suffix(".tmp")
+    temp.write_text(json.dumps(value, indent=2) + "\n")
+    temp.replace(path)
+
+
+def sample_seed(pid, draw):
+    """Same per-draw seed as sampled_rewrite_generation, which verify_candidate checks."""
+    return 42 + int(pid[1:]) + draw * 100000
+
+
+def extract_code(text):
+    """Copy of step2_qwen14b_baseline.extract_code, so generate needs no host modules."""
+    blocks = re.findall(r"```[^\n]*\n(.*?)```", text, flags=re.S)
+    if blocks:
+        candidates = [block for block in blocks if re.search(r"\bmain\s*\(", block)]
+        if len(candidates) != 1:
+            raise ValueError("Expected exactly one complete program in the code blocks")
+        return candidates[0].strip() + "\n"
+    text = text.strip()
+    if not re.search(r"\bmain\s*\(", text):
+        raise ValueError("Generated text does not contain a main function")
+    return text + "\n"
+
+
+def check_adapter(adapter):
+    config = load(adapter / "adapter_config.json")
+    if config.get("r", 0) > 8 or config.get("modules_to_save"):
+        raise ValueError("vLLM run expects a rank-8 LoRA adapter without modules_to_save")
+    if (config.get("base_model_name_or_path") or MODEL) != MODEL:
+        raise ValueError("Adapter was trained on a different base model")
+    return config
+
+
+# ---------------------------------------------------------------------------
+# prepare (host CPU)
+
+
+def host_inputs(args):
+    from grpo_reference_preflight import SCORER_SHA, inputs
+    from original_example_suite import load_suite
+    import step1c_weighted_asm as scorer
+
+    index, _, _, metadata, audit = inputs(args.dataset_root, 1, 42)
+    suite = load_suite(args.example_suite, audit)
+    version = subprocess.check_output(["g++", "--version"], text=True).splitlines()[0]
+    target = subprocess.check_output(["g++", "-dumpmachine"], text=True).strip()
+    if ((version, target) != (metadata["compiler"]["version"], metadata["compiler"]["target"])
+            or sha(scorer.__file__) != SCORER_SHA):
+        raise ValueError("Use the audited NYU host GCC and instruction scorer")
+    return index, suite, metadata, audit, scorer
+
+
+def fingerprints(args):
+    return {
+        "example_suite_sha256": sha(args.example_suite),
+        "seed_manifest_sha256": sha(args.seeds / "manifest.json"),
+        "difftest_manifest_sha256": sha(args.difftest / "manifest.json"),
+        "adapter_sha256": sha(args.adapter / "adapter_model.safetensors"),
+        "adapter_config_sha256": sha(args.adapter / "adapter_config.json"),
+    }
+
+
+def prepare(args):
+    from map_assembly import compile_candidates
+    from rewrite_assisted_tools.pilot import MODEL as PILOT_MODEL, REVISION as PILOT_REVISION, build_prompt
+
+    if (PILOT_MODEL, PILOT_REVISION) != (MODEL, REVISION):
+        raise ValueError("Model pin differs from the rewrite pilot")
+    index, suite, metadata, audit, scorer = host_inputs(args)
+    weights = metadata["assembly"]["weights"]
+    check_adapter(args.adapter)
+    seeds = load(args.seeds / "manifest.json")
+    difftest = load(args.difftest / "manifest.json")
+    validation = sorted(pid for pid, row in suite["problems"].items() if row.get("split") == "validation")
+    if (seeds["split"] != "validation" or seeds["suite_sha256"] != sha(args.example_suite)
+            or set(seeds["problems"]) - set(validation)):
+        raise ValueError("Expected the audited validation seeds for this example suite")
+    training = load(args.adapter.parent / "sft_metadata.json")
+    seen = set(training["provenance"]["selected_training_ids"])
+    if (training["status"] != "completed" or (training["model"], training["revision"]) != (MODEL, REVISION)
+            or seen & set(seeds["problems"])):
+        raise ValueError("Expected the completed adapter, trained on no validation problem")
+    args.run.mkdir(parents=True, exist_ok=False)
+    (args.run / "seeds").mkdir()
+    problems, skipped = {}, {}
+    for pid in validation:
+        record = seeds["problems"].get(pid)
+        if record is None:
+            skipped[pid] = "no_audited_seed"
+            continue
+        if suite["problems"][pid].get("status") != "ready":
+            skipped[pid] = "original_examples_not_ready"
+            continue
+        source = args.seeds / f"{pid}.seed.cpp"
+        if sha(source) != record["seed_sha256"]:
+            raise ValueError(f"Seed source changed: {pid}")
+        saved = args.run / "seeds" / f"{pid}.cpp"
+        saved.write_bytes(source.read_bytes())
+        path = saved.with_suffix(".s")
+        subprocess.run(["g++", *scorer.FLAGS, "-S", str(saved), "-o", str(path)], timeout=120, check=True)
+        assembly = path.read_text()
+        path.unlink()
+        count = scorer.score_assembly(assembly, weights)[1]
+        if count != record["seed_count"]:
+            raise ValueError(f"Audited seed count did not reproduce: {pid}")
+        statement = index[pid]["problem_statement"]
+        program = saved.read_text()
+        options = [{"assembly": "full", "prompt": build_prompt(statement, program, assembly, count)}]
+        for variant in compile_candidates(saved, assembly):
+            options.append({"assembly": f"excerpts_{variant['width']}",
+                            "prompt": build_prompt(statement, program, EXCERPT_PREFIX + variant["assembly"], count)})
+        entry = difftest["problems"].get(pid, {})
+        problems[pid] = {"seed_sha256": sha(saved), "seed_count": count, "prompt_options": options,
+                         "difftest_status": entry.get("status", "absent")}
+    save(args.run / "prepared.json", {**fingerprints(args), "model": MODEL, "revision": REVISION,
+                                      "validation_ids": validation, "problems": problems, "skipped": skipped})
+    ready = sum(row["difftest_status"] == "ready" for row in problems.values())
+    print(f"Prepared {len(problems)} of {len(validation)} validation problems "
+          f"({ready} with human-agreement tests). Skipped: {dict(Counter(skipped.values()))}", flush=True)
+
+
+# ---------------------------------------------------------------------------
+# generate (vLLM container)
+
+
+def write_candidate(folder, pid, method, prompt, input_tokens, output, draw=None):
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / "prompt.txt").write_text(prompt)
+    text = output.text
+    (folder / "raw_response.txt").write_text(text)
+    tokens = len(output.token_ids)
+    result = {"problem_id": pid, "method": method, "input_tokens": input_tokens, "generated_tokens": tokens,
+              "finish_reason": output.finish_reason, "hit_token_limit": output.finish_reason == "length",
+              "engine": "vllm"}
+    if draw is not None:
+        result.update(draw=draw, sample_seed=sample_seed(pid, draw))
+    try:
+        code = extract_code(text)
+    except ValueError as exc:
+        result.update(status="invalid_output", error=str(exc))
+    else:
+        (folder / "solution.cpp").write_text(code)
+        result.update(status="generated", source_sha256=sha(folder / "solution.cpp"))
+    save(folder / "generation.json", result)
+
+
+def generate(args):
+    import vllm
+    from transformers import AutoTokenizer, GenerationConfig
+    from vllm.lora.request import LoRARequest
+
+    prepared_path = args.run / "prepared.json"
+    prepared = load(prepared_path)
+    if any(prepared[key] != value for key, value in fingerprints(args).items()):
+        raise ValueError("Inputs changed since prepare")
+    check_adapter(args.adapter)
+    tokenizer = AutoTokenizer.from_pretrained(MODEL, revision=REVISION, local_files_only=True)
+    defaults = GenerationConfig.from_pretrained(MODEL, revision=REVISION, local_files_only=True)
+    # The HF runs kept the model's own generation defaults (repetition penalty, end tokens).
+    repetition = float(getattr(defaults, "repetition_penalty", None) or 1.0)
+    eos = defaults.eos_token_id
+    stops = sorted(set(eos if isinstance(eos, list) else [eos]) - {None})
+
+    plan_path = args.run / "plan.json"
+    if plan_path.exists():
+        plan = load(plan_path)
+        if plan["prepared_sha256"] != sha(prepared_path):
+            raise ValueError("plan.json belongs to a different prepare")
+    else:
+        chosen, too_long = {}, []
+        for pid, row in sorted(prepared["problems"].items()):
+            for option in row["prompt_options"]:
+                chat = tokenizer.apply_chat_template([{"role": "user", "content": option["prompt"]}],
+                                                     tokenize=False, add_generation_prompt=True)
+                ids = tokenizer(chat, verbose=False)["input_ids"]
+                if len(ids) <= PROMPT_LIMIT:
+                    chosen[pid] = {"seed_sha256": row["seed_sha256"], "seed_count": row["seed_count"],
+                                   "retry_prompt": option["prompt"], "assembly": option["assembly"],
+                                   "input_tokens": len(ids), "difftest_status": row["difftest_status"]}
+                    break
+            else:
+                too_long.append(pid)
+        plan = {"prepared_sha256": sha(prepared_path), "prompt_limit": PROMPT_LIMIT,
+                "problems": chosen, "prompt_too_long": too_long}
+        save(plan_path, plan)
+    config = {"model": MODEL, "revision": REVISION, "adapter_sha256": prepared["adapter_sha256"],
+              "plan_sha256": sha(plan_path), "draws": DRAWS, "temperature": TEMPERATURE, "top_p": TOP_P,
+              "top_k": "disabled", "repetition_penalty": repetition, "stop_token_ids": stops,
+              "max_new_tokens": COMPLETION_LIMIT, "greedy": True, "engine": "vllm",
+              "vllm_version": vllm.__version__, "tensor_parallel_size": args.tensor_parallel,
+              "script_sha256": sha(__file__)}
+    meta_path = args.run / "run_meta.json"
+    if meta_path.exists() and load(meta_path) != config:
+        raise ValueError("Generation settings changed; use a new run directory")
+    save(meta_path, config)
+    print(f"{len(plan['problems'])} problems fit {PROMPT_LIMIT} prompt tokens; "
+          f"{len(plan['prompt_too_long'])} do not: {plan['prompt_too_long']}", flush=True)
+
+    def pending(pid):
+        folders = [args.run / "greedy" / pid] + [args.run / "samples" / pid / f"sample-{d}"
+                                                 for d in range(1, DRAWS + 1)]
+        return [f for f in folders if not (f / "generation.json").exists()]
+
+    todo = [pid for pid in sorted(plan["problems"]) if pending(pid)]
+    if not todo:
+        print("All generations already recorded", flush=True)
+        return
+    engine = vllm.LLM(model=MODEL, revision=REVISION, tokenizer_revision=REVISION, dtype="bfloat16",
+                      tensor_parallel_size=args.tensor_parallel, max_model_len=PROMPT_LIMIT + COMPLETION_LIMIT,
+                      gpu_memory_utilization=0.90, enable_lora=True, max_loras=1, max_lora_rank=8,
+                      seed=42, generation_config="vllm")
+    lora = LoRARequest("rewrite-ordered167-62577", 1, str(args.adapter))
+    common = dict(max_tokens=COMPLETION_LIMIT, repetition_penalty=repetition, stop_token_ids=stops)
+    for start in range(0, len(todo), args.chunk):
+        chunk = todo[start:start + args.chunk]
+        prompts, params, targets = [], [], []
+        for pid in chunk:
+            row = plan["problems"][pid]
+            chat = tokenizer.apply_chat_template([{"role": "user", "content": row["retry_prompt"]}],
+                                                 tokenize=False, add_generation_prompt=True)
+            ids = tokenizer(chat, verbose=False)["input_ids"]
+            if len(ids) != row["input_tokens"]:
+                raise ValueError(f"Prompt tokenization changed: {pid}")
+            if not (args.run / "greedy" / pid / "generation.json").exists():
+                prompts.append({"prompt_token_ids": ids})
+                params.append(vllm.SamplingParams(temperature=0.0, **common))
+                targets.append((pid, None))
+            for draw in range(1, DRAWS + 1):
+                if not (args.run / "samples" / pid / f"sample-{draw}" / "generation.json").exists():
+                    prompts.append({"prompt_token_ids": ids})
+                    params.append(vllm.SamplingParams(temperature=TEMPERATURE, top_p=TOP_P, top_k=-1,
+                                                      seed=sample_seed(pid, draw), **common))
+                    targets.append((pid, draw))
+        started = time.perf_counter()
+        outputs = engine.generate(prompts, params, lora_request=lora, use_tqdm=False)
+        for (pid, draw), result in zip(targets, outputs):
+            row = plan["problems"][pid]
+            if draw is None:
+                write_candidate(args.run / "greedy" / pid, pid, "greedy", row["retry_prompt"],
+                                row["input_tokens"], result.outputs[0])
+            else:
+                write_candidate(args.run / "samples" / pid / f"sample-{draw}", pid, "trained",
+                                row["retry_prompt"], row["input_tokens"], result.outputs[0], draw)
+        print(f"Generated {len(targets)} answers for {len(chunk)} problems "
+              f"[{start + len(chunk)}/{len(todo)}] in {time.perf_counter() - started:.0f}s", flush=True)
+
+
+# ---------------------------------------------------------------------------
+# score (host CPU)
+
+
+def candidate_folders(run, pid):
+    return [("greedy", 0, run / "greedy" / pid)] + [
+        ("sample", draw, run / "samples" / pid / f"sample-{draw}") for draw in range(1, DRAWS + 1)]
+
+
+def strong_check(check_program, source_text, entry, tests_root, work, skip):
+    work = Path(tempfile.mkdtemp(prefix="strong-", dir=work))
+    path = work / "strong.cpp"
+    path.write_text(source_text)
+    result = check_program(path, entry, tests_root, work, skip)
+    return {key: result.get(key) for key in ("status", "original_passed", "original_total", "generated_passed",
+                                             "generated_total", "generated_excluded", "passes_originals",
+                                             "passes_generated", "first_failure")}
+
+
+def score(args):
+    from ablate_sampled_endl import replace_endl
+    from best_of_four_human_rewrite import verify_candidate
+    from optimize_human_solutions import tested_build
+    from original_example_suite import verified_cases
+    sys.path.insert(0, str(PROJECT / "difftest_tools"))
+    from difftest import check_program
+
+    index, suite, metadata, _, _ = host_inputs(args)
+    weights = metadata["assembly"]["weights"]
+    prepared_path, plan_path = args.run / "prepared.json", args.run / "plan.json"
+    prepared, plan, meta = load(prepared_path), load(plan_path), load(args.run / "run_meta.json")
+    if (any(prepared[key] != value for key, value in fingerprints(args).items())
+            or plan["prepared_sha256"] != sha(prepared_path) or meta["plan_sha256"] != sha(plan_path)
+            or meta["adapter_sha256"] != prepared["adapter_sha256"]):
+        raise ValueError("Generations do not match the prepared inputs")
+    difftest = load(args.difftest / "manifest.json")
+    os.sched_setaffinity(0, {min(os.sched_getaffinity(0))})
+    out = args.run / "scores"
+    out.mkdir(exist_ok=True)
+    suite_root = args.example_suite.parent
+    ids = sorted(plan["problems"])[args.shard::args.shards]
+    for number, pid in enumerate(ids, 1):
+        target = out / f"{pid}.json"
+        if target.exists():
+            continue
+        seed = plan["problems"][pid]
+        source = args.run / "seeds" / f"{pid}.cpp"
+        if sha(source) != seed["seed_sha256"]:
+            raise ValueError(f"Seed changed: {pid}")
+        cases = verified_cases(suite_root, suite["problems"][pid])
+        entry = difftest["problems"].get(pid)
+        ready = entry is not None and entry.get("status") == "ready"
+        record = {"problem_id": pid, "seed_count": seed["seed_count"], "difftest_ready": ready,
+                  "assembly": seed["assembly"], "candidates": []}
+        with tempfile.TemporaryDirectory(prefix="bestof-score-") as tmp:
+            work = Path(tmp)
+            baseline, built = tested_build(source, work, "seed", cases, suite_root, index[pid], weights)
+            if baseline is None or built["weighted_instruction_count"] != seed["seed_count"]:
+                raise ValueError(f"Seed did not reproduce: {pid}")
+            skip = frozenset()
+            if ready:
+                # A generated test the seed itself fails is left out for this problem's rewrites.
+                seed_dir = work / "seed-strong"
+                seed_dir.mkdir()
+                failed = check_program(source, entry, args.difftest, seed_dir).get("failed_tests", [])
+                skip = frozenset(name for name in failed if name.startswith("generated-"))
+                record["seed_failed_generated_tests"] = sorted(skip)
+            for arm, draw, folder in candidate_folders(args.run, pid):
+                scratch = work / f"{arm}-{draw}"
+                scratch.mkdir()
+                result = verify_candidate(folder, pid, draw, seed, source, baseline, cases, scratch,
+                                          index[pid], suite_root, weights)
+                result.update(arm=arm, draw=draw)
+                if ready and result.get("passes_original_examples") and (folder / "solution.cpp").exists():
+                    text = (folder / "solution.cpp").read_text()
+                    result["strong"] = strong_check(check_program, text, entry, args.difftest, scratch, skip)
+                    cleaned, edits = replace_endl(text)
+                    if result["status"] == "verified_improvement" and edits:
+                        result["strong_scored_program"] = strong_check(check_program, cleaned, entry,
+                                                                       args.difftest, scratch, skip)
+                record["candidates"].append(result)
+        save(target, record)
+        statuses = [c["status"] for c in record["candidates"]]
+        print(f"[{number}/{len(ids)}] {pid}: greedy {statuses[0]}; samples {Counter(statuses[1:])}", flush=True)
+
+
+# ---------------------------------------------------------------------------
+# summary
+
+
+def passes_originals(row):
+    return bool(row.get("passes_original_examples"))
+
+
+def passes_strong(row):
+    strong = row.get("strong") or {}
+    scored = row.get("strong_scored_program", strong)
+    return passes_originals(row) and bool(strong.get("passes_generated")) and bool(scored.get("passes_generated"))
+
+
+def is_win(row):
+    return row.get("status") == "verified_improvement"
+
+
+def arm_summary(groups, strong_ids):
+    """groups maps pid to the candidate list one arm may choose from."""
+    def best_reduction(rows, test):
+        values = [r["count_reduction_percent"] for r in rows if test(r)]
+        return max(values) if values else None
+
+    wins = [best_reduction(rows, is_win) for rows in groups.values()]
+    strong_wins = [best_reduction(rows, lambda r: is_win(r) and passes_strong(r))
+                   for pid, rows in groups.items() if pid in strong_ids]
+    wins = [w for w in wins if w is not None]
+    strong_wins = [w for w in strong_wins if w is not None]
+    return {
+        "problems": len(groups),
+        "correct_on_originals": sum(any(map(passes_originals, rows)) for rows in groups.values()),
+        "verified_wins": len(wins),
+        "median_best_reduction_percent": statistics.median(wins) if wins else None,
+        "problems_with_strong_tests": len(strong_ids & set(groups)),
+        "correct_on_strong_tests": sum(any(map(passes_strong, rows)) for pid, rows in groups.items()
+                                       if pid in strong_ids),
+        "strong_wins": len(strong_wins),
+        "median_best_strong_reduction_percent": statistics.median(strong_wins) if strong_wins else None,
+    }
+
+
+def summary(args):
+    plan = load(args.run / "plan.json")
+    records = {}
+    missing = []
+    for pid in sorted(plan["problems"]):
+        path = args.run / "scores" / f"{pid}.json"
+        if path.exists():
+            records[pid] = load(path)
+        else:
+            missing.append(pid)
+    if missing:
+        raise ValueError(f"{len(missing)} problems have no score yet: {missing[:10]}")
+    strong_ids = {pid for pid, rec in records.items() if rec["difftest_ready"]}
+    greedy = {pid: [rec["candidates"][0]] for pid, rec in records.items()}
+    samples = {pid: rec["candidates"][1:] for pid, rec in records.items()}
+    arms = {"greedy": arm_summary(greedy, strong_ids)}
+    for k in BUDGETS:
+        arms[f"best_of_{k}"] = arm_summary({pid: rows[:k] for pid, rows in samples.items()}, strong_ids)
+    arms["greedy_plus_8"] = arm_summary({pid: greedy[pid] + samples[pid] for pid in records}, strong_ids)
+    every = [row for rec in records.values() for row in rec["candidates"]]
+    greedy_rows = [rec["candidates"][0] for rec in records.values()]
+    sample_rows = [row for rec in records.values() for row in rec["candidates"][1:]]
+
+    def per_candidate(rows):
+        return {"candidates": len(rows), "statuses": dict(Counter(r["status"] for r in rows)),
+                "pass_originals": sum(map(passes_originals, rows)),
+                "originals_but_fail_strong": sum(passes_originals(r) and "strong" in r and not passes_strong(r)
+                                                 for r in rows),
+                "truncated": sum(r["status"] == "response_truncated" for r in rows)}
+
+    strong_greedy = {pid for pid in strong_ids if passes_strong(greedy[pid][0])}
+    strong_any8 = {pid for pid in strong_ids if any(map(passes_strong, samples[pid]))}
+    report = {
+        "problems_scored": len(records), "prompt_too_long": plan["prompt_too_long"],
+        "arms": arms,
+        "per_candidate": {"greedy": per_candidate(greedy_rows), "samples": per_candidate(sample_rows),
+                          "all": per_candidate(every)},
+        "strong_correct_greedy_only": sorted(strong_greedy - strong_any8),
+        "strong_correct_samples_only": sorted(strong_any8 - strong_greedy),
+        "run_meta": load(args.run / "run_meta.json"),
+    }
+    save(args.run / "bestof_summary.json", report)
+    print(json.dumps({"problems_scored": len(records), "arms": arms}, indent=2), flush=True)
+    print(f"Saved {args.run / 'bestof_summary.json'}", flush=True)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("phase", choices=("prepare", "generate", "score", "summary"))
+    parser.add_argument("--run", type=Path, required=True)
+    for name in ("dataset-root", "example-suite", "seeds", "difftest", "adapter"):
+        parser.add_argument("--" + name, type=Path)
+    parser.add_argument("--tensor-parallel", type=int, default=2)
+    parser.add_argument("--chunk", type=int, default=25, help="Problems per vLLM batch (resume granularity)")
+    parser.add_argument("--shard", type=int, default=0)
+    parser.add_argument("--shards", type=int, default=1)
+    args = parser.parse_args()
+    if args.phase != "summary" and None in (args.dataset_root, args.example_suite, args.seeds,
+                                            args.difftest, args.adapter):
+        parser.error("prepare, generate and score need every input path")
+    {"prepare": prepare, "generate": generate, "score": score, "summary": summary}[args.phase](args)
+
+
+if __name__ == "__main__":
+    main()
