@@ -30,7 +30,7 @@ case "$phase" in
       python3 -u "$script" generate "${args[@]}" "$@"
     ;;
   prepare|score|summary)
-    export PYTHONPATH="$PWD/human_rewrite_sft182_tools:$PWD:$PWD/rewrite_assisted_full_tools"
+    export PYTHONPATH="$PWD/human_rewrite_sft182_tools:$PWD"
     python3 -u "$script" "$phase" "${args[@]}" "$@"
     ;;
   *) printf 'Unknown phase: %s\n' "$phase" >&2; exit 2 ;;

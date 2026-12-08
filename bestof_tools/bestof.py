@@ -113,7 +113,7 @@ def fingerprints(args):
 
 
 def prepare(args):
-    from map_assembly import compile_candidates
+    from bestof_map_assembly import compile_candidates
     from rewrite_assisted_tools.pilot import MODEL as PILOT_MODEL, REVISION as PILOT_REVISION, build_prompt
 
     if (PILOT_MODEL, PILOT_REVISION) != (MODEL, REVISION):
