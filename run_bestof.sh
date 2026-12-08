@@ -2,7 +2,7 @@
 # Shared paths for the step 2 best-of-8 jobs. Usage: bash run_bestof.sh PHASE RUN_DIR [extra args]
 set -euo pipefail
 umask 077
-cd "${SLURM_SUBMIT_DIR:-$PWD}"
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
 scratch="${SCRATCH:-/scratch/$(id -un)}"
 work="$scratch/assembly-aware"
 phase="${1:?Pass check, prepare, generate, score or summary}"
