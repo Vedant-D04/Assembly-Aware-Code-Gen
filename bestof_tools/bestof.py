@@ -1,4 +1,4 @@
-"""Step 2: greedy versus best-of-8 for adapter 62577 on the validation split.
+"""Greedy versus best-of-8 for a rewrite adapter on the validation (or training) split.
 
 Phases
   prepare   NYU host CPU. Copies the audited validation seeds, rebuilds their counts with host
@@ -123,15 +123,18 @@ def prepare(args):
     check_adapter(args.adapter)
     seeds = load(args.seeds / "manifest.json")
     difftest = load(args.difftest / "manifest.json")
-    validation = sorted(pid for pid, row in suite["problems"].items() if row.get("split") == "validation")
-    if (seeds["split"] != "validation" or seeds["suite_sha256"] != sha(args.example_suite)
+    if args.split not in ("training", "validation"):
+        raise ValueError("The evaluation split stays reserved")
+    validation = sorted(pid for pid, row in suite["problems"].items() if row.get("split") == args.split)
+    if (seeds["split"] != args.split or seeds["suite_sha256"] != sha(args.example_suite)
             or set(seeds["problems"]) - set(validation)):
-        raise ValueError("Expected the audited validation seeds for this example suite")
+        raise ValueError(f"Expected the audited {args.split} seeds for this example suite")
     training = load(args.adapter.parent / "sft_metadata.json")
-    seen = set(training["provenance"]["selected_training_ids"])
+    # Self-generated records carry a "#self" suffix; compare bare problem IDs.
+    seen = {pid.split("#")[0] for pid in training["provenance"]["selected_training_ids"]}
     if (training["status"] != "completed" or (training["model"], training["revision"]) != (MODEL, REVISION)
-            or seen & set(seeds["problems"])):
-        raise ValueError("Expected the completed adapter, trained on no validation problem")
+            or (args.split != "training" and seen & set(seeds["problems"]))):
+        raise ValueError(f"Expected the completed adapter, trained on no {args.split} problem")
     args.run.mkdir(parents=True, exist_ok=False)
     (args.run / "seeds").mkdir()
     problems, skipped = {}, {}
@@ -165,9 +168,9 @@ def prepare(args):
         problems[pid] = {"seed_sha256": sha(saved), "seed_count": count, "prompt_options": options,
                          "difftest_status": entry.get("status", "absent")}
     save(args.run / "prepared.json", {**fingerprints(args), "model": MODEL, "revision": REVISION,
-                                      "validation_ids": validation, "problems": problems, "skipped": skipped})
+                                      "split": args.split, "validation_ids": validation, "problems": problems, "skipped": skipped})
     ready = sum(row["difftest_status"] == "ready" for row in problems.values())
-    print(f"Prepared {len(problems)} of {len(validation)} validation problems "
+    print(f"Prepared {len(problems)} of {len(validation)} {args.split} problems "
           f"({ready} with human-agreement tests). Skipped: {dict(Counter(skipped.values()))}", flush=True)
 
 
@@ -291,7 +294,7 @@ def generate(args):
                       tensor_parallel_size=args.tensor_parallel, max_model_len=PROMPT_LIMIT + COMPLETION_LIMIT,
                       gpu_memory_utilization=0.90, enable_lora=True, max_loras=1, max_lora_rank=8,
                       seed=42, generation_config="vllm")
-    lora = LoRARequest("rewrite-ordered167-62577", 1, str(args.adapter))
+    lora = LoRARequest("adapter-" + prepared["adapter_sha256"][:12], 1, str(args.adapter))
     common = dict(max_tokens=COMPLETION_LIMIT, repetition_penalty=repetition, stop_token_ids=stops)
     for start in range(0, len(todo), args.chunk):
         chunk = todo[start:start + args.chunk]
@@ -531,6 +534,7 @@ def main():
         parser.add_argument("--" + name, type=Path)
     parser.add_argument("--source-run", type=Path, help="prepare-from: finished best-of run to copy seeds from")
     parser.add_argument("--prompt-dir", type=Path, help="prepare-from: folder of <pid>/prompt.txt to reuse")
+    parser.add_argument("--split", default="validation", choices=("training", "validation"))
     parser.add_argument("--tensor-parallel", type=int, default=2)
     parser.add_argument("--chunk", type=int, default=25, help="Problems per vLLM batch (resume granularity)")
     parser.add_argument("--shard", type=int, default=0)

@@ -8,11 +8,14 @@ work="$scratch/assembly-aware"
 phase="${1:?Pass check, prepare, generate, score or summary}"
 run="${2:?Pass the run directory}"
 shift 2
-args=(--run "$run" --dataset-root "$PWD/grpo_inputs"
+# BESTOF_SPLIT and BESTOF_ADAPTER (passed with sbatch --export) select the split and adapter.
+split="${BESTOF_SPLIT:-validation}"
+adapter="${BESTOF_ADAPTER:-$work/sft/runs/rewrite-ordered167-62577/training/adapter}"
+args=(--run "$run" --dataset-root "$PWD/grpo_inputs" --split "$split"
       --example-suite "$work/grpo/original-examples-v2/manifest.json"
-      --seeds "$work/grpo/human-optimization-training/seeds-56067/validation"
+      --seeds "$work/grpo/human-optimization-training/seeds-56067/$split"
       --difftest "$work/difftest/human-agreement-v1"
-      --adapter "$work/sft/runs/rewrite-ordered167-62577/training/adapter")
+      --adapter "$adapter")
 script="$PWD/bestof_tools/bestof.py"
 case "$phase" in
   generate)
