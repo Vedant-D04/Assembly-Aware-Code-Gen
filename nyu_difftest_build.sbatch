@@ -3,7 +3,7 @@
 #SBATCH --account=csci_ga_3033-2026fa
 #SBATCH --partition=n2c48m24
 #SBATCH --cpus-per-task=16
-#SBATCH --mem=32G
+#SBATCH --mem=16G
 #SBATCH --time=03:00:00
 #SBATCH --output=logs/difftest-build-%j.out
 # CPU only, host GCC, outside Singularity. Safe to resubmit: finished problems are skipped.
