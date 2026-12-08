@@ -6,6 +6,7 @@
 #SBATCH --mem=8G
 #SBATCH --time=02:00:00
 #SBATCH --output=logs/difftest-rescore-%j.out
+# Seeds run first; generated tests a seed fails are left out for that problem's rewrites.
 # Reruns saved rewrites from the RL calibration (63821/63822) and any greedy check on the stronger tests.
 set -euo pipefail
 umask 077
@@ -22,6 +23,6 @@ for greedy in "$calibration"/greedy-check.*/; do
   prior=()
   [[ -s "$greedy/greedy_comparison.json" ]] && prior=(--prior "$greedy/greedy_comparison.json")
   name=$(basename "$greedy")
-  "${tool[@]}" --candidates "$greedy" --glob 'greedy/p*/solution.cpp' "${prior[@]}" \
+  "${tool[@]}" --candidates "$greedy" --glob 'greedy/p*/solution.cpp' --seeds "$calibration/seeds" "${prior[@]}" \
     --output "$out/rescore-$name.json"
 done

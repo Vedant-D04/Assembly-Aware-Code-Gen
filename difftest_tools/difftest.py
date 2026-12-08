@@ -561,7 +561,8 @@ def summarise_build(output, config, records):
 # rescore (NYU CPU)
 
 
-def check_program(source, entry, tests_root, work):
+def check_program(source, entry, tests_root, work, skip=frozenset()):
+    """Run one program on the originals and the generated tests, leaving out tests named in skip."""
     binary = work / "candidate"
     if binary.exists():
         binary.unlink()
@@ -569,16 +570,21 @@ def check_program(source, entry, tests_root, work):
     if compiled["status"] != "compiled":
         return {"status": compiled["status"]}
     timeout, memory_mb = entry["timeout_s"], entry["memory_mb"]
+    generated = [case for case in entry["tests"] if case["name"] not in skip]
     result = {"status": "compiled", "original_total": len(entry["originals"]), "original_passed": 0,
-              "generated_total": len(entry["tests"]), "generated_passed": 0, "first_failure": None}
-    for kind, cases in (("original", entry["originals"]), ("generated", entry["tests"])):
+              "generated_total": len(generated), "generated_passed": 0,
+              "generated_excluded": len(entry["tests"]) - len(generated),
+              "first_failure": None, "failed_tests": []}
+    for kind, cases in (("original", entry["originals"]), ("generated", generated)):
         for case in cases:
             text = safe_join(tests_root, case["input_path"]).read_text()
             expected = safe_join(tests_root, case["output_path"]).read_text()
             status, output = run_program(binary, text, work, timeout, memory_mb)
             if status == "ok" and same_output(output, expected):
                 result[f"{kind}_passed"] += 1
-            elif result["first_failure"] is None:
+                continue
+            result["failed_tests"].append(case["name"])
+            if result["first_failure"] is None:
                 result["first_failure"] = {"test": case["name"], "status": status,
                                            "input_excerpt": text[:400], "expected_excerpt": expected[:400],
                                            "actual_excerpt": output[:400]}
@@ -587,37 +593,59 @@ def check_program(source, entry, tests_root, work):
     return result
 
 
+def prior_status(prior, pid, source):
+    """Earlier verdict for this candidate from reward_calibration.json or greedy_comparison.json."""
+    table = prior.get("problems")
+    if not isinstance(table, dict):
+        table = prior.get("greedy_results")
+    if not isinstance(table, dict):
+        return None
+    attempts = table.get(pid)
+    draw = re.search(r"sample-(\d+)", str(source))
+    if isinstance(attempts, list) and draw and int(draw.group(1)) <= len(attempts):
+        return attempts[int(draw.group(1)) - 1].get("status")
+    if isinstance(attempts, dict):
+        return attempts.get("status")
+    return None
+
+
 def rescore(args):
     tests_root = Path(args.tests).resolve()
     manifest = load(tests_root / "manifest.json")
     root = Path(args.candidates).resolve()
-    sources = sorted(p for p in root.glob(args.glob) if p.is_file())
-    if args.seeds:
-        sources += sorted(Path(args.seeds).resolve().glob("p*.cpp"))
+    seeds_dir = Path(args.seeds).resolve() if args.seeds else None
+    # Seeds run first: a generated test the problem's own seed fails is left out for that
+    # problem's candidates, because a rewrite is judged against the program it rewrites.
+    seed_sources = sorted(seeds_dir.glob("p*.cpp")) if seeds_dir else []
+    candidate_sources = sorted(p for p in root.glob(args.glob) if p.is_file())
     prior = load(args.prior) if args.prior else None
-    rows, skipped = [], Counter()
+    rows, skipped, seed_failures = [], Counter(), {}
     with tempfile.TemporaryDirectory(prefix="difftest-rescore-") as tmp:
         work = Path(tmp)
-        for source in sources:
-            pid = problem_id_from(source.relative_to(root) if root in source.parents else source.name)
-            entry = manifest["problems"].get(pid) if pid else None
-            if entry is None or entry["status"] != "ready":
-                skipped[entry["status"] if entry else "no_tests_for_problem"] += 1
-                continue
-            result = check_program(source, entry, tests_root, work)
-            result.update(problem_id=pid, path=str(source),
-                          role="seed" if args.seeds and source.parent == Path(args.seeds).resolve() else "candidate")
-            draw = re.search(r"sample-(\d+)", str(source))
-            if prior and result["role"] == "candidate":
-                attempts = (prior.get("problems") or prior.get("greedy_results") or {}).get(pid)
-                if isinstance(attempts, list) and draw and int(draw.group(1)) <= len(attempts):
-                    result["prior_status"] = attempts[int(draw.group(1)) - 1].get("status")
-                elif isinstance(attempts, dict):
-                    result["prior_status"] = attempts.get("status")
-            rows.append(result)
-            print(f"{pid} {result['role']} {source.name}: originals "
-                  f"{result.get('original_passed', 0)}/{result.get('original_total', 0)}, generated "
-                  f"{result.get('generated_passed', 0)}/{result.get('generated_total', 0)}", flush=True)
+        for role, sources in (("seed", seed_sources), ("candidate", candidate_sources)):
+            for source in sources:
+                pid = problem_id_from(source.relative_to(root) if root in source.parents else source.name)
+                entry = manifest["problems"].get(pid) if pid else None
+                if entry is None or entry["status"] != "ready":
+                    skipped[entry["status"] if entry else "no_tests_for_problem"] += 1
+                    continue
+                if role == "candidate" and seeds_dir and pid not in seed_failures:
+                    skipped["no_seed_for_problem"] += 1
+                    continue
+                skip = frozenset()
+                if role == "candidate" and not args.keep_seed_failures:
+                    skip = frozenset(seed_failures.get(pid, ()))
+                result = check_program(source, entry, tests_root, work, skip)
+                result.update(problem_id=pid, path=str(source), role=role)
+                if role == "seed":
+                    seed_failures[pid] = [t for t in result.get("failed_tests", []) if t.startswith("generated-")]
+                if prior and role == "candidate":
+                    result["prior_status"] = prior_status(prior, pid, source)
+                rows.append(result)
+                print(f"{pid} {role} {source.name}: originals "
+                      f"{result.get('original_passed', 0)}/{result.get('original_total', 0)}, generated "
+                      f"{result.get('generated_passed', 0)}/{result.get('generated_total', 0)}"
+                      f" (excluded {result.get('generated_excluded', 0)})", flush=True)
     candidates = [r for r in rows if r["role"] == "candidate"]
     seeds = [r for r in rows if r["role"] == "seed"]
     summary = {
@@ -633,7 +661,9 @@ def rescore(args):
             r["path"] for r in candidates
             if r.get("prior_status") == "verified_improvement" and not r.get("passes_generated", False)),
         "seeds_checked": len(seeds),
-        "seeds_failing_generated": sorted(r["problem_id"] for r in seeds if not r.get("passes_generated", False)),
+        "seeds_failing_generated": {r["problem_id"]: len(r.get("failed_tests", [])) for r in seeds
+                                    if not r.get("passes_generated", False)},
+        "generated_tests_excluded_for_candidates": sum(r.get("generated_excluded", 0) for r in candidates),
         "skipped": dict(skipped),
     }
     report = {"tests_manifest_sha256": sha(tests_root / "manifest.json"), "candidates_root": str(root),
@@ -676,6 +706,8 @@ def main():
     p.add_argument("--candidates", required=True, help="Folder holding saved candidate programs")
     p.add_argument("--glob", default="**/solution.cpp", help="Pattern under --candidates; the path must name pXXXXX")
     p.add_argument("--seeds", help="Optional folder of pXXXXX.cpp seeds to check as a sanity control")
+    p.add_argument("--keep-seed-failures", action="store_true",
+                   help="Keep generated tests that the seed itself fails (default: leave them out for that problem)")
     p.add_argument("--prior", help="Optional earlier verdicts, e.g. reward_calibration.json or a greedy result map")
     p.add_argument("--output", required=True)
 
