@@ -114,7 +114,7 @@ def fingerprints(args):
 
 def prepare(args):
     from bestof_map_assembly import compile_candidates
-    from rewrite_assisted_tools.pilot import MODEL as PILOT_MODEL, REVISION as PILOT_REVISION, build_prompt
+    from bestof_pilot import MODEL as PILOT_MODEL, REVISION as PILOT_REVISION, build_prompt
 
     if (PILOT_MODEL, PILOT_REVISION) != (MODEL, REVISION):
         raise ValueError("Model pin differs from the rewrite pilot")
@@ -321,7 +321,7 @@ def score(args):
     from best_of_four_human_rewrite import verify_candidate
     from optimize_human_solutions import tested_build
     from original_example_suite import verified_cases
-    sys.path.insert(0, str(PROJECT / "difftest_tools"))
+    sys.path.append(str(PROJECT / "difftest_tools"))
     from difftest import check_program
 
     index, suite, metadata, _, _ = host_inputs(args)
@@ -471,9 +471,31 @@ def summary(args):
     print(f"Saved {args.run / 'bestof_summary.json'}", flush=True)
 
 
+def check(args):
+    """Import every module the CPU phases use, so a stale NYU copy fails before any job is queued."""
+    import importlib
+    sys.path.append(str(PROJECT / "difftest_tools"))
+    needs = {"bestof_map_assembly": ["compile_candidates"], "bestof_pilot": ["build_prompt", "MODEL", "REVISION"],
+             "grpo_reference_preflight": ["SCORER_SHA", "inputs"], "original_example_suite": ["load_suite",
+             "verified_cases"], "step1c_weighted_asm": ["FLAGS", "score_assembly"],
+             "ablate_sampled_endl": ["replace_endl"], "best_of_four_human_rewrite": ["verify_candidate"],
+             "optimize_human_solutions": ["tested_build"], "difftest": ["check_program"]}
+    for name, attrs in needs.items():
+        module = importlib.import_module(name)
+        missing = [a for a in attrs if not hasattr(module, a)]
+        if missing:
+            raise ImportError(f"{module.__file__} lacks {missing}")
+        print(f"ok {name}: {module.__file__}", flush=True)
+    import step1c_weighted_asm
+    from grpo_reference_preflight import SCORER_SHA
+    if sha(step1c_weighted_asm.__file__) != SCORER_SHA:
+        raise ValueError("Instruction scorer differs from the audited one")
+    print("imports ok", flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("phase", choices=("prepare", "generate", "score", "summary"))
+    parser.add_argument("phase", choices=("check", "prepare", "generate", "score", "summary"))
     parser.add_argument("--run", type=Path, required=True)
     for name in ("dataset-root", "example-suite", "seeds", "difftest", "adapter"):
         parser.add_argument("--" + name, type=Path)
@@ -482,10 +504,11 @@ def main():
     parser.add_argument("--shard", type=int, default=0)
     parser.add_argument("--shards", type=int, default=1)
     args = parser.parse_args()
-    if args.phase != "summary" and None in (args.dataset_root, args.example_suite, args.seeds,
+    if args.phase not in ("summary", "check") and None in (args.dataset_root, args.example_suite, args.seeds,
                                             args.difftest, args.adapter):
         parser.error("prepare, generate and score need every input path")
-    {"prepare": prepare, "generate": generate, "score": score, "summary": summary}[args.phase](args)
+    {"check": check, "prepare": prepare, "generate": generate, "score": score,
+     "summary": summary}[args.phase](args)
 
 
 if __name__ == "__main__":

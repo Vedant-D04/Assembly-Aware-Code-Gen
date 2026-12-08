@@ -2,10 +2,10 @@
 # Shared paths for the step 2 best-of-8 jobs. Usage: bash run_bestof.sh PHASE RUN_DIR [extra args]
 set -euo pipefail
 umask 077
-cd "$SLURM_SUBMIT_DIR"
+cd "${SLURM_SUBMIT_DIR:-$PWD}"
 scratch="${SCRATCH:-/scratch/$(id -un)}"
 work="$scratch/assembly-aware"
-phase="${1:?Pass prepare, generate, score or summary}"
+phase="${1:?Pass check, prepare, generate, score or summary}"
 run="${2:?Pass the run directory}"
 shift 2
 args=(--run "$run" --dataset-root "$PWD/grpo_inputs"
@@ -29,8 +29,8 @@ case "$phase" in
     singularity exec --cleanenv --nv --bind "$scratch:$scratch" --bind "$HOME:$HOME" "$image" \
       python3 -u "$script" generate "${args[@]}" "$@"
     ;;
-  prepare|score|summary)
-    export PYTHONPATH="$PWD/human_rewrite_sft182_tools:$PWD"
+  check|prepare|score|summary)
+    export PYTHONPATH="$PWD/human_rewrite_sft182_tools:$PWD/bestof_tools/vendor:$PWD"
     python3 -u "$script" "$phase" "${args[@]}" "$@"
     ;;
   *) printf 'Unknown phase: %s\n' "$phase" >&2; exit 2 ;;
