@@ -1,7 +1,52 @@
 # Execution-time comparison for one passing problem
 
-`benchmark_execution_time.py` uses Python's standard library only. Run it on the
-same Linux/GNU GCC server as the baseline; no GPU or model loading is needed.
+`benchmark_execution_time.py` uses Python's standard library and the local
+`step1c_weighted_asm.py` scorer. By default it requires the original baseline's
+Linux/GNU GCC toolchain; no GPU or model loading is needed.
+
+## Fresh Measurement on NYU
+
+For a small multi-problem smoke test, upload `reproduce_nyu_sample.py` alongside
+the updated benchmark and run:
+
+```bash
+python reproduce_nyu_sample.py --count 10 --seed 42
+```
+
+This samples ten complete source pairs from the historically passing Qwen14B
+cohort, uses only each original sample and launches the single-problem benchmark
+sequentially on one allowed CPU. It saves a new `data/nyu_reproduction/TIMESTAMP/`
+directory with per-problem measurements, logs, an incrementally updated aggregate
+summary and configuration/source hashes. No GPU is required. It is not a
+reproduction of the full fastest-human search, nor a new all-problem correctness
+evaluation. Time differences are descriptive medians, not significance claims.
+The default uses 3 warmups and 25 repeats. Failure logs are retained, and failed
+pairs are excluded from numerical comparison summaries. Existing runs are not
+overwritten or resumed; a repeated command creates a separate experiment.
+
+Use the existing container and extracted transfer package, then run:
+
+```bash
+python benchmark_execution_time.py --problem p00020 --new-platform
+```
+
+`--new-platform` explicitly permits the new compiler build, while preserving
+the compiler flags and shared weighting protocol. Both source files are
+recompiled, instruction counts are recalculated from the newly generated
+assembly, and times are measured on the current machine. Historical Jackal
+counts/toolchain remain separately labelled in the summary. Each run creates
+a new output directory; original results are not overwritten.
+
+The default uses only the first public test: the original dataset sample.
+Do not add `--all-tests` or `--generated-valid` for the original-only study.
+The human reference is selected by the original minimum weighted count,
+not the fastest human on Jackal or NYU. This is a smoke test of transferred
+sources and the new environment, not a new global human search or an exact
+reproduction of Jackal milliseconds. Keep old/new platform reports separate.
+
+Only the saved historically passing Qwen outputs are considered by this
+benchmark. It does not regenerate Qwen outputs or establish a new overall
+sample-only pass rate for all problems.
 
 ## Upload from your Mac
 

@@ -132,6 +132,21 @@ def generate(args, root, output, index, selected, config):
         print(f"[{sequence}/{len(pending)}] {pid}/{number}: {result['status']}; tokens={result['generated_tokens']}; remaining={summary['remaining']}", flush=True)
 
 
+def compact_compiler_error(stderr, limit=4000):
+    """Keep actual errors and selected source context ahead of long template notes."""
+    if len(stderr) <= limit:
+        return stderr
+    lines = stderr.splitlines()
+    errors = [i for i, line in enumerate(lines) if ": error:" in line or ": fatal error:" in line]
+    if not errors:
+        return stderr[:limit]
+    context = [i for i, line in enumerate(lines) if "required from here" in line
+               or "did you forget to" in line]
+    nearby = [j for i in errors[:4] for j in (i - 1, i + 1, i + 2) if 0 <= j < len(lines)]
+    chosen = dict.fromkeys(errors[:4] + context[:6] + nearby)
+    return "\n".join(lines[i] for i in chosen)[:limit]
+
+
 def compile_source(source, work, name, weights):
     assembly, binary = work / (name + ".s"), work / name
     for command in [["g++", *FLAGS, "-S", str(source), "-o", str(assembly)], ["g++", str(assembly), "-o", str(binary)]]:
@@ -140,7 +155,7 @@ def compile_source(source, work, name, weights):
         except subprocess.TimeoutExpired:
             return None, {"status": "compile_timeout"}
         if proc.returncode:
-            return None, {"status": "compile_error", "compiler_error": proc.stderr[-4000:]}
+            return None, {"status": "compile_error", "compiler_error": compact_compiler_error(proc.stderr)}
     count, weighted, _ = score_assembly(assembly.read_text(), weights)
     if count <= 0 or not math.isfinite(weighted) or weighted <= 0:
         raise ValueError("Invalid assembly score; evaluator needs investigation")

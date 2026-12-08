@@ -36,8 +36,11 @@ the full 14B evaluation.
 
 ## Planned Training Model
 
-The planned GRPO training target is **Qwen2.5-Coder-1.5B**. The exact base versus
-instruction-tuned checkpoint and training settings still need to be fixed.
+The planned GRPO training target is **Qwen2.5-Coder-1.5B**. For the new NYU
+baseline pipeline, we selected **Qwen/Qwen2.5-Coder-1.5B-Instruct** as the starting
+checkpoint for controlled prompt comparisons and planned later RL. Its exact
+revision is pinned in the run metadata at execution; training settings still
+need to be fixed. See `README_QWEN15B_BASELINE.md`.
 No 1.5B training run or correctness evaluation is included in the current
 results. Its own pre-RL baseline must be measured; the 14B headroom is
 motivation for the study, not evidence of what 1.5B will achieve.

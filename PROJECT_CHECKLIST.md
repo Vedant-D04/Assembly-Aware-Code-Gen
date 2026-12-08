@@ -34,6 +34,7 @@ completed pilot results and exact job/artifact paths.
 - [ ] Run controlled standard versus assembly-aware prompting on the same problems and model revision.
 - [ ] Implement and evaluate iterative compiler-feedback optimisation without weight updates.
 - [ ] Finalise and validate the reward: correctness, runtime, instruction count and generation-token penalty; specify the human reference and timing rule.
+- [ ] Calibrate paired NYU execution-time measurements on the saved 14B validation outputs before scaling GRPO; report timing uncertainty and separate static-count gains from measured runtime gains.
 - [ ] Verify checkpoint/optimizer resume; checkpoint saving and diagnostics are implemented, but resume has not been demonstrated.
 - [x] Complete output-cleanup compiler ablation: seven trained counts match simple cleanup; one saves 14 more instructions. Mean residual reduction 0.60%, median 0%; all variants pass original examples.
 - [ ] Use validation and cleanup-adjusted evidence to select settings/checkpoint; full training, source review and cleanup ablation are complete, but checkpoint selection remains open.
@@ -58,5 +59,5 @@ Reference results: the NYU recheck found humans measured faster on 173/182,
 using fewer weighted instructions on 157/182, and both on 154/182. Median
 per-problem reductions were 13.39% in measured runtime and 51.86% in weighted
 count. These are original-sample comparisons, not full correctness guarantees
-or statistically confirmed speedups. The `recheck14b` report folder is shared
-separately; its presence in a local checkout does not mean it is on GitHub.
+or statistically confirmed speedups. See the [NYU recheck report](recheck14b/SUMMARY.md) and the
+[project handoff](PROJECT_HANDOFF.md) for the latest experiment status.

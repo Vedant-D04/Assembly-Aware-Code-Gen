@@ -1,7 +1,9 @@
 # Local datasets and large preparation indexes (obtain separately).
 /Project_CodeNet/
+/transfers/
 /data/accepted_manifest.jsonl
 /data/data_prep_index.jsonl
+/data/qwen15b_*/native_index.jsonl
 
 # Environments, downloaded models, caches and build artifacts.
 .venv/
@@ -44,3 +46,10 @@ __pycache__/
 /data/**/a.out
 /data/**/solution.s
 /data/**/solution.bin
+
+# Curated launch archives and local reproducibility inputs.
+!/nyu_bundles/*.zip
+/grpo_inputs/
+/human_opt_shortlist/
+/logs/
+/grpo handoff/

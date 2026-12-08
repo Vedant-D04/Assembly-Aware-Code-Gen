@@ -1,5 +1,235 @@
 # GRPO experiment results
 
+## Statement-only assembly preference training
+
+CPU job 55795 screened all 538 training groups from assembly GRPO job
+53453 and found 71 verified pairs. Both programs in a pair passed every
+original example, cleared the 1.025× human-relative runtime gate after
+cleanup, and had different weighted instruction counts. GPU job 55796
+trained an adapter from the original 14B on all 71 pairs for two DPO
+epochs with beta 0.1. It completed 36 optimizer updates. Mean training
+loss was 0.6937.
+
+| Method | Passed every original example | Compile errors |
+| --- | ---: | ---: |
+| Original 14B | 40/100 | 8 |
+| Assembly GRPO | 42/100 | 5 |
+| Assembly preference DPO | 41/100 | 9 |
+
+After newline cleanup, DPO averaged **0.00%** weighted-count reduction
+versus the original over 38 shared passes. It used **18.21% more**
+weighted instructions on average versus assembly GRPO on their 39
+shared passes. The runtime comparison against the original was
+inconclusive on 36 of 38 problems, with one faster and one slower.
+All 39 timings versus assembly GRPO were inconclusive. The DPO outputs
+cleared the human-relative runtime gate on 38 of 41 passing problems,
+with two inconclusive and one rejected.
+
+This configuration showed no validation assembly benefit from DPO on
+the mined pairs. The result applies to the 71-pair, two-epoch experiment.
+It does not establish how a larger or different preference dataset
+would perform. The evaluation used statement-only prompts and the
+validation split.
+
+NYU report:
+`/scratch/vad6929/assembly-aware/grpo/assembly-preferences/pairs-55795/summary.json`.
+
+## Reference-assisted compile repair
+
+Job 55018 reused the first-attempt compile failures from job 54653.
+Both arms gave the original frozen 14B the failed program and compiler
+diagnostic. One arm also showed the audited human solution and assembly
+statistics. Each arm generated one retry per selected problem.
+
+| Subset | Compiler error alone | Compiler error + human reference |
+| --- | ---: | ---: |
+| Training compile failures repaired | 1/3 | 1/3 |
+| Validation compile failures repaired | 3/8 | 5/8 |
+
+The reference-assisted validation arm produced one exact copy after
+normalization and one lower-count rewrite that cleared the runtime gate.
+The training subset produced one eligible non-copy supervised target.
+That target cleared the runtime gate and did not beat the human weighted
+instruction count. No validation revision was exported for training.
+These small cohorts measure repair with assistance. The job did not
+update weights or evaluate generation from the problem statement alone.
+
+### Source-specific hint and short plan
+
+Job 55146 repeated the same 11 compile failures with frozen 14B and a
+1,536-token retry budget. The guided arm added a source-specific hint
+and a short planning prompt to the reference-assisted control.
+
+| Validation outcome | Reference | Reference + hint and plan |
+| --- | ---: | ---: |
+| Passed all original examples | 5/8 | 5/8 |
+| Compile errors | 3 | 1 |
+| Failed an original example after compiling | 0 | 2 |
+| Exact copies after cleanup | 1 | 0 |
+| Lower count and runtime gate cleared | 1 | 2 |
+| Median weighted count reduction among those wins | 2.33% | 1.85% |
+| Generated tokens, including first attempts | 6,941 | 8,154 |
+
+The guided arm used 17.48% more generated tokens on validation and
+produced one additional verified assembly win. On the three training
+cases, the reference arm produced one eligible correctness target and
+the guided arm produced none. Neither arm produced a lower-count
+training target. This small pilot tests the hint and the plan together.
+The observed validation difference supports collecting more paired
+examples if we pursue this approach. It does not establish a gain from
+either component alone or a benefit for fine-tuned generation.
+
+None of the 16 compile-failing outputs across first attempts and retries
+reached the 1,536-token cap. The longest used 832 tokens. Recompilation
+confirmed that the reference retry for p03517 reproduced the failed
+source byte for byte. The p00807, p00968 and p03452 retries changed the
+source while retaining the relevant compiler errors. On p00968, the
+saved diagnostic tail contained C++ overload notes and omitted the
+actual missing comparison operators on `Item`. The revised diagnostic
+formatter prioritizes compiler errors and their source context.
+
+### Minimal compiler repair
+
+Job 55213 gave the frozen 14B the recovered root diagnostics and asked
+for the smallest compile repair on four recurring failures. The model
+changed all four sources. Two revisions compiled but failed the original
+examples (p00807 and p03452), and two still failed compilation (p00968 and
+p03517). None passed the original examples, so there was no verified
+instruction-count result. The earlier guided retry passed p00968 on this
+same four-problem subset. These cases were selected for recurring
+compilation failures and do not estimate repair rates over the full split.
+
+## 14B compiler feedback and revision GRPO
+
+Training and generation job 54653 completed 64 optimizer updates on
+256 sampled revisions. The adapter changed and peak allocated GPU memory
+was 32.08 GiB. Of the 256 revisions, 148 passed and qualified for a positive
+reward, two passed but missed the runtime gate, 90 failed an original
+example, eight failed to compile, four had runtime errors, and four timed
+out. At least one revision qualified for reward on 38 of 64 problems.
+Rewards differed within 31 of 64 four-revision groups.
+
+CPU evaluation job 54654 compared the same 100 validation problems.
+All revision conditions started from the same frozen original 14B answer
+and had one revision opportunity. Token totals cover all 100 problems and
+include both attempts where applicable.
+
+| Condition | Passed every original example | Compile errors | Invalid output | Total generated tokens |
+| --- | ---: | ---: | ---: | ---: |
+| Original 14B first attempt | 40/100 | 8 | 0 | 28,968 |
+| Retry without evaluator feedback | 38/100 | 8 | 0 | 57,181 |
+| Compiler feedback | 44/100 | 6 | 1 | 61,154 |
+| Compiler feedback + revision GRPO | 43/100 | 6 | 1 | 61,134 |
+
+Compiler feedback retained all 38 retry passes and gained six. Its
+cleanup-adjusted mean weighted-count reduction versus retry was 0.32% on
+the paired comparison. Adding GRPO retained 43 of the 44 feedback-only
+passes and gained none. Its cleanup-adjusted weighted count was **2.59%
+higher** on average versus feedback alone. Of the 43 paired runtime
+comparisons, 42 were inconclusive and one favored feedback alone. The two
+feedback conditions spent nearly the same generation budget. Feedback
+alone used 2.11× the one-shot output tokens.
+
+The evidence favors compiler feedback alone for this one-revision
+configuration. The 64-update revision adapter provided no measured
+benefit over the frozen model given the same feedback. This single pilot
+used the validation split. Some original examples were exposed as failure
+feedback, so pass rates measure success on the supplied examples. The
+frozen one-shot held-out results below are a separate experiment.
+
+NYU report:
+`/scratch/vad6929/assembly-aware/grpo/feedback/qwen14b-54653/evaluation-54654/summary.json`.
+
+### Revision reward diagnostic
+
+Of 64 training groups, 31 had distinct scalar rewards, 15 contained two
+reward-eligible revisions with different assembly counts, and two mixed
+reward-eligible and ineligible revisions. Across 52 eligible revision
+pairs with different counts, the median scalar reward gap due to the
+assembly term was 0.00806. The token penalty reversed or tied none of
+those rankings. This replay checks ranking changes on the sampled pairs.
+It leaves open whether the penalty affected later generations. GRPO
+normalizes rewards within groups, so the absolute gap alone does not
+measure the update strength. The scarcity of diverse passing groups is
+the more direct constraint on assembly supervision in this run.
+
+### Selective feedback replay
+
+On the same 100 validation problems, a correctness check kept the 40
+passing first answers and consulted a saved revision only for the 60
+failed first answers. The replay charged generation tokens for the first
+answer and for a revision when used.
+
+| Method | Always revise passes | Selective passes | Failures rescued | Always revise tokens | Selective tokens | Tokens saved |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Plain retry | 38/100 | 41/100 | 1 | 57,181 | 49,012 | 14.29% |
+| Compiler feedback | 44/100 | 47/100 | 7 | 61,154 | 52,614 | 13.96% |
+| Compiler feedback + GRPO | 43/100 | 46/100 | 6 | 61,134 | 52,570 | 14.01% |
+
+All three strategies preserved the same first-attempt passes on p03075,
+p03733 and p03995 by skipping revision. Selective compiler feedback
+achieved the highest pass count in this replay. It saved 8,540 generated
+tokens versus always using feedback and used 1.82× the original one-shot
+generation tokens. The replay measures selection and generation cost on
+saved validation outputs. A first answer that passed the supplied examples
+was kept regardless of whether its revision used fewer instructions. The
+analysis measures no new runtime or instruction-count gain.
+
+NYU replay:
+`/scratch/vad6929/assembly-aware/grpo/feedback/qwen14b-54653/selective-feedback-replay.json`.
+
+## 14B one-shot held-out evaluation
+
+Jobs 53452 and 53453 trained independent LoRA adapters from the original
+Qwen2.5-Coder-14B-Instruct for 538 updates each. Both used the same original
+examples, 1.025× human-runtime gate, generation-token penalty, and KL
+coefficient of 0.02. The assembly arm also used a graded reward for lower
+cleanup-adjusted weighted instruction counts. Jobs 54338 and 54339 generated
+and evaluated one answer per model on the 100 reserved problems.
+
+| Model | Passed all original examples | Compile errors |
+| --- | ---: | ---: |
+| Original 14B | 35/100 | 7 |
+| GRPO control | 35/100 | 4 |
+| Assembly-reward GRPO | 39/100 | 4 |
+
+The assembly arm retained 34 original-model passes, gained five and lost
+one. Its average weighted count reduction versus the original was 20.93%
+on 34 shared passes before cleanup and 12.86% on the cleanup comparison.
+The control averaged 9.15% fewer weighted instructions than the original
+after cleanup. On the 29 problems all three passed before and after
+cleanup, the assembly arm averaged 11.47% fewer weighted instructions
+than the original and 1.07% fewer than the control. Against the control it
+had seven lower counts, fourteen ties and eight higher counts, with a median
+reduction of zero. Across the assembly and control pair's own passing
+cohort, the assembly arm averaged 2.06% more instructions after cleanup.
+The assembly reward's incremental count advantage varies by cohort.
+
+All 34 paired timings against the original model were inconclusive on the
+original examples. Against the audited human references, 28 of the 39
+assembly outputs cleared the 1.025× gate and 11 were inconclusive. These
+measurements leave the runtime effect unresolved.
+
+### Source review of the six changed pass outcomes
+
+The review used the saved 54338 bundle and verified the source checksums.
+The counterexamples below follow from source inspection. The official
+results use the provided original examples.
+
+| Problem | Outcome | Source finding |
+| --- | --- | --- |
+| p00353 | Both adapters gained a pass | The original output was −500 when the shopper could already afford the book. Both adapters returned zero. |
+| p01202 | Both adapters gained a sample pass | The assembly code's second panel state stays blank. It accepts `LUR`, whose first and third positions require the same foot even though L and R require different feet. |
+| p01646 | Both adapters lost a pass | Both compared ordinary English strings. The task asks whether some letter order fits the dictionary. |
+| p03141 | Assembly-only sample pass | The assembly code accumulates each player's points but still sorts by A−B. With dishes (2, 1) and (10, 10), it returns −8 where optimal play gives 9. Sorting by A+B follows the game's objective. |
+| p03503 | Assembly-only gain | The original lacked the header declaring `INT_MIN`. The assembly code correctly counts overlapping periods and then looks up each shop's profit. The control can index outside its profit table. |
+| p03829 | Both adapters gained a sample pass | Both use the per-gap minimum of walking and teleporting. The assembly code multiplies two `int` values before accumulation and can overflow on valid inputs. |
+
+The net difference of four original-example passes reflects several kinds
+of code changes. The source review establishes a compile-and-logic fix on
+p03503 and identifies sample-only gains. It cannot establish a general
+correctness benefit or attribute the observed gains to the assembly term.
+
 ## Full training with all original examples — job 48213
 
 Recorded 2026-12-01 from user-pasted NYU output. Job completed in 7h06m52s,

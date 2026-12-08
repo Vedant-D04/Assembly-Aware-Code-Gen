@@ -24,13 +24,13 @@ from step1c_weighted_asm import FLAGS
 from step2_qwen14b_baseline import PROMPT, extract_code
 
 
-def prepare(root, count=20):
+def prepare(root, count=20, split="validation"):
     index, humans, training, meta, audit = inputs(root, 16, 42)
     manifest = load(audit / "split_manifest.json")
-    validation = sorted(manifest["validation"]["problems"])
-    if not 1 <= count <= len(validation):
-        raise ValueError(f"Validation count must be between 1 and {len(validation)}")
-    selected = sorted(random.Random(42).sample(validation, count))
+    split_ids = sorted(manifest[split]["problems"])
+    if not 1 <= count <= len(split_ids):
+        raise ValueError(f"{split} count must be between 1 and {len(split_ids)}")
+    selected = sorted(random.Random(42).sample(split_ids, count))
     if set(selected) & set(training):
         raise ValueError("Validation overlaps training")
     return index, humans, training, selected, meta, audit
@@ -44,14 +44,24 @@ def generate(args, index, selected, audit, output):
         raise ValueError("GPU required for validation generation")
     directory = output / args.method
     directory.mkdir(parents=True, exist_ok=True)
-    config = {"model": MODEL, "revision": REVISION, "method": args.method,
-              "validation_ids": selected, "seed": 42, "do_sample": False, "max_new_tokens": 4096,
+    model_id, revision = getattr(args, "model", MODEL), getattr(args, "revision", REVISION)
+    max_new_tokens = getattr(args, "max_new_tokens", 4096)
+    contexts = getattr(args, "revision_contexts", None)
+    config = {"model": model_id, "revision": revision, "method": args.method,
+              "validation_ids": selected, "seed": 42, "do_sample": False, "max_new_tokens": max_new_tokens,
               "precision": "bf16", "prompt": PROMPT, "script_sha256": sha(Path(__file__)),
               "split_manifest_sha256": sha(audit / "split_manifest.json"),
               "original_index_sha256": sha(audit / "original_sample_index.jsonl"),
               "adapter_config_sha256": sha(args.adapter / "adapter_config.json") if args.adapter else None,
               "adapter_weights_sha256": sha(args.adapter / "adapter_model.safetensors") if args.adapter else None,
               "packages": {name: importlib.metadata.version(name) for name in ["torch", "transformers", "peft"]}}
+    if getattr(args, "split", "validation") == "evaluation":
+        config["split"] = "evaluation"
+    if contexts is not None:
+        config["revision_contexts_sha256"] = args.revision_contexts_sha256
+        config["compiler_feedback"] = args.compiler_feedback
+        if getattr(args, "revision_variant", None) is not None:
+            config["revision_variant"] = args.revision_variant
     metadata = directory / "run_meta.json"
     if metadata.exists() and load(metadata) != config:
         raise ValueError("Validation generation configuration changed; use a new output directory")
@@ -61,8 +71,8 @@ def generate(args, index, selected, audit, output):
         print(f"{args.method}: all {len(selected)} generations already recorded", flush=True)
         return
     set_seed(42)
-    tokenizer = AutoTokenizer.from_pretrained(MODEL, revision=REVISION)
-    model = AutoModelForCausalLM.from_pretrained(MODEL, revision=REVISION,
+    tokenizer = AutoTokenizer.from_pretrained(model_id, revision=revision)
+    model = AutoModelForCausalLM.from_pretrained(model_id, revision=revision,
         torch_dtype=torch.bfloat16, attn_implementation="sdpa", device_map={"": 0}, use_safetensors=True)
     if args.adapter:
         from peft import PeftModel
@@ -78,37 +88,46 @@ def generate(args, index, selected, audit, output):
     for number, pid in enumerate(pending, 1):
         folder = directory / pid
         folder.mkdir(parents=True, exist_ok=True)
-        prompt = PROMPT.format(statement=index[pid]["problem_statement"])
+        prompt = (contexts[pid]["feedback_prompt" if args.compiler_feedback else "retry_prompt"]
+                  if contexts is not None else PROMPT.format(statement=index[pid]["problem_statement"]))
         (folder / "prompt.txt").write_text(prompt)
         chat = tokenizer.apply_chat_template([{"role": "user", "content": prompt}], tokenize=False, add_generation_prompt=True)
         encoded = tokenizer(chat, return_tensors="pt").to("cuda:0")
         length = encoded["input_ids"].shape[1]
         result = {"problem_id": pid, "method": args.method, "input_tokens": length,
                   "generated_tokens": 0, "status": "context_limit"}
-        if length + 4096 <= model.config.max_position_embeddings:
+        if contexts is not None:
+            result["first_attempt_generated_tokens"] = contexts[pid]["first_generated_tokens"]
+        if length + max_new_tokens <= model.config.max_position_embeddings:
             try:
                 torch.cuda.synchronize()
                 started = time.perf_counter()
                 with torch.inference_mode():
-                    generated = model.generate(**encoded, generation_config=generation, max_new_tokens=4096)
+                    generated = model.generate(**encoded, generation_config=generation, max_new_tokens=max_new_tokens)
                 torch.cuda.synchronize()
                 result["generation_seconds"] = time.perf_counter() - started
                 tokens = generated[0, length:]
                 text = tokenizer.decode(tokens, skip_special_tokens=True)
                 (folder / "raw_response.txt").write_text(text)
-                result.update(generated_tokens=len(tokens), hit_token_limit=len(tokens) >= 4096)
+                result.update(generated_tokens=len(tokens), hit_token_limit=len(tokens) >= max_new_tokens)
                 try:
-                    code = extract_code(text)
+                    transform = getattr(args, "completion_transform", None)
+                    code = transform(pid, text) if transform is not None else extract_code(text)
                 except ValueError as exc:
                     result.update(status="invalid_output", error=str(exc))
                 else:
-                    source = folder / "solution.cpp"
-                    source.write_text(code)
-                    result.update(status="generated", source_sha256=sha(source))
+                    if code is None:
+                        result["status"] = "no_patch"
+                    else:
+                        source = folder / "solution.cpp"
+                        source.write_text(code)
+                        result.update(status="generated", source_sha256=sha(source))
                 del tokens, generated
             except torch.cuda.OutOfMemoryError as exc:
                 result.update(status="generation_oom", error=str(exc)[:1000])
                 torch.cuda.empty_cache()
+        if contexts is not None:
+            result["total_generated_tokens"] = result["first_attempt_generated_tokens"] + result["generated_tokens"]
         save(folder / "generation.json", result)
         print(f"{args.method} [{number}/{len(pending)}] {pid}: {result['status']}", flush=True)
 
@@ -218,20 +237,27 @@ def main():
     parser.add_argument("--method", choices=["base", "trained"])
     parser.add_argument("--adapter", type=Path)
     parser.add_argument("--validation-count", type=int, default=20)
+    parser.add_argument("--split", choices=["validation", "evaluation"], default="validation")
+    parser.add_argument("--model", default=MODEL)
+    parser.add_argument("--revision", default=REVISION)
     args = parser.parse_args()
     root, output = args.dataset_root.resolve(), args.output.resolve()
-    index, humans, training, selected, meta, audit = prepare(root, args.validation_count)
+    if args.split == "evaluation" and (args.phase == "evaluate" or args.validation_count != 100):
+        parser.error("Held-out generation requires all 100 IDs and the separate all-original-example evaluator")
+    index, humans, training, selected, meta, audit = prepare(root, args.validation_count, args.split)
     if args.adapter:
         args.adapter = args.adapter.resolve()
         for name in ["adapter_config.json", "adapter_model.safetensors"]:
             if not (args.adapter / name).is_file():
                 raise ValueError(f"Missing saved adapter file: {args.adapter / name}")
     if args.phase == "preflight":
-        print(f"Verified {len(selected)} validation IDs; zero overlap with pilot training IDs. Original samples only.")
-        print("Final evaluation IDs excluded. No model imported, downloaded, trained or changed.")
+        print(f"Verified {len(selected)} {args.split} IDs; zero overlap with pilot training IDs.")
+        print("No model imported, downloaded, trained or changed.")
         return
     manifest = {"training_ids": training, "validation_ids": selected,
                 "split_manifest_sha256": sha(audit / "split_manifest.json")}
+    if args.split == "evaluation":
+        manifest["split"] = args.split
     if args.phase == "generate" and (not args.method or (args.method == "trained") != (args.adapter is not None)):
         parser.error("Use --method base without adapter or --method trained with --adapter")
     output.mkdir(parents=True, exist_ok=True)

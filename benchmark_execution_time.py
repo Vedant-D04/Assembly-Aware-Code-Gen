@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Time a test-passing LLM solution against its same-problem human baseline.
 
-Standard library only. Run on the original Linux/GCC server; no GPU is used.
+Standard library only. Use --new-platform for a fresh Linux/GCC measurement
+on another machine; the default requires the original compiler. No GPU is used.
 By default select the available passing problem with the largest native input,
 and benchmark only its original public test (not generated fuzzed inputs).
 """
@@ -22,7 +23,19 @@ import tempfile
 import time
 from pathlib import Path
 
+from step1c_weighted_asm import score_assembly
+
 FLAGS = ["-std=c++17", "-O3", "-fno-asynchronous-unwind-tables"]
+
+
+def validate_toolchain(meta, compiler, target, new_platform=False):
+    if FLAGS != meta["flags"]:
+        raise ValueError("Compiler flags differ from the baseline; use an explicitly versioned protocol")
+    if not target.startswith("x86_64-"):
+        raise ValueError("The current assembly scoring protocol requires an x86_64 target")
+    if not new_platform and (compiler != meta["compiler"] or target != meta["target"]):
+        raise ValueError("Compiler version or target differs from the original baseline; "
+                         "use --new-platform to record a separate fresh measurement")
 
 
 class RunFailure(ValueError):
@@ -123,6 +136,7 @@ def main():
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parent)
     parser.add_argument("--baseline", type=Path, default=Path("data/qwen14b_baseline"))
     parser.add_argument("--problem", help="Optional specific passing problem ID, e.g. p00101")
+    parser.add_argument("--human-submission", help="Explicit human reference submission; requires --problem")
     parser.add_argument("--repeats", type=int, default=25)
     parser.add_argument("--warmups", type=int, default=3)
     parser.add_argument("--all-tests", action="store_true", help="Also time generated public/private tests; default native input only")
@@ -130,13 +144,15 @@ def main():
     parser.add_argument("--cpu", type=int, help="CPU core; default first core allowed by your job allocation")
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--output", type=Path, help="New report directory; default data/runtime_benchmarks/PROBLEM_TIMESTAMP")
+    parser.add_argument("--new-platform", action="store_true",
+                        help="Record a separate measurement using this Linux/GCC toolchain; recompute both assembly scores")
     args = parser.parse_args()
     if args.repeats < 3 or args.warmups < 0:
         parser.error("Use at least 3 repeats and a nonnegative warmup count")
     if args.generated_valid and (args.all_tests or args.problem not in {"p02089", "p02314"}):
         parser.error("Use --generated-valid with --problem p02089 or p02314, without --all-tests")
     if sys.platform != "linux":
-        parser.error("Run on the original Linux/GCC server")
+        parser.error("Run on a Linux/GCC compute node")
     root = args.root.resolve()
     baseline = (root / args.baseline).resolve()
     meta = json.loads((baseline / "run_meta.json").read_text())
@@ -146,12 +162,23 @@ def main():
     with index_path.open() as handle:
         index = {row["problem_id"]: row for row in map(json.loads, filter(str.strip, handle))}
     pid, original, human_source, llm_source = select_problem(root, baseline, index, args.problem)
+    human_id = original["human_best_submission_id"]
+    if args.human_submission:
+        if not args.problem or not args.human_submission.startswith("s") or not args.human_submission[1:].isdigit():
+            parser.error("Use --human-submission sDIGITS with --problem")
+        human_id = args.human_submission
+        human_source = root / "Project_CodeNet/data" / pid / "C++" / (human_id + ".cpp")
+        if not human_source.is_file():
+            parser.error(f"Missing human reference: {human_source}")
     row = index[pid]
     tests = row["public_tests"] + row["private_tests"] if args.all_tests else row["public_tests"][:1]
     compiler = subprocess.run(["g++", "--version"], capture_output=True, text=True, timeout=10, check=True).stdout.splitlines()[0]
     target = subprocess.run(["g++", "-dumpmachine"], capture_output=True, text=True, timeout=10, check=True).stdout.strip()
-    if compiler != meta["compiler"] or target != meta["target"] or FLAGS != meta["flags"]:
-        parser.error("Compiler version, target, and flags must match the original baseline")
+    validate_toolchain(meta, compiler, target, args.new_platform)
+    weights = meta["weights"]
+    if any(key not in weights for key in ("default", "multiply", "divide")) or any(
+            not isinstance(v, (int, float)) or not math.isfinite(v) or v <= 0 for v in weights.values()):
+        parser.error("Baseline weights must be finite, positive and include default/multiply/divide")
     allowed = os.sched_getaffinity(0)
     cpu = args.cpu if args.cpu is not None else min(allowed)
     if cpu not in allowed:
@@ -173,9 +200,11 @@ def main():
     failures = []
     timeout = min(max(float(row.get("time_limit", 2000)) / 1000 * 2, 2), 15)
     memory_mb = max(64, math.ceil(float(row.get("memory_limit", 262144)) / 1024))
-    print(f"Problem: {pid}; human submission: {original['human_best_submission_id']}; CPU: {cpu}", flush=True)
+    print(f"Problem: {pid}; human submission: {human_id}; CPU: {cpu}", flush=True)
     print(f"Tests: {len(tests)}; warmups: {args.warmups}; repeats: {args.repeats}; no GPU required", flush=True)
+    print(f"Compiler: {compiler}; mode: {'new platform measurement' if args.new_platform else 'original toolchain'}", flush=True)
     rng = random.Random(args.seed)
+    assembly_scores = {}
     with tempfile.TemporaryDirectory() as temporary:
         work = Path(temporary)
         binaries = {}
@@ -187,6 +216,8 @@ def main():
                 if result.returncode:
                     raise ValueError(f"{name} compilation failed: {result.stderr[-3000:]}")
             binaries[name] = binary
+            count, weighted, _ = score_assembly(assembly.read_text(), weights)
+            assembly_scores[name] = {"instruction_count": count, "weighted_instruction_count": weighted}
         os.sched_setaffinity(0, {cpu})
         try:
             for test_id, test in enumerate(tests):
@@ -231,12 +262,19 @@ def main():
         writer = csv.DictWriter(handle, fieldnames=fields)
         writer.writeheader()
         writer.writerows(measurements)
-    summary = {"problem_id": pid, "human_best_submission_id": original["human_best_submission_id"],
-               "human_best_definition": "minimum observed weighted static instruction score, not fastest execution",
+    summary = {"problem_id": pid, "human_best_submission_id": human_id,
+               "human_best_definition": "explicit reference supplied by caller; not a fastest-human search on this platform" if args.human_submission else "selected by minimum weighted count in the original Jackal audit; not necessarily minimum-count or fastest on this platform",
                "human_source": str(human_source), "llm_source": str(llm_source),
                "human_source_sha256": sha256(human_source), "llm_source_sha256": sha256(llm_source),
-               "human_weighted_count": original["human_best_weighted_count"],
-               "llm_weighted_count": original["weighted_instruction_count"],
+               "human_weighted_count": assembly_scores["human"]["weighted_instruction_count"],
+               "llm_weighted_count": assembly_scores["llm"]["weighted_instruction_count"],
+               "assembly_scores": assembly_scores, "weights": weights,
+               "historical_jackal_counts": {"human": None if args.human_submission else original["human_best_weighted_count"],
+                                            "llm": original["weighted_instruction_count"]},
+               "measurement_mode": "new_platform_rerun" if args.new_platform else "original_toolchain",
+               "historical_jackal_toolchain": {k: meta[k] for k in ("compiler", "target", "flags")},
+               "protocol_sha256": sha256(Path(__file__)),
+               "scorer_sha256": sha256(Path(__file__).with_name("step1c_weighted_asm.py")),
                "baseline_model": meta.get("base"), "baseline_precision": meta.get("precision"),
                "compiler": compiler, "target": target, "flags": FLAGS,
                "cpu_affinity": cpu, "host": platform.node(), "platform": platform.platform(),
@@ -246,6 +284,7 @@ def main():
                "valid_generator_sha256": sha256(Path(__file__).with_name("valid_benchmark_inputs.py")) if args.generated_valid else None,
                **summarize_measurements(measurements, len(tests))}
     (output / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
+    print(f"Fresh weighted counts: human={summary['human_weighted_count']:g}; Qwen={summary['llm_weighted_count']:g}", flush=True)
     for entry in summary["per_test"]:
         info = test_info[entry["test_id"]]
         print(f"Test {entry['test_id'] + 1} {info.get('label', 'native')}: human median wall {entry['human_median_wall_ms']:.3f} ms; "

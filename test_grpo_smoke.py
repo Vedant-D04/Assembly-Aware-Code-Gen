@@ -44,6 +44,62 @@ class SmokeTests(unittest.TestCase):
                  patch.object(worker, "run_once", return_value={"status": "sample_pass", "wall_ms": 2001}):
                 self.assertEqual(worker.score_completion("p1", "int main(){}", root, root, index, humans, {})["reward"], 0)
 
+    def test_token_penalty_applies_only_after_passing(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            index = {"p1": {"time_limit": 2000, "original_sample": {}}}
+            humans = {"p1": {"weighted_instruction_count": "100"}}
+            args = ("p1", "int main(){}", root, root, index, humans, {})
+            with patch.object(worker, "compile_source", return_value=(
+                root / "candidate", {"status": "compiled", "weighted_instruction_count": 50}
+            )), patch.object(worker, "run_once") as run:
+                run.return_value = {"status": "sample_pass", "wall_ms": 100}
+                result = worker.score_completion(*args, token_penalty=0.1, generated_tokens=768, token_budget=1536)
+                self.assertAlmostEqual(result["reward_before_token_penalty"], 1.30)
+                self.assertAlmostEqual(result["reward_token_cost"], 0.05)
+                self.assertAlmostEqual(result["reward"], 1.25)
+                with self.assertRaises(ValueError):
+                    worker.score_completion(*args, token_penalty=0.1, token_budget=1536)
+                run.return_value = {"status": "sample_pass", "wall_ms": 2001}
+                self.assertEqual(worker.score_completion(*args, token_penalty=0.1)["reward"], 0)
+                run.return_value = {"status": "sample_fail"}
+                self.assertEqual(worker.score_completion(*args, token_penalty=0.1)["reward"], -1)
+
+    def test_competitive_gate_and_cleanup_adjusted_scoring(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            index = {"p1": {"time_limit": 2000, "original_sample": {}}}
+            humans = {"p1": {"weighted_instruction_count": "100"}}
+            kwargs = {"token_penalty": 0.1, "generated_tokens": 768, "token_budget": 1536,
+                      "reference_binary": root / "human",
+                      "cleaned_human": {"status": "sample_pass", "weighted_instruction_count": 80}}
+            compiled = {"status": "compiled", "weighted_instruction_count": 75}
+            cleaned = {"status": "sample_pass", "weighted_instruction_count": 40}
+            with patch.object(worker, "compile_source", return_value=(root / "candidate", compiled)), \
+                 patch.object(worker, "run_once", return_value={"status": "sample_pass", "wall_ms": 100}), \
+                 patch("benchmark_grpo_runtime.benchmark_problem", return_value=([], {}, [], {})), \
+                 patch("benchmark_grpo_runtime.paired_wall_interval") as timing, \
+                 patch("recheck_original_examples.check_endl_cleanup", return_value=cleaned) as cleanup:
+                timing.return_value = (1.01, [0.99, 1.025])
+                result = worker.score_completion("p1", "int main(){}", root, root, index, humans, {}, **kwargs)
+                self.assertAlmostEqual(result["reward"], 1.25)
+                self.assertEqual(result["weighted_instruction_count"], 75)
+                self.assertEqual(result["reward_candidate_weighted_count"], 40)
+                timing.return_value = (1.03, [1.00, 1.05])
+                result = worker.score_completion("p1", "int main(){}", root, root, index, humans, {}, **kwargs)
+                self.assertEqual(result["runtime_gate"], "inconclusive_deadline_fallback")
+                self.assertAlmostEqual(result["reward"], 1.25)
+                cleanup.return_value = {"status": "original_example_fail"}
+                result = worker.score_completion("p1", "int main(){}", root, root, index, humans, {}, **kwargs)
+                self.assertEqual(result["assembly_reward_basis"], "raw_pair_fallback")
+                self.assertEqual(result["reward_human_weighted_count"], 100)
+                self.assertEqual(result["reward_candidate_weighted_count"], 75)
+                cleanup.reset_mock()
+                timing.return_value = (1.04, [1.026, 1.05])
+                result = worker.score_completion("p1", "int main(){}", root, root, index, humans, {}, **kwargs)
+                self.assertEqual(result["reward"], 0)
+                cleanup.assert_not_called()
+
     def test_ipc_roundtrip_and_error_rejection(self):
         with tempfile.TemporaryDirectory() as temp:
             ipc = Path(temp)

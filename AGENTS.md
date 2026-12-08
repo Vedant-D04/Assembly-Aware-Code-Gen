@@ -1,0 +1,11 @@
+# Assembly-Aware-Code-Gen contributor instructions
+
+Start with [PROJECT_HANDOFF.md](PROJECT_HANDOFF.md) for the current project state and relevant files. Claude Code and Codex share this checkout.
+
+- Before editing, inspect the current Git diff and the latest handoff notes. Preserve changes from the user and the other agent. If work overlaps, coordinate in the handoff before changing the same scripts or submitting a duplicate run.
+- Update PROJECT_HANDOFF.md with each project change, job submission, or newly observed result. Date the entry and record who changed what, the relevant files or commit, checks performed, job IDs and artifact paths if applicable, and the next action or blocker. Update the active jobs table when results arrive. Put detailed findings in the experiment reports and link them from the handoff.
+- Label experiment status as proposed, prepared, submitted, or observed. A prepared script is separate from a Slurm submission. A finished generation job still needs evaluation before reporting metrics.
+- Train on the audited training split, pick checkpoints and settings on validation, and reserve the evaluation split for final comparisons. When changing one experimental variable, freeze the remaining inputs and settings. Give actual denominators, identify shared passes, and record the model revision, adapter hash, input and split IDs, prompt or manifest hash, decoding, compiler, reward and timing gate.
+- Keep the statement-only generation task separate from accepted C++ rewriting. In a rewrite comparison, record whether an optimized target was supplied during inference and what assembly the prompt contained. Assisted retry results and first-attempt results answer different questions.
+- Use the audited NYU GCC and scorer for comparable instruction counts. Recheck behavior after any source cleanup. Report original-example passes, lower weighted counts, timing qualification and generated tokens. The example suite provides limited correctness coverage. A runtime gate allowing 2.5% slowdown permits some slower candidates.
+- Keep passwords, tokens, raw CodeNet exports, checkpoints and bulk Slurm outputs on the appropriate private storage. Commit scripts, sanitized summaries and artifact references. For a reproduction, use the recorded source bundle when it has pinned helper versions.

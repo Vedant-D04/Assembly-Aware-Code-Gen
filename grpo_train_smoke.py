@@ -57,11 +57,34 @@ def main():
     parser.add_argument("--shuffle", action="store_true")
     parser.add_argument("--example-suite", type=Path, required=True)
     parser.add_argument("--training-count", type=int, default=16, help="0 selects every eligible training problem")
+    parser.add_argument("--model", default=MODEL)
+    parser.add_argument("--revision", default=REVISION)
+    parser.add_argument("--max-completion-length", type=int, default=4096)
+    parser.add_argument("--assembly-alpha", type=float, choices=[0.0, 0.5], default=0.5)
+    parser.add_argument("--token-penalty", type=float, choices=[0.0, 0.1], default=0.0)
+    parser.add_argument("--competitive-runtime", action="store_true")
+    parser.add_argument("--revision-contexts", type=Path)
+    parser.add_argument("--optimization-seeds", type=Path)
+    parser.add_argument("--calibrated-optimization", action="store_true")
+    parser.add_argument("--init-adapter", type=Path)
+    parser.add_argument("--learning-rate", type=float, default=1e-5)
+    parser.add_argument("--warmup-ratio", type=float, default=0.0)
+    parser.add_argument("--max-prompt-tokens", type=int)
+    parser.add_argument("--offload-generation-cache", action="store_true")
     args = parser.parse_args()
+    if args.optimization_seeds and (args.revision_contexts or not args.competitive_runtime or args.training_count != 0):
+        parser.error("Optimization seeds require full training with competitive runtime")
     if args.max_steps is None and args.epochs is None:
         args.max_steps = 1
     if (args.max_steps is not None and args.max_steps < 1) or args.save_steps < 1:
         parser.error("Step counts must be positive")
+    if args.max_completion_length < 1:
+        parser.error("Completion length must be positive")
+    if (not math.isfinite(args.learning_rate) or args.learning_rate <= 0
+            or not 0 <= args.warmup_ratio < 1):
+        parser.error("Invalid learning rate or warmup ratio")
+    if args.calibrated_optimization and not args.optimization_seeds:
+        parser.error("Calibrated optimization requires a seed manifest")
     if args.epochs is not None and (not math.isfinite(args.epochs) or args.epochs <= 0):
         parser.error('Epochs must be finite and positive')
     root, ipc, output = args.dataset_root.resolve(), args.ipc.resolve(), args.output.resolve()
@@ -69,6 +92,11 @@ def main():
     suite_path = args.example_suite.resolve()
     suite = load_suite(suite_path, audit)
     selected = training_selection(suite, args.training_count, 42)
+    if args.calibrated_optimization:
+        requested = set(load(args.optimization_seeds)["problems"])
+        if len(requested) != 182 or not requested <= set(selected):
+            raise ValueError("Expected exactly 182 eligible audited training problems")
+        selected = sorted(requested)
     worker = load(ipc / "ready.json")
     if worker.get('example_suite_sha256') != sha(suite_path) or worker.get('correctness_scope') != 'all_original_examples_v2':
         raise ValueError('Trainer requires a worker using the identical all-original-examples audit')
@@ -77,41 +105,96 @@ def main():
         raise ValueError("Trainer and host worker disagree on dataset/cohort")
     if worker["host"] != platform.node():
         raise ValueError("Reward worker is not on the training host")
+    if worker["alpha"] != args.assembly_alpha:
+        raise ValueError("Reward worker and trainer disagree on the assembly coefficient")
+    if worker["explicit_token_penalty"] != args.token_penalty:
+        raise ValueError("Reward worker and trainer disagree on the token penalty")
+    first_budget = args.max_completion_length if args.revision_contexts else 0
+    if args.token_penalty and worker["token_budget"] != args.max_completion_length + first_budget:
+        raise ValueError("Reward token budget differs from the trainer's completion limit")
+    if args.optimization_seeds:
+        if (worker["runtime_constraint"] != "seed_1.025_paired_95"
+                or worker.get("optimization_seeds_sha256") != sha(args.optimization_seeds)):
+            raise ValueError("Worker does not match the audited optimization seeds")
+        if bool(worker.get("calibrated_optimization")) != args.calibrated_optimization:
+            raise ValueError("Worker and trainer disagree on the calibrated reward")
+    elif args.competitive_runtime and (worker["runtime_constraint"] != "human_1.025_paired_95_with_deadline_fallback"
+                                    or worker.get("assembly_cleanup") != bool(args.assembly_alpha)):
+        raise ValueError("Worker does not match the configured competitive reward protocol")
     print("Importing GRPO libraries...", flush=True)
     import torch
     from datasets import Dataset
-    from peft import LoraConfig
+    from peft import LoraConfig, PeftModel
     from transformers import AutoModelForCausalLM, AutoTokenizer, set_seed
     from trl import GRPOConfig, GRPOTrainer
     if not torch.cuda.is_available() or not torch.cuda.is_bf16_supported():
         raise ValueError("Need a BF16 GPU allocation")
     output.mkdir(parents=True, exist_ok=False)
     set_seed(42)
-    tokenizer = AutoTokenizer.from_pretrained(MODEL, revision=REVISION)
+    tokenizer = AutoTokenizer.from_pretrained(args.model, revision=args.revision)
     tokenizer.padding_side = "left"
     if tokenizer.pad_token_id is None:
         tokenizer.pad_token = tokenizer.eos_token
-    dataset_rows = [{"problem_id": pid, "prompt": [{"role": "user", "content": PROMPT.format(statement=index[pid]["problem_statement"])}]} for pid in selected]
+    contexts = {}
+    optimization = {}
+    if args.optimization_seeds:
+        plan = load(args.optimization_seeds)
+        optimization = plan["problems"]
+        if set(optimization) != set(selected):
+            raise ValueError("Optimization prompts differ from the audited training split")
+        if args.calibrated_optimization and (
+                args.init_adapter is None
+                or plan["parent_adapter_sha256"] != sha(args.init_adapter / "adapter_model.safetensors")):
+            raise ValueError("The before-only plan requires the pinned SFT starting adapter")
+    if args.revision_contexts:
+        manifest = load(args.revision_contexts)
+        contexts = manifest["problems"]
+        if (set(contexts) != set(selected) or manifest["split"] != "training"
+                or manifest["suite_sha256"] != sha(suite_path) or manifest["first_budget"] != first_budget
+                or (manifest["model"], manifest["revision"]) != (args.model, args.revision)
+                or any(not 0 <= row["first_generated_tokens"] <= first_budget for row in contexts.values())):
+            raise ValueError("Revision contexts do not match the audited training configuration")
+    dataset_rows = [
+        {"problem_id": pid, "prompt": [{"role": "user", "content":
+         optimization[pid]["retry_prompt"] if optimization else
+         contexts[pid]["feedback_prompt"] if contexts else PROMPT.format(statement=index[pid]["problem_statement"])}]}
+        for pid in selected
+    ]
     prompt_lengths = {row["problem_id"]: len(tokenizer.apply_chat_template(row["prompt"], tokenize=True, add_generation_prompt=True)) for row in dataset_rows}
     longest = max(prompt_lengths.values())
-    model = AutoModelForCausalLM.from_pretrained(MODEL, revision=REVISION, torch_dtype=torch.bfloat16,
-                                               attn_implementation="sdpa", use_safetensors=True)
-    if longest + 4096 > model.config.max_position_embeddings:
+    if args.max_prompt_tokens is not None and longest > args.max_prompt_tokens:
+        raise ValueError(f"Longest prompt is {longest} tokens, above the configured budget")
+    if args.calibrated_optimization:
+        import random
+
+        random.Random(42).shuffle(dataset_rows)
+        start = max(range(len(dataset_rows)), key=lambda i: prompt_lengths[dataset_rows[i]["problem_id"]])
+        dataset_rows.insert(0, dataset_rows.pop(start))
+    model = AutoModelForCausalLM.from_pretrained(
+        args.model, revision=args.revision, torch_dtype=torch.bfloat16,
+        attn_implementation="sdpa", use_safetensors=True, low_cpu_mem_usage=True)
+    if longest + args.max_completion_length > model.config.max_position_embeddings:
         raise ValueError("Prompt exceeds model context; refuse silent truncation")
+    if args.init_adapter:
+        # Keep the SFT policy in the backbone so disabling the new LoRA gives the KL reference.
+        model = PeftModel.from_pretrained(model, str(args.init_adapter), is_trainable=False).merge_and_unload(
+            safe_merge=True)
     # Preserve the pilot reward/optimizer settings while broadening data coverage.
     config = GRPOConfig(output_dir=str(output), max_steps=args.max_steps if args.max_steps is not None else -1,
                         num_train_epochs=args.epochs if args.epochs is not None else 1.0,
                         per_device_train_batch_size=1, gradient_accumulation_steps=4,
                         steps_per_generation=4,
-                        num_generations=4, max_completion_length=4096, max_prompt_length=None,
-                        learning_rate=1e-5, beta=0.02, num_iterations=1,
+                        num_generations=4, max_completion_length=args.max_completion_length, max_prompt_length=None,
+                        learning_rate=args.learning_rate, beta=0.02, num_iterations=1,
                         temperature=0.8, top_p=0.95, top_k=None,
                         bf16=True, fp16=False, gradient_checkpointing=True,
                         gradient_checkpointing_kwargs={"use_reentrant": False},
                         disable_dropout=True, use_vllm=False, loss_type="dapo", scale_rewards="group",
+                        cache_implementation="offloaded" if args.offload_generation_cache else None,
                         mask_truncated_completions=False, shuffle_dataset=args.shuffle,
-                        optim="adamw_torch", max_grad_norm=1.0, lr_scheduler_type="constant",
-                        warmup_steps=0, logging_steps=1, save_strategy="steps", save_steps=args.save_steps,
+                        optim="adamw_torch", max_grad_norm=1.0,
+                        lr_scheduler_type="cosine" if args.warmup_ratio else "constant",
+                        warmup_ratio=args.warmup_ratio, logging_steps=1, save_strategy="steps", save_steps=args.save_steps,
                         save_total_limit=8, report_to="none", seed=42, data_seed=42,
                         dataloader_num_workers=0, remove_unused_columns=False)
     adapter = LoraConfig(task_type="CAUSAL_LM", r=8, lora_alpha=16, lora_dropout=0.0,
@@ -124,13 +207,17 @@ def main():
         nonlocal candidate_count
         if len(completions) != len(problem_id):
             raise ValueError("Completion/problem IDs misaligned")
+        completion_ids = kwargs.get("completion_ids")
+        if args.token_penalty and (completion_ids is None or len(completion_ids) != len(completions)):
+            raise ValueError("Token penalty requires one token sequence per completion")
         candidates = []
         for i, (pid, completion) in enumerate(zip(problem_id, completions)):
             text = "".join(message["content"] for message in completion) if isinstance(completion, list) else completion
-            generated_tokens = len(kwargs["completion_ids"][i]) if "completion_ids" in kwargs else None
+            generated_tokens = len(completion_ids[i]) if completion_ids is not None else None
             candidates.append({"problem_id": pid, "text": text, "input_tokens": prompt_lengths[pid],
-                               "generated_tokens": generated_tokens,
-                               "hit_token_limit": generated_tokens is not None and generated_tokens >= 4096})
+                               "generated_tokens": generated_tokens + contexts[pid]["first_generated_tokens"]
+                               if contexts and generated_tokens is not None else generated_tokens,
+                               "hit_token_limit": generated_tokens is not None and generated_tokens >= args.max_completion_length})
         trainer = callback_state["trainer"]
         rewards = request_rewards(ipc, candidates, trainer.state.global_step if trainer else 0)
         seen_problems.update(problem_id)
@@ -151,15 +238,24 @@ def main():
     if args.epochs == 1 and expected_epoch_steps != len(selected):
         raise ValueError(f'Unexpected GRPO epoch size: {expected_epoch_steps} steps for {len(selected)} problems; inspect sampler before training')
     trainable = {name: p.detach().cpu().clone() for name, p in trainer.model.named_parameters() if p.requires_grad}
-    metadata = {"status": "running", "scope": "full_eligible_training_split" if args.training_count == 0 else "training_subset_experiment",
-                "model": MODEL, "revision": REVISION, "selected_training_ids": selected,
+    metadata = {"status": "running", "scope": "audited_182_pair_ids" if args.calibrated_optimization else
+                "full_eligible_training_split" if args.training_count == 0 else "training_subset_experiment",
+                "model": args.model, "revision": args.revision, "selected_training_ids": selected,
                 "host_worker": worker, "gpu": torch.cuda.get_device_name(0), "python": sys.version,
                 "packages": {p: importlib.metadata.version(p) for p in ["torch", "transformers", "accelerate", "trl", "peft", "datasets"]},
                 "config": config.to_dict(), "lora": adapter.to_dict(), "script_sha256": sha(Path(__file__)),
                 "trainable_parameters": sum(p.numel() for p in trainable.values()),
-                "longest_prompt_tokens": longest, "explicit_token_penalty": 0,
+                "longest_prompt_tokens": longest, "explicit_token_penalty": args.token_penalty,
                 "correctness_scope": "all_original_examples_v2", "epoch_dataloader_batches": loader_batches,
                 "expected_optimizer_steps_per_epoch": expected_epoch_steps}
+    if args.init_adapter:
+        metadata["parent_adapter"] = str(args.init_adapter)
+        metadata["parent_adapter_sha256"] = sha(args.init_adapter / "adapter_model.safetensors")
+        metadata["kl_reference"] = "base_with_parent_adapter_merged"
+        metadata["inference_requires_parent_merge"] = True
+    if args.revision_contexts:
+        metadata["revision_contexts_sha256"] = sha(args.revision_contexts)
+        metadata["first_attempt_frozen"] = True
     # PEFT configs contain sets; serialise through its JSON-compatible form.
     metadata["lora"] = json.loads(json.dumps(metadata["lora"], default=lambda v: sorted(v) if isinstance(v, set) else str(v)))
     save(output / "smoke_metadata.json", metadata)
