@@ -17,6 +17,7 @@ problem can contribute both its human-derived record and its own win.
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 from types import SimpleNamespace
@@ -126,7 +127,7 @@ def main():
         raise ValueError("No qualifying self-generated wins")
     from sft_warmup import train
     train(SimpleNamespace(output=args.out / "training", model=bestof.MODEL, revision=bestof.REVISION,
-                          epochs=args.epochs, sharded=False, assistant_logits_only=True,
+                          epochs=args.epochs, sharded=os.environ.get("RS_SHARDED") == "1", assistant_logits_only=True,
                           ordered_first_epoch=False, learning_rate=args.learning_rate),
           records, provenance)
 
