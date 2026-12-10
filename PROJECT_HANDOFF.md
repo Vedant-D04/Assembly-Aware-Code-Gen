@@ -150,3 +150,7 @@ A log may appear after node configuration finishes. Use `squeue` to distinguish 
 - Base model: `sft/runs/base-val.ZCij33`, prepare 71946, generate 71947, score 71948 (array 0-9), summary 71949.
 - Noise check (round 1 DPO adapter, draws 9-16): `sft/runs/dpo1-noise.rR0D0C`, prepare 71950, generate 71951, score 71952 (array 0-9), summary 71953.
 - Job IDs: 71946,71947,71948,71949,71950,71951,71952,71953.
+
+### 2026-12-10 13:35 ET — Standing priority from the user (Claude)
+- The goal is a research paper, not the 16 Dec presentation. Choose runs for paper-grade evidence: baselines (untrained model, SFT, DPO, RL), seed-noise estimates and confidence intervals, ablations, and a clean one-time evaluation split. Do not pick runs because they produce slides faster.
+- Proposed evaluation protocol: freeze the model choice on validation, then score every arm (base, SFT, DPO 1, DPO 2, RL, human ceiling) once on the reserved evaluation split, with paired bootstrap confidence intervals over problems. Needs the user's agreement before the evaluation split is touched.
