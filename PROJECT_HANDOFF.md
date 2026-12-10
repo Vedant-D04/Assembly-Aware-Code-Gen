@@ -108,3 +108,19 @@ A log may appear after node configuration finishes. Use `squeue` to distinguish 
   - Pairs: 284 problems paired; 238 had no chosen answer, 1 had a chosen answer but no rejected, and 1 chosen answer was over the token cap. Chosen sources: human 227, sample 48, greedy 9. 531 pairs: 256 direction, 275 correctness.
   - Training: 134 optimizer steps. DPO loss went 0.693 → 0.244 (end of epoch 1) → 0.021, pair accuracy 1.0, margin 38.7, and chosen NLL 0.554 → 0.386. Training preferences are fully separated, so watch validation for overfitting.
   - Validation: prepare 70603 and generate 70604 completed. Score shards 1 and 2 completed, but shards 0 and 3-9 and summary 70606 were "CANCELLED by 0" (Slurm/root) before starting. Fix: resubmit the full score array (finished problems are skipped), then the summary.
+- **2026-12-10 · Vedant / Claude Code.** Observed step 4 validation (rescored after the Slurm cancellations), DPO adapter `dpo-step4.H8iMaG/training/adapter`, same 97 problems and seeds. Originals / strong-correct / strong wins / median strong reduction, step 4 vs step 3:
+
+  | Arm | Step 4 | Step 3 |
+  |---|---|---|
+  | Greedy | 61 / 59 / 12 / 34.7% | 44 / 42 / 9 / 19% |
+  | Best of 1 | 28 / 28 / 7 | 42 / 36 / 10 |
+  | Best of 2 | 43 / 43 / 14 | |
+  | Best of 4 | 56 / 55 / 18 | 63 / 57 / 19 |
+  | Best of 8 | 71 / 70 / 26 / 35% | 73 / 66 / 25 / 44% |
+  | Greedy plus 8 | 78 / 77 / 28 | 77 / 70 / 27 |
+
+  Seed count ≥50: greedy 44/43/10, best of 8 52/51/21.
+
+  Greedy statuses: 31 weighted_count_unchanged and 4 no_patch (step 3 had 0 unchanged), 14 increased (step 3: 31), 12 verified, 22 original_example_fail, 11 compile_error. Most of the greedy correctness gain is count-unchanged output, so DPO moved count-raising answers to count-neutral ones rather than to cheaper ones.
+
+  Head-to-head (46 problems with a human win): DPO greedy has 12 wins, 10 of them on human-win problems, matching or beating the human count once. DPO best-of-8 has 26 wins (20/46), matching or beating 6 times, plus 6 wins with no human win. New wins include p02426 538→135 (greedy), p03612 163→56, p02465 →114 and p03060 →65; some step 3 wins were lost (p01680, p00836, p02278). Wins churn heavily, and +3 greedy wins on 97 problems is within noise.
