@@ -12,15 +12,17 @@ case "$phase" in
   check)
     test -s dpo_humans/manifest.json || { echo "dpo_humans/ is missing: unzip dpo_humans.zip here" >&2; exit 1; }
     test -s difftest_humans/humans.json || { echo "difftest_humans/ is missing" >&2; exit 1; }
-    PYTHONPATH="$path" python3 -c "
-import sys; sys.path.append('difftest_tools'); sys.path.insert(0, 'bestof_tools')
+    # Run from bestof_tools/ so the stale root modules do not shadow vendor/ (as when dpo.py runs as a script).
+    (cd bestof_tools && PYTHONPATH="$path" python3 -c "
+import sys; sys.path.append('../difftest_tools')
 from mine_local_optimization_patches import check_patch
 from optimize_human_solutions import tested_build
 from original_example_suite import verified_cases
 from ablate_sampled_endl import replace_endl
 from difftest import check_program
 import dpo
-print('dpo imports ok')"
+import benchmark_grpo_runtime, mine_local_optimization_patches
+print('dpo imports ok:', benchmark_grpo_runtime.__file__, mine_local_optimization_patches.__file__)")
     ;;
   humans)
     export PYTHONPATH="$path"

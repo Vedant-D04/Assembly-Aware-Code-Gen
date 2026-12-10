@@ -99,3 +99,4 @@ A log may appear after node configuration finishes. Use `squeue` to distinguish 
   - Validation: best-of-8 on validation with the new adapter.
   - Testing: a CPU smoke test on a tiny random Qwen2 model with a LoRA parent ran the full loop. Loss started at ln 2, pair accuracy rose and the adapter was saved.
   - Bundle: `transfers/nyu_dpo_step4.zip`, SHA-256 `de6782f9d38e18ca…`. It includes `dpo_humans/`.
+- **2026-12-09 · Vedant / Claude Code.** The first `submit_dpo.sh` stopped at its own import check, and nothing was submitted. The `python3 -c` check ran from the project root, so the stale root `benchmark_grpo_runtime.py` shadowed `vendor/`. The real phases run `dpo.py` as a script, so `bestof_tools/` and then `vendor/` come first, as in the bestof jobs. `run_dpo.sh check` now runs from `bestof_tools/`, and the bundle has been rebuilt.
