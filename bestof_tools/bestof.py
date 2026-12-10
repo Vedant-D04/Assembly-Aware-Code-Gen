@@ -108,9 +108,16 @@ def fingerprints(args):
         "example_suite_sha256": sha(args.example_suite),
         "seed_manifest_sha256": sha(args.seeds / "manifest.json"),
         "difftest_manifest_sha256": sha(args.difftest / "manifest.json"),
-        "adapter_sha256": sha(args.adapter / "adapter_model.safetensors"),
-        "adapter_config_sha256": sha(args.adapter / "adapter_config.json"),
+        # BESTOF_ADAPTER=none runs the untrained base model as a baseline.
+        "adapter_sha256": sha(args.adapter / "adapter_model.safetensors") if args.adapter else "base-model",
+        "adapter_config_sha256": sha(args.adapter / "adapter_config.json") if args.adapter else "base-model",
     }
+
+
+def draw_numbers(prepared):
+    """Sample draw numbers. A draw offset gives fresh sampling seeds that verify_candidate still accepts."""
+    offset = int(prepared.get("draw_offset", 0))
+    return range(offset + 1, offset + DRAWS + 1)
 
 
 def prepare(args):
@@ -121,7 +128,8 @@ def prepare(args):
         raise ValueError("Model pin differs from the rewrite pilot")
     index, suite, metadata, audit, scorer = host_inputs(args)
     weights = metadata["assembly"]["weights"]
-    check_adapter(args.adapter)
+    if args.adapter:
+        check_adapter(args.adapter)
     seeds = load(args.seeds / "manifest.json")
     difftest = load(args.difftest / "manifest.json")
     if args.split not in ("training", "validation"):
@@ -130,7 +138,8 @@ def prepare(args):
     if (seeds["split"] != args.split or seeds["suite_sha256"] != sha(args.example_suite)
             or set(seeds["problems"]) - set(validation)):
         raise ValueError(f"Expected the audited {args.split} seeds for this example suite")
-    training = load(args.adapter.parent / "sft_metadata.json")
+    training = (load(args.adapter.parent / "sft_metadata.json") if args.adapter else
+                {"status": "completed", "model": MODEL, "revision": REVISION, "provenance": {"selected_training_ids": []}})
     # Self-generated records carry a "#self" suffix; compare bare problem IDs.
     seen = {pid.split("#")[0] for pid in training["provenance"]["selected_training_ids"]}
     if (training["status"] != "completed" or (training["model"], training["revision"]) != (MODEL, REVISION)
@@ -169,6 +178,7 @@ def prepare(args):
         problems[pid] = {"seed_sha256": sha(saved), "seed_count": count, "prompt_options": options,
                          "difftest_status": entry.get("status", "absent")}
     save(args.run / "prepared.json", {**fingerprints(args), "model": MODEL, "revision": REVISION,
+                                      "draw_offset": int(os.environ.get("BESTOF_DRAW_OFFSET", "0")),
                                       "split": args.split, "validation_ids": validation, "problems": problems, "skipped": skipped})
     ready = sum(row["difftest_status"] == "ready" for row in problems.values())
     print(f"Prepared {len(problems)} of {len(validation)} {args.split} problems "
@@ -239,7 +249,9 @@ def generate(args):
     prepared = load(prepared_path)
     if any(prepared[key] != value for key, value in fingerprints(args).items()):
         raise ValueError("Inputs changed since prepare")
-    check_adapter(args.adapter)
+    if args.adapter:
+        check_adapter(args.adapter)
+    draws = draw_numbers(prepared)
     tokenizer = AutoTokenizer.from_pretrained(MODEL, revision=REVISION, local_files_only=True)
     defaults = GenerationConfig.from_pretrained(MODEL, revision=REVISION, local_files_only=True)
     # The HF runs kept the model's own generation defaults (repetition penalty, end tokens).
@@ -270,7 +282,8 @@ def generate(args):
                 "problems": chosen, "prompt_too_long": too_long}
         save(plan_path, plan)
     config = {"model": MODEL, "revision": REVISION, "adapter_sha256": prepared["adapter_sha256"],
-              "plan_sha256": sha(plan_path), "draws": DRAWS, "temperature": TEMPERATURE, "top_p": TOP_P,
+              "plan_sha256": sha(plan_path), "draws": DRAWS,
+              "draw_offset": draws.start - 1, "temperature": TEMPERATURE, "top_p": TOP_P,
               "top_k": "disabled", "repetition_penalty": repetition, "stop_token_ids": stops,
               "max_new_tokens": COMPLETION_LIMIT, "greedy": True, "engine": "vllm",
               "vllm_version": vllm.__version__, "tensor_parallel_size": args.tensor_parallel,
@@ -284,7 +297,7 @@ def generate(args):
 
     def pending(pid):
         folders = [args.run / "greedy" / pid] + [args.run / "samples" / pid / f"sample-{d}"
-                                                 for d in range(1, DRAWS + 1)]
+                                                 for d in draws]
         return [f for f in folders if not (f / "generation.json").exists()]
 
     todo = [pid for pid in sorted(plan["problems"]) if pending(pid)]
@@ -293,9 +306,9 @@ def generate(args):
         return
     engine = vllm.LLM(model=MODEL, revision=REVISION, tokenizer_revision=REVISION, dtype="bfloat16",
                       tensor_parallel_size=args.tensor_parallel, max_model_len=PROMPT_LIMIT + COMPLETION_LIMIT,
-                      gpu_memory_utilization=0.90, enable_lora=True, max_loras=1, max_lora_rank=8,
-                      seed=42, generation_config="vllm")
-    lora = LoRARequest("adapter-" + prepared["adapter_sha256"][:12], 1, str(args.adapter))
+                      gpu_memory_utilization=0.90, seed=42, generation_config="vllm",
+                      **(dict(enable_lora=True, max_loras=1, max_lora_rank=8) if args.adapter else {}))
+    lora = LoRARequest("adapter-" + prepared["adapter_sha256"][:12], 1, str(args.adapter)) if args.adapter else None
     common = dict(max_tokens=COMPLETION_LIMIT, repetition_penalty=repetition, stop_token_ids=stops)
     for start in range(0, len(todo), args.chunk):
         chunk = todo[start:start + args.chunk]
@@ -311,7 +324,7 @@ def generate(args):
                 prompts.append({"prompt_token_ids": ids})
                 params.append(vllm.SamplingParams(temperature=0.0, **common))
                 targets.append((pid, None))
-            for draw in range(1, DRAWS + 1):
+            for draw in draws:
                 if not (args.run / "samples" / pid / f"sample-{draw}" / "generation.json").exists():
                     prompts.append({"prompt_token_ids": ids})
                     params.append(vllm.SamplingParams(temperature=TEMPERATURE, top_p=TOP_P, top_k=-1,
@@ -336,8 +349,10 @@ def generate(args):
 
 
 def candidate_folders(run, pid):
+    prepared = run / "prepared.json"
+    draws = draw_numbers(load(prepared) if prepared.exists() else {})
     return [("greedy", 0, run / "greedy" / pid)] + [
-        ("sample", draw, run / "samples" / pid / f"sample-{draw}") for draw in range(1, DRAWS + 1)]
+        ("sample", draw, run / "samples" / pid / f"sample-{draw}") for draw in draws]
 
 
 def strong_check(check_program, source_text, entry, tests_root, work, skip):
@@ -547,8 +562,10 @@ def main():
     parser.add_argument("--shard", type=int, default=0)
     parser.add_argument("--shards", type=int, default=1)
     args = parser.parse_args()
+    if args.adapter is not None and str(args.adapter) == "none":
+        args.adapter = None
     if args.phase not in ("summary", "check") and None in (args.dataset_root, args.example_suite, args.seeds,
-                                            args.difftest, args.adapter):
+                                            args.difftest):
         parser.error("prepare, generate and score need every input path")
     if args.phase == "prepare-from" and None in (args.source_run, args.prompt_dir):
         parser.error("prepare-from needs --source-run and --prompt-dir")
