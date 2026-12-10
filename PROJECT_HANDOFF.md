@@ -159,3 +159,22 @@ A log may appear after node configuration finishes. Use `squeue` to distinguish 
 - The user's thesis: training on assembly feedback makes a model write lower-count code on its own, so future code models should train this way. The headline must be the trained model's single-shot (greedy) result against the same untrained model. Inference-time search (feedback loops, best-of-N) is supporting evidence, not the claim.
 - Ceiling note: with fastest-human seeds, only 53/97 validation problems have any cheaper correct version, so this setting caps near 55% (now 27% best-of-8, 12% greedy).
 - Proposed next (awaiting the user's choice): (a) expert iteration, harvesting compiler-feedback-refined wins on training problems and feeding them to DPO/RL rounds; (b) typical-code (median-human) seeds for training and evaluation, reported beside the hard setting; (c) the key ablation, the same pipeline without assembly or counts in the prompt and reward.
+
+### 2026-12-10 13:50 ET — Expert iteration with typical-code seeds prepared (Claude)
+The user chose to build both: median-human seeds and compiler-feedback expert iteration. The headline stays single-shot greedy, trained vs untrained.
+- `bestof_tools/typical_seeds.py`:
+  - `pack` (Mac) was already run. It wrote `transfers/typical_humans.zip` (sha b3160c0a…, 10,348 accepted programs, up to 16 random per problem for 547 training + 100 validation problems, 0 evaluation problems).
+  - `build` (NYU CPU array 0-39) compiles and tests each program on the original examples, normalizing endl as for the fastest seeds.
+  - `finalize` picks the lower-median passing count as the seed and writes `seeds-typical/{training,validation}/manifest.json` in the bestof layout.
+- `bestof_tools/refine.py`: compiler-feedback refinement rounds. Per problem it keeps up to 4 distinct answers: the cheapest real win (asked to go lower), then correct non-wins, then wrong answers, then compile errors.
+  - Each prompt is the original prompt plus the previous answer plus plain-language feedback: the compiler error, the failing sample, a hidden-test disagreement, a count that was unchanged or raised, or the slowdown percentage.
+  - Generation: 1 sample, temperature 0.7, prompt ≤6144 and completion ≤2048 tokens. Scoring uses the same frozen verifier plus the human-agreement tests.
+  - `refine_summary.json` gives problems with a real win before and after each round, plus transitions by answer kind.
+- `run_bestof.sh`: `BESTOF_SEEDS` overrides the seeds folder (default seeds-56067). `refine-*` phases run refine.py.
+- `dpo.py --refine-dirs`: real wins from refine rounds join the chosen pool, relabeled to the single-shot prompt. Their non-wins join the rejected pools. With no flag the behavior is unchanged.
+- `submit_typical_seeds.sh` builds the seeds. `submit_expert_iter.sh PARENT SEEDS [WAIT]` runs these steps:
+  - training best-of-8 with the parent, plus human checks;
+  - refine 1, then refine 2;
+  - DPO (`--refine-dirs`, `--unchanged-pairs 1`, 1 epoch);
+  - validation of the new adapter on typical and fastest seeds, plus the parent and the base model on typical seeds.
+- Tests: test_refine 3 OK (median choice, feedback text, two refine rounds with no nesting, DPO picking a refined win), test_dpo 4 OK, test_bestof 6 OK. Bundle `transfers/nyu_expert_iter.zip` (sha 2d38b88d…). Not yet submitted. Planned parent: the round 1 DPO adapter (dpo-step4.H8iMaG).

@@ -285,6 +285,31 @@ def build_pairs(args, tokenizer):
             elif row["status"] in CORRECTNESS_FAIL or (score["difftest_ready"] and bestof.passes_originals(row)
                                                        and not bestof.passes_strong(row)):
                 correctness.append((text, source))
+        # Expert iteration: answers from compiler-feedback rounds, relabeled to the single-shot prompt.
+        for refine_dir in getattr(args, "refine_dirs", None) or []:
+            refine = bestof.load(refine_dir / "refine.json")
+            if refine["seed_sha256"].get(pid) != plan["problems"][pid]["seed_sha256"]:
+                raise ValueError(f"Refine round {refine_dir} used a different seed: {pid}")
+            items = refine["items"].get(pid, [])
+            rows = bestof.load(refine_dir / "scores" / f"{pid}.json")["candidates"]
+            for item, row in zip(items, rows):
+                path = refine_dir / "cand" / pid / item["key"] / "solution.cpp"
+                if not path.exists():
+                    continue
+                text = path.read_text()
+                if text in texts:
+                    continue
+                texts.add(text)
+                source = {"from": f"refine-{item['key']}", "status": row["status"]}
+                if is_real_win(row):
+                    chosen_pool.append((row["weighted_count"], text, source))
+                elif bestof.passes_strong(row) and row["status"] == "weighted_count_increased":
+                    direction.append((text, source))
+                elif row["status"] in ("weighted_count_unchanged", "no_patch") and bestof.passes_originals(row):
+                    unchanged.append((text, source))
+                elif row["status"] in CORRECTNESS_FAIL or (score["difftest_ready"] and bestof.passes_originals(row)
+                                                           and not bestof.passes_strong(row)):
+                    correctness.append((text, source))
         for row in human["candidates"]:
             if is_real_win(row):  # recomputed, so the bound can change after the human checks
                 kind, sid = row["kind"], row["submission_id"]
@@ -357,6 +382,7 @@ def train(args):
         "parent_adapter_sha256": bestof.sha(args.parent_adapter / "adapter_model.safetensors"),
         "rules": {"runtime_bound": RUNTIME_BOUND, "token_cap": args.token_cap, "direction_pairs": args.direction_pairs,
                   "unchanged_pairs": args.unchanged_pairs, "humans_dir": str(args.humans_dir or args.out / "humans"),
+                  "refine_dirs": [str(d) for d in args.refine_dirs],
                   "correctness_pairs": args.correctness_pairs, "answer_format": "single cpp code block"},
         "problem_status": dict(statuses), "chosen_source": dict(chosen_from), "pair_kinds": dict(kinds),
         # Parent ids plus every problem with a pair; bestof prepare checks these against validation seeds.
@@ -516,6 +542,8 @@ def main():
     p.add_argument("--unchanged-pairs", type=int, default=0,
                    help="Round 2: also reject correct answers that leave the count unchanged or copy the seed")
     p.add_argument("--humans-dir", type=Path, help="Reuse human checks from an earlier run on the same seeds")
+    p.add_argument("--refine-dirs", type=Path, nargs="*", default=[],
+                   help="Scored refine rounds on this run's seeds; their real wins join the chosen pool")
     p.add_argument("--beta", type=float, default=0.1)
     p.add_argument("--alpha", type=float, default=1.0)
     p.add_argument("--learning-rate", type=float, default=5e-6)

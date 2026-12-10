@@ -8,15 +8,21 @@ work="$scratch/assembly-aware"
 phase="${1:?Pass check, prepare, generate, score or summary}"
 run="${2:?Pass the run directory}"
 shift 2
-# BESTOF_SPLIT and BESTOF_ADAPTER (passed with sbatch --export) select the split and adapter.
+# BESTOF_SPLIT, BESTOF_ADAPTER (a LoRA folder, or "none" for the base model) and BESTOF_SEEDS (a seeds folder holding
+# training/ and validation/) are passed with sbatch --export. Phases refine-* run bestof_tools/refine.py.
 split="${BESTOF_SPLIT:-validation}"
 adapter="${BESTOF_ADAPTER:-$work/sft/runs/rewrite-ordered167-62577/training/adapter}"
 args=(--run "$run" --dataset-root "$PWD/grpo_inputs" --split "$split"
       --example-suite "$work/grpo/original-examples-v2/manifest.json"
-      --seeds "$work/grpo/human-optimization-training/seeds-56067/$split"
+      --seeds "${BESTOF_SEEDS:-$work/grpo/human-optimization-training/seeds-56067}/$split"
       --difftest "$work/difftest/human-agreement-v1"
       --adapter "$adapter")
 script="$PWD/bestof_tools/bestof.py"
+if [[ "$phase" == refine-* ]]; then
+  script="$PWD/bestof_tools/refine.py"
+  phase="${phase#refine-}"
+  [[ "$phase" == check ]] && phase=invalid
+fi
 case "$phase" in
   generate)
     image="$work/gptoss120b/vllm-openai-v0.15.1.sif"
