@@ -154,3 +154,8 @@ A log may appear after node configuration finishes. Use `squeue` to distinguish 
 ### 2026-12-10 13:35 ET — Standing priority from the user (Claude)
 - The goal is a research paper, not the 16 Dec presentation. Choose runs for paper-grade evidence: baselines (untrained model, SFT, DPO, RL), seed-noise estimates and confidence intervals, ablations, and a clean one-time evaluation split. Do not pick runs because they produce slides faster.
 - Proposed evaluation protocol: freeze the model choice on validation, then score every arm (base, SFT, DPO 1, DPO 2, RL, human ceiling) once on the reserved evaluation split, with paired bootstrap confidence intervals over problems. Needs the user's agreement before the evaluation split is touched.
+
+### 2026-12-10 13:36 ET — Research claim clarified by the user (Claude)
+- The user's thesis: training on assembly feedback makes a model write lower-count code on its own, so future code models should train this way. The headline must be the trained model's single-shot (greedy) result against the same untrained model. Inference-time search (feedback loops, best-of-N) is supporting evidence, not the claim.
+- Ceiling note: with fastest-human seeds, only 53/97 validation problems have any cheaper correct version, so this setting caps near 55% (now 27% best-of-8, 12% greedy).
+- Proposed next (awaiting the user's choice): (a) expert iteration, harvesting compiler-feedback-refined wins on training problems and feeding them to DPO/RL rounds; (b) typical-code (median-human) seeds for training and evaluation, reported beside the hard setting; (c) the key ablation, the same pipeline without assembly or counts in the prompt and reward.
