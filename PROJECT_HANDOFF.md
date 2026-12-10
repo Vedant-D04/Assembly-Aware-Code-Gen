@@ -129,3 +129,9 @@ A log may appear after node configuration finishes. Use `squeue` to distinguish 
   - Pairs: the round 1 human checks are reused (`--humans-dir`, seed counts checked). There is a new rejected kind, `unchanged` (`--unchanged-pairs 1`): a correct answer with an unchanged count, or `no_patch`.
   - Training: 1 epoch from the round 1 adapter, then validation best-of-8.
   - Code: `nyu_dpo_train.sbatch` now passes extra flags to `dpo.py train`. `test_dpo.py` has 4 tests, all passing.
+- **2026-12-10 · Vedant / Claude Code.** Vedant chose to run step 4b and submitted it to the folder `sft/runs/dpo-round2.*`; the first line of the submit output, with the folder name, was not pasted. Jobs:
+  - Training best-of-8 with the round 1 adapter: prepare 71543, generate 71544, score 71545 (array 0-29), summary 71546.
+  - Pairs and DPO round 2: 71547.
+  - Validation best-of-8: prepare 71548, generate 71549, score 71550 (array 0-9), summary 71551.
+
+  Result pending.
