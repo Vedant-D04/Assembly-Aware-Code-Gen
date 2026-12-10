@@ -257,12 +257,15 @@ def build_pairs(args, tokenizer):
         return len(encode_reference(tokenizer, record, 10 ** 9)["input_ids"]) <= args.token_cap
 
     for pid in sorted(plan["problems"]):
-        score_path, human_path = run / "scores" / f"{pid}.json", args.out / "humans" / f"{pid}.json"
+        humans_dir = getattr(args, "humans_dir", None) or args.out / "humans"
+        score_path, human_path = run / "scores" / f"{pid}.json", humans_dir / f"{pid}.json"
         if not score_path.exists() or not human_path.exists():
             raise ValueError(f"Missing scores or human checks for {pid}")
         score, human = bestof.load(score_path), bestof.load(human_path)
+        if human.get("seed_count", score["seed_count"]) != score["seed_count"]:
+            raise ValueError(f"Human checks were made against a different seed: {pid}")
         prompt = plan["problems"][pid]["retry_prompt"]
-        chosen_pool, direction, correctness = [], [], []
+        chosen_pool, direction, unchanged, correctness = [], [], [], []
         texts = set()
         for (arm, draw, folder), row in zip(bestof.candidate_folders(run, pid), score["candidates"]):
             path = folder / "solution.cpp"
@@ -277,6 +280,8 @@ def build_pairs(args, tokenizer):
                 chosen_pool.append((row["weighted_count"], text, source))
             elif bestof.passes_strong(row) and row["status"] == "weighted_count_increased":
                 direction.append((text, source))
+            elif row["status"] in ("weighted_count_unchanged", "no_patch") and bestof.passes_originals(row):
+                unchanged.append((text, source))
             elif row["status"] in CORRECTNESS_FAIL or (score["difftest_ready"] and bestof.passes_originals(row)
                                                        and not bestof.passes_strong(row)):
                 correctness.append((text, source))
@@ -304,6 +309,7 @@ def build_pairs(args, tokenizer):
         count, chosen_text, chosen_source = chosen
         picked = []
         for kind, pool, limit in (("direction", direction, args.direction_pairs),
+                                  ("unchanged", unchanged, getattr(args, "unchanged_pairs", 0)),
                                   ("correctness", correctness, args.correctness_pairs)):
             taken = 0
             for text, source in pool:
@@ -350,6 +356,7 @@ def train(args):
         "parent_adapter": str(args.parent_adapter),
         "parent_adapter_sha256": bestof.sha(args.parent_adapter / "adapter_model.safetensors"),
         "rules": {"runtime_bound": RUNTIME_BOUND, "token_cap": args.token_cap, "direction_pairs": args.direction_pairs,
+                  "unchanged_pairs": args.unchanged_pairs, "humans_dir": str(args.humans_dir or args.out / "humans"),
                   "correctness_pairs": args.correctness_pairs, "answer_format": "single cpp code block"},
         "problem_status": dict(statuses), "chosen_source": dict(chosen_from), "pair_kinds": dict(kinds),
         # Parent ids plus every problem with a pair; bestof prepare checks these against validation seeds.
@@ -506,6 +513,9 @@ def main():
     p.add_argument("--token-cap", type=int, default=4096)
     p.add_argument("--direction-pairs", type=int, default=2)
     p.add_argument("--correctness-pairs", type=int, default=1)
+    p.add_argument("--unchanged-pairs", type=int, default=0,
+                   help="Round 2: also reject correct answers that leave the count unchanged or copy the seed")
+    p.add_argument("--humans-dir", type=Path, help="Reuse human checks from an earlier run on the same seeds")
     p.add_argument("--beta", type=float, default=0.1)
     p.add_argument("--alpha", type=float, default=1.0)
     p.add_argument("--learning-rate", type=float, default=5e-6)

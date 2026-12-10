@@ -17,6 +17,7 @@ import dpo  # noqa: E402
 WIN = {"status": "verified_improvement", "passes_original_examples": True, "strong": {"passes_generated": True},
        "paired_interval_95": [0.98, 1.005], "weighted_count": 40, "count_reduction_percent": 60.0}
 SLOW_WIN = {**WIN, "paired_interval_95": [0.99, 1.03], "weighted_count": 30}
+SAME = {"status": "weighted_count_unchanged", "passes_original_examples": True, "strong": {"passes_generated": True}}
 RAISED = {"status": "weighted_count_increased", "passes_original_examples": True, "strong": {"passes_generated": True}}
 WEAK = {"status": "weighted_count_increased", "passes_original_examples": True, "strong": {"passes_generated": False}}
 FAIL = {"status": "original_example_fail"}
@@ -37,7 +38,7 @@ class PairTests(unittest.TestCase):
         bestof.save(self.run / "prepared.json", {"split": "training"})
         plan = {"problems": {}}
         self.min_humans, self.diff_humans = root / "min", root / "diff"
-        rows = {"p00001": [RAISED, WIN, RAISED, FAIL, WEAK, RAISED, FAIL, FAIL, FAIL],
+        rows = {"p00001": [RAISED, WIN, RAISED, FAIL, WEAK, RAISED, SAME, FAIL, FAIL],
                 "p00002": [RAISED, RAISED, FAIL, FAIL, FAIL, FAIL, FAIL, FAIL, FAIL],
                 "p00003": [FAIL] * 9}
         for pid, cands in rows.items():
@@ -77,6 +78,13 @@ class PairTests(unittest.TestCase):
         for p in pairs:
             self.assertEqual(bestof.extract_code(p["chosen"]).strip(), p["chosen"][7:-4].strip())
             self.assertNotEqual(p["chosen"], p["rejected"])
+
+    def test_unchanged_pairs(self):
+        self.args.unchanged_pairs = 1
+        pairs, _ = dpo.build_pairs(self.args, None)
+        one = [p for p in pairs if p["problem_id"] == "p00001"]
+        self.assertEqual([p["kind"] for p in one], ["direction", "direction", "unchanged", "correctness"])
+        self.assertEqual(one[2]["rejected_from"], "sample-6")
 
     def test_token_cap(self):
         self.args.token_cap = 5

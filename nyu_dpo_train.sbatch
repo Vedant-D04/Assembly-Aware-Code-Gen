@@ -10,10 +10,10 @@
 #SBATCH --time=06:00:00
 #SBATCH --output=logs/dpo-train-%j.out
 # Build preference pairs and continue the step 3 LoRA with DPO plus chosen NLL.
-# Usage: sbatch nyu_dpo_train.sbatch TRAIN_BESTOF_RUN OUT PARENT_ADAPTER
+# Usage: sbatch nyu_dpo_train.sbatch TRAIN_BESTOF_RUN OUT PARENT_ADAPTER [extra dpo.py train flags]
 set -euo pipefail
 umask 077
 cd "$SLURM_SUBMIT_DIR"
 nvidia-smi --query-gpu=name,memory.total --format=csv
 bash run_dpo.sh train --bestof-run "${1:?Pass the scored training best-of-8 run}" --out "${2:?Pass the output folder}" \
-  --parent-adapter "${3:?Pass the step 3 adapter}"
+  --parent-adapter "${3:?Pass the parent adapter}" "${@:4}"

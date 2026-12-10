@@ -124,3 +124,8 @@ A log may appear after node configuration finishes. Use `squeue` to distinguish 
   Greedy statuses: 31 weighted_count_unchanged and 4 no_patch (step 3 had 0 unchanged), 14 increased (step 3: 31), 12 verified, 22 original_example_fail, 11 compile_error. Most of the greedy correctness gain is count-unchanged output, so DPO moved count-raising answers to count-neutral ones rather than to cheaper ones.
 
   Head-to-head (46 problems with a human win): DPO greedy has 12 wins, 10 of them on human-win problems, matching or beating the human count once. DPO best-of-8 has 26 wins (20/46), matching or beating 6 times, plus 6 wins with no human win. New wins include p02426 538→135 (greedy), p03612 163→56, p02465 →114 and p03060 →65; some step 3 wins were lost (p01680, p00836, p02278). Wins churn heavily, and +3 greedy wins on 97 problems is within noise.
+- **2026-12-10 · Claude Code.** Prepared, not submitted (awaiting Vedant's choice): step 4b, on-policy DPO round 2. Script `submit_dpo_round2.sh DPO_ROUND1_FOLDER`.
+  - Sampling: training best-of-8 with the round 1 DPO adapter (generate 2×A100, score 0-29, summary uses afterany).
+  - Pairs: the round 1 human checks are reused (`--humans-dir`, seed counts checked). There is a new rejected kind, `unchanged` (`--unchanged-pairs 1`): a correct answer with an unchanged count, or `no_patch`.
+  - Training: 1 epoch from the round 1 adapter, then validation best-of-8.
+  - Code: `nyu_dpo_train.sbatch` now passes extra flags to `dpo.py train`. `test_dpo.py` has 4 tests, all passing.

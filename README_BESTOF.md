@@ -80,3 +80,12 @@ Status: **prepared, not submitted.** On NYU, unzip `nyu_dpo_step4.zip` into the 
    and step 3.
 
 The bar to clear: greedy strong wins above 9 (step 3), with greedy strong-correct staying near 42.
+
+## Step 4b: on-policy DPO round 2
+
+Round 1 cut count-raising greedy answers from 31 to 14, but 31 greedy answers now keep the count unchanged (plus 4
+exact copies). `bash submit_dpo_round2.sh $SCRATCH/assembly-aware/sft/runs/dpo-step4.H8iMaG` samples best-of-8 on the
+training problems with the round 1 adapter. It then builds pairs from those on-policy samples, reusing round 1's human
+checks, which used the same seeds. Pairs add one `unchanged` rejected answer per problem: a correct answer that leaves
+the weighted count unchanged or copies the seed (`--unchanged-pairs 1`). It continues the round 1 adapter for 1 epoch,
+with that adapter as the reference, and finally runs validation best-of-8.
