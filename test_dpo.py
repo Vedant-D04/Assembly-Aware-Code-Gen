@@ -16,7 +16,7 @@ import dpo  # noqa: E402
 
 WIN = {"status": "verified_improvement", "passes_original_examples": True, "strong": {"passes_generated": True},
        "paired_interval_95": [0.98, 1.005], "weighted_count": 40, "count_reduction_percent": 60.0}
-SLOW_WIN = {**WIN, "paired_interval_95": [0.99, 1.02], "weighted_count": 30}
+SLOW_WIN = {**WIN, "paired_interval_95": [0.99, 1.03], "weighted_count": 30}
 RAISED = {"status": "weighted_count_increased", "passes_original_examples": True, "strong": {"passes_generated": True}}
 WEAK = {"status": "weighted_count_increased", "passes_original_examples": True, "strong": {"passes_generated": False}}
 FAIL = {"status": "original_example_fail"}

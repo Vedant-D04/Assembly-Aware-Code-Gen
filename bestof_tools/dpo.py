@@ -48,7 +48,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import bestof  # noqa: E402
 
-RUNTIME_BOUND = 1.01
+RUNTIME_BOUND = float(os.environ.get("DPO_RUNTIME_BOUND", "1.025"))  # the verifier gate (HUMAN_RUNTIME_THRESHOLD)
 CORRECTNESS_FAIL = ("original_example_fail", "compile_error")
 
 
@@ -281,7 +281,7 @@ def build_pairs(args, tokenizer):
                                                        and not bestof.passes_strong(row)):
                 correctness.append((text, source))
         for row in human["candidates"]:
-            if row.get("real_win"):
+            if is_real_win(row):  # recomputed, so the bound can change after the human checks
                 kind, sid = row["kind"], row["submission_id"]
                 root = args.min_humans if kind == "lowest_count" else args.diff_humans
                 path = root / f"Project_CodeNet/data/{pid}/C++/{sid}.cpp"
