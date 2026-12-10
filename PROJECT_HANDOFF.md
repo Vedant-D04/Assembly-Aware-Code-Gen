@@ -144,3 +144,9 @@ A log may appear after node configuration finishes. Use `squeue` to distinguish 
 - Step 5 GRPO step submitted by the user: folder `/scratch/vad6929/assembly-aware/sft/runs/grpo-step5.y8An7K`. GRPO update 71933; validation best-of-8 prepare 71934, generate 71935, score 71936 (array 0-9), summary 71937. Job IDs: 71933,71934,71935,71936,71937.
 - `bestof_tools/bestof.py`: `BESTOF_ADAPTER=none` now runs the untrained base model (adapter fingerprint "base-model", no LoRA in vLLM, no leakage check needed). `BESTOF_DRAW_OFFSET=N` (read at prepare, stored as `prepared["draw_offset"]`) shifts sample draws to N+1..N+8, giving fresh sampling seeds that `verify_candidate` still accepts. Default 0 leaves earlier runs unchanged. Tests: test_bestof 6 OK, test_dpo 4 OK.
 - `submit_extra_val.sh ROUND1_FOLDER` queues two independent validation chains (prepare, 2-GPU generate, score array 0-9, summary afterany): `sft/runs/base-val.*` (untrained baseline) and `sft/runs/dpo1-noise.*` (round 1 DPO adapter, draws 9-16, to measure seed noise against the 12 greedy / 26 best-of-8 wins). Bundle: `nyu_extra_val.zip`. Not yet submitted.
+
+### 2026-12-10 13:34 ET — Extra validation runs submitted (Claude)
+- Round 2 folder: `/scratch/vad6929/assembly-aware/sft/runs/dpo-round2.3iV9bl`. Its training generate 71544 was requeued (BeginTime) before writing run_meta.json (train-bestof holds only prepared.json and seeds), so it runs safely with the new bestof.py.
+- Base model: `sft/runs/base-val.ZCij33`, prepare 71946, generate 71947, score 71948 (array 0-9), summary 71949.
+- Noise check (round 1 DPO adapter, draws 9-16): `sft/runs/dpo1-noise.rR0D0C`, prepare 71950, generate 71951, score 71952 (array 0-9), summary 71953.
+- Job IDs: 71946,71947,71948,71949,71950,71951,71952,71953.
