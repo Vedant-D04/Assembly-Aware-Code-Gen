@@ -49,3 +49,34 @@ Status: **prepared, not submitted.** `bash submit_rs_step3.sh` checks imports, t
 3. Greedy vs best-of-8 with the new adapter on the 100 validation problems, with the same prompts and scoring as run L4BKru. The summary also has `arms_seed_count_50_plus`, which leaves out tiny seeds that are usually already near-minimal.
 
 Compare `val-bestof/bestof_summary.json` with L4BKru: greedy 32/28/9 and best-of-8 76/70/26 (originals / strong tests / real wins).
+
+# Step 4: preference training (DPO) from the step 3 adapter
+
+Why: step 3 raised greedy correctness (strong-correct 28 → 42 of 97) but not wins (9 → 9). 29 of the 42 correct
+greedy answers raise the weighted count. SFT on wins never shows the model what a more expensive rewrite looks like.
+
+Status: **prepared, not submitted.** On NYU, unzip `nyu_dpo_step4.zip` into the project folder. It also creates
+`dpo_humans/`, which holds the lowest weighted-count accepted human per training and validation problem, taken from
+`data/qwen14b_baseline/comparison.csv`. It has no evaluation problems. Then run
+`bash submit_dpo.sh $SCRATCH/assembly-aware/sft/runs/rs-step3.AsybIm`. That checks imports and submits:
+
+1. `nyu_dpo_humans.sbatch` (CPU array 0-19) checks each human candidate against that problem's seed in the training
+   best-of-8 run. The candidates are the lowest-count human plus the 6 difftest humans. The checks are the same as
+   for a model sample: originals, weighted count, runtime gate, human-agreement tests. Output goes to `humans/<pid>.json`.
+2. Validation ceiling (CPU array 0-4, then `nyu_dpo_ceiling.sbatch`): the same check on the step 3 validation run.
+   `val-ceiling/ceiling.json` compares problems with a verified human win against the model's greedy and best-of-8
+   wins. These validation humans are never used for training.
+3. `nyu_dpo_train.sbatch` (1×A100, up to 6h) builds `pairs.json`.
+   - The chosen answer is the cheapest real win (runtime bound ≤1.01, passes the human-agreement tests), taken from the
+     model's samples or the verified humans.
+   - Rejected answers are up to 2 strong-correct samples that raised the count (direction) and 1 failing sample
+     (correctness).
+   - Both answers are written as one cpp code block, and prompt plus answer must fit within 4,096 tokens.
+   - It then continues the step 3 LoRA with DPO (β 0.1) plus the chosen answer's mean NLL (α 1.0), at lr 5e-6 for
+     2 epochs, accumulating 8 pairs per step. The reference is the step 3 adapter before any update.
+   - Chosen and rejected run as separate single-sequence passes, so memory matches the SFT runs.
+   - `training/train_log.jsonl` logs DPO loss, pair accuracy, margin and chosen NLL.
+4. Validation best-of-8 with the new adapter in `val-bestof/`, using the same prompts, seeds and scoring as L4BKru
+   and step 3.
+
+The bar to clear: greedy strong wins above 9 (step 3), with greedy strong-correct staying near 42.
