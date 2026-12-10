@@ -178,3 +178,18 @@ The user chose to build both: median-human seeds and compiler-feedback expert it
   - DPO (`--refine-dirs`, `--unchanged-pairs 1`, 1 epoch);
   - validation of the new adapter on typical and fastest seeds, plus the parent and the base model on typical seeds.
 - Tests: test_refine 3 OK (median choice, feedback text, two refine rounds with no nesting, DPO picking a refined win), test_dpo 4 OK, test_bestof 6 OK. Bundle `transfers/nyu_expert_iter.zip` (sha 2d38b88d…). Not yet submitted. Planned parent: the round 1 DPO adapter (dpo-step4.H8iMaG).
+
+### 2026-12-10 16:35 ET — Noise check result (Claude)
+- `dpo1-noise.rR0D0C`: the round 1 DPO adapter on validation with draws 9-16 (generate 71951, 11m54s). Columns are originals / strong-correct / strong wins / median strong reduction:
+  - greedy 62/60/12/34.7%
+  - best of 1: 33/30/9
+  - best of 2: 46/43/13
+  - best of 4: 61/55/18
+  - best of 8: 81/73/29/30.3% (36 verified wins on the originals)
+  - greedy plus 8: 87 on the originals, 40 verified wins
+- Compared with the original draws 1-8 (greedy 61/59/12, best of 8 71/70/26):
+  - Greedy is nearly identical; a 1-problem drift comes from vLLM batch nondeterminism.
+  - Best-of-8 moved by +10 originals, +3 strong-correct and +3 strong wins on fresh seeds alone.
+  - Read differences of about 3 strong wins, or about 10 originals passes, in best-of-8 on these 97 problems as noise. Greedy is stable to about ±1.
+  - The pooled 16 draws give a better best-of-8 estimate for later comparisons.
+- 71544 (round 2 training generate) and 71947 (base-model generate) were REQUEUED by Slurm. Both started with the current bestof.py, so they resume cleanly.
