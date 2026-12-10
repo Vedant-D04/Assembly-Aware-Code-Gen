@@ -135,3 +135,7 @@ A log may appear after node configuration finishes. Use `squeue` to distinguish 
   - Validation best-of-8: prepare 71548, generate 71549, score 71550 (array 0-9), summary 71551.
 
   Result pending.
+- **2026-12-10 · Claude Code.** Prepared, not submitted: step 5, a GRPO-style update with a human-gap reward (`bestof_tools/grpo_step.py`, `nyu_grpo_step.sbatch`, `submit_grpo_step.sh`). Vedant asked about RL and is open to running it after DPO round 2. It takes one on-policy update of the round 1 DPO adapter from round 2's training best-of-8, which was sampled by that adapter; the script refuses samples whose adapter hash differs.
+  - Reward: a real win scores 0.5 + 0.5·min(gap closed, 1.5), measured to the best verified human, or relative to the seed if no human won. Lower but slow scores 0.1, raised scores 0, and unchanged, a copy or a wrong answer scores −0.1. Copies are never scored below broken programs.
+  - Update: the advantage is the reward minus the group mean, and groups with equal rewards are skipped. A sequence-level PPO clip (ε 0.2) is taken against the starting adapter, with lr 2e-6, 16 samples per step, one pass.
+  - Testing: a CPU smoke test on a tiny model ran end to end.

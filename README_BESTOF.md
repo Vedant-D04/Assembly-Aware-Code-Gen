@@ -89,3 +89,20 @@ training problems with the round 1 adapter. It then builds pairs from those on-p
 checks, which used the same seeds. Pairs add one `unchanged` rejected answer per problem: a correct answer that leaves
 the weighted count unchanged or copies the seed (`--unchanged-pairs 1`). It continues the round 1 adapter for 1 epoch,
 with that adapter as the reference, and finally runs validation best-of-8.
+
+## Step 5: GRPO-style update with a human-gap reward (prepared)
+
+`bash submit_grpo_step.sh ROUND1 ROUND2 [SUMMARY_JOB]` runs one on-policy update of the round 1 DPO adapter.
+It uses the training best-of-8 that round 2 sampled with that same adapter, so no new generation is needed.
+- Rewards:
+  - A real win scores 0.5 + 0.5 × min(gap closed, 1.5). The gap is measured to the best verified human, or to the
+    seed's count when no human won.
+  - Lower count with the runtime gate not cleared scores 0.1.
+  - Raised count scores 0.
+  - Unchanged count, a seed copy, or a wrong answer scores −0.1.
+- Training:
+  - The advantage is the reward minus the group mean.
+  - The update uses a sequence-level PPO-clipped ratio against the starting adapter, lr 2e-6, 16 samples per step,
+    one pass.
+- After training it runs the same validation best-of-8 as before. Code: `bestof_tools/grpo_step.py`,
+  `nyu_grpo_step.sbatch`.
