@@ -236,3 +236,21 @@ Change:
 - Account csci_ga_3033-2026fa, user vad6929. Limits are cpu=360000 and gres/gpu=18000 minutes. Used as of now: cpu 291,793 and gpu 8,806. That leaves about 68,000 CPU-minutes and about 9,200 GPU-minutes (≈153 GPU-hours).
 - Everything queued (old-chain DPO 71547, GRPO 71933 and their validations; the expert iteration 73174-73199) should use roughly 900 GPU-minutes at past job lengths. A validation generate takes ≈12 min on 2 GPUs.
 - Slurm checks requested time × GPUs against the remaining allowance, so keep `--time` close to the real need. The 73172 tasks showed AssocGrpCPUMinutesLimit briefly while 4h requests were pending. Each task actually takes about 3 min.
+
+### 2026-12-11 19:00 ET — Round 2, typical seeds and expert-iteration harvest results (Claude)
+- GRPO update 71933 COMPLETED (1h41m), and validation prepare 71934 COMPLETED. Generate 71935 was CANCELLED before running (a node problem, as before), so 71936 and 71937 never ran. Resubmit generate, score and summary on `grpo-step5.y8An7K/val-bestof`.
+- DPO round 2 (71547, 1h05m) validation `dpo-round2.3iV9bl/val-bestof`, columns originals / strong-correct / strong wins / median strong reduction:
+  - greedy 30/28/13/21.4%
+  - best of 1: 25/23/8
+  - best of 2: 37/32/12
+  - best of 4: 44/39/15
+  - best of 8: 52/47/24/48.2%
+  - greedy plus 8: 53/49/26
+- Round 2 reading: correctness collapsed (greedy strong-correct went from 59 in round 1 to 28) while wins stayed flat (13). Rejecting unchanged answers pushed the model to edit, and the edits often broke the code. When it does win, the reduction is larger.
+- Typical seeds `seeds-typical` (finalize 73173):
+  - training: 538 seeded, 537 have a cheaper sampled human, median headroom to the lowest sampled human 51.2%;
+  - validation: 100/100 seeded, 100 with a cheaper human, median headroom 46.2%.
+- Expert-iteration harvest `expert-iter.UMQOh4/train-bestof`, base model on typical seeds, training split (73177):
+  - greedy 346 originals / 320 strong-correct / 160 strong wins;
+  - best of 8: 494 / 483 / 387 strong wins of 538.
+  - That gives 387 problems with a model-found real win before refinement or humans: rich training signal.
