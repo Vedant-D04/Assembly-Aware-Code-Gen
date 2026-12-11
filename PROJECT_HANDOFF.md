@@ -231,3 +231,8 @@ Change:
   - base model, typical seeds: 73196, 73197, 73198 (array 0-9), 73199.
 - Job IDs: 73172,73173,73174,73175,73176,73177,73178,73179,73180,73181,73182,73183,73184,73185,73186,73187,73188,73189,73190,73191,73192,73193,73194,73195,73196,73197,73198,73199.
 - Watch first: `seeds-typical/report.json` (headroom), the training best-of-8 summary, then `refine1/refine_summary.json` (problems newly won by feedback).
+
+### 2026-12-11 09:31 ET — NYU allowance (Claude)
+- Account csci_ga_3033-2026fa, user vad6929. Limits are cpu=360000 and gres/gpu=18000 minutes. Used as of now: cpu 291,793 and gpu 8,806. That leaves about 68,000 CPU-minutes and about 9,200 GPU-minutes (≈153 GPU-hours).
+- Everything queued (old-chain DPO 71547, GRPO 71933 and their validations; the expert iteration 73174-73199) should use roughly 900 GPU-minutes at past job lengths. A validation generate takes ≈12 min on 2 GPUs.
+- Slurm checks requested time × GPUs against the remaining allowance, so keep `--time` close to the real need. The 73172 tasks showed AssocGrpCPUMinutesLimit briefly while 4h requests were pending. Each task actually takes about 3 min.
