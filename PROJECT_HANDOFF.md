@@ -217,3 +217,17 @@ Change:
 - `dpo.py --parent-adapter none` now starts a fresh rank-8 LoRA on the untrained model (the reference is the base model).
 - `submit_expert_iter.sh none SEEDS [WAIT]` runs expert iteration from the base model and skips the duplicate parent validation.
 - Recommended next: expert iteration from the base model, because its samples give far more verified wins to learn from. The SFT lineage (round 2, GRPO) stays as an ablation.
+
+### 2026-12-11 09:24 ET — Expert iteration from the base model submitted (Claude)
+- Typical seeds: `grpo/human-optimization-training/seeds-typical`, build 73172 (array 0-39), finalize 73173.
+- Expert iteration folder: `sft/runs/expert-iter.UMQOh4`. Parent: none (a fresh LoRA on the untrained model). Seeds: typical.
+  - Training best-of-8: prepare 73174, generate 73175, score 73176 (array 0-29), summary 73177. Human checks: 73178 (array 0-19).
+  - Refine 1: prepare 73179, generate 73180, score 73181 (array 0-29), summary 73182.
+  - Refine 2: prepare 73183, generate 73184, score 73185 (array 0-29), summary 73186.
+  - DPO: 73187.
+- Validation:
+  - new adapter, typical seeds: 73188, 73189, 73190 (array 0-9), 73191;
+  - new adapter, fastest seeds: 73192, 73193, 73194 (array 0-9), 73195;
+  - base model, typical seeds: 73196, 73197, 73198 (array 0-9), 73199.
+- Job IDs: 73172,73173,73174,73175,73176,73177,73178,73179,73180,73181,73182,73183,73184,73185,73186,73187,73188,73189,73190,73191,73192,73193,73194,73195,73196,73197,73198,73199.
+- Watch first: `seeds-typical/report.json` (headroom), the training best-of-8 summary, then `refine1/refine_summary.json` (problems newly won by feedback).
