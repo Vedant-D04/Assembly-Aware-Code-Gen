@@ -372,14 +372,18 @@ def train(args):
     statuses = Counter(r["status"] for r in report.values())
     chosen_from = Counter(r["chosen_from"].split("-")[0] for r in report.values() if r["status"] == "paired")
     kinds = Counter(p["kind"] for p in pairs)
-    parent_meta = bestof.load(args.parent_adapter.parent / "sft_metadata.json")
+    base = str(args.parent_adapter) == "none"  # start a fresh rank-8 LoRA on the untrained model
+    parent_meta = ({"status": "completed", "model": bestof.MODEL, "revision": bestof.REVISION,
+                    "provenance": {"selected_training_ids": []}} if base else
+                   bestof.load(args.parent_adapter.parent / "sft_metadata.json"))
     if parent_meta["status"] != "completed" or (parent_meta["model"], parent_meta["revision"]) != (
             bestof.MODEL, bestof.REVISION):
         raise ValueError("Expected the completed step 3 adapter")
     provenance = {
         "bestof_run": str(args.bestof_run), "bestof_plan_sha256": bestof.sha(args.bestof_run / "plan.json"),
         "parent_adapter": str(args.parent_adapter),
-        "parent_adapter_sha256": bestof.sha(args.parent_adapter / "adapter_model.safetensors"),
+        "parent_adapter_sha256": ("base-model" if base else
+                                  bestof.sha(args.parent_adapter / "adapter_model.safetensors")),
         "rules": {"runtime_bound": RUNTIME_BOUND, "token_cap": args.token_cap, "direction_pairs": args.direction_pairs,
                   "unchanged_pairs": args.unchanged_pairs, "humans_dir": str(args.humans_dir or args.out / "humans"),
                   "refine_dirs": [str(d) for d in args.refine_dirs],
@@ -416,7 +420,15 @@ def train(args):
     model.config.use_cache = False
     model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
     model.enable_input_require_grads()
-    model = PeftModel.from_pretrained(model, str(args.parent_adapter), is_trainable=True)
+    if base:
+        from peft import LoraConfig, get_peft_model
+        # Same shape as every earlier adapter, so vLLM serves it the same way. B starts at zero, so the policy
+        # equals the base model before the first update and the reference log-probs are the base model's.
+        model = get_peft_model(model, LoraConfig(task_type="CAUSAL_LM", r=8, lora_alpha=16, lora_dropout=0.0,
+                                                 target_modules=["q_proj", "k_proj", "v_proj", "o_proj",
+                                                                 "gate_proj", "up_proj", "down_proj"]))
+    else:
+        model = PeftModel.from_pretrained(model, str(args.parent_adapter), is_trainable=True)
     model.train()
     params = [p for p in model.parameters() if p.requires_grad]
     if not params:

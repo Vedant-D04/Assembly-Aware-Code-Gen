@@ -193,3 +193,27 @@ The user chose to build both: median-human seeds and compiler-feedback expert it
   - Read differences of about 3 strong wins, or about 10 originals passes, in best-of-8 on these 97 problems as noise. Greedy is stable to about ±1.
   - The pooled 16 draws give a better best-of-8 estimate for later comparisons.
 - 71544 (round 2 training generate) and 71947 (base-model generate) were REQUEUED by Slurm. Both started with the current bestof.py, so they resume cleanly.
+
+### 2026-12-11 09:25 ET — Base model beats every trained adapter on validation (Claude)
+`base-val.ZCij33` is the untrained Qwen2.5-Coder-14B-Instruct with fastest-human seeds and the same prompts, seeds and verifier. Columns are originals / strong-correct / strong wins / median strong reduction:
+
+| Arm | Untrained base | DPO round 1 (draws 1-8; 9-16) |
+|---|---|---|
+| greedy | 56/54/14/12.0% | 61/59/12/34.7% |
+| best of 1 | 63/60/20 | 28/28/7; 33/30/9 |
+| best of 2 | 77/74/30 | 43/43/14; 46/43/13 |
+| best of 4 | 87/84/40 | 56/55/18; 61/55/18 |
+| best of 8 | 93/91/49/23.4% | 71/70/26; 81/73/29 |
+| greedy plus 8 | 93/92/51 | 78/77/28; 87/-/- |
+
+Reading:
+- The SFT → RS → DPO chain made sampled answers much worse: best-of-8 fell from 49 to 26-29 strong wins, and best-of-1 correctness fell from 60 to 28-30.
+- Greedy wins are equal within noise (14 vs 12). DPO greedy is a little more correct (59 vs 54) and its wins are larger (34.7% vs 12.0% median).
+- So far, training lowered diversity and sample quality, likely starting with the teacher-rewrite SFT (62577). It did not teach the model to find wins.
+- With temperature sampling, the base model reaches 49 of the 53 problems known to be winnable.
+- Round 2 training scores are complete: 524/524.
+
+Change:
+- `dpo.py --parent-adapter none` now starts a fresh rank-8 LoRA on the untrained model (the reference is the base model).
+- `submit_expert_iter.sh none SEEDS [WAIT]` runs expert iteration from the base model and skips the duplicate parent validation.
+- Recommended next: expert iteration from the base model, because its samples give far more verified wins to learn from. The SFT lineage (round 2, GRPO) stays as an ablation.

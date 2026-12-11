@@ -1,7 +1,8 @@
 #!/bin/bash
 # One expert-iteration round: sample, refine twice with compiler feedback, train on what was found, validate.
 # Usage: bash submit_expert_iter.sh PARENT_ADAPTER SEEDS_FOLDER [JOB_TO_WAIT_FOR]
-#   PARENT_ADAPTER  e.g. .../sft/runs/dpo-step4.H8iMaG/training/adapter
+#   PARENT_ADAPTER  e.g. .../sft/runs/dpo-step4.H8iMaG/training/adapter, or "none" to start a fresh LoRA on the
+#                   untrained model (the base model beat every trained adapter on validation, 2026-12-11)
 #   SEEDS_FOLDER    holds training/ and validation/ seed manifests, e.g. .../seeds-typical
 #   JOB_TO_WAIT_FOR e.g. the typical-seeds finalize job
 #  1. training best-of-8 with the parent (prepare, generate 2xA100, score 0-29, summary); human checks (0-19)
@@ -15,7 +16,7 @@ umask 077
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
 work="${SCRATCH:-/scratch/$(id -un)}/assembly-aware"
 parent="${1:?Pass the parent adapter folder}"; seeds="${2:?Pass the seeds folder}"; wait_for="${3:-}"
-test -s "$parent/adapter_model.safetensors" && test -s "$parent/../sft_metadata.json"
+[[ "$parent" == none ]] || { test -s "$parent/adapter_model.safetensors" && test -s "$parent/../sft_metadata.json"; }
 [[ -n "$wait_for" ]] || test -s "$seeds/training/manifest.json"
 bash run_bestof.sh check /dev/null >/dev/null || { echo "bestof import check failed; nothing was submitted." >&2; exit 1; }
 bash run_dpo.sh check >/dev/null || { echo "dpo import check failed; nothing was submitted." >&2; exit 1; }
@@ -57,7 +58,8 @@ val() {  # folder adapter seeds after
 fastest="$work/grpo/human-optimization-training/seeds-56067"
 v1=$(val "$out/val-typical" "$out/training/adapter" "$seeds" "$tr")
 v2=$(val "$out/val-fastest" "$out/training/adapter" "$fastest" "$tr")
-v3=$(val "$out/val-typical-parent" "$parent" "$seeds" "$wait_for")
+v3="same as the base model"
+[[ "$parent" == none ]] || v3=$(val "$out/val-typical-parent" "$parent" "$seeds" "$wait_for")
 v4=$(val "$out/val-typical-base" none "$seeds" "$wait_for")
 {
   printf 'Expert iteration folder: %s\nParent: %s\nSeeds: %s\n' "$out" "$parent" "$seeds"
