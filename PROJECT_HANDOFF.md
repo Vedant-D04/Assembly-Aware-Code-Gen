@@ -290,3 +290,10 @@ Change:
 - Packed scoring worked: 73181_2 scored shards 2-29 in minutes.
 - 393/538 problems had a real win before feedback (greedy plus 8 samples). 322 had a real win among the round 1 retries. 23 were newly won, so 416/538 now have one. Feedback solved 23 of the 145 previously unsolved problems (16%).
 - Most round 1 wins were on already-won problems, where the retry starts from the best win and asks for a lower count. Those can give cheaper chosen answers for DPO.
+
+### 2026-12-11 22:30 ET — From-scratch test (Claude)
+- The user's end goal: a model that writes lean code by default when asked to solve a problem. Cheap habits such as scanf and dropping endl count as wins if baked in. The current training is rewrite-based, so transfer to from-scratch generation must be measured.
+- `bestof.py`: `BESTOF_PROMPT=scratch` at prepare uses the problem statement alone. There is no program, no assembly and no request to optimize. Answers are scored against the seed with the same verifier (the seed is only the reference). `prepared["prompt_mode"]` records it.
+- `submit_scratch_val.sh EXPERT_DIR SEEDS [TRAINING_JOB]` queues validation on typical seeds: base model now, and the DPO and GRPO adapters after the pair training. Folders: `scratch-base`, `scratch-dpo`, `scratch-grpo`. Bundle `transfers/nyu_scratch_val.zip`.
+- Also correct an earlier note: the typical-seed training run covers 530 problems (8 prompts exceed 3,072 tokens), so refine round 1 went from 393 to 416 of 530.
+- Next round option (undecided): train on the same verified lean programs paired with statement-only prompts.

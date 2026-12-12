@@ -75,6 +75,16 @@ def extract_code(text):
     return text + "\n"
 
 
+SCRATCH_PROMPT = ("Solve the following problem in C++17. Read from standard input and write to standard output. "
+                  "Return only the complete program in one cpp code block.\n\nProblem statement:\n")
+
+
+def scratch_prompt(statement):
+    """From-scratch task: the problem statement alone, no starting program, no assembly, no request to optimize.
+    The seed then serves only as the reference the answer is scored against."""
+    return SCRATCH_PROMPT + statement
+
+
 def check_adapter(adapter):
     config = load(adapter / "adapter_config.json")
     if config.get("r", 0) > 8 or config.get("modules_to_save"):
@@ -145,6 +155,9 @@ def prepare(args):
     if (training["status"] != "completed" or (training["model"], training["revision"]) != (MODEL, REVISION)
             or (args.split != "training" and seen & set(seeds["problems"]))):
         raise ValueError(f"Expected the completed adapter, trained on no {args.split} problem")
+    mode = os.environ.get("BESTOF_PROMPT", "rewrite")  # "scratch": statement only, scored against the seed
+    if mode not in ("rewrite", "scratch"):
+        raise ValueError(f"Unknown BESTOF_PROMPT {mode}")
     args.run.mkdir(parents=True, exist_ok=False)
     (args.run / "seeds").mkdir()
     problems, skipped = {}, {}
@@ -170,8 +183,11 @@ def prepare(args):
             raise ValueError(f"Audited seed count did not reproduce: {pid}")
         statement = index[pid]["problem_statement"]
         program = saved.read_text()
-        options = [{"assembly": "full", "prompt": build_prompt(statement, program, assembly, count)}]
-        for variant in compile_candidates(saved, assembly):
+        if mode == "scratch":
+            options = [{"assembly": "none_from_scratch", "prompt": scratch_prompt(statement)}]
+        else:
+            options = [{"assembly": "full", "prompt": build_prompt(statement, program, assembly, count)}]
+        for variant in ([] if mode == "scratch" else compile_candidates(saved, assembly)):
             options.append({"assembly": f"excerpts_{variant['width']}",
                             "prompt": build_prompt(statement, program, EXCERPT_PREFIX + variant["assembly"], count)})
         entry = difftest["problems"].get(pid, {})
@@ -179,6 +195,7 @@ def prepare(args):
                          "difftest_status": entry.get("status", "absent")}
     save(args.run / "prepared.json", {**fingerprints(args), "model": MODEL, "revision": REVISION,
                                       "draw_offset": int(os.environ.get("BESTOF_DRAW_OFFSET", "0")),
+                                      "prompt_mode": mode,
                                       "split": args.split, "validation_ids": validation, "problems": problems, "skipped": skipped})
     ready = sum(row["difftest_status"] == "ready" for row in problems.values())
     print(f"Prepared {len(problems)} of {len(validation)} {args.split} problems "
