@@ -350,3 +350,9 @@ Change:
 - `expert-iter.UMQOh4/scratch-base` (from-scratch, base model; prepare already done): generate 75203, score 75204, summary 75205.
 - Still queued: `scratch-scratchdpo` generate 74717, score 74718, summary 74719.
 - Job IDs: 75195,75196,75197,75198,75199,75200,75201,75202,75203,75204,75205,74717,74718,74719.
+
+### 2026-12-12 10:55 ET — DPO (expert iteration, typical seeds) rewrite result (Claude)
+- `dpo-typical` (DPO adapter `expert-iter.UMQOh4/training/adapter`, rewrite prompt, typical seeds, 97 validation problems): greedy 24/21/19, best of 8 44/39/34 (originals / strong-correct / strong wins). Base on the same setup (`val-typical-base`): greedy 61/59/24, best of 8 91/88/66.
+- Correctness collapsed again (as in DPO round 2), but precision rose: 19 of 21 strong-correct greedy answers are wins (base 24 of 59). Training log: final accuracy 0.875-1.0, margin about 45-49, so the policy was likely over-optimized. Failure statuses requested from the user before choosing a fix (for example an NLL/SFT term on chosen answers, lower beta or learning rate, or early stopping).
+- The leftover score tasks of 75197, 75201 and 75204 were cancelled after all problems were scored (packed scoring). The summaries for `scratch-base` and `dpo-scratch` can now run.
+- The 1-GPU GRPO rerun has not been submitted yet (no grpo-step job since 09:00 ET).
