@@ -325,3 +325,11 @@ Change:
     - from-scratch DPO (`scratch-scratchdpo`): 74716, 74717, 74718, 74719
 - Still queued from before: base on typical seeds 73196-73199, and the old GRPO rerun 74242-74244.
 - Job IDs: 74682,74683,74684,74685,74686,74687,74688,74689,74690,74691,74692,74693,74694,74695,74696,74697,74698,74699,74700,74701,74702,74703,74704,74705,74706,74707,74708,74709,74710,74711,74712,74713,74714,74715,74716,74717,74718,74719.
+
+### 2026-12-12 09:10 ET — Overnight results (Claude)
+- Base model, typical seeds, validation (`expert-iter.UMQOh4/val-typical-base`): greedy 61/59/24, best of 8 91/88/66 (originals / strong-correct / strong wins). This is the baseline for the typical-seed tests.
+- Refine round 2: 1,793 feedback prompts; 200 problems had a real win this round, 6 newly won, so 422/530 training problems now have a verified win (median best reduction this round 21.5%).
+- Pair training 74686 was CANCELLED at 2:47:54 of its 5 h limit. GRPO reached step 210/231 (mean reward 0.08-0.25, grad norm about 0.005, ratio about 1.0, nothing clipped). GRPO saves only at the end, so its adapter is lost. Whether the DPO half saved `training/adapter` is still being checked. The dependent rewrite tests (74688-74703) and the from-scratch DPO and GRPO tests (74708-74715) were cancelled by kill-on-invalid-dep.
+- From-scratch DPO training 74687 COMPLETED (1:07). Its test: prepare 74716 done, generate 74717 pending on AssocGrpCPUMinutesLimit.
+- Old GRPO validation 74242 was cancelled. The from-scratch base test (74704-74707) has no summary yet; status being checked.
+- Allowance at 09:06 ET: cpu 345,083 of 360,000 used (about 14,900 CPU-minutes left).
