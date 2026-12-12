@@ -436,3 +436,5 @@ Change:
   - how many wins match the best human, and the median share of the ceiling captured;
   - the paired runtime interval of each best win (upper bound ≤1.0 and ≤1.025, median midpoint).
   To run on NYU: `python bestof_tools/reduction_report.py --humans dpo_humans/manifest.json $w/sft/runs/expert-iter.UMQOh4/{scratch-base,dpo-scratch,val-typical-base,dpo-typical}`. Result pending.
+
+- **2026-12-12 · Vedant / Claude Code.** Teammate's cluster username, from her commit email on branch `qwen-1.5b-experiments`: `vp2852`, committing from nodes `b-10-20` and `b-10-80` of `hpc-slurm-9c75` (last commit 10 Dec). `id vp2852` failed earlier, likely because the cloud nodes do not resolve users who have no active session. To get the numeric UID for `share_with_teammate.sh`, try `stat -c '%u %U' /scratch/vp2852`.
