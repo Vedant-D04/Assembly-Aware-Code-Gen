@@ -412,3 +412,8 @@ Change:
 - `scontrol show assoc_mgr users=vad6929 flags=assoc`: GrpTRESMins cpu 360000(347184), GrpTRESRunMins cpu 11,856, with only Jupyter 75309 running. Used plus reserved is 359,040, so about 960 CPU-minutes are free. Training job 75336 requests ReqTRES cpu=4 for 4 h (960 at cpu=4), so it does not fit.
 - Fix: close Jupyter, and check the queue from OOD Shell Access (login node) instead.
 - Test jobs 74717-74719 and 75338-75361 were cancelled. Training 75336 and 75337 remain queued. The teammate share failed: `vp2852` is not a cluster user; waiting for the teammate's `id -un`.
+
+### 2026-12-12 11:30 ET — Free shell access to the burst cluster (Claude)
+- Greene is not reachable (ssh times out even on the NYU VPN), and the OOD shell app on ood.burst has no host configured. NYU docs (services.rt.nyu.edu/docs/cloud/hpc_bursting_to_cloud/intro/) give the route: `ssh <NetID>@login.torch.hpc.nyu.edu`, then `ssh burst`. The burst login node runs squeue, sbatch, scancel and sacct without a billed job.
+- Use this instead of a Jupyter terminal for every cluster command. Jupyter sessions are batch jobs billed at 24 CPUs and account for 156,712 of the 347k CPU-minutes used.
+- Jupyter 75309 was cancelled at about 11:20 ET so the training jobs 75336 and 75337 can start.
