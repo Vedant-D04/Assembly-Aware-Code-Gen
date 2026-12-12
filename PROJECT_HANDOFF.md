@@ -333,3 +333,13 @@ Change:
 - From-scratch DPO training 74687 COMPLETED (1:07). Its test: prepare 74716 done, generate 74717 pending on AssocGrpCPUMinutesLimit.
 - Old GRPO validation 74242 was cancelled. The from-scratch base test (74704-74707) has no summary yet; status being checked.
 - Allowance at 09:06 ET: cpu 345,083 of 360,000 used (about 14,900 CPU-minutes left).
+
+### 2026-12-12 09:15 ET — Pair-train cancel diagnosed; DPO adapter saved (Claude)
+- The DPO half of 74686 finished all 163 steps (epoch 1.0, last logged dpo_loss 0.12, accuracy 0.875, margin 44.8, chosen NLL 0.48) and saved `expert-iter.UMQOh4/training/adapter` (and `training/epoch-1`). The GRPO half (step 210/231) was lost because it saves only at the end.
+- The log shows `CANCELLED AT 2026-12-12T10:51:02 DUE to SIGNAL Terminated`, about 40 min after DPO finished (elapsed 7,769 s). This fits the idle-GPU kill policy (GPU 0 idle after DPO). Lesson: do not pair jobs of unequal length on one 2-GPU allocation, and make GRPO save checkpoints.
+- The from-scratch base test also failed: generate 74705 was cancelled before it started, and summary 74707 failed. `scratch-base` holds only prepared.json and seeds.
+- Sent the user a command (not yet confirmed submitted) that queues, with generate --time 2h and score --time 1h30 to reserve less CPU allowance:
+  - `dpo-typical` (rewrite, DPO adapter, typical seeds), compared with `val-typical-base`;
+  - `dpo-scratch` (from-scratch, DPO adapter);
+  - `scratch-base` generate, score and summary (reusing its prepare).
+- The from-scratch DPO test (74716-74719, `scratch-scratchdpo`) is still queued. The GRPO rerun is deferred until course staff grant more CPU allowance (about 14,900 CPU-minutes left).
