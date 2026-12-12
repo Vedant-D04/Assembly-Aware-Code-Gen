@@ -376,3 +376,7 @@ Change:
   - safer DPO (`dpo-safe`: direction 1, correctness 2, unchanged 0, beta 0.5, lr 5e-6, 1 epoch, refine 1-2, fresh LoRA, 1xA100), tested as `dpo-safe-typical` and `dpo-safe-scratch`.
   Test generate jobs use --time 2h and score --time 1h30. Job IDs pending from the user.
 - Branch `qwen-1.5b-experiments` (teammate) has `step2_qwen15b_prompting.py`: standard vs assembly-aware prompt ("prefer a compact implementation that compiles to a low weighted static assembly instruction count with GCC -O3 …") on Qwen 1.5B, with no result files committed. It is not a substitute for a same-model, same-protocol prompted baseline on 14B; its wording could be added as a second, generic prompted baseline.
+
+### 2026-12-12 11:03 ET — Generic prompted baseline added (Claude)
+- Added `BESTOF_PROMPT=generic` to `bestof.py`: the from-scratch prompt plus the teammate's assembly-aware instruction from `qwen-1.5b-experiments/step2_qwen15b_prompting.py` (no named habits). It pairs with `efficient` (habit-specific) to show whether either prompt explains the DPO from-scratch gain. test_bestof 6 OK.
+- Sent the user a second command (run after the big one) that patches NYU `bestof.py` in place and queues `expert-iter.UMQOh4/generic-base` (untrained model, generic prompt). As of 11:02 ET neither command had been run; 74717 is still pending on AssocGrpCPUMinutesLimit while Jupyter 75309 runs.
