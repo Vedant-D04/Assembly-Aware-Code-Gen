@@ -307,3 +307,21 @@ Change:
   - from-scratch DPO training on 1xA100 (`nyu_dpo_train.sbatch`, out `expert-iter.*/scratch-train`, fresh LoRA, lr 1e-5, 1 epoch) and its from-scratch test (`scratch-scratchdpo`).
 - Tests: test_refine 5 OK (adds the scratch pairs test), test_dpo 4 OK, test_bestof 6 OK.
 - 73183 (refine 2 prepare) was held after "user env retrieval failed"; the user was asked to `scontrol release` it.
+
+### 2026-12-11 22:28 ET — Expert iteration re-queued from refine round 2 (Claude)
+- 73183 was held ("user env retrieval failed"), and NYU refuses user `scontrol release`. The chain 73183-73186, 74301 and 74303-74318 was cancelled, and the following were requeued with `resume_expert_iter.sh`.
+- Refine 2: prepare 74682, generate 74683, score 74684 (array 0-29, packed), summary 74685.
+- Pair training (DPO on GPU 0, GRPO on GPU 1, 2xA100): 74686. From-scratch DPO training (1xA100): 74687, out `scratch-train`.
+- Tests, each listed as prepare, generate, score (array 0-9), summary:
+  - Rewrite tests, typical seeds unless noted:
+    - DPO, typical (`val-typical`): 74688, 74689, 74690, 74691
+    - DPO, fastest (`val-fastest`): 74692, 74693, 74694, 74695
+    - GRPO, typical (`val-typical-grpo`): 74696, 74697, 74698, 74699
+    - GRPO, fastest (`val-fastest-grpo`): 74700, 74701, 74702, 74703
+  - From-scratch tests (typical seeds as the reference):
+    - base (`scratch-base`): 74704, 74705, 74706, 74707
+    - rewrite DPO (`scratch-dpo`): 74708, 74709, 74710, 74711
+    - GRPO (`scratch-grpo`): 74712, 74713, 74714, 74715
+    - from-scratch DPO (`scratch-scratchdpo`): 74716, 74717, 74718, 74719
+- Still queued from before: base on typical seeds 73196-73199, and the old GRPO rerun 74242-74244.
+- Job IDs: 74682,74683,74684,74685,74686,74687,74688,74689,74690,74691,74692,74693,74694,74695,74696,74697,74698,74699,74700,74701,74702,74703,74704,74705,74706,74707,74708,74709,74710,74711,74712,74713,74714,74715,74716,74717,74718,74719.
