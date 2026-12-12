@@ -417,3 +417,8 @@ Change:
 - Greene is not reachable (ssh times out even on the NYU VPN), and the OOD shell app on ood.burst has no host configured. NYU docs (services.rt.nyu.edu/docs/cloud/hpc_bursting_to_cloud/intro/) give the route: `ssh <NetID>@login.torch.hpc.nyu.edu`, then `ssh burst`. The burst login node runs squeue, sbatch, scancel and sacct without a billed job.
 - Use this instead of a Jupyter terminal for every cluster command. Jupyter sessions are batch jobs billed at 24 CPUs and account for 156,712 of the 347k CPU-minutes used.
 - Jupyter 75309 was cancelled at about 11:20 ET so the training jobs 75336 and 75337 can start.
+
+### 2026-12-12 11:40 ET — Training still blocked; plan to move everything to a teammate (Claude)
+- OOD Jobs → Active Jobs shows the queue for free (no session needed). At 11:35 ET, 75336 and 75337 were still PENDING with AssocGrpCPUMinutesLimit (4 CPUs, 4 h, 1×A100) and nothing of vad6929's was running, so vad6929 cannot start a 4-h GPU job until staff raise the cap.
+- `ssh burst` from login.torch.hpc.nyu.edu and `ssh log-burst.hpc.nyu.edu` both give No route to host. login.torch.hpc.nyu.edu works with Microsoft device-PIN login.
+- `submit_tests.sh new` now also submits both training jobs under the caller's account. Plan: the teammate runs everything after vad6929 runs `share_with_teammate.sh NETID` and cancels 75336 and 75337. Updated `transfers/nyu_teammate.zip`. Waiting for the teammate's cluster username.
