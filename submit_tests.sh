@@ -2,9 +2,10 @@
 # Queue every pending test for expert-iter.UMQOh4. Meant to run under a teammate's account (their own CPU allowance)
 # against vad6929's shared files, after share_with_teammate.sh. The training jobs stay under vad6929.
 # Usage: export SCRATCH=/scratch/vad6929; bash submit_tests.sh RL_TRAIN_JOB SAFE_DPO_TRAIN_JOB
+#    or: export SCRATCH=/scratch/vad6929; bash submit_tests.sh new     (also submits both training jobs itself)
 set -euo pipefail
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
-rl="${1:?Pass the RL training job ID}"; ds="${2:?Pass the safer DPO training job ID}"
+rl="${1:?Pass the RL training job ID, or new}"; ds="${2:-}"
 [[ -n "${SCRATCH:-}" ]] || { echo "export SCRATCH=/scratch/vad6929 first" >&2; exit 1; }
 grep -q GENERIC_PROMPT bestof_tools/bestof.py && grep -q EFFICIENT_PROMPT bestof_tools/bestof.py
 unset SBATCH_EXPORT SBATCH_GET_USER_ENV SLURM_GET_USER_ENV SBATCH_HOLD SBATCH_DEPENDENCY
@@ -20,6 +21,16 @@ test ! -e "$out/scratch-scratchdpo/scores" || { echo "scratch-scratchdpo already
 mkdir -p logs
 k=--kill-on-invalid-dep=yes
 sub() { local id; id=$(sbatch --parsable "$@"); [[ -n "$id" ]] || exit 1; echo "${id%%;*}"; }
+if [[ "$rl" == new ]]; then
+  test ! -e "$out/grpo-1gpu" && test ! -e "$out/dpo-safe/training" || { echo "training output already exists" >&2; exit 1; }
+  rl=$(sub --time=04:00:00 nyu_grpo_step.sbatch "$out/train-bestof" "$out/humans" none "$out/grpo-1gpu" --learning-rate 1e-5)
+  mkdir -p "$out/dpo-safe"
+  ds=$(sub --time=04:00:00 nyu_dpo_train.sbatch "$out/train-bestof" "$out/dpo-safe" none \
+       --humans-dir "$out/humans" --refine-dirs "$out/refine1" "$out/refine2" \
+       --direction-pairs 1 --correctness-pairs 2 --unchanged-pairs 0 --beta 0.5 --learning-rate 5e-6 --epochs 1)
+  echo "Training submitted by $(id -un): RL $rl, safer DPO $ds" | tee -a "$out/jobs.txt"
+fi
+[[ -n "$ds" ]] || { echo "Pass both training job IDs, or new" >&2; exit 1; }
 chain() {  # folder adapter prompt after_job skip_prepare
   local V="--export=ALL,BESTOF_SPLIT=validation,BESTOF_ADAPTER=$2,BESTOF_SEEDS=$seeds,BESTOF_PROMPT=$3" d=() p=done g s m
   [[ -n "$4" ]] && d=($k --dependency=afterok:$4)
