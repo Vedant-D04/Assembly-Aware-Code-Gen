@@ -456,3 +456,9 @@ Change:
   - Reading: rewrite DPO has fewer wins but much deeper ones. Its mean reduction per problem is higher than base's, and it matches the best human on 19 problems.
   - Runtime: the wins are "no slower", not measurably faster. Median midpoints are about 1.0.
 - Teammate's numeric UID (from `stat /scratch/vp2852`): 4766943.
+
+- **2026-12-12 · Vedant / Claude Code.** Added two documents for the teammate, for the presentation (16 Dec) and report (20 Dec):
+  - `MUST_SHOW.md`: slide-ready tables, with a "why show this line" note on every row, plus the suggested slide order.
+  - `RESULTS_SUMMARY.md`: the full results digest.
+
+  Vedant approved pushing branch `claude/project-thread-14i093` to GitHub. Also: `setfacl` is not supported on `/scratch` (`Operation not supported`), so `share_with_teammate.sh` cannot work as written. 75336 and 75337 were cancelled. The fallback (group or world read plus a copy to her scratch) is pending a check of `id` and `du`.
