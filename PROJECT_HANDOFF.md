@@ -278,3 +278,10 @@ Change:
 - Slurm also reserves requested time × 24 CPUs against the remaining cpu GrpTRESMins. By 21:30 ET, score arrays and GPU jobs were pending on AssocGrpCPUMinutesLimit.
 - Fix in `run_bestof.sh` (read at run time, so already-queued jobs pick it up): for an array score task, the first task to start scores every unclaimed shard from its own index up. It runs up to 12 shards in parallel, each pinned to its own core with taskset (the score code still pins one core per process). Claims are made with an atomic mkdir in `<run>/score-claims/`, and a requeued task re-takes its own claims. Later tasks find nothing left and exit in seconds. This applies to both bestof and refine scoring. Tested locally with a fake scorer.
 - Advice to the user: close idle Jupyter sessions, since each hour costs about 1,440 CPU-minutes.
+
+### 2026-12-11 21:35 ET — Allowance check (Claude)
+- Used cpu 330,878 of 360,000 (29,122 CPU-minutes left; 39,000 used since 09:31 ET) and gpu 10,356 of 18,000 (7,644 GPU-minutes left).
+- Packed scoring is deployed on NYU (`run_bestof.sh`, 2 matches for "Packed scoring").
+- Estimated actual cost of the rest of the queued pipeline with packed scoring: about 10-12k CPU-minutes.
+- Starts are limited by reservations (requested time × 24 CPUs). An open Jupyter session reserves its whole time limit, so close it while waiting.
+- Ask course staff for more CPU allowance before the evaluation-split run if needed.
