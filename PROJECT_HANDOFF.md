@@ -285,3 +285,8 @@ Change:
 - Estimated actual cost of the rest of the queued pipeline with packed scoring: about 10-12k CPU-minutes.
 - Starts are limited by reservations (requested time × 24 CPUs). An open Jupyter session reserves its whole time limit, so close it while waiting.
 - Ask course staff for more CPU allowance before the evaluation-split run if needed.
+
+### 2026-12-11 21:46 ET — Refine round 1 (training, base model, typical seeds) (Claude)
+- Packed scoring worked: 73181_2 scored shards 2-29 in minutes.
+- 393/538 problems had a real win before feedback (greedy plus 8 samples). 322 had a real win among the round 1 retries. 23 were newly won, so 416/538 now have one. Feedback solved 23 of the 145 previously unsolved problems (16%).
+- Most round 1 wins were on already-won problems, where the retry starts from the best win and asks for a lower count. Those can give cheaper chosen answers for DPO.
