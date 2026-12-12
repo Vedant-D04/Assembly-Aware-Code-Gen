@@ -368,3 +368,11 @@ Change:
 - Paired wins (status verified_improvement, 100 problems), `dpo-scratch` vs `scratch-base`: one shot both 4, only untrained 6, only DPO 13 (exact sign test p = 0.17); best of 8 both 16, only untrained 6, only DPO 16 (p = 0.052).
 - Style of the 100 greedy programs, untrained vs DPO: bits/stdc++ 3 vs 97; sync_with_stdio 10 vs 29; endl 83 vs 55; vector 72 vs 60; scanf/printf 0 vs 3; median length 39 vs 26 lines. The gain is mostly a shift to a lean competitive-programming style (I/O habits, fewer containers, shorter code).
 - A reviewer will ask whether a prompt gets the same result. Added `BESTOF_PROMPT=efficient` to `bestof.py`: the from-scratch prompt plus an explicit request for lean code (judged on the weighted assembly count, must stay correct and no slower), with the habits named (fast I/O, '\n' not endl, no unnecessary containers or copies). Only rewrite mode adds assembly excerpt variants. test_bestof 6 OK. Bundle `transfers/nyu_efficient_prompt.zip` (sha256 85876412…). Not yet submitted; the user is choosing between this baseline, the RL rerun and a safer DPO round.
+
+### 2026-12-12 11:05 ET — Full follow-up queue sent; teammate prompting check (Claude)
+- The user approved all three follow-ups. The command sent to the user patches `bestof.py` on NYU (BESTOF_PROMPT=efficient) and queues:
+  - prompted baseline `efficient-base` (untrained model, efficient prompt, from scratch);
+  - the GRPO rerun alone on 1xA100 (`grpo-1gpu`, lr 1e-5, --time 4h), tested as `grpo-typical` (rewrite) and `grpo-scratch`;
+  - safer DPO (`dpo-safe`: direction 1, correctness 2, unchanged 0, beta 0.5, lr 5e-6, 1 epoch, refine 1-2, fresh LoRA, 1xA100), tested as `dpo-safe-typical` and `dpo-safe-scratch`.
+  Test generate jobs use --time 2h and score --time 1h30. Job IDs pending from the user.
+- Branch `qwen-1.5b-experiments` (teammate) has `step2_qwen15b_prompting.py`: standard vs assembly-aware prompt ("prefer a compact implementation that compiles to a low weighted static assembly instruction count with GCC -O3 …") on Qwen 1.5B, with no result files committed. It is not a substitute for a same-model, same-protocol prompted baseline on 14B; its wording could be added as a second, generic prompted baseline.
