@@ -356,3 +356,10 @@ Change:
 - Correctness collapsed again (as in DPO round 2), but precision rose: 19 of 21 strong-correct greedy answers are wins (base 24 of 59). Training log: final accuracy 0.875-1.0, margin about 45-49, so the policy was likely over-optimized. Failure statuses requested from the user before choosing a fix (for example an NLL/SFT term on chosen answers, lower beta or learning rate, or early stopping).
 - The leftover score tasks of 75197, 75201 and 75204 were cancelled after all problems were scored (packed scoring). The summaries for `scratch-base` and `dpo-scratch` can now run.
 - The 1-GPU GRPO rerun has not been submitted yet (no grpo-step job since 09:00 ET).
+
+### 2026-12-12 10:57 ET — From-scratch transfer: first positive signal (Claude)
+- From-scratch test (statement-only prompt, typical human seed as the reference only, 100 validation problems), originals / strong-correct / strong wins:
+  - `scratch-base` (untrained): greedy 39/38/10, best of 8 59/49/16. Greedy statuses: improvement 10, heavier 27, unchanged 2, example fail 54, compile error 7.
+  - `dpo-scratch` (rewrite-trained DPO adapter `expert-iter.UMQOh4/training/adapter`): greedy 42/36/14, best of 8 51/44/28. Greedy statuses: improvement 17, heavier 24, unchanged 1, example fail 52, compile error 6.
+- Reading: the rewrite-trained DPO transfers to from-scratch generation. Best-of-8 strong wins 16 → 28 (well above the ±3 noise seen on rewrite runs), greedy strong wins 10 → 14, and greedy correctness is unchanged (39 → 42 on examples, 38 → 36 strong). The correctness collapse appears only on the rewrite prompt (`dpo-typical`). Not yet checked: per-problem paired significance, whether wins are I/O habits (scanf, endl) or algorithmic, and a seed-noise rerun on from-scratch.
+- Next: the from-scratch DPO test (74717-74719) is still waiting on the CPU allowance; then win-type analysis and a paired test of dpo-scratch vs scratch-base.
