@@ -343,3 +343,10 @@ Change:
   - `dpo-scratch` (from-scratch, DPO adapter);
   - `scratch-base` generate, score and summary (reusing its prepare).
 - The from-scratch DPO test (74716-74719, `scratch-scratchdpo`) is still queued. The GRPO rerun is deferred until course staff grant more CPU allowance (about 14,900 CPU-minutes left).
+
+### 2026-12-12 09:10 ET — DPO tests submitted (Claude)
+- `expert-iter.UMQOh4/dpo-typical` (rewrite, DPO adapter, typical seeds): prepare 75195, generate 75196, score 75197, summary 75198.
+- `expert-iter.UMQOh4/dpo-scratch` (from-scratch, DPO adapter): prepare 75199, generate 75200, score 75201, summary 75202.
+- `expert-iter.UMQOh4/scratch-base` (from-scratch, base model; prepare already done): generate 75203, score 75204, summary 75205.
+- Still queued: `scratch-scratchdpo` generate 74717, score 74718, summary 74719.
+- Job IDs: 75195,75196,75197,75198,75199,75200,75201,75202,75203,75204,75205,74717,74718,74719.
