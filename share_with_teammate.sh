@@ -1,12 +1,12 @@
 #!/bin/bash
 # Give one teammate read-write access to this project's scratch tree, so they can run test jobs on their own CPU
 # allowance against our files, and make a shared copy of the code for them to submit from.
-# Run as vad6929, preferably from an OOD login shell (not Jupyter). Usage: bash share_with_teammate.sh NETID
+# Run as vad6929, preferably from an OOD login shell (not Jupyter). Usage: bash share_with_teammate.sh NETID_OR_NUMERIC_UID
 set -euo pipefail
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
 t="${1:?Pass the teammate NetID}"
 me=$(id -un)
-id "$t" >/dev/null
+[[ "$t" =~ ^[0-9]+$ ]] || id "$t" >/dev/null  # a numeric UID works even when the name does not resolve here
 root="/scratch/$me"
 w="$root/assembly-aware"
 setfacl -m "u:$t:x" "$root"
