@@ -297,3 +297,13 @@ Change:
 - `submit_scratch_val.sh EXPERT_DIR SEEDS [TRAINING_JOB]` queues validation on typical seeds: base model now, and the DPO and GRPO adapters after the pair training. Folders: `scratch-base`, `scratch-dpo`, `scratch-grpo`. Bundle `transfers/nyu_scratch_val.zip`.
 - Also correct an earlier note: the typical-seed training run covers 530 problems (8 prompts exceed 3,072 tokens), so refine round 1 went from 393 to 416 of 530.
 - Next round option (undecided): train on the same verified lean programs paired with statement-only prompts.
+
+### 2026-12-11 22:35 ET — From-scratch training variant (Claude)
+- At the user's request, both items are added:
+  - the from-scratch test;
+  - a second training run, DPO with the statement-only prompt (`dpo.py --prompt-mode scratch`). It uses the same chosen pool (samples, refine rounds 1-2, humans) and the same rejected pools, plus the typical seed program as the first unchanged-rejected answer ("correct but heavier"). The statement is parsed from the rewrite prompt, so no host modules are needed.
+- `submit_scratch_val.sh EXPERT_DIR SEEDS PAIR_JOB REFINE2_SUMMARY_JOB` queues:
+  - from-scratch tests for the base, rewrite-DPO and GRPO models;
+  - from-scratch DPO training on 1xA100 (`nyu_dpo_train.sbatch`, out `expert-iter.*/scratch-train`, fresh LoRA, lr 1e-5, 1 epoch) and its from-scratch test (`scratch-scratchdpo`).
+- Tests: test_refine 5 OK (adds the scratch pairs test), test_dpo 4 OK, test_bestof 6 OK.
+- 73183 (refine 2 prepare) was held after "user env retrieval failed"; the user was asked to `scontrol release` it.

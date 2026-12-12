@@ -126,5 +126,27 @@ class RefineRounds(unittest.TestCase):
         self.assertTrue(all(p["prompt"] == f"PROMPT-{p['problem_id']}" for p in pairs))
 
 
+class ScratchPairs(RefineRounds):
+    def test_statement_only_prompt_and_seed_rejected(self):
+        plan = bestof.load(self.run / "plan.json")
+        for pid in plan["problems"]:
+            plan["problems"][pid]["retry_prompt"] = (f"Optimize.\nProblem statement:\nAdd two numbers ({pid}).\n\n"
+                                                     f"Starting count: 100\n\nAccepted C++:\n...")
+        bestof.save(self.run / "plan.json", plan)
+        out = self.root / "out"
+        (out / "humans").mkdir(parents=True)
+        for pid in plan["problems"]:
+            bestof.save(out / "humans" / f"{pid}.json", {"candidates": []})
+        args = SimpleNamespace(bestof_run=self.run, out=out, min_humans=self.root, diff_humans=self.root,
+                               token_cap=4096, direction_pairs=2, correctness_pairs=1, unchanged_pairs=1,
+                               refine_dirs=[], prompt_mode="scratch")
+        pairs, report = dpo.build_pairs(args, None)
+        one = [p for p in pairs if p["problem_id"] == "p00001"]
+        self.assertTrue(one)
+        self.assertEqual(one[0]["prompt"], bestof.scratch_prompt("Add two numbers (p00001)."))
+        self.assertIn("seed", [p["rejected_from"] for p in one])
+        self.assertNotIn("Starting count", one[0]["prompt"])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -52,6 +52,12 @@ RUNTIME_BOUND = float(os.environ.get("DPO_RUNTIME_BOUND", "1.025"))  # the verif
 CORRECTNESS_FAIL = ("original_example_fail", "compile_error")
 
 
+def statement_of(rewrite_prompt):
+    """The problem statement inside a bestof rewrite prompt (bestof_pilot.build_prompt layout)."""
+    start = rewrite_prompt.index("Problem statement:\n") + len("Problem statement:\n")
+    return rewrite_prompt[start:rewrite_prompt.index("\n\nStarting count:", start)]
+
+
 def code_block(code):
     return f"```cpp\n{code.strip()}\n```"
 
@@ -267,6 +273,13 @@ def build_pairs(args, tokenizer):
         prompt = plan["problems"][pid]["retry_prompt"]
         chosen_pool, direction, unchanged, correctness = [], [], [], []
         texts = set()
+        if getattr(args, "prompt_mode", "rewrite") == "scratch":
+            # Teach lean code from the problem statement alone: same verified programs, statement-only prompt,
+            # and the ordinary (seed) human program as the first "correct but heavier" rejected answer.
+            prompt = bestof.scratch_prompt(statement_of(prompt))
+            seed_text = (run / "seeds" / f"{pid}.cpp").read_text()
+            texts.add(seed_text)
+            unchanged.append((seed_text, {"from": "seed", "status": "seed_program"}))
         for (arm, draw, folder), row in zip(bestof.candidate_folders(run, pid), score["candidates"]):
             path = folder / "solution.cpp"
             if not path.exists():
@@ -386,7 +399,7 @@ def train(args):
                                   bestof.sha(args.parent_adapter / "adapter_model.safetensors")),
         "rules": {"runtime_bound": RUNTIME_BOUND, "token_cap": args.token_cap, "direction_pairs": args.direction_pairs,
                   "unchanged_pairs": args.unchanged_pairs, "humans_dir": str(args.humans_dir or args.out / "humans"),
-                  "refine_dirs": [str(d) for d in args.refine_dirs],
+                  "refine_dirs": [str(d) for d in args.refine_dirs], "prompt_mode": args.prompt_mode,
                   "correctness_pairs": args.correctness_pairs, "answer_format": "single cpp code block"},
         "problem_status": dict(statuses), "chosen_source": dict(chosen_from), "pair_kinds": dict(kinds),
         # Parent ids plus every problem with a pair; bestof prepare checks these against validation seeds.
@@ -554,6 +567,8 @@ def main():
     p.add_argument("--unchanged-pairs", type=int, default=0,
                    help="Round 2: also reject correct answers that leave the count unchanged or copy the seed")
     p.add_argument("--humans-dir", type=Path, help="Reuse human checks from an earlier run on the same seeds")
+    p.add_argument("--prompt-mode", choices=("rewrite", "scratch"), default="rewrite",
+                   help="scratch: pair the same answers with a statement-only prompt (bestof.scratch_prompt)")
     p.add_argument("--refine-dirs", type=Path, nargs="*", default=[],
                    help="Scored refine rounds on this run's seeds; their real wins join the chosen pool")
     p.add_argument("--beta", type=float, default=0.1)
