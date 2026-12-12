@@ -380,3 +380,7 @@ Change:
 ### 2026-12-12 11:03 ET — Generic prompted baseline added (Claude)
 - Added `BESTOF_PROMPT=generic` to `bestof.py`: the from-scratch prompt plus the teammate's assembly-aware instruction from `qwen-1.5b-experiments/step2_qwen15b_prompting.py` (no named habits). It pairs with `efficient` (habit-specific) to show whether either prompt explains the DPO from-scratch gain. test_bestof 6 OK.
 - Sent the user a second command (run after the big one) that patches NYU `bestof.py` in place and queues `expert-iter.UMQOh4/generic-base` (untrained model, generic prompt). As of 11:02 ET neither command had been run; 74717 is still pending on AssocGrpCPUMinutesLimit while Jupyter 75309 runs.
+
+### 2026-12-12 11:06 ET — Follow-ups bundled (Claude)
+- The long pasted commands were mangled in the terminal and the second one exited at its safety check, so nothing was changed on NYU. Replaced both with `submit_followups.sh` plus the updated `bestof_tools/bestof.py` (efficient and generic prompts) in `transfers/nyu_followups.zip`. Run: unzip -o in ~/projects/Assembly-Aware-Code-Gen, then `bash submit_followups.sh`.
+- It queues `efficient-base`, `generic-base`, GRPO rerun `grpo-1gpu` (tests `grpo-typical`, `grpo-scratch`) and safer DPO `dpo-safe` (tests `dpo-safe-typical`, `dpo-safe-scratch`). It refuses if any of those folders exist and appends job IDs to `expert-iter.UMQOh4/jobs.txt`.
