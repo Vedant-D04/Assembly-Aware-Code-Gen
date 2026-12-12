@@ -85,6 +85,21 @@ def scratch_prompt(statement):
     return SCRATCH_PROMPT + statement
 
 
+# Prompted baseline for the from-scratch test: the same task, plus an explicit request for lean code with the
+# habits the trained model picked up. If this prompt alone matches the trained model, training adds little.
+EFFICIENT_PROMPT = ("Solve the following problem in C++17. Read from standard input and write to standard output. "
+                    "Write the most efficient correct program you can: it will be judged on the size of the "
+                    "assembly the compiler generates for it (a weighted instruction count in which multiplies and "
+                    "divides cost more), and it must stay correct and no slower. Use fast input and output (for example scanf/printf, or "
+                    "ios::sync_with_stdio(false) with cin.tie(nullptr)), use '\\n' instead of endl, and avoid "
+                    "unnecessary containers, copies and work. "
+                    "Return only the complete program in one cpp code block.\n\nProblem statement:\n")
+
+
+def efficient_prompt(statement):
+    return EFFICIENT_PROMPT + statement
+
+
 def check_adapter(adapter):
     config = load(adapter / "adapter_config.json")
     if config.get("r", 0) > 8 or config.get("modules_to_save"):
@@ -156,7 +171,7 @@ def prepare(args):
             or (args.split != "training" and seen & set(seeds["problems"]))):
         raise ValueError(f"Expected the completed adapter, trained on no {args.split} problem")
     mode = os.environ.get("BESTOF_PROMPT", "rewrite")  # "scratch": statement only, scored against the seed
-    if mode not in ("rewrite", "scratch"):
+    if mode not in ("rewrite", "scratch", "efficient"):
         raise ValueError(f"Unknown BESTOF_PROMPT {mode}")
     args.run.mkdir(parents=True, exist_ok=False)
     (args.run / "seeds").mkdir()
@@ -185,9 +200,11 @@ def prepare(args):
         program = saved.read_text()
         if mode == "scratch":
             options = [{"assembly": "none_from_scratch", "prompt": scratch_prompt(statement)}]
+        elif mode == "efficient":
+            options = [{"assembly": "none_from_scratch", "prompt": efficient_prompt(statement)}]
         else:
             options = [{"assembly": "full", "prompt": build_prompt(statement, program, assembly, count)}]
-        for variant in ([] if mode == "scratch" else compile_candidates(saved, assembly)):
+        for variant in (compile_candidates(saved, assembly) if mode == "rewrite" else []):
             options.append({"assembly": f"excerpts_{variant['width']}",
                             "prompt": build_prompt(statement, program, EXCERPT_PREFIX + variant["assembly"], count)})
         entry = difftest["problems"].get(pid, {})
