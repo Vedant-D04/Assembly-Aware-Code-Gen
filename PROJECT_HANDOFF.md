@@ -492,3 +492,12 @@ Change:
   - Summary jobs: efficient-base 75839, generic-base 75843, scratch-scratchdpo 75846, grpo-typical 75850, grpo-scratch 75854, dpo-safe-typical 75858, dpo-safe-scratch 75862.
   - Results will be in `/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/<run>/bestof_summary.json`.
   - Pending: vad6929 runs `chmod o-x /scratch/vad6929` to close read access.
+
+- **2026-12-12 · Vedant / Claude Code.** At 17:56 ET Vaanya reported:
+  - Both training jobs (75834, 75835) are running.
+  - `efficient-base` is on an admin hold, and `generic-base` was cancelled by the system. Their chains are presumably 75836-75839 and 75840-75843.
+  - Fix: added `requeue_baselines.sh RANGE`. It does the following:
+    - prints sacct and the prepare logs;
+    - stops if a prepare log has a Python Traceback;
+    - otherwise cancels the old range, moves each run folder aside as `<run>.failed-<time>`, and resubmits both chains (prepare, generate 2 h, score 1 h 30, summary).
+  - Tested with fake Slurm commands.
