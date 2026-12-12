@@ -462,3 +462,17 @@ Change:
   - `RESULTS_SUMMARY.md`: the full results digest.
 
   Vedant approved pushing branch `claude/project-thread-14i093` to GitHub. Also: `setfacl` is not supported on `/scratch` (`Operation not supported`), so `share_with_teammate.sh` cannot work as written. 75336 and 75337 were cancelled. The fallback (group or world read plus a copy to her scratch) is pending a check of `id` and `du`.
+
+- **2026-12-12 · Vedant / Claude Code.** Teammate plan changed: she copies inputs to her own scratch, since ACLs are not supported.
+  - vad6929 rsynced the code to `assembly-aware/code-shared` and set `o+x` on `/scratch/vad6929`.
+  - A targeted `chmod -R o+rX` is running on only the inputs she needs:
+    - `code-shared`;
+    - the HF model `cache/huggingface/hub/models--Qwen--Qwen2.5-Coder-14B-Instruct`;
+    - `env/overlay-grpo.ext3`;
+    - `grpo/setup/cpu_smoke.json`, `grpo/original-examples-v2`, `grpo/human-optimization-training/seeds-typical`;
+    - `difftest/human-agreement-v1`;
+    - from `expert-iter.UMQOh4`: `train-bestof`, `humans`, `refine1`, `refine2`, `scratch-train/training/adapter`, `scratch-scratchdpo`;
+    - `gptoss120b/vllm-openai-v0.15.1.sif`.
+  - Her command: `rsync -aR` those paths from `/scratch/vad6929/assembly-aware` to `/scratch/vp2852/assembly-aware`, then `SCRATCH=/scratch/vp2852 bash submit_tests.sh new` from her `code-shared`. Results will land under `/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/`.
+  - After her copy, vad6929 runs `chmod o-x /scratch/vad6929`.
+  - The `gptoss120b` folder (102 GB) holds the vLLM .sif that generate uses. Clean the rest only, after listing it.
