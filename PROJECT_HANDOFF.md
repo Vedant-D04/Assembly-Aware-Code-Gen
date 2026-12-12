@@ -262,3 +262,13 @@ Change:
   - GRPO: on-policy samples only, human-gap reward.
 - `grpo_step.py --parent-adapter none` is now supported. The GRPO output is `expert-iter.*/grpo/adapter`.
 - `submit_pair_train.sh` submits the pair job (after refine 2's summary and the human checks), repoints the DPO validation prepares to it, cancels the old DPO job, and adds GRPO validations on typical and fastest seeds. Bundle `transfers/nyu_pair_train.zip`.
+
+### 2026-12-11 19:20 ET — Pair training submitted (Claude)
+- Pair training 74301 (DPO on GPU 0, GRPO on GPU 1, from the base model) waits on refine 2's summary 73186. It replaces 73187, which was cancelled; the old validations 73188-73195 were cancelled with it. Human checks: 530 files present.
+- New validations, each listed as prepare, generate, score (array 0-9), summary:
+  - DPO adapter, typical seeds (`val-typical`): 74303, 74304, 74305, 74306
+  - DPO adapter, fastest seeds (`val-fastest`): 74307, 74308, 74309, 74310
+  - GRPO adapter, typical seeds (`val-typical-grpo`): 74311, 74312, 74313, 74314
+  - GRPO adapter, fastest seeds (`val-fastest-grpo`): 74315, 74316, 74317, 74318
+- Job IDs: 74301,74303,74304,74305,74306,74307,74308,74309,74310,74311,74312,74313,74314,74315,74316,74317,74318. The base-model typical validation is still 73196-73199.
+- NYU refuses user `scontrol update` of Dependency and TimeLimit, so `submit_pair_train.sh` now cancels and requeues instead.
