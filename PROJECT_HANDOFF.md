@@ -422,3 +422,9 @@ Change:
 - OOD Jobs → Active Jobs shows the queue for free (no session needed). At 11:35 ET, 75336 and 75337 were still PENDING with AssocGrpCPUMinutesLimit (4 CPUs, 4 h, 1×A100) and nothing of vad6929's was running, so vad6929 cannot start a 4-h GPU job until staff raise the cap.
 - `ssh burst` from login.torch.hpc.nyu.edu and `ssh log-burst.hpc.nyu.edu` both give No route to host. login.torch.hpc.nyu.edu works with Microsoft device-PIN login.
 - `submit_tests.sh new` now also submits both training jobs under the caller's account. Plan: the teammate runs everything after vad6929 runs `share_with_teammate.sh NETID` and cancels 75336 and 75337. Updated `transfers/nyu_teammate.zip`. Waiting for the teammate's cluster username.
+
+### 2026-12-12 11:50 ET — Teammate report reviewed; presentable results listed (Claude)
+- The user shared the teammate's report draft (docx) and the course rubric (PDF). Presentation is 12/16, 25 min plus 5 min Q&A. Rubric: clarity 25, technical approach 15, depth 15, Q&A 15, problem and motivation 10, results 10, team and time 10. Report due 12/20, NeurIPS format, 4-7 pages.
+- Report issues flagged: the Abstract and References come from an unrelated pneumonia project; Related Work is empty; Figures 1-2 are placeholders; the 6.5 DPO paragraph covers the old 71-pair run.
+- The report lists the teammate as vp2852, but `id vp2852` failed on the burst compute node. `share_with_teammate.sh` now accepts a numeric UID (ask for `id -u`). Updated `transfers/nyu_teammate.zip`.
+- Story proposed to the user: headroom (182 pairs, 51.9% median) → naive fixes fail (1.5B prompting, refinement cost, endl ablation; assembly GRPO only about 1% over control) → verifier finds wins (typical seeds: greedy 24, best of 8 66) → expert iteration data (393 → 416 → 422 of 530) → from-scratch transfer (best of 8 16 → 28, p = 0.05) → rewrite collapse diagnosis. Pending, and strongest if added: the prompted baselines.
