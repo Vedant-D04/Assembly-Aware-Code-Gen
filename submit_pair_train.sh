@@ -14,7 +14,9 @@ export SLURM_EXPORT_ENV=ALL
 submit() { local id; id=$(sbatch --parsable "$@"); echo "${id%%;*}"; }
 k="--kill-on-invalid-dep=yes"
 pt=$(submit $k --dependency=afterok:$wait_for nyu_pair_train.sbatch "$out" "$parent")
-for j in ${vals//,/ }; do scontrol update JobId=$j Dependency=afterok:$pt; done
+[[ -n "$pt" ]] || { echo "pair job was not submitted" >&2; exit 1; }
+# NYU refuses user changes to a waiting job's dependency, so cancel the old DPO job (its validations are cancelled
+# with it) and queue the DPO validations again behind the pair job.
 scancel "$old"
 val() {  # folder adapter seeds
   local V="--export=ALL,BESTOF_SPLIT=validation,BESTOF_ADAPTER=$2,BESTOF_SEEDS=$3" a b c e
@@ -24,11 +26,14 @@ val() {  # folder adapter seeds
   e=$(submit $V $k --dependency=afterany:$c nyu_bestof_summary.sbatch "$1")
   echo "prepare $a, generate $b, score $c (array 0-9), summary $e"
 }
+v0=$(val "$out/val-typical" "$out/training/adapter" "$seeds")
+v9=$(val "$out/val-fastest" "$out/training/adapter" "$work/grpo/human-optimization-training/seeds-56067")
 v1=$(val "$out/val-typical-grpo" "$out/grpo/adapter" "$seeds")
 v2=$(val "$out/val-fastest-grpo" "$out/grpo/adapter" "$work/grpo/human-optimization-training/seeds-56067")
 {
-  printf 'Pair training (DPO GPU 0 + GRPO GPU 1): %s, replaces %s; DPO validations %s now wait on it\n' "$pt" "$old" "$vals"
+  printf 'Pair training (DPO GPU 0 + GRPO GPU 1): %s, replaces %s (its validations %s were cancelled)\n' "$pt" "$old" "$vals"
+  printf 'Validation, DPO adapter, typical seeds: %s\n' "$v0"
+  printf 'Validation, DPO adapter, fastest seeds: %s\n' "$v9"
   printf 'Validation, GRPO adapter, typical seeds: %s\n' "$v1"
   printf 'Validation, GRPO adapter, fastest seeds: %s\n' "$v2"
 } | tee -a "$out/jobs.txt"
-squeue -j "${vals},$pt" -o "%i %j %E" 
