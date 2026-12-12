@@ -384,3 +384,12 @@ Change:
 ### 2026-12-12 11:06 ET — Follow-ups bundled (Claude)
 - The long pasted commands were mangled in the terminal and the second one exited at its safety check, so nothing was changed on NYU. Replaced both with `submit_followups.sh` plus the updated `bestof_tools/bestof.py` (efficient and generic prompts) in `transfers/nyu_followups.zip`. Run: unzip -o in ~/projects/Assembly-Aware-Code-Gen, then `bash submit_followups.sh`.
 - It queues `efficient-base`, `generic-base`, GRPO rerun `grpo-1gpu` (tests `grpo-typical`, `grpo-scratch`) and safer DPO `dpo-safe` (tests `dpo-safe-typical`, `dpo-safe-scratch`). It refuses if any of those folders exist and appends job IDs to `expert-iter.UMQOh4/jobs.txt`.
+
+### 2026-12-12 11:04 ET — Follow-ups submitted (Claude)
+- `efficient-base`: prepare 75338, generate 75339, score 75340, summary 75341.
+- `generic-base`: prepare 75342, generate 75343, score 75344, summary 75345.
+- GRPO rerun `grpo-1gpu` (1xA100): 75336. Tests `grpo-typical` 75346, 75347, 75348, 75349 and `grpo-scratch` 75350, 75351, 75352, 75353.
+- Safer DPO `dpo-safe` (1xA100): 75337. Tests `dpo-safe-typical` 75354, 75355, 75356, 75357 and `dpo-safe-scratch` 75358, 75359, 75360, 75361.
+- Still queued: `scratch-scratchdpo` 74717, 74718, 74719.
+- Job IDs: 75336,75337,75338,75339,75340,75341,75342,75343,75344,75345,75346,75347,75348,75349,75350,75351,75352,75353,75354,75355,75356,75357,75358,75359,75360,75361,74717,74718,74719.
+- Comparison plan (from scratch, 100 problems): untrained plain (`scratch-base`) vs untrained + generic prompt vs untrained + habit prompt vs rewrite-DPO (`dpo-scratch`) vs statement-DPO (`scratch-scratchdpo`) vs safer DPO vs GRPO. Rewrite on typical: `val-typical-base` vs `dpo-typical`, `dpo-safe-typical`, `grpo-typical`.
