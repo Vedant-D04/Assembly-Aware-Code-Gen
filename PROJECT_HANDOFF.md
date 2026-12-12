@@ -407,3 +407,8 @@ Change:
   - `submit_tests.sh RL_JOB DPO_JOB` (run by the teammate with SCRATCH=/scratch/vad6929): efficient-base, generic-base, scratch-scratchdpo (generate onward), grpo-typical, grpo-scratch, dpo-safe-typical, dpo-safe-scratch. Tests of trained models depend afterok on vad6929's training jobs.
   - vad6929 cancels 74717-74719 and 75338-75361 first. Bundle `transfers/nyu_teammate.zip`.
 - Unverified: whether NYU scratch accepts setfacl, and whether cross-user afterok dependencies are allowed.
+
+### 2026-12-12 11:20 ET — Why jobs are blocked: running reservation (Claude)
+- `scontrol show assoc_mgr users=vad6929 flags=assoc`: GrpTRESMins cpu 360000(347184), GrpTRESRunMins cpu 11,856, with only Jupyter 75309 running. Used plus reserved is 359,040, so about 960 CPU-minutes are free. Training job 75336 requests ReqTRES cpu=4 for 4 h (960 at cpu=4), so it does not fit.
+- Fix: close Jupyter, and check the queue from OOD Shell Access (login node) instead.
+- Test jobs 74717-74719 and 75338-75361 were cancelled. Training 75336 and 75337 remain queued. The teammate share failed: `vp2852` is not a cluster user; waiting for the teammate's `id -un`.
