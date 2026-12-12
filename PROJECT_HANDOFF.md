@@ -398,3 +398,12 @@ Change:
 - At 11:08 ET sshare showed cpu 346,944 of 360,000 used (about 13,000 left). Jupyter 75309 has TimeLimit 1 h. Yet every startable job, including 1-h prepare jobs (1,440 CPU-minutes reserved at 24 CPUs), was pending with AssocGrpCPUMinutesLimit.
 - Likely explanation (unconfirmed): the cap is on the shared course account, and other users' running jobs reserve the remaining minutes. The user was asked to email course staff for a raise of about 30,000 CPU-minutes and to close Jupyter.
 - Fallback if no raise: keep only `efficient-base`, `generic-base` and `scratch-scratchdpo` (about 5,000 CPU-minutes) and cancel the GRPO rerun, safer DPO and their tests.
+
+### 2026-12-12 11:20 ET — CPU cap is per user; teammate split prepared (Claude)
+- `sacctmgr` shows GrpTRESMins cpu=360000,gres/gpu=18000 on every user association of csci_ga_3033-2026fa, so the cap is per user. assoc_mgr for vad6929: cpu 346,944 of 360,000, gpu 11,314 of 18,000.
+- CPU-minutes by job name since September: ood-jupyter 156,712 (about 45%), bestof8-score 14,524, dpo-humans 12,673, qwen14b-grpo538 10,591, openvla-spatial500 6,396, pair-review-teacher 6,340, gptoss120b-batch 5,848, groq-rewrite-batch 5,839, bestof8-generate 5,335, grpo-full538 5,122, typical-seeds 5,061, pair-train 4,030. Advice: submit from OOD Shell Access (login node, not billed) instead of Jupyter.
+- Plan: vad6929 keeps training jobs 75336 (GRPO) and 75337 (safer DPO). A teammate runs every test on their own allowance against vad6929's files.
+  - `share_with_teammate.sh NETID` (run by vad6929): setfacl rwX plus default ACLs for the teammate on /scratch/vad6929/assembly-aware, traverse on /scratch/vad6929, and an rsync code copy at `assembly-aware/code-shared`.
+  - `submit_tests.sh RL_JOB DPO_JOB` (run by the teammate with SCRATCH=/scratch/vad6929): efficient-base, generic-base, scratch-scratchdpo (generate onward), grpo-typical, grpo-scratch, dpo-safe-typical, dpo-safe-scratch. Tests of trained models depend afterok on vad6929's training jobs.
+  - vad6929 cancels 74717-74719 and 75338-75361 first. Bundle `transfers/nyu_teammate.zip`.
+- Unverified: whether NYU scratch accepts setfacl, and whether cross-user afterok dependencies are allowed.
