@@ -254,3 +254,11 @@ Change:
   - greedy 346 originals / 320 strong-correct / 160 strong wins;
   - best of 8: 494 / 483 / 387 strong wins of 538.
   - That gives 387 problems with a model-found real win before refinement or humans: rich training signal.
+
+### 2026-12-11 19:20 ET — DPO and RL side by side on one 2-GPU node (Claude)
+- Cluster state: the 2-GPU partition is mostly powered-off nodes (`idle~` 84). Each job cold-boots a node (long CF), and failed boots requeue with a BeginTime cooldown, which `scontrol update JobId=X StartTime=now` skips. The 1-GPU partition is crowded (59 running, 160 pending). FairShare is 0.047.
+- At the user's request, the single-GPU DPO job 73187 is replaced by `nyu_pair_train.sbatch` (2xA100): DPO on GPU 0 and a GRPO step on GPU 1. Both start from a fresh LoRA on the base model, use lr 1e-5, and train on the same harvest:
+  - DPO: chosen answers from samples, refine rounds and humans, rejected answers from the rest, 1 epoch, `--unchanged-pairs 1`.
+  - GRPO: on-policy samples only, human-gap reward.
+- `grpo_step.py --parent-adapter none` is now supported. The GRPO output is `expert-iter.*/grpo/adapter`.
+- `submit_pair_train.sh` submits the pair job (after refine 2's summary and the human checks), repoints the DPO validation prepares to it, cancels the old DPO job, and adds GRPO validations on typical and fastest seeds. Bundle `transfers/nyu_pair_train.zip`.
