@@ -272,3 +272,9 @@ Change:
   - GRPO adapter, fastest seeds (`val-fastest-grpo`): 74315, 74316, 74317, 74318
 - Job IDs: 74301,74303,74304,74305,74306,74307,74308,74309,74310,74311,74312,74313,74314,74315,74316,74317,74318. The base-model typical validation is still 73196-73199.
 - NYU refuses user `scontrol update` of Dependency and TimeLimit, so `submit_pair_train.sh` now cancels and requeues instead.
+
+### 2026-12-11 21:45 ET — CPU allowance leak and packed scoring (Claude)
+- NYU allocates and bills 24 CPUs for every job: Jupyter, score tasks that request 1 CPU, and GPU jobs. sacct CPUTimeRAW examples (CPU-seconds): Jupyter 35 min = 50,376; dpo-humans task 17 min = 27,264; refine-generate 16 min = 22,848.
+- Slurm also reserves requested time × 24 CPUs against the remaining cpu GrpTRESMins. By 21:30 ET, score arrays and GPU jobs were pending on AssocGrpCPUMinutesLimit.
+- Fix in `run_bestof.sh` (read at run time, so already-queued jobs pick it up): for an array score task, the first task to start scores every unclaimed shard from its own index up. It runs up to 12 shards in parallel, each pinned to its own core with taskset (the score code still pins one core per process). Claims are made with an atomic mkdir in `<run>/score-claims/`, and a requeued task re-takes its own claims. Later tasks find nothing left and exit in seconds. This applies to both bestof and refine scoring. Tested locally with a fake scorer.
+- Advice to the user: close idle Jupyter sessions, since each hour costs about 1,440 CPU-minutes.

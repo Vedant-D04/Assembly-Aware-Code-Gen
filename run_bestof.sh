@@ -38,7 +38,54 @@ case "$phase" in
     singularity exec --cleanenv --nv --bind "$scratch:$scratch" --bind "$HOME:$HOME" "$image" \
       python3 -u "$script" generate "${args[@]}" "$@"
     ;;
-  check|prepare|prepare-from|score|summary)
+  score)
+    export PYTHONPATH="$PWD/human_rewrite_sft182_tools:$PWD/bestof_tools/vendor:$PWD"
+    if [[ -z "${SLURM_ARRAY_TASK_ID:-}" ]]; then
+      python3 -u "$script" score "${args[@]}" "$@"
+      exit
+    fi
+    # Packed scoring. NYU bills every task for 24 CPUs, so the first task to start scores every unclaimed shard
+    # (its own and later ones) in parallel, one pinned core per shard, and later tasks find nothing left and exit.
+    # Shards are claimed with mkdir, which is atomic, so no shard is scored twice.
+    rest=(); total=""
+    while [[ $# -gt 0 ]]; do
+      case "$1" in
+        --shard) shift 2 ;;
+        --shards) total="$2"; shift 2 ;;
+        *) rest+=("$1"); shift ;;
+      esac
+    done
+    total="${total:-${SLURM_ARRAY_TASK_COUNT:?}}"
+    claims="$run/score-claims"
+    mkdir -p "$claims"
+    # At most 12 at once, so parallel g++ builds stay inside the 8 GB the score jobs request.
+    read -r -a cores <<< "$(python3 -c 'import os; print(*sorted(os.sched_getaffinity(0))[:12])')"
+    me="${SLURM_ARRAY_JOB_ID:-x}_${SLURM_ARRAY_TASK_ID}"
+    echo "Packed scoring from task $SLURM_ARRAY_TASK_ID: shards $SLURM_ARRAY_TASK_ID..$((total - 1)) of $total on ${#cores[@]} cores"
+    worker() {
+      local core="$1" s
+      for ((s = SLURM_ARRAY_TASK_ID; s < total; s++)); do
+        local claim="$claims/shard-$s-of-$total"
+        if mkdir "$claim" 2>/dev/null; then
+          mkdir "$claim/run-$$"
+          echo "$me" > "$claim/owner"
+        elif [[ "$(cat "$claim/owner" 2>/dev/null)" == "$me" ]] && mkdir "$claim/run-$$" 2>/dev/null; then
+          : # this task was requeued after claiming the shard; score it again (finished problems are skipped)
+        else
+          continue
+        fi
+        echo "core $core: shard $s"
+        taskset -c "$core" python3 -u "$script" score "${args[@]}" "${rest[@]}" --shard "$s" --shards "$total" \
+          || { echo "shard $s failed" >&2; return 1; }
+      done
+    }
+    pids=()
+    for core in "${cores[@]}"; do worker "$core" & pids+=($!); done
+    status=0
+    for pid in "${pids[@]}"; do wait "$pid" || status=1; done
+    exit $status
+    ;;
+  check|prepare|prepare-from|summary)
     export PYTHONPATH="$PWD/human_rewrite_sft182_tools:$PWD/bestof_tools/vendor:$PWD"
     python3 -u "$script" "$phase" "${args[@]}" "$@"
     ;;
