@@ -486,3 +486,9 @@ Change:
 - Course announcement: burst is OOD-only; there is no `ssh burst` for this course.
 - `nohup` targeted chmod (log in `~/chmod.log`) started at 13:21 ET in interactive job 75599.
 - `gptoss120b/cache` (78 GB, Singularity build cache) and `gptoss120b/tmp` (17 GB) are being deleted. Kept: `vllm-openai-v0.15.1.sif`, `datasets`, `pilot-58291`, `screen-57462`, `smoke-*`.
+
+- **2026-12-12 · Vaanya / Vedant / Claude Code.** Vaanya (vp2852) copied 54.7 GB of inputs to `/scratch/vp2852/assembly-aware`, which took about 1 h. She refreshed `submit_tests.sh` from GitHub branch `claude/project-thread-14i093` (identical to the `nyu_teammate.zip` version) and ran `submit_tests.sh new` with `SCRATCH=/scratch/vp2852`.
+  - Training: RL (GRPO) 75834, safer DPO 75835.
+  - Summary jobs: efficient-base 75839, generic-base 75843, scratch-scratchdpo 75846, grpo-typical 75850, grpo-scratch 75854, dpo-safe-typical 75858, dpo-safe-scratch 75862.
+  - Results will be in `/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/<run>/bestof_summary.json`.
+  - Pending: vad6929 runs `chmod o-x /scratch/vad6929` to close read access.
