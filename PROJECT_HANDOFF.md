@@ -476,3 +476,13 @@ Change:
   - Her command: `rsync -aR` those paths from `/scratch/vad6929/assembly-aware` to `/scratch/vp2852/assembly-aware`, then `SCRATCH=/scratch/vp2852 bash submit_tests.sh new` from her `code-shared`. Results will land under `/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/`.
   - After her copy, vad6929 runs `chmod o-x /scratch/vad6929`.
   - The `gptoss120b` folder (102 GB) holds the vLLM .sif that generate uses. Clean the rest only, after listing it.
+
+- **2026-12-12 · Vedant / Claude Code.** CPU allowance findings.
+  - **Interactive partition.** Jupyter on partition `interactive` is billed 2 CPUs, against 24 on the default partition. Always use it for terminals.
+  - **Billed vs requested (sacct since September).** Total billed 291,386 CPU-minutes against 36,420 requested; `ood-jupyter` alone was billed 158,181 against 6,615.
+  - **Current usage.** cpu 348,556 / 360,000; gpu 11,314 / 18,000 minutes.
+  - **Billing rates.** GPU jobs bill about 12 CPU-minutes per GPU-minute (1-GPU node: 12 CPUs; 2-GPU node: 24 CPUs).
+  - **Top-up request.** Vedant emailed Yifei (TA) asking for a top-up. Remaining work was estimated at about 25,000 CPU-minutes: 2 trainings about 4,300 and 7 evaluation chains about 21,000. Shortfall about 14,000.
+- Course announcement: burst is OOD-only; there is no `ssh burst` for this course.
+- `nohup` targeted chmod (log in `~/chmod.log`) started at 13:21 ET in interactive job 75599.
+- `gptoss120b/cache` (78 GB, Singularity build cache) and `gptoss120b/tmp` (17 GB) are being deleted. Kept: `vllm-openai-v0.15.1.sif`, `datasets`, `pilot-58291`, `screen-57462`, `smoke-*`.
