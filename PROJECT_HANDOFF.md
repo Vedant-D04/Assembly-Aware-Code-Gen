@@ -438,3 +438,21 @@ Change:
   To run on NYU: `python bestof_tools/reduction_report.py --humans dpo_humans/manifest.json $w/sft/runs/expert-iter.UMQOh4/{scratch-base,dpo-scratch,val-typical-base,dpo-typical}`. Result pending.
 
 - **2026-12-12 · Vedant / Claude Code.** Teammate's cluster username, from her commit email on branch `qwen-1.5b-experiments`: `vp2852`, committing from nodes `b-10-20` and `b-10-80` of `hpc-slurm-9c75` (last commit 10 Dec). `id vp2852` failed earlier, likely because the cloud nodes do not resolve users who have no active session. To get the numeric UID for `share_with_teammate.sh`, try `stat -c '%u %U' /scratch/vp2852`.
+
+- **2026-12-12 · Vedant / Claude Code.** Results of `reduction_report.py`, validation only. "Wins" means strong wins. "Mean" is averaged over all problems, with a non-win counting as 0. The ceiling is the lowest-count accepted human vs the typical seed, static count only; its median is 61.4% from scratch and 60.6% on rewrite.
+
+  | Run, arm | Wins | Median reduction | Mean | Matches best human | Share of ceiling | Upper bound ≤1.0 | Runtime midpoint |
+  |---|---|---|---|---|---|---|---|
+  | scratch-base, greedy | 10 | 15.6% | 2.2% | 1 | 0.35 | 0 | 1.002 |
+  | scratch-base, best of 8 | 16 | 9.4% | 3.3% | 2 | 0.27 | 1 | 1.000 |
+  | dpo-scratch, greedy | 14 | 16.0% | 3.0% | 1 | 0.44 | 0 | 1.003 |
+  | dpo-scratch, best of 8 | 28 | 18.7% | 7.1% | 6 | 0.45 | 3 | 0.999 |
+  | val-typical-base, greedy | 24 | 8.1% | 3.0% | 0 | 0.15 | 0 | 0.999 |
+  | val-typical-base, best of 8 | 66 | 13.8% | 14.4% | 4 | 0.29 | 7 | 0.998 |
+  | dpo-typical, greedy | 19 | 41.9% | 9.2% | 11 | 1.02 | 6 | 0.991 |
+  | dpo-typical, best of 8 | 34 | 45.1% | 17.5% | 19 | 1.03 | 13 | 0.991 |
+
+  - All wins pass the ≤1.025 gate by construction.
+  - Reading: rewrite DPO has fewer wins but much deeper ones. Its mean reduction per problem is higher than base's, and it matches the best human on 19 problems.
+  - Runtime: the wins are "no slower", not measurably faster. Median midpoints are about 1.0.
+- Teammate's numeric UID (from `stat /scratch/vp2852`): 4766943.
