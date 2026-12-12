@@ -100,6 +100,15 @@ def efficient_prompt(statement):
     return EFFICIENT_PROMPT + statement
 
 
+# Generic prompted baseline: the teammate's assembly-aware instruction (qwen-1.5b-experiments,
+# step2_qwen15b_prompting.py), which names no specific habits.
+GENERIC_PROMPT = ("Solve the following problem in C++17. Read from standard input and write to standard output. "
+                  "After ensuring correctness, prefer a compact implementation that compiles to a low weighted static "
+                  "assembly instruction count with GCC -O3. Avoid unnecessary operations, branches, memory accesses, "
+                  "and expensive multiplication or division when doing so does not compromise correctness. "
+                  "Return only the complete program in one cpp code block.\n\nProblem statement:\n")
+
+
 def check_adapter(adapter):
     config = load(adapter / "adapter_config.json")
     if config.get("r", 0) > 8 or config.get("modules_to_save"):
@@ -171,7 +180,7 @@ def prepare(args):
             or (args.split != "training" and seen & set(seeds["problems"]))):
         raise ValueError(f"Expected the completed adapter, trained on no {args.split} problem")
     mode = os.environ.get("BESTOF_PROMPT", "rewrite")  # "scratch": statement only, scored against the seed
-    if mode not in ("rewrite", "scratch", "efficient"):
+    if mode not in ("rewrite", "scratch", "efficient", "generic"):
         raise ValueError(f"Unknown BESTOF_PROMPT {mode}")
     args.run.mkdir(parents=True, exist_ok=False)
     (args.run / "seeds").mkdir()
@@ -202,6 +211,8 @@ def prepare(args):
             options = [{"assembly": "none_from_scratch", "prompt": scratch_prompt(statement)}]
         elif mode == "efficient":
             options = [{"assembly": "none_from_scratch", "prompt": efficient_prompt(statement)}]
+        elif mode == "generic":
+            options = [{"assembly": "none_from_scratch", "prompt": GENERIC_PROMPT + statement}]
         else:
             options = [{"assembly": "full", "prompt": build_prompt(statement, program, assembly, count)}]
         for variant in (compile_candidates(saved, assembly) if mode == "rewrite" else []):
