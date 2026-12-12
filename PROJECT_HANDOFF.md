@@ -428,3 +428,11 @@ Change:
 - Report issues flagged: the Abstract and References come from an unrelated pneumonia project; Related Work is empty; Figures 1-2 are placeholders; the 6.5 DPO paragraph covers the old 71-pair run.
 - The report lists the teammate as vp2852, but `id vp2852` failed on the burst compute node. `share_with_teammate.sh` now accepts a numeric UID (ask for `id -u`). Updated `transfers/nyu_teammate.zip`.
 - Story proposed to the user: headroom (182 pairs, 51.9% median) → naive fixes fail (1.5B prompting, refinement cost, endl ablation; assembly GRPO only about 1% over control) → verifier finds wins (typical seeds: greedy 24, best of 8 66) → expert iteration data (393 → 416 → 422 of 530) → from-scratch transfer (best of 8 16 → 28, p = 0.05) → rewrite collapse diagnosis. Pending, and strongest if added: the prompted baselines.
+
+- **2026-12-12 · Vedant / Claude Code.** Grade planning discussed with Vedant (no project change). Then added `bestof_tools/reduction_report.py` (bundle `transfers/nyu_reduction.zip`). It reads existing score files only, with no compiling. For each run and arm (greedy, best of 8) it reports:
+  - strong wins and their median reduction;
+  - mean reduction over all problems (a non-win counts as 0);
+  - the best-human ceiling vs the seed (from `dpo_humans/manifest.json`, static count only);
+  - how many wins match the best human, and the median share of the ceiling captured;
+  - the paired runtime interval of each best win (upper bound ≤1.0 and ≤1.025, median midpoint).
+  To run on NYU: `python bestof_tools/reduction_report.py --humans dpo_humans/manifest.json $w/sft/runs/expert-iter.UMQOh4/{scratch-base,dpo-scratch,val-typical-base,dpo-typical}`. Result pending.
