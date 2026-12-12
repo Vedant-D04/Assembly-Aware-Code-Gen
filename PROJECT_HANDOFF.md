@@ -393,3 +393,8 @@ Change:
 - Still queued: `scratch-scratchdpo` 74717, 74718, 74719.
 - Job IDs: 75336,75337,75338,75339,75340,75341,75342,75343,75344,75345,75346,75347,75348,75349,75350,75351,75352,75353,75354,75355,75356,75357,75358,75359,75360,75361,74717,74718,74719.
 - Comparison plan (from scratch, 100 problems): untrained plain (`scratch-base`) vs untrained + generic prompt vs untrained + habit prompt vs rewrite-DPO (`dpo-scratch`) vs statement-DPO (`scratch-scratchdpo`) vs safer DPO vs GRPO. Rewrite on typical: `val-typical-base` vs `dpo-typical`, `dpo-safe-typical`, `grpo-typical`.
+
+### 2026-12-12 11:10 ET — Queue blocked on the CPU cap (Claude)
+- At 11:08 ET sshare showed cpu 346,944 of 360,000 used (about 13,000 left). Jupyter 75309 has TimeLimit 1 h. Yet every startable job, including 1-h prepare jobs (1,440 CPU-minutes reserved at 24 CPUs), was pending with AssocGrpCPUMinutesLimit.
+- Likely explanation (unconfirmed): the cap is on the shared course account, and other users' running jobs reserve the remaining minutes. The user was asked to email course staff for a raise of about 30,000 CPU-minutes and to close Jupyter.
+- Fallback if no raise: keep only `efficient-base`, `generic-base` and `scratch-scratchdpo` (about 5,000 CPU-minutes) and cancel the GRPO rerun, safer DPO and their tests.
