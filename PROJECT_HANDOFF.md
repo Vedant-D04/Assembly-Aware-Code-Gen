@@ -568,3 +568,9 @@ Change:
 - Best of 8 wins vs scratch-base 16: efficient prompt 30 (p 0.001), dpo-scratch 28 (p 0.012), scratch-scratchdpo 30 (p 0.013), dpo-safe-scratch 24 (p 0.039), generic prompt 23 (p 0.065), GRPO 15 (n.s.). Efficient prompt vs DPO: 30 vs 28 (p 0.77), 30 vs 30 (p 1.0). Rewrite: dpo-safe-typical 70 vs base 66 (p 0.56), GRPO 68 (p 0.82).
 - Correctness: scratch-scratchdpo loses correctness significantly (greedy 38 -> 17, p < 0.001); safer DPO restores it (rewrite greedy 21 -> 55, bo8 39 -> 90, both p < 0.001; equal to base).
 - Cut size is where DPO differs: greedy median cut dpo-typical 41.9% and scratch-scratchdpo 48.1% vs 8-18% for every base/prompt run.
+
+## 2026-12-13 18:50 ET: cut size on shared wins vs the lean (efficient) prompt (Claude)
+- Paired on problems both runs win (`bestof_tools/paired_cut_size.py`, `results/paired_cut_size_shared_wins.txt`, sign test on which cut is bigger).
+- From scratch, best of 8: scratch-scratchdpo cuts more than the lean prompt (23 shared, median 55.0% vs 33.3%, bigger on 15, smaller on 3, p 0.008). Rewrite-trained dpo-scratch (21.4% vs 33.3%, p 0.29) and dpo-safe-scratch (13.9% vs 37.1%, p 0.38) do not. Greedy: too few shared wins (5-8) to test.
+- Rewrite (no lean-prompt run there; compared to untrained): dpo-typical cuts more (bo8 30 shared, 45.1% vs 23.3%, 26 vs 3, p < 0.001; greedy 7/7 bigger, p 0.016); dpo-safe-typical greedy 6 bigger, 0 smaller (p 0.031), bo8 n.s. (p 0.29).
+- Claim to make: only statement-trained DPO beats the lean prompt on cut size; the rewrite DPO's large cuts are shown against the untrained rewrite baseline only.
