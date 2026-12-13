@@ -35,6 +35,7 @@ How we differ from prior work:
 | Cummins et al., *Large Language Models for Compiler Optimization* | 2309.07062 | verified | LLM predicts LLVM pass lists to reduce code size, using an instruction-count target as we do, but optimizes the compiler, not the source. |
 | Grubisic et al., *Compiler Generated Feedback for Large Language Models* | 2403.14714 | verified (found today) | Feeds compiler output back to the LLM to improve code-size optimization. Closest to our "compiler feedback" refinement step. |
 | Cummins et al., *Meta Large Language Model Compiler: Foundation Models of Compiler Optimization* | 2407.02524 | verified | Models pretrained on LLVM-IR and assembly for code-size tuning and disassembly. Shows assembly-level signals are learnable. |
+| Mankowitz et al., *Faster sorting algorithms discovered using deep reinforcement learning* (AlphaDev), Nature 618, 2023 | not on arXiv (Nature) | cited in our proposal; check the DOI | RL that discovers shorter assembly sort routines. The proposal's main motivation. We apply the same objective (fewer instructions) to LLM-written source code.
 | Classic superoptimization: Massalin 1987 (*Superoptimizer*, ASPLOS); Schkufza, Sharma, Aiken 2013 (*Stochastic Superoptimization*, ASPLOS, STOKE) | not on arXiv | from memory, check venue details | Background: the search for the shortest equivalent instruction sequence. Our metric is in the same spirit, at the source level. |
 
 ### 3. GPU / CUDA efficiency (for the "applications" and future-work slides)

@@ -577,3 +577,8 @@ Change:
 
 ## 2026-12-13 18:55 ET: related-work notes compiled (Claude)
 - `RELATED_WORK_NOTES.md`: papers grouped by role, with arXiv IDs checked today for PIE, EffiBench, Mercury, ECCO, EffiLearner, Effi-Code, Cummins 2023, compiler feedback 2403.14714, LLM Compiler, KernelBench and SuperCoder; plus the current references.bib and the earlier RL-reward review. Sent to Vedant for report drafting.
+
+## 2026-12-13 19:00 ET: generation token cost per run, and the proposal (Claude)
+- Median generated tokens, greedy / per sample (from score records `generated_tokens`): scratch-base 290/322; generic-base 218/230; efficient-base 230/254; dpo-scratch 155/186; scratch-scratchdpo 142/152; dpo-safe-scratch 223/254; grpo-scratch 302/324. Rewrite: val-typical-base 581/586; dpo-typical 195/234; dpo-safe-typical 591/603; grpo-typical 598/588.
+- Reading: the original DPO roughly halves inference tokens (from scratch 290 -> 155; rewrite 581 -> 195). Safer DPO and GRPO keep base-level length. The proposal promised token cost as a metric, so this goes in the report.
+- Proposal (Vedant uploaded): planned 1.5B + GRPO, prompting and iterative compiler-feedback baselines, token cost, human references, held-out evaluation. Deviations for the report: 14B instead of 1.5B; DPO on self-verified wins instead of GRPO (GRPO run as a baseline); all results on validation, evaluation split untouched. AlphaDev (cited in the proposal) added to RELATED_WORK_NOTES.md.
