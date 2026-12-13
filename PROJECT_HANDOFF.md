@@ -525,3 +525,15 @@ Change:
 - Tested on a fake run in the cloud container with all 7 setups (0 mismatches). Not yet run on real data.
 - Run from the repo in an interactive session: `python bestof_tools/portability_report.py /scratch/vad6929/assembly-aware/sft/runs/expert-iter.UMQOh4/{scratch-base,dpo-scratch,val-typical-base,dpo-typical} --out portability.json`. Bundle: `nyu_portability.zip`.
 - Purpose: test whether the learned patterns generalize beyond x86 GCC (paper generality claim / future-work slide).
+
+## 2026-12-12 21:15 ET: portability results (Claude)
+
+- Ran `bestof_tools/portability_report.py` in the cloud container (g++ 13.3, clang 18.1.3, aarch64-linux-gnu-g++ 13.3) on the inputs packed from NYU (plan, scores, seeds, solution.cpp for scratch-base, dpo-scratch, val-typical-base, dpo-typical): 362 programs × 7 setups, 4m40s. Full JSON: `results/portability_gcc13_clang18_arm64.json`.
+- `gcc_O3_count_mismatches` = 211 is expected, because NYU's reward used GCC 11.5. The cluster GCC-11 sanity run was stopped early by choice.
+- Best of 8, wins still leaner than the seed (kept/wins), in this order: gcc13-O3, gcc-O2, gcc-Os, clang-O3, clang-O2, arm64-gcc-O3, arm64-clang-O3:
+  - scratch-base 16: 14, 13, 10, 12, 12, 13, 12
+  - dpo-scratch 28: 26, 24, 20, 23, 22, 26, 22
+  - val-typical-base 66: 58, 56, 51, 50, 47, 59, 49
+  - dpo-typical 34: 33, 33, 32, 30, 31, 33, 30
+- Greedy: scratch-base 10 → 5–8; dpo-scratch 14 → 10–14; typical-base 24 → 21–23; dpo-typical 19 → 15–19.
+- Reading: DPO wins are the most portable (rewrite 88–97% kept vs base 71–89%; scratch DPO keeps 20–26 vs base 10–14 in every setup). Median cut of kept DPO rewrite wins stays about 40–46% in all setups. -Os and clang are the hardest settings. This is static only; nothing was executed on ARM.

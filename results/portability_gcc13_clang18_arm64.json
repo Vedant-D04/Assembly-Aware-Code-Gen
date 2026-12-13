@@ -1,0 +1,431 @@
+{
+ "setups": [
+  "gcc-O3",
+  "gcc-O2",
+  "gcc-Os",
+  "clang-O3",
+  "clang-O2",
+  "arm64-gcc-O3",
+  "arm64-clang-O3"
+ ],
+ "skipped_setups": [],
+ "runs": {
+  "scratch-base/greedy": {
+   "wins": 10,
+   "gcc-O3": {
+    "kept": 8,
+    "tied": 0,
+    "lost": 1,
+    "compile_failed": 1,
+    "median_cut_percent_of_kept": 24.1
+   },
+   "gcc-O2": {
+    "kept": 7,
+    "tied": 0,
+    "lost": 2,
+    "compile_failed": 1,
+    "median_cut_percent_of_kept": 25.3
+   },
+   "gcc-Os": {
+    "kept": 5,
+    "tied": 0,
+    "lost": 4,
+    "compile_failed": 1,
+    "median_cut_percent_of_kept": 19.5
+   },
+   "clang-O3": {
+    "kept": 7,
+    "tied": 0,
+    "lost": 2,
+    "compile_failed": 1,
+    "median_cut_percent_of_kept": 20.7
+   },
+   "clang-O2": {
+    "kept": 7,
+    "tied": 0,
+    "lost": 2,
+    "compile_failed": 1,
+    "median_cut_percent_of_kept": 20.7
+   },
+   "arm64-gcc-O3": {
+    "kept": 7,
+    "tied": 0,
+    "lost": 2,
+    "compile_failed": 1,
+    "median_cut_percent_of_kept": 16.8
+   },
+   "arm64-clang-O3": {
+    "kept": 6,
+    "tied": 1,
+    "lost": 2,
+    "compile_failed": 1,
+    "median_cut_percent_of_kept": 27.4
+   }
+  },
+  "scratch-base/best_of_8": {
+   "wins": 16,
+   "gcc-O3": {
+    "kept": 14,
+    "tied": 0,
+    "lost": 1,
+    "compile_failed": 1,
+    "median_cut_percent_of_kept": 16.2
+   },
+   "gcc-O2": {
+    "kept": 13,
+    "tied": 0,
+    "lost": 2,
+    "compile_failed": 1,
+    "median_cut_percent_of_kept": 22.6
+   },
+   "gcc-Os": {
+    "kept": 10,
+    "tied": 0,
+    "lost": 5,
+    "compile_failed": 1,
+    "median_cut_percent_of_kept": 19.6
+   },
+   "clang-O3": {
+    "kept": 12,
+    "tied": 0,
+    "lost": 3,
+    "compile_failed": 1,
+    "median_cut_percent_of_kept": 20.8
+   },
+   "clang-O2": {
+    "kept": 12,
+    "tied": 0,
+    "lost": 3,
+    "compile_failed": 1,
+    "median_cut_percent_of_kept": 20.6
+   },
+   "arm64-gcc-O3": {
+    "kept": 13,
+    "tied": 0,
+    "lost": 2,
+    "compile_failed": 1,
+    "median_cut_percent_of_kept": 11.8
+   },
+   "arm64-clang-O3": {
+    "kept": 12,
+    "tied": 1,
+    "lost": 2,
+    "compile_failed": 1,
+    "median_cut_percent_of_kept": 33.5
+   }
+  },
+  "dpo-scratch/greedy": {
+   "wins": 14,
+   "gcc-O3": {
+    "kept": 14,
+    "tied": 0,
+    "lost": 0,
+    "compile_failed": 0,
+    "median_cut_percent_of_kept": 26.7
+   },
+   "gcc-O2": {
+    "kept": 14,
+    "tied": 0,
+    "lost": 0,
+    "compile_failed": 0,
+    "median_cut_percent_of_kept": 29.2
+   },
+   "gcc-Os": {
+    "kept": 10,
+    "tied": 0,
+    "lost": 4,
+    "compile_failed": 0,
+    "median_cut_percent_of_kept": 29.6
+   },
+   "clang-O3": {
+    "kept": 12,
+    "tied": 0,
+    "lost": 2,
+    "compile_failed": 0,
+    "median_cut_percent_of_kept": 37.1
+   },
+   "clang-O2": {
+    "kept": 11,
+    "tied": 0,
+    "lost": 3,
+    "compile_failed": 0,
+    "median_cut_percent_of_kept": 37.1
+   },
+   "arm64-gcc-O3": {
+    "kept": 13,
+    "tied": 0,
+    "lost": 1,
+    "compile_failed": 0,
+    "median_cut_percent_of_kept": 18.2
+   },
+   "arm64-clang-O3": {
+    "kept": 12,
+    "tied": 0,
+    "lost": 2,
+    "compile_failed": 0,
+    "median_cut_percent_of_kept": 35.1
+   }
+  },
+  "dpo-scratch/best_of_8": {
+   "wins": 28,
+   "gcc-O3": {
+    "kept": 26,
+    "tied": 0,
+    "lost": 2,
+    "compile_failed": 0,
+    "median_cut_percent_of_kept": 26.0
+   },
+   "gcc-O2": {
+    "kept": 24,
+    "tied": 0,
+    "lost": 4,
+    "compile_failed": 0,
+    "median_cut_percent_of_kept": 21.7
+   },
+   "gcc-Os": {
+    "kept": 20,
+    "tied": 0,
+    "lost": 8,
+    "compile_failed": 0,
+    "median_cut_percent_of_kept": 27.8
+   },
+   "clang-O3": {
+    "kept": 23,
+    "tied": 0,
+    "lost": 5,
+    "compile_failed": 0,
+    "median_cut_percent_of_kept": 37.8
+   },
+   "clang-O2": {
+    "kept": 22,
+    "tied": 1,
+    "lost": 5,
+    "compile_failed": 0,
+    "median_cut_percent_of_kept": 37.9
+   },
+   "arm64-gcc-O3": {
+    "kept": 26,
+    "tied": 0,
+    "lost": 2,
+    "compile_failed": 0,
+    "median_cut_percent_of_kept": 22.1
+   },
+   "arm64-clang-O3": {
+    "kept": 22,
+    "tied": 0,
+    "lost": 6,
+    "compile_failed": 0,
+    "median_cut_percent_of_kept": 36.7
+   }
+  },
+  "val-typical-base/greedy": {
+   "wins": 24,
+   "gcc-O3": {
+    "kept": 22,
+    "tied": 0,
+    "lost": 2,
+    "compile_failed": 0,
+    "median_cut_percent_of_kept": 12.3
+   },
+   "gcc-O2": {
+    "kept": 22,
+    "tied": 0,
+    "lost": 2,
+    "compile_failed": 0,
+    "median_cut_percent_of_kept": 10.8
+   },
+   "gcc-Os": {
+    "kept": 21,
+    "tied": 0,
+    "lost": 3,
+    "compile_failed": 0,
+    "median_cut_percent_of_kept": 9.4
+   },
+   "clang-O3": {
+    "kept": 22,
+    "tied": 0,
+    "lost": 2,
+    "compile_failed": 0,
+    "median_cut_percent_of_kept": 9.1
+   },
+   "clang-O2": {
+    "kept": 23,
+    "tied": 0,
+    "lost": 1,
+    "compile_failed": 0,
+    "median_cut_percent_of_kept": 9.3
+   },
+   "arm64-gcc-O3": {
+    "kept": 23,
+    "tied": 0,
+    "lost": 1,
+    "compile_failed": 0,
+    "median_cut_percent_of_kept": 11.2
+   },
+   "arm64-clang-O3": {
+    "kept": 21,
+    "tied": 1,
+    "lost": 2,
+    "compile_failed": 0,
+    "median_cut_percent_of_kept": 12.7
+   }
+  },
+  "val-typical-base/best_of_8": {
+   "wins": 66,
+   "gcc-O3": {
+    "kept": 58,
+    "tied": 1,
+    "lost": 6,
+    "compile_failed": 1,
+    "median_cut_percent_of_kept": 15.9
+   },
+   "gcc-O2": {
+    "kept": 56,
+    "tied": 1,
+    "lost": 8,
+    "compile_failed": 1,
+    "median_cut_percent_of_kept": 16.7
+   },
+   "gcc-Os": {
+    "kept": 51,
+    "tied": 2,
+    "lost": 12,
+    "compile_failed": 1,
+    "median_cut_percent_of_kept": 12.9
+   },
+   "clang-O3": {
+    "kept": 50,
+    "tied": 1,
+    "lost": 11,
+    "compile_failed": 4,
+    "median_cut_percent_of_kept": 13.0
+   },
+   "clang-O2": {
+    "kept": 47,
+    "tied": 1,
+    "lost": 14,
+    "compile_failed": 4,
+    "median_cut_percent_of_kept": 13.2
+   },
+   "arm64-gcc-O3": {
+    "kept": 59,
+    "tied": 0,
+    "lost": 6,
+    "compile_failed": 1,
+    "median_cut_percent_of_kept": 15.6
+   },
+   "arm64-clang-O3": {
+    "kept": 49,
+    "tied": 1,
+    "lost": 12,
+    "compile_failed": 4,
+    "median_cut_percent_of_kept": 17.3
+   }
+  },
+  "dpo-typical/greedy": {
+   "wins": 19,
+   "gcc-O3": {
+    "kept": 19,
+    "tied": 0,
+    "lost": 0,
+    "compile_failed": 0,
+    "median_cut_percent_of_kept": 43.9
+   },
+   "gcc-O2": {
+    "kept": 18,
+    "tied": 0,
+    "lost": 1,
+    "compile_failed": 0,
+    "median_cut_percent_of_kept": 43.9
+   },
+   "gcc-Os": {
+    "kept": 18,
+    "tied": 0,
+    "lost": 1,
+    "compile_failed": 0,
+    "median_cut_percent_of_kept": 43.4
+   },
+   "clang-O3": {
+    "kept": 17,
+    "tied": 0,
+    "lost": 1,
+    "compile_failed": 1,
+    "median_cut_percent_of_kept": 39.2
+   },
+   "clang-O2": {
+    "kept": 17,
+    "tied": 0,
+    "lost": 1,
+    "compile_failed": 1,
+    "median_cut_percent_of_kept": 39.2
+   },
+   "arm64-gcc-O3": {
+    "kept": 19,
+    "tied": 0,
+    "lost": 0,
+    "compile_failed": 0,
+    "median_cut_percent_of_kept": 42.3
+   },
+   "arm64-clang-O3": {
+    "kept": 15,
+    "tied": 0,
+    "lost": 3,
+    "compile_failed": 1,
+    "median_cut_percent_of_kept": 47.7
+   }
+  },
+  "dpo-typical/best_of_8": {
+   "wins": 34,
+   "gcc-O3": {
+    "kept": 33,
+    "tied": 0,
+    "lost": 1,
+    "compile_failed": 0,
+    "median_cut_percent_of_kept": 45.7
+   },
+   "gcc-O2": {
+    "kept": 33,
+    "tied": 0,
+    "lost": 1,
+    "compile_failed": 0,
+    "median_cut_percent_of_kept": 42.3
+   },
+   "gcc-Os": {
+    "kept": 32,
+    "tied": 0,
+    "lost": 2,
+    "compile_failed": 0,
+    "median_cut_percent_of_kept": 44.3
+   },
+   "clang-O3": {
+    "kept": 30,
+    "tied": 0,
+    "lost": 2,
+    "compile_failed": 2,
+    "median_cut_percent_of_kept": 45.2
+   },
+   "clang-O2": {
+    "kept": 31,
+    "tied": 0,
+    "lost": 1,
+    "compile_failed": 2,
+    "median_cut_percent_of_kept": 40.5
+   },
+   "arm64-gcc-O3": {
+    "kept": 33,
+    "tied": 0,
+    "lost": 1,
+    "compile_failed": 0,
+    "median_cut_percent_of_kept": 46.5
+   },
+   "arm64-clang-O3": {
+    "kept": 30,
+    "tied": 0,
+    "lost": 2,
+    "compile_failed": 2,
+    "median_cut_percent_of_kept": 45.3
+   }
+  }
+ },
+ "gcc_O3_count_mismatches": 211
+}
