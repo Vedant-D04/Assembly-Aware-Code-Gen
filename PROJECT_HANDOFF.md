@@ -546,3 +546,9 @@ Change:
 - Limitations to report: 11/144 wins are asymptotically worse algorithms that still pass the runtime gate on small tests (e.g. p03060 DPO greedy -> 2^n; p03364 both DPO runs O(n^3) -> O(n^4)); 2 latent correctness hazards (p02777 DPO first-letter compare; p03823 base drops +MOD); log10 libm substitution.
 - Evidence of a learned style: DPO scratch and DPO rewrite independently converge on the same solutions (p02465, p00780, p03364, p03775).
 - Correction: the best-of-8 win total across the four runs is 144, not 162.
+
+## 2026-12-12 23:40 ET: teammate (vp2852) job status via sacct -j
+- `sacct -u vp2852` / `-u 4766943` give "Invalid user id"; querying by job ID works: `sacct -S 2026-12-08 -X -j <ids> ...` (times shown in UTC).
+- COMPLETED: training grpo-step 75834, dpo-train 75835; generates 75844, 75848, 75852, 75860, 76173, 76182, 76206; summaries 75846 (scratch-scratchdpo), 75850 (grpo-typical), 75854 (grpo-scratch), 76175, 76184, 76208 (resubmits, inferred to replace 75839 efficient-base, 75843 generic-base, 75858 dpo-safe-typical; confirm with Vaanya).
+- FAILED/CANCELLED: 75843 (failed), 75839 (cancelled), 75858 (failed): all replaced. 75862 dpo-safe-scratch summary auto-cancelled 23:00 ET (likely scoring dependency failed); generate 75860 finished, so only CPU scoring + summary need rerunning (interactive partition).
+- Next: get bestof_summary.json files from /scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/<run>/ and build comparison tables.
