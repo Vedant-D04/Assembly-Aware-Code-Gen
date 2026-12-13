@@ -516,3 +516,12 @@ Change:
     - It never cancels training or prepare jobs.
     - Tested with fake Slurm commands.
   - Risk: KV cache room on one 40 GB A100 with max_model_len 7168. If vLLM fails at startup, the log `bestof8-generate1-*.out` will say so.
+
+## 2026-12-12 21:10 ET: compiler and architecture portability check (Claude)
+
+- New `bestof_tools/portability_report.py`. For each run and arm (greedy, best of 8), it takes each problem's leanest strong win and recompiles it along with the problem's seed under gcc -O3/-O2/-Os, clang -O3/-O2, arm64 gcc -O3 (`aarch64-linux-gnu-g++`) and arm64 clang -O3 (`--target=aarch64-linux-gnu`). Static assembly only: nothing is executed.
+- A win counts as kept in a setup when the model program's weighted count (ARM mul/div classes added) is still below the seed's. Model programs get the same endl cleanup that the reward scored.
+- The gcc-O3 setup must reproduce the recorded counts; `gcc_O3_count_mismatches` reports any that differ. Setups whose compiler or ARM headers are missing are skipped and listed.
+- Tested on a fake run in the cloud container with all 7 setups (0 mismatches). Not yet run on real data.
+- Run from the repo in an interactive session: `python bestof_tools/portability_report.py /scratch/vad6929/assembly-aware/sft/runs/expert-iter.UMQOh4/{scratch-base,dpo-scratch,val-typical-base,dpo-typical} --out portability.json`. Bundle: `nyu_portability.zip`.
+- Purpose: test whether the learned patterns generalize beyond x86 GCC (paper generality claim / future-work slide).
