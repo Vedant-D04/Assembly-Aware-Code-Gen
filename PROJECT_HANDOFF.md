@@ -501,3 +501,18 @@ Change:
     - stops if a prepare log has a Python Traceback;
     - otherwise cancels the old range, moves each run folder aside as `<run>.failed-<time>`, and resubmits both chains (prepare, generate 2 h, score 1 h 30, summary).
   - Tested with fake Slurm commands.
+
+- **2026-12-12 19:48 ET · Vaanya / Vedant / Claude Code.** Status update:
+  - Vaanya fixed the prepare jobs.
+  - Safer DPO training is done, and GRPO is nearly done.
+  - The generate jobs on `c24m170-a100-2` keep getting requeued without logs (2-GPU nodes not booting).
+
+  Fix added:
+  - `nyu_bestof_generate_1gpu.sbatch`: `c12m85-a100-1`, 1 A100, `--tensor-parallel 1`, 4 h, 60G. This is a new run setting, but the same generation config except `tensor_parallel_size`.
+  - `move_generate_1gpu.sh`: for each of the 7 test runs, it finds that run's jobs from sacct SubmitLine.
+    - It skips runs that are scored or whose generation is running or done.
+    - It moves aside a `run_meta.json` with tensor parallel 2 if no generation was saved.
+    - It cancels the run's queued generate, score and summary jobs, then submits generate1 → score → summary, after the run's queued prepare if there is one.
+    - It never cancels training or prepare jobs.
+    - Tested with fake Slurm commands.
+  - Risk: KV cache room on one 40 GB A100 with max_model_len 7168. If vLLM fails at startup, the log `bestof8-generate1-*.out` will say so.
