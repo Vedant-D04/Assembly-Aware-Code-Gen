@@ -574,3 +574,6 @@ Change:
 - From scratch, best of 8: scratch-scratchdpo cuts more than the lean prompt (23 shared, median 55.0% vs 33.3%, bigger on 15, smaller on 3, p 0.008). Rewrite-trained dpo-scratch (21.4% vs 33.3%, p 0.29) and dpo-safe-scratch (13.9% vs 37.1%, p 0.38) do not. Greedy: too few shared wins (5-8) to test.
 - Rewrite (no lean-prompt run there; compared to untrained): dpo-typical cuts more (bo8 30 shared, 45.1% vs 23.3%, 26 vs 3, p < 0.001; greedy 7/7 bigger, p 0.016); dpo-safe-typical greedy 6 bigger, 0 smaller (p 0.031), bo8 n.s. (p 0.29).
 - Claim to make: only statement-trained DPO beats the lean prompt on cut size; the rewrite DPO's large cuts are shown against the untrained rewrite baseline only.
+
+## 2026-12-13 18:55 ET: related-work notes compiled (Claude)
+- `RELATED_WORK_NOTES.md`: papers grouped by role, with arXiv IDs checked today for PIE, EffiBench, Mercury, ECCO, EffiLearner, Effi-Code, Cummins 2023, compiler feedback 2403.14714, LLM Compiler, KernelBench and SuperCoder; plus the current references.bib and the earlier RL-reward review. Sent to Vedant for report drafting.
