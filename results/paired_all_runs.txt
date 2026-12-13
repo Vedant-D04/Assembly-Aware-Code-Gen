@@ -1,0 +1,63 @@
+== greedy
+wins    scratch-base       10 vs generic-base        17 | both   8 only-left   2 only-right   9 p=0.065
+wins    scratch-base       10 vs efficient-base      16 | both   6 only-left   4 only-right  10 p=0.180
+wins    scratch-base       10 vs dpo-scratch         14 | both   3 only-left   7 only-right  11 p=0.481
+wins    scratch-base       10 vs scratch-scratchdpo  15 | both   5 only-left   5 only-right  10 p=0.302
+wins    scratch-base       10 vs dpo-safe-scratch     8 | both   7 only-left   3 only-right   1 p=0.625
+wins    scratch-base       10 vs grpo-scratch        11 | both  10 only-left   0 only-right   1 p=1.000
+wins    efficient-base     16 vs dpo-scratch         14 | both   8 only-left   8 only-right   6 p=0.791
+wins    efficient-base     16 vs scratch-scratchdpo  15 | both   7 only-left   9 only-right   8 p=1.000
+wins    generic-base       17 vs dpo-scratch         14 | both   8 only-left   9 only-right   6 p=0.607
+wins    generic-base       17 vs scratch-scratchdpo  15 | both  10 only-left   7 only-right   5 p=0.774
+wins    val-typical-base   24 vs dpo-typical         19 | both   7 only-left  17 only-right  12 p=0.458
+wins    val-typical-base   24 vs dpo-safe-typical    30 | both  17 only-left   7 only-right  13 p=0.263
+wins    val-typical-base   24 vs grpo-typical        26 | both  17 only-left   7 only-right   9 p=0.804
+wins    dpo-typical        19 vs dpo-safe-typical    30 | both   9 only-left  10 only-right  21 p=0.071
+correct scratch-base       38 vs generic-base        36 | both  32 only-left   6 only-right   4 p=0.754
+correct scratch-base       38 vs efficient-base      35 | both  30 only-left   8 only-right   5 p=0.581
+correct scratch-base       38 vs dpo-scratch         36 | both  30 only-left   8 only-right   6 p=0.791
+correct scratch-base       38 vs scratch-scratchdpo  17 | both  15 only-left  23 only-right   2 p=0.000
+correct scratch-base       38 vs dpo-safe-scratch    37 | both  33 only-left   5 only-right   4 p=1.000
+correct scratch-base       38 vs grpo-scratch        40 | both  37 only-left   1 only-right   3 p=0.625
+correct efficient-base     35 vs dpo-scratch         36 | both  30 only-left   5 only-right   6 p=1.000
+correct efficient-base     35 vs scratch-scratchdpo  17 | both  14 only-left  21 only-right   3 p=0.000
+correct generic-base       36 vs dpo-scratch         36 | both  29 only-left   7 only-right   7 p=1.000
+correct generic-base       36 vs scratch-scratchdpo  17 | both  16 only-left  20 only-right   1 p=0.000
+correct val-typical-base   59 vs dpo-typical         21 | both  17 only-left  42 only-right   4 p=0.000
+correct val-typical-base   59 vs dpo-safe-typical    55 | both  45 only-left  14 only-right  10 p=0.541
+correct val-typical-base   59 vs grpo-typical        60 | both  51 only-left   8 only-right   9 p=1.000
+correct dpo-typical        21 vs dpo-safe-typical    55 | both  17 only-left   4 only-right  38 p=0.000
+== bo8
+wins    scratch-base       16 vs generic-base        23 | both  14 only-left   2 only-right   9 p=0.065
+wins    scratch-base       16 vs efficient-base      30 | both  14 only-left   2 only-right  16 p=0.001
+wins    scratch-base       16 vs dpo-scratch         28 | both  12 only-left   4 only-right  16 p=0.012
+wins    scratch-base       16 vs scratch-scratchdpo  30 | both   9 only-left   7 only-right  21 p=0.013
+wins    scratch-base       16 vs dpo-safe-scratch    24 | both  14 only-left   2 only-right  10 p=0.039
+wins    scratch-base       16 vs grpo-scratch        15 | both  14 only-left   2 only-right   1 p=1.000
+wins    efficient-base     30 vs dpo-scratch         28 | both  23 only-left   7 only-right   5 p=0.774
+wins    efficient-base     30 vs scratch-scratchdpo  30 | both  23 only-left   7 only-right   7 p=1.000
+wins    generic-base       23 vs dpo-scratch         28 | both  19 only-left   4 only-right   9 p=0.267
+wins    generic-base       23 vs scratch-scratchdpo  30 | both  16 only-left   7 only-right  14 p=0.189
+wins    val-typical-base   66 vs dpo-typical         34 | both  30 only-left  36 only-right   4 p=0.000
+wins    val-typical-base   66 vs dpo-safe-typical    70 | both  55 only-left  11 only-right  15 p=0.557
+wins    val-typical-base   66 vs grpo-typical        68 | both  57 only-left   9 only-right  11 p=0.824
+wins    dpo-typical        34 vs dpo-safe-typical    70 | both  30 only-left   4 only-right  40 p=0.000
+correct scratch-base       49 vs generic-base        46 | both  42 only-left   7 only-right   4 p=0.549
+correct scratch-base       49 vs efficient-base      46 | both  44 only-left   5 only-right   2 p=0.453
+correct scratch-base       49 vs dpo-scratch         44 | both  39 only-left  10 only-right   5 p=0.302
+correct scratch-base       49 vs scratch-scratchdpo  32 | both  30 only-left  19 only-right   2 p=0.000
+correct scratch-base       49 vs dpo-safe-scratch    51 | both  46 only-left   3 only-right   5 p=0.727
+correct scratch-base       49 vs grpo-scratch        50 | both  49 only-left   0 only-right   1 p=1.000
+correct efficient-base     46 vs dpo-scratch         44 | both  39 only-left   7 only-right   5 p=0.774
+correct efficient-base     46 vs scratch-scratchdpo  32 | both  31 only-left  15 only-right   1 p=0.001
+correct generic-base       46 vs dpo-scratch         44 | both  38 only-left   8 only-right   6 p=0.791
+correct generic-base       46 vs scratch-scratchdpo  32 | both  30 only-left  16 only-right   2 p=0.001
+correct val-typical-base   88 vs dpo-typical         39 | both  38 only-left  50 only-right   1 p=0.000
+correct val-typical-base   88 vs dpo-safe-typical    90 | both  84 only-left   4 only-right   6 p=0.754
+correct val-typical-base   88 vs grpo-typical        90 | both  86 only-left   2 only-right   4 p=0.688
+correct dpo-typical        39 vs dpo-safe-typical    90 | both  39 only-left   0 only-right  51 p=0.000
+== medians
+scratch-base [('greedy', 15.6), ('bo8', 9.4)]
+dpo-scratch [('greedy', 16.0), ('bo8', 18.7)]
+val-typical-base [('greedy', 8.1), ('bo8', 13.8)]
+dpo-typical [('greedy', 41.9), ('bo8', 45.1)]
