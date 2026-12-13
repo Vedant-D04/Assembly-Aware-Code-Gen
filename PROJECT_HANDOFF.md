@@ -537,3 +537,12 @@ Change:
   - dpo-typical 34: 33, 33, 32, 30, 31, 33, 30
 - Greedy: scratch-base 10 → 5–8; dpo-scratch 14 → 10–14; typical-base 24 → 21–23; dpo-typical 19 → 15–19.
 - Reading: DPO wins are the most portable (rewrite 88–97% kept vs base 71–89%; scratch DPO keeps 20–26 vs base 10–14 in every setup). Median cut of kept DPO rewrite wins stays about 40–46% in all setups. -Os and clang are the hardest settings. This is static only; nothing was executed on ARM.
+
+## 2026-12-12 21:55 ET: anatomy of the wins (Claude)
+
+- Read all 144 best-of-8 strong wins by hand against their seeds (base scratch 16, DPO scratch 28, base rewrite 66, DPO rewrite 34). Files in `results/`: `win_anatomy.md` (findings), `win_notes.md` (one note per win), `win_anatomy.xlsx` (one row per win: tags, note, per-compiler cut, kept-on-all-setups; Patterns sheet with formula summaries), `win_tags.py` (hand tags), `portability_per_win.json`, `anatomy_classes.json` (instruction-class breakdown from `bestof_tools/win_anatomy.py`).
+- Main finding: DPO's dominant habit is I/O collapse (iostream -> stdio) in 91% of DPO rewrite wins vs 11% base rewrite (21% vs 0% from scratch), plus string -> char[] (26%), container flattening (24%) and loop fusion/streaming (15%). These are portable: DPO rewrite wins are kept on all 7 compiler setups 79% of the time vs 48% for base.
+- The base model's wins include GCC-specific artefacts: manual unrolling that defeats auto-vectorisation (p02836 is +53% under GCC 11 but -75% under GCC 13).
+- Limitations to report: 11/144 wins are asymptotically worse algorithms that still pass the runtime gate on small tests (e.g. p03060 DPO greedy -> 2^n; p03364 both DPO runs O(n^3) -> O(n^4)); 2 latent correctness hazards (p02777 DPO first-letter compare; p03823 base drops +MOD); log10 libm substitution.
+- Evidence of a learned style: DPO scratch and DPO rewrite independently converge on the same solutions (p02465, p00780, p03364, p03775).
+- Correction: the best-of-8 win total across the four runs is 144, not 162.

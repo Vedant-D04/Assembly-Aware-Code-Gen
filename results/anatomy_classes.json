@@ -1,0 +1,617 @@
+{
+ "arm": "best_of_8",
+ "runs": {
+  "scratch-base": {
+   "wins_analysed": 15,
+   "instructions_saved_total": 1112,
+   "saved_by_class": {
+    "call": 22,
+    "branch": 222,
+    "move": 300,
+    "stack": 16,
+    "compare": 187,
+    "lea": 146,
+    "alu": 195,
+    "multiply": 14,
+    "divide": 10,
+    "simd": 2,
+    "other": -2
+   },
+   "share_of_saving_percent": {
+    "call": 2.0,
+    "branch": 20.0,
+    "move": 27.0,
+    "stack": 1.4,
+    "compare": 16.8,
+    "lea": 13.1,
+    "alu": 17.5,
+    "multiply": 1.3,
+    "divide": 0.9,
+    "simd": 0.2,
+    "other": -0.2
+   },
+   "class_cut_percent_of_seed": {
+    "call": 6.1,
+    "branch": 30.1,
+    "move": 18.7,
+    "stack": 5.5,
+    "compare": 34.5,
+    "lea": 39.1,
+    "alu": 34.5,
+    "multiply": 70.0,
+    "divide": 40.0,
+    "simd": 15.4,
+    "other": -3.9
+   },
+   "source_features": {
+    "fast_io (scanf/printf/getchar/fread)": {
+     "wins_adding": 0,
+     "wins_removing": 3,
+     "mean_change": -0.73,
+     "median_change": 0
+    },
+    "iostream (cin/cout)": {
+     "wins_adding": 1,
+     "wins_removing": 0,
+     "mean_change": 0.13,
+     "median_change": 0
+    },
+    "sync_with_stdio / cin.tie": {
+     "wins_adding": 1,
+     "wins_removing": 3,
+     "mean_change": -0.27,
+     "median_change": 0
+    },
+    "endl": {
+     "wins_adding": 0,
+     "wins_removing": 1,
+     "mean_change": -0.07,
+     "median_change": 0
+    },
+    "vector": {
+     "wins_adding": 3,
+     "wins_removing": 1,
+     "mean_change": 0.2,
+     "median_change": 0
+    },
+    "string": {
+     "wins_adding": 1,
+     "wins_removing": 2,
+     "mean_change": 0.27,
+     "median_change": 0
+    },
+    "map / unordered_map": {
+     "wins_adding": 0,
+     "wins_removing": 1,
+     "mean_change": -0.07,
+     "median_change": 0
+    },
+    "set / unordered_set": {
+     "wins_adding": 1,
+     "wins_removing": 0,
+     "mean_change": 0.13,
+     "median_change": 0
+    },
+    "queue / deque / stack / priority_queue": {
+     "wins_adding": 0,
+     "wins_removing": 0,
+     "mean_change": 0,
+     "median_change": 0
+    },
+    "sort / stable_sort": {
+     "wins_adding": 0,
+     "wins_removing": 2,
+     "mean_change": -0.13,
+     "median_change": 0
+    },
+    "long long": {
+     "wins_adding": 1,
+     "wins_removing": 6,
+     "mean_change": -0.4,
+     "median_change": 0
+    },
+    "double / float": {
+     "wins_adding": 0,
+     "wins_removing": 4,
+     "mean_change": -0.67,
+     "median_change": 0
+    },
+    "loops (for/while)": {
+     "wins_adding": 0,
+     "wins_removing": 1,
+     "mean_change": -0.73,
+     "median_change": 0
+    },
+    "division or modulo operator": {
+     "wins_adding": 1,
+     "wins_removing": 5,
+     "mean_change": 0.07,
+     "median_change": 0
+    },
+    "pow / sqrt / math calls": {
+     "wins_adding": 0,
+     "wins_removing": 1,
+     "mean_change": -0.07,
+     "median_change": 0
+    },
+    "user functions": {
+     "wins_adding": 0,
+     "wins_removing": 0,
+     "mean_change": -0.53,
+     "median_change": 0
+    },
+    "static / global arrays": {
+     "wins_adding": 0,
+     "wins_removing": 2,
+     "mean_change": -0.27,
+     "median_change": 0
+    },
+    "lines of code": {
+     "wins_adding": 0,
+     "wins_removing": 0,
+     "mean_change": -15.6,
+     "median_change": -5
+    }
+   }
+  },
+  "dpo-scratch": {
+   "wins_analysed": 28,
+   "instructions_saved_total": 1683,
+   "saved_by_class": {
+    "call": 140,
+    "branch": 273,
+    "move": 710,
+    "stack": 43,
+    "compare": 199,
+    "lea": 159,
+    "alu": 120,
+    "multiply": 8,
+    "divide": 19,
+    "simd": -5,
+    "other": 17
+   },
+   "share_of_saving_percent": {
+    "call": 8.3,
+    "branch": 16.2,
+    "move": 42.2,
+    "stack": 2.6,
+    "compare": 11.8,
+    "lea": 9.4,
+    "alu": 7.1,
+    "multiply": 0.5,
+    "divide": 1.1,
+    "simd": -0.3,
+    "other": 1.0
+   },
+   "class_cut_percent_of_seed": {
+    "call": 25.5,
+    "branch": 31.3,
+    "move": 33.3,
+    "stack": 10.8,
+    "compare": 32.5,
+    "lea": 32.5,
+    "alu": 16.8,
+    "multiply": 20.0,
+    "divide": 63.3,
+    "simd": -10.6,
+    "other": 22.1
+   },
+   "source_features": {
+    "fast_io (scanf/printf/getchar/fread)": {
+     "wins_adding": 7,
+     "wins_removing": 3,
+     "mean_change": 0.57,
+     "median_change": 0.0
+    },
+    "iostream (cin/cout)": {
+     "wins_adding": 3,
+     "wins_removing": 7,
+     "mean_change": -1,
+     "median_change": 0.0
+    },
+    "sync_with_stdio / cin.tie": {
+     "wins_adding": 4,
+     "wins_removing": 1,
+     "mean_change": 0.18,
+     "median_change": 0.0
+    },
+    "endl": {
+     "wins_adding": 1,
+     "wins_removing": 0,
+     "mean_change": 0.04,
+     "median_change": 0.0
+    },
+    "vector": {
+     "wins_adding": 2,
+     "wins_removing": 4,
+     "mean_change": 0.18,
+     "median_change": 0.0
+    },
+    "string": {
+     "wins_adding": 0,
+     "wins_removing": 5,
+     "mean_change": -0.39,
+     "median_change": 0.0
+    },
+    "map / unordered_map": {
+     "wins_adding": 0,
+     "wins_removing": 1,
+     "mean_change": -0.04,
+     "median_change": 0.0
+    },
+    "set / unordered_set": {
+     "wins_adding": 0,
+     "wins_removing": 1,
+     "mean_change": -0.04,
+     "median_change": 0.0
+    },
+    "queue / deque / stack / priority_queue": {
+     "wins_adding": 0,
+     "wins_removing": 0,
+     "mean_change": 0,
+     "median_change": 0.0
+    },
+    "sort / stable_sort": {
+     "wins_adding": 0,
+     "wins_removing": 1,
+     "mean_change": -0.04,
+     "median_change": 0.0
+    },
+    "long long": {
+     "wins_adding": 3,
+     "wins_removing": 7,
+     "mean_change": -0.18,
+     "median_change": 0.0
+    },
+    "double / float": {
+     "wins_adding": 0,
+     "wins_removing": 3,
+     "mean_change": -0.18,
+     "median_change": 0.0
+    },
+    "loops (for/while)": {
+     "wins_adding": 1,
+     "wins_removing": 2,
+     "mean_change": -0.07,
+     "median_change": 0.0
+    },
+    "division or modulo operator": {
+     "wins_adding": 6,
+     "wins_removing": 6,
+     "mean_change": 0.25,
+     "median_change": 0.0
+    },
+    "pow / sqrt / math calls": {
+     "wins_adding": 0,
+     "wins_removing": 1,
+     "mean_change": -0.04,
+     "median_change": 0.0
+    },
+    "user functions": {
+     "wins_adding": 0,
+     "wins_removing": 0,
+     "mean_change": -0.46,
+     "median_change": 0.0
+    },
+    "static / global arrays": {
+     "wins_adding": 3,
+     "wins_removing": 2,
+     "mean_change": -0.04,
+     "median_change": 0.0
+    },
+    "lines of code": {
+     "wins_adding": 0,
+     "wins_removing": 0,
+     "mean_change": -5.21,
+     "median_change": -4.0
+    }
+   }
+  },
+  "val-typical-base": {
+   "wins_analysed": 65,
+   "instructions_saved_total": 4775,
+   "saved_by_class": {
+    "call": 277,
+    "branch": 862,
+    "move": 2049,
+    "stack": 239,
+    "compare": 659,
+    "lea": 260,
+    "alu": 354,
+    "multiply": 16,
+    "divide": -12,
+    "simd": 43,
+    "other": 28
+   },
+   "share_of_saving_percent": {
+    "call": 5.8,
+    "branch": 18.1,
+    "move": 42.9,
+    "stack": 5.0,
+    "compare": 13.8,
+    "lea": 5.4,
+    "alu": 7.4,
+    "multiply": 0.3,
+    "divide": -0.3,
+    "simd": 0.9,
+    "other": 0.6
+   },
+   "class_cut_percent_of_seed": {
+    "call": 18.2,
+    "branch": 26.0,
+    "move": 24.1,
+    "stack": 17.0,
+    "compare": 26.9,
+    "lea": 15.8,
+    "alu": 11.8,
+    "multiply": 9.3,
+    "divide": -20.3,
+    "simd": 11.8,
+    "other": 12.2
+   },
+   "source_features": {
+    "fast_io (scanf/printf/getchar/fread)": {
+     "wins_adding": 3,
+     "wins_removing": 1,
+     "mean_change": 0.03,
+     "median_change": 0
+    },
+    "iostream (cin/cout)": {
+     "wins_adding": 1,
+     "wins_removing": 3,
+     "mean_change": -0.38,
+     "median_change": 0
+    },
+    "sync_with_stdio / cin.tie": {
+     "wins_adding": 2,
+     "wins_removing": 3,
+     "mean_change": -0.05,
+     "median_change": 0
+    },
+    "endl": {
+     "wins_adding": 0,
+     "wins_removing": 2,
+     "mean_change": -0.08,
+     "median_change": 0
+    },
+    "vector": {
+     "wins_adding": 1,
+     "wins_removing": 9,
+     "mean_change": -0.71,
+     "median_change": 0
+    },
+    "string": {
+     "wins_adding": 1,
+     "wins_removing": 9,
+     "mean_change": -0.23,
+     "median_change": 0
+    },
+    "map / unordered_map": {
+     "wins_adding": 0,
+     "wins_removing": 1,
+     "mean_change": -0.02,
+     "median_change": 0
+    },
+    "set / unordered_set": {
+     "wins_adding": 0,
+     "wins_removing": 1,
+     "mean_change": -0.02,
+     "median_change": 0
+    },
+    "queue / deque / stack / priority_queue": {
+     "wins_adding": 0,
+     "wins_removing": 0,
+     "mean_change": 0,
+     "median_change": 0
+    },
+    "sort / stable_sort": {
+     "wins_adding": 0,
+     "wins_removing": 3,
+     "mean_change": -0.06,
+     "median_change": 0
+    },
+    "long long": {
+     "wins_adding": 2,
+     "wins_removing": 9,
+     "mean_change": -0.25,
+     "median_change": 0
+    },
+    "double / float": {
+     "wins_adding": 0,
+     "wins_removing": 10,
+     "mean_change": -0.28,
+     "median_change": 0
+    },
+    "loops (for/while)": {
+     "wins_adding": 0,
+     "wins_removing": 3,
+     "mean_change": -0.26,
+     "median_change": 0
+    },
+    "division or modulo operator": {
+     "wins_adding": 3,
+     "wins_removing": 9,
+     "mean_change": 0.03,
+     "median_change": 0
+    },
+    "pow / sqrt / math calls": {
+     "wins_adding": 0,
+     "wins_removing": 1,
+     "mean_change": -0.03,
+     "median_change": 0
+    },
+    "user functions": {
+     "wins_adding": 0,
+     "wins_removing": 0,
+     "mean_change": 0.14,
+     "median_change": 0
+    },
+    "static / global arrays": {
+     "wins_adding": 5,
+     "wins_removing": 6,
+     "mean_change": -0.05,
+     "median_change": 0
+    },
+    "lines of code": {
+     "wins_adding": 0,
+     "wins_removing": 0,
+     "mean_change": -5.92,
+     "median_change": -1
+    }
+   }
+  },
+  "dpo-typical": {
+   "wins_analysed": 34,
+   "instructions_saved_total": 2814,
+   "saved_by_class": {
+    "call": 328,
+    "branch": 438,
+    "move": 1145,
+    "stack": 174,
+    "compare": 263,
+    "lea": 159,
+    "alu": 246,
+    "multiply": 13,
+    "divide": -7,
+    "simd": 14,
+    "other": 41
+   },
+   "share_of_saving_percent": {
+    "call": 11.7,
+    "branch": 15.6,
+    "move": 40.7,
+    "stack": 6.2,
+    "compare": 9.3,
+    "lea": 5.7,
+    "alu": 8.7,
+    "multiply": 0.5,
+    "divide": -0.2,
+    "simd": 0.5,
+    "other": 1.5
+   },
+   "class_cut_percent_of_seed": {
+    "call": 58.9,
+    "branch": 48.9,
+    "move": 54.2,
+    "stack": 40.3,
+    "compare": 42.4,
+    "lea": 36.0,
+    "alu": 29.6,
+    "multiply": 40.6,
+    "divide": -38.9,
+    "simd": 35.9,
+    "other": 46.6
+   },
+   "source_features": {
+    "fast_io (scanf/printf/getchar/fread)": {
+     "wins_adding": 31,
+     "wins_removing": 0,
+     "mean_change": 2.62,
+     "median_change": 2.0
+    },
+    "iostream (cin/cout)": {
+     "wins_adding": 0,
+     "wins_removing": 30,
+     "mean_change": -3.44,
+     "median_change": -3.0
+    },
+    "sync_with_stdio / cin.tie": {
+     "wins_adding": 0,
+     "wins_removing": 8,
+     "mean_change": -0.5,
+     "median_change": 0.0
+    },
+    "endl": {
+     "wins_adding": 0,
+     "wins_removing": 1,
+     "mean_change": -0.03,
+     "median_change": 0.0
+    },
+    "vector": {
+     "wins_adding": 0,
+     "wins_removing": 10,
+     "mean_change": -0.82,
+     "median_change": 0.0
+    },
+    "string": {
+     "wins_adding": 0,
+     "wins_removing": 12,
+     "mean_change": -0.56,
+     "median_change": 0.0
+    },
+    "map / unordered_map": {
+     "wins_adding": 0,
+     "wins_removing": 1,
+     "mean_change": -0.03,
+     "median_change": 0.0
+    },
+    "set / unordered_set": {
+     "wins_adding": 0,
+     "wins_removing": 0,
+     "mean_change": 0,
+     "median_change": 0.0
+    },
+    "queue / deque / stack / priority_queue": {
+     "wins_adding": 0,
+     "wins_removing": 0,
+     "mean_change": 0,
+     "median_change": 0.0
+    },
+    "sort / stable_sort": {
+     "wins_adding": 0,
+     "wins_removing": 3,
+     "mean_change": -0.09,
+     "median_change": 0.0
+    },
+    "long long": {
+     "wins_adding": 4,
+     "wins_removing": 10,
+     "mean_change": -0.35,
+     "median_change": 0.0
+    },
+    "double / float": {
+     "wins_adding": 0,
+     "wins_removing": 7,
+     "mean_change": -0.35,
+     "median_change": 0.0
+    },
+    "loops (for/while)": {
+     "wins_adding": 0,
+     "wins_removing": 3,
+     "mean_change": -0.5,
+     "median_change": 0.0
+    },
+    "division or modulo operator": {
+     "wins_adding": 2,
+     "wins_removing": 15,
+     "mean_change": -0.44,
+     "median_change": -0.5
+    },
+    "pow / sqrt / math calls": {
+     "wins_adding": 0,
+     "wins_removing": 0,
+     "mean_change": 0.06,
+     "median_change": 0.0
+    },
+    "user functions": {
+     "wins_adding": 0,
+     "wins_removing": 1,
+     "mean_change": -1.18,
+     "median_change": -1.0
+    },
+    "static / global arrays": {
+     "wins_adding": 12,
+     "wins_removing": 2,
+     "mean_change": 0.24,
+     "median_change": 0.0
+    },
+    "lines of code": {
+     "wins_adding": 0,
+     "wins_removing": 0,
+     "mean_change": -12.44,
+     "median_change": -8.0
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,155 @@
+# Win-by-win notes (best of 8, leanest strong win per problem; seed -> model weighted count)
+
+## DPO rewrite (dpo-typical)
+- p00001 287->106: cin/cout -> scanf/printf; std::sort(greater) on 10 items -> inline swap double loop (no sort template instantiation); std::array<u_int> -> int[].
+- p00003 75->46: iostream -> stdio; DROPPED triangle-inequality checks (safe: a Pythagorean equality with positive sides implies a valid triangle), so semantic simplification; adds 1LL casts.
+- p00015 399->93: big-number add with std::string, += and reverse -> char arrays, two indices, print digits backwards (no reverse, no string growth); bits/stdc++ macro header dropped.
+- p00590 115->56: macro/template boilerplate removed; sieve sized to the problem (10000 vs 100001), j starts at i*i; ll -> int; cin -> scanf.
+- p00605 105->74: calloc/free per test -> global static arrays; cin -> scanf; ternary output -> two printf.
+- p00780 88->61: ALGORITHMIC: linear sieve + O(pi(n)^2) pair loop -> plain sieve + single loop i<=n/2 checking isPrime[n-i].
+- p00836 221->209: helper function inlined, cin -> scanf, adds early break when running sum > n (pruning). Small cut.
+- p02247 114->86: std::string with .at() (bounds-check/throw paths) -> char[] + fgets + manual length.
+- p02256 57->36: gcd: drops swap and 5 unused headers, cin -> scanf (uses long long, still leaner).
+- p02465 407->79: set_difference + inserter into vector<long long> (#define int long long) -> two-pointer merge printing directly from global int arrays.
+- p02765 35->21: if-branch -> branchless arithmetic r+(n<10)*(10-n)*100; ll -> int.
+- p02777 132->28: strings -> char arrays, compares only u[0]==s[0]. HAZARD: correct only if S and T differ in their first letter; passed all tests, but it is a spec shortcut.
+- p02812 79->32: std::string -> char[]; scanf("%*d") skips the unused n; scan until '\0'.
+- p02900 295->122: factorisation into vector<pair> -> count-only trial division (no container); own gcd.
+- p03060 163->74: METRIC BLIND SPOT: O(n) greedy (sum of positive v-c) -> O(2^n * n) subset brute force (n<=20). Fewer static instructions (no vectors), asymptotically worse; passed the runtime gate on the test inputs.
+- p03075 84->24: ALGORITHMIC INSIGHT: O(25) pairwise check -> single check (e-a)>k, using the guarantee that coordinates are increasing; no array.
+- p03086 78->45: one-pass run length -> O(n^2) restart scan (n<=10); dropped 100-line header block. Leaner but asymptotically worse (harmless here).
+- p03131 63->45: same formula; only I/O and boilerplate removed.
+- p03207 59->41: same logic; I/O; running max inline.
+- p03219 31->18: pure I/O swap (cin/cout -> scanf/printf).
+- p03227 101->22: std::string -> char[4], strlen, puts.
+- p03231 285->179: keeps bits/stdc++ and cin for strings (mixes scanf and cin); removes global `const vector<int> dx,dy` (startup constructor code) and templates; index math i*(n/g) replaces i*l/m (one fewer multiply/divide per iteration); early return.
+- p03287 501->335: std::map -> std::unordered_map with a single find (no double lookup); prefix array reused in place.
+- p03364 196->123: METRIC BLIND SPOT: seed is O(n^3) using the insight "only shift A, answer*n"; model checks all (A,B) shifts with % indexing, O(n^4) with early exit. Fewer static instructions, far more work for large n; passed the runtime gate on the test inputs.
+- p03370 172->65: vector + accumulate + min_element + template reader -> one fused loop (read, track min, subtract).
+- p03473 24->13: I/O only.
+- p03501 36->20: three redundant branches -> one ternary min.
+- p03543 79->22: string -> char[5]; two branches merged into one condition.
+- p03546 417->133: vector<vector<int>> with .at() -> static int dis[][]; Floyd-Warshall kept; counter array removed by accumulating during the read (streaming).
+- p03557 586->444: vectors -> global arrays; keeps std::sort and lower/upper_bound. Moderate.
+- p03631 81->18: string -> char[]; no result string.
+- p03733 93->41: array + sentinel -> streaming two-variable loop (O(1) memory).
+- p03775 125->78: integer digit-count loops -> floor(log10(x))+1 with fmin/fmax. STATIC CAVEAT: libm calls count as one instruction each but cost far more at run time.
+- p03834 65->12: string.at() -> char[19], puts.
+
+## DPO from scratch (dpo-scratch; the model saw only the statement, the seed is a typical human solution)
+- p00003 75->58: sorts the three sides with two swaps and checks a single a^2+b^2==c^2 (no triangle checks); scanf/printf. Normalise-then-check-once.
+- p00015 399->384: vector<int> digit add with push_back and iostream; barely leaner than the string version.
+- p00101 124->49: getline + string::find loop -> char[] + strncmp scan printing char by char. Runtime caveat: strlen in the loop condition (quadratic per line).
+- p00605 105->99: stores the whole n x k matrix and sums columns; scanf. Small cut.
+- p00780 88->79: plain sieve to 32768 + single loop i<=n/2; iostream with sync off.
+- p00946 393->119: METRIC BLIND SPOT: set + reverse scan (O(m log n)) -> std::list with linear find per request (O(n*m)), endl per line. Fewer static instructions, slower algorithm.
+- p01151 765->480: METRIC BLIND SPOT: memoised DFS (unordered_map on a state hash) -> plain DFS without memo, re-summing the played vector at every node. Less code, exponential worst case.
+- p02247 114->96: std::string with [] and early break, iostream with sync off.
+- p02256 57->36: gcd with scanf/printf, no swap, no unused headers.
+- p02426 233->218: std::bitset<64> -> raw unsigned long long bit operations; manual popcount loop; endl. Small.
+- p02455 267->261: same std::set solution, sync_with_stdio off. Tiny.
+- p02457 448->426: same std::set; one fused lower_bound loop (also fixes the seed's deref-before-end-check order); endl.
+- p02465 407->192: set_difference + inserter into vector<long long> -> two-pointer merge printing directly; int not long long.
+- p02765 35->30: int instead of long long; one output statement, no trailing newline.
+- p02777 132->111: decrement then a single cout; no trailing newline.
+- p02812 79->70: plain iostream, no macros, no trailing newline. Small.
+- p02927 191->190: inner loop starts at 22 (range pruning). Negligible.
+- p03075 84->66: double loop over a 5-array -> all 10 pairwise differences unrolled into one condition (no array, no loop). Did not find the rewrite model's "only e-a matters" insight.
+- p03219 31->26: no trailing newline, local variables. Tiny.
+- p03227 101->50: std::reverse on the string, no header soup.
+- p03231 285->151: swap so n<=m; __gcd builtin; index i*n/g; early return; no global vectors.
+- p03364 196->135: SAME O(n^4) all-(A,B) brute force as the DPO rewrite model (the seed's O(n^3) "shift only A, times n" insight is lost in both). Blind spot repeated.
+- p03501 36->21: redundant middle branch removed; scanf/printf.
+- p03543 79->69: generic window loop over 3-char runs with early return.
+- p03557 586->461: VLA long long arrays + sort + bounds; scanf/printf.
+- p03631 81->43: READS THE NUMBER AS AN INT and compares n%10 with n/100: no string at all (representation change).
+- p03775 125->78: SAME log10-based digit count as the DPO rewrite model (consistent learned idiom; libm call caveat).
+- p03834 65->59: std::replace(',', ' '); endl.
+
+## Base from scratch (scratch-base) — contrast
+Style: textbook C++ (iostream + endl, std::string, helper functions, comments). Wins mostly come from the seed's clutter (.at(), set_difference + inserter), not from leaner I/O.
+- p00015 399->396: helper returning std::string with push_back + reverse; endl. Negligible.
+- p00101 124->115: string::find/replace loop, cin.ignore, endl.
+- p01151 765->298: plain DFS without memo, BUT carries the running sum as a parameter (leaner than DPO's version, which re-sums the vector at every node).
+- p02247 114->81: std::string::find loop (library search instead of hand loop); endl.
+- p02426 233->206: uint64_t masks + switch + __builtin_popcountll (better idiom than DPO's manual popcount loop).
+- p02457 448->431: same std::set, endl, fused lower_bound loop.
+- p02465 407->199: two-pointer merge with vector<int> and iostream (same idea as DPO).
+- p03227 101->55: std::reverse on string, endl.
+- p03277 557->556: METRIC BLIND SPOT IN BASE TOO: Fenwick-tree + binary search (O(n log^2 n)) -> nested multiset brute force over all subarrays (O(n^2 log n) memory and time). 0.2% static cut only.
+- p03287 501->487: unordered_map prefix counts with find + [] (double lookup), vector<long long>. Small.
+- p03501 36->35: std::min of two named fees; endl.
+- p03631 81->46: reads the number as an int, digit arithmetic (same representation change as DPO).
+- p03775 125->79: log10 lambda for digit counts (SO THE log10 IDIOM IS NOT DPO-SPECIFIC; it is the base model's style that DPO kept).
+- p03785 452->434: greedy rewritten cleanly with vector<int> (seed has #define int long long and a global constructor); small.
+- p03834 65->51: .at() -> [] ; endl.
+- p03086 78->73: same one-pass run-length algorithm, std::string range-for, endl.
+
+## Base rewrite (val-typical-base) — contrast
+Style: keeps the seed's structure and iostream, reformats, makes local edits; comments added. Wins come from library and algorithm swaps, rarely from I/O.
+- p00001 287->163: std::sort -> single-pass top-3 tracking (O(n), algorithmically nicer than DPO's swap loop); keeps cin/cout. DPO's version is still 35% leaner because of the I/O switch.
+- p00003 75->70: swap the largest side to the front and check once; keeps cin.
+- p00101 124->114: removes the #if file-input scaffolding; string::replace loop.
+- p00590 115->78: macro clean-up, memset sieve with j=i*i; keeps iostream.
+- p00609 715->332: METRIC BLIND SPOT: per-column sorted buckets + binary search -> all-pairs distance check O(an*bn) with doubles.
+- p00726 416->346: reformatting; const string& parameter (no copy).
+- p00734 141->130: clean-up of the pair search.
+- p00780 88->83: sieve + prime list + single loop over primes up to n/2 (same algorithmic fix as DPO).
+- p00803 91->84: std::upper_bound -> linear scan of a 97-entry table (smaller code, more work per query).
+- p00823 1305->817: map<string,I> with a proxy struct -> unordered_map + find; tokenizer rewritten.
+- p00946 393->220: std::set<int> -> vector<bool> used[] (direct indexing instead of a tree). Good data-structure swap; keeps iostream.
+- p00968 533->185: recursive comparator takes const string& instead of string by value (no copies per call); macros removed. One-token change, 65% cut.
+- p01151 765->745: cosmetic; explicit memo writes.
+- p01172 127->124: int -> unsigned (cheaper % and *10), dead negative check removed.
+- p01192 296->158: LOOP FUSION: two DP passes (count ways, then min coins) fused into one pass with canPay + minCoins.
+- p01209 560->554: factorisation loop restructured. Negligible.
+- p01499 463->458: lower_bound per element -> two-pointer sliding window.
+- p02247 114->75: string.at() -> char[] + strlen, early break; keeps cin/cout.
+- p02256 57->44: scanf/printf, manual swap.
+- p02278 485->457: new[] heap arrays -> fixed stack arrays.
+- p02426 233->215: bitset<64> -> uint64_t + __builtin_popcountll.
+- p02457 448->432: independent ifs -> else-if chain; fixes the end-iterator check order.
+- p02465 407->199: set_difference -> two-pointer merge; keeps #define int long long and iostream.
+- p02765 35->33: if -> max(0, ...).
+- p02777 132->36: strings -> char[] + strcmp (FULL compare: correct, unlike DPO's first-letter shortcut).
+- p02812 79->78: cosmetic.
+- p02836 269->126: MANUAL 4x UNROLL with branchless sum of comparisons. GCC -O3 auto-vectorises the plain loop into a long SIMD body; the hand-unrolled form stops that, so the STATIC count halves. Static-count artefact (runtime effect unclear).
+- p02851 706->498: map -> unordered_map; branches fused; sync off.
+- p02900 295->193: vector<pair> factorisation -> count-only function (same idea as DPO).
+- p02927 191->143: MANUAL UNROLL with breaks; again cuts the count by defeating GCC's own unroll/vectorise. Static-count artefact.
+- p02929 215->195: vector<char> -> string; sign flip as a ternary multiply.
+- p03060 163->140: vectors -> int arrays; KEEPS the O(n) greedy (correct algorithm; DPO switched to 2^n brute force).
+- p03075 84->64: five explicit checks (includes e-a, plus redundant adjacent ones); partial insight.
+- p03086 78->73: header soup removed, clean one-pass loop.
+- p03126 163->153: extra array removed, count during read.
+- p03131 63->54: k/2 -> k>>1, k%2 -> k&1 (manual strength reduction on signed long long; saves the sign fix-up); boilerplate removed.
+- p03187 243->237: cosmetic; std::reverse.
+- p03207 59->57: max/2 -> >>1.
+- p03219 31->28: Y/2 -> Y>>1 (drops the signed-division fix-up).
+- p03227 101->55: swap(str[0], str[2]) in place; header soup removed.
+- p03231 285->163: inline iterative gcd; early break; global vectors removed.
+- p03275 552->491: REMOVES the seed's hand-written getchar fast reader in favour of cin. The static count prefers library calls (one call instruction) over inlined parsing loops.
+- p03287 501->380: map -> unordered_map; initial count of 0 seeded.
+- p03364 196->85: KEEPS the O(n^3) "shift A only, times n" algorithm; replaces the doubled copy with % indexing and adds an early break. (Contrast: both DPO models dropped this insight for O(n^4).)
+- p03370 172->73: accumulate + min_element + template reader -> one fused loop (same as DPO); keeps cin.
+- p03440 1440->1109: recursive DSU find -> iterative path halving; range-for.
+- p03473 24->13: scanf/printf.
+- p03501 36->35: ternary.
+- p03517 1138->759: recursive DSU -> iterative path halving; macro removal.
+- p03536 845->720: DP table initialised only up to n instead of the full 5050x5050 (also a large real-time saving); fused condition.
+- p03546 417->334: .at() -> []; manual 2x unroll of the Floyd inner loop.
+- p03557 586->561: METRIC BLIND SPOT: lower/upper_bound -> linear scans with early break (O(n^2) worst case).
+- p03580 281->264: template reader -> int reader; recursive digit printer -> buffer loop.
+- p03611 241->200: vector.at() -> std::array with []; sync off.
+- p03631 81->43: reads an int and compares digits (same representation change as the scratch runs).
+- p03678 1005->965: cosmetic; const& operators.
+- p03704 587->541: helper removed; generic reader -> inline getchar loop (drops sign handling; input is positive).
+- p03733 93->89: cosmetic.
+- p03775 125->114: starts at floor(sqrt n) and walks down; keeps integer digit loops (no log10 here).
+- p03785 452->444: removes the global before-main constructor object.
+- p03800 200->173: REMOVES `#define _GLIBCXX_DEBUG` (checked-container debug mode) and uses a VLA; real saving.
+- p03823 504->502: drops "+ MOD" in a Fenwick update. HAZARD: w can be negative there, so (data+w)%MOD can go negative; passed the tests.
+- p03834 65->23: cin.read 19 raw bytes, patch two commas, cout.write 20 bytes. Clever raw I/O inside iostream.
+- p03931 209->196: skip zero DP states.
+- p03940 498->497: cosmetic.
+- p03967 84->72: small inline helpers, range-for.
