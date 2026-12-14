@@ -33,12 +33,13 @@ axs[0].set_ylabel('Number of problems'); axs[1].set_ylabel('Number of problems')
 fig.legend(handles=[Patch(color=BLUE,label='Human solution better than Qwen2.5-Coder-14B'),Patch(color=RED,label='Qwen2.5-Coder-14B better')],
            loc='upper center',ncol=2,frameon=False,bbox_to_anchor=(.5,.99),fontsize=7.5,handlelength=1.2)
 # (d) inference-time strategies with Qwen2.5-Coder-1.5B on 100 validation problems; numbers from report Table 1 (teammate's runs)
-S=[('Standard prompt',10,90772),('Assembly-aware prompt',8,99694),('Iterative refinement\n(4 calls)',11,528219)]
-ad.barh(range(3),[x[2]/1000 for x in S],color=['#9c9c9c','#9c9c9c','#f47230'],height=.6,lw=0); ad.invert_yaxis()
-ad.set_yticks(range(3),[x[0] for x in S]); ad.tick_params(axis='y',size=0)
-for i,x in enumerate(S): ad.text(x[2]/1000+10,i,f'{x[2]/1000:.0f}k tokens, {x[1]}/100 correct',va='center',fontsize=7)
-ad.set_xlim(0,900); ad.set_xlabel('Total tokens used (thousands)',fontsize=7.5); ad.xaxis.grid(True,color='#e6e6e6',lw=.6); ad.set_axisbelow(True)
-ad.set_title('(d) Inference-time fixes, Qwen2.5-Coder-1.5B',fontsize=8,pad=4)
+S=[('Assembly-aware prompt',-24.51,7,99694),('Iterative refinement',3.25,9,528219)]
+ad.barh(range(2),[x[1] for x in S],color=[RED if x[1]<0 else BLUE for x in S],height=.45,lw=0); ad.invert_yaxis(); ad.set_ylim(1.6,-.6)
+ad.axvline(0,color='#666',lw=.6); ad.set_yticks(range(2),[f'{x[0]}\n{x[2]} programs, {x[3]/90772:.1f}x tokens' for x in S]); ad.tick_params(axis='y',size=0)
+for i,x in enumerate(S):
+    ad.text(x[1]+(2 if x[1]>0 else -2),i,f'{x[1]:+.1f}%',va='center',ha='left' if x[1]>0 else 'right',fontsize=7.5)
+ad.set_xlim(-40,35); ad.set_xlabel('Mean instruction reduction vs. standard prompt (%)\nmatched passing programs; positive = fewer instructions',fontsize=7); ad.xaxis.grid(True,color='#e6e6e6',lw=.6); ad.set_axisbelow(True)
+ad.set_title('(d) Prompting and refinement, Qwen2.5-Coder-1.5B',fontsize=8,pad=4)
 fig.text(.5,.47,f'(b) and (c) use the same fastest human solution for each of the {N} timed problems, a subset of the 313 Qwen solved. Both faster and leaner on {both} of {N}.',ha='center',fontsize=7,color='#444')
 [fig.savefig(OUT/f'fig_headroom.{e}',dpi=300,bbox_inches='tight') for e in ('pdf','png')]
 # ---- C: stacked share bars

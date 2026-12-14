@@ -661,3 +661,6 @@ Change:
 
 ## Motivation figure 2x2 (2026-12-14, Claude)
 - `fig_headroom` now 2x2: (a) 746 -> 313 -> 182 subsets; (b) instruction histogram (182, median 51.9%); (c) runtime histogram (same 182 solutions, median 13.4%); (d) Qwen2.5-Coder-1.5B inference-time strategies from report Table 1: standard 91k tokens 10/100 all-original correct, assembly-aware 100k 8/100, iterative refinement 528k 11/100.
+
+## Motivation panel (d) switched to instruction change (2026-12-14, Claude)
+- (d) now shows mean cleanup-adjusted instruction reduction vs standard prompt for Qwen2.5-Coder-1.5B (report Table 1): assembly-aware -24.5% (7 matched, 1.1x tokens), iterative refinement +3.2% (9 matched, 5.8x tokens); correctness numbers removed per user. Medians were 0 for both.
