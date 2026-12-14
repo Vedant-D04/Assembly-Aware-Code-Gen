@@ -607,3 +607,9 @@ Change:
 - New figures in `results/report_figs/` (PDF + PNG), made by `bestof_tools/report_figures.py <outdir> <newruns dir>`:
   - `fig_tradeoff`: best-of-8 strong correctness vs median reduction, marker size = wins, scratch and rewrite panels (Table 2 numbers).
   - `fig_paired_reduction`: efficient prompt vs statement-trained DPO on 23 shared bo8 wins; median 33.3% -> 55.0%, DPO larger 15 / smaller 3 / equal 5, p = 0.008.
+
+## Report figures restyled (2026-12-14, Claude)
+- Replaced bubble/slope plots with bar charts (user found dots ugly). `fig_tradeoff` removed.
+  - `results/report_figs/fig_bestof8_overview.{pdf,png}`: Table 2 best-of-8 as three aligned horizontal-bar panels (correct, wins, median reduction); grey untrained, blue DPO, orange GRPO.
+  - `results/report_figs/fig_paired_reduction.{pdf,png}`: sorted per-problem difference (DPO minus efficient prompt) on the 23 problems both runs won; 15 larger, 3 smaller, 5 equal; median 33.3% -> 55.0%; p = 0.008.
+- Note for the report text: 23 is the overlap of two 30-win runs, not a total.
