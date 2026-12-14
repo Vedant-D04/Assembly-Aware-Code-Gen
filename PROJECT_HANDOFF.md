@@ -675,3 +675,4 @@ Change:
 - Add final DPO details: pair count, beta 0.5, lr 5e-6, 1 epoch, fresh LoRA, correctness-DPO mix direction 1 : correctness 2.
 - Reconcile 747 (5.1) vs 746 (baseline). Reference fig_headroom in 6.1 and fig_paired_reduction in 6.5; say 182 = completed timing search.
 - Cuts: drop token figure; shrink 5.3/6.2 and Table 1; trim 6.3 detail; shorten 6.4, 5.2; abstract to ~170 words.
+- Story/readability (add to review list): 6.2-6.4 read like a lab log; keep only "didn't work well enough, so we moved on". Add a one-line configuration roadmap at the start of Section 6 or in 5.6. Open 6.8 with a one-sentence takeaway before the limitations.
