@@ -653,3 +653,8 @@ Change:
 ## Motivation figure as histograms (2026-12-14, Claude)
 - `fig_headroom` now two histograms: instruction reduction by lowest-count human on 313 passing problems (median 72.6%, human better 309) and runtime reduction by fastest human on 182 (median 13.4%, human faster 173).
 - 182 = problems whose exhaustive human-timing search (356,279 programs) had completed, in processing order, out of 313; not a quality filter.
+
+## Motivation figures on the 182 timed problems (2026-12-14, Claude)
+- `fig_headroom` (option A): subset bars 746 -> 313 solved -> 182 timed, then histograms of instruction (median 51.9%, human leaner 157) and runtime (median 13.4%, human faster 173) reductions for the SAME fastest human solution; both on 154/182. Red = Qwen better, blue = human better.
+- `fig_headroom_bands` (option C): same 182 as stacked share bars (instructions: Qwen better 14%, 50%+ 53%; runtime: 10-25% band 85%).
+- Script: `bestof_tools/headroom_figure.py recheck14b/comparison.csv <outdir>`.
