@@ -664,3 +664,6 @@ Change:
 
 ## Motivation panel (d) switched to instruction change (2026-12-14, Claude)
 - (d) now shows mean cleanup-adjusted instruction reduction vs standard prompt for Qwen2.5-Coder-1.5B (report Table 1): assembly-aware -24.5% (7 matched, 1.1x tokens), iterative refinement +3.2% (9 matched, 5.8x tokens); correctness numbers removed per user. Medians were 0 for both.
+
+## Motivation figure final: 3 panels (2026-12-14, Claude)
+- User dropped panel (d) (1.5B). `fig_headroom` is now one row: (a) 746 -> 313 -> 182 subsets, (b) instruction histogram median 51.9%, (c) runtime histogram median 13.4%, same 182 fastest-human solutions.
