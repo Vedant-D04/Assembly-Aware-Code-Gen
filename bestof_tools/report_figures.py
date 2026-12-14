@@ -37,27 +37,40 @@ fig.legend(handles=[Patch(color=COL['U'],label='Untrained (prompting only)'),Pat
            loc='upper center',ncol=3,frameon=False,bbox_to_anchor=(.55,1.04),fontsize=7.5,handlelength=1.2)
 [fig.savefig(OUT/f'fig_bestof8_overview.{e}',dpi=300,bbox_inches='tight') for e in ('pdf','png')]
 
-# (b) per-problem difference on shared best-of-8 wins
-def cuts(run):
+# (b) per-problem difference on shared wins: 2x2 (rows: vs efficient prompt, vs untrained; cols: greedy, best-of-8)
+from math import comb
+def sign(a,b):
+    n=a+b; k=min(a,b); return min(1,2*sum(comb(n,i) for i in range(k+1))/2**n) if n else 1
+def find(run):
+    for base in [RUNS,Path('/tmp/port')]:
+        if (base/run/'scores').is_dir(): return base/run
+    raise SystemExit('missing run '+run)
+def cuts(run,arm):
     o={}
-    for p in sorted((RUNS/run/'scores').glob('*.json')):
-        r=json.load(open(p)); w=[x for x in r['candidates'][1:9] if bestof.is_win(x) and bestof.passes_strong(x)]
+    for p in sorted((find(run)/'scores').glob('*.json')):
+        r=json.load(open(p)); c=r['candidates']; rows=c[:1] if arm=='greedy' else c[1:9]
+        w=[x for x in rows if bestof.is_win(x) and bestof.passes_strong(x)]
         if w: o[r['problem_id']]=max(x['count_reduction_percent'] for x in w)
     return o
-A,B=cuts('efficient-base'),cuts('scratch-scratchdpo'); ks=sorted(set(A)&set(B),key=lambda k:B[k]-A[k],reverse=True)
-d=[B[k]-A[k] for k in ks]; up=sum(x>1e-9 for x in d); dn=sum(x<-1e-9 for x in d)
-fig,ax=plt.subplots(figsize=(3.4,2.4))
-cols=['#257de0' if x>1e-9 else ('#ec4647' if x<-1e-9 else '#9c9c9c') for x in d]
-ax.bar(range(len(d)),[x if abs(x)>1e-9 else 0 for x in d],width=.72,color=cols,lw=0)
-for i,x in enumerate(d):
-    if abs(x)<=1e-9: ax.plot([i-.3,i+.3],[0,0],color='#9c9c9c',lw=2.2,solid_capstyle='butt')
-ax.axhline(0,color='#666',lw=.6); ax.yaxis.grid(True,color=GRID,lw=.6); ax.set_axisbelow(True)
-ax.spines['left'].set_visible(True); ax.tick_params(axis='y',size=2)
-ax.set_xticks([]); ax.set_xlim(-.8,len(d)-.2)
-ax.set_xlabel(f'{len(ks)} problems won by both runs (each run won 30), sorted',color=TXT2)
-ax.set_ylabel('Reduction difference (pp)\nDPO $-$ efficient prompt')
-ma,mb=st.median(A[k] for k in ks),st.median(B[k] for k in ks)
-ax.text(.97,.95,f'DPO larger: {up}   smaller: {dn}   equal: {len(d)-up-dn}\nMedian reduction {ma:.1f}% $\\rightarrow$ {mb:.1f}%\nSign test p = 0.008',
-        transform=ax.transAxes,ha='right',va='top',fontsize=7,color='#191919',linespacing=1.4)
+DPO='scratch-scratchdpo'; BASES=[('efficient-base','efficient prompt'),('scratch-base','untrained model')]
+fig,axs=plt.subplots(2,2,figsize=(6.9,4.6),sharey=True,gridspec_kw={'hspace':.5,'wspace':.08})
+for i,(base,bname) in enumerate(BASES):
+    for j,(arm,aname) in enumerate([('greedy','Greedy'),('bo8','Best of 8')]):
+        ax=axs[i][j]; A,B=cuts(base,arm),cuts(DPO,arm)
+        ks=sorted(set(A)&set(B),key=lambda k:B[k]-A[k],reverse=True); d=[B[k]-A[k] for k in ks]
+        up=sum(x>1e-9 for x in d); dn=sum(x<-1e-9 for x in d); eq=len(d)-up-dn
+        cols=['#257de0' if x>1e-9 else ('#ec4647' if x<-1e-9 else '#9c9c9c') for x in d]
+        ax.bar(range(len(d)),[x if abs(x)>1e-9 else 0 for x in d],width=.72,color=cols,lw=0)
+        for k,x in enumerate(d):
+            if abs(x)<=1e-9: ax.plot([k-.3,k+.3],[0,0],color='#9c9c9c',lw=2.2,solid_capstyle='butt')
+        ax.axhline(0,color='#666',lw=.6); ax.yaxis.grid(True,color=GRID,lw=.6); ax.set_axisbelow(True)
+        ax.spines['left'].set_visible(True); ax.tick_params(axis='y',size=2); ax.set_xticks([]); ax.set_xlim(-.8,max(len(d),12)-.2)
+        ma,mb=st.median(A[k] for k in ks),st.median(B[k] for k in ks)
+        ax.set_title(f'{aname}: DPO vs. {bname}',fontsize=8,pad=4)
+        ax.set_xlabel(f'{len(ks)} problems won by both (wins: {'prompt' if i==0 else 'untrained'} {len(A)}, DPO {len(B)})',color=TXT2,fontsize=7)
+        ax.text(.97,.95,f'DPO larger {up}, smaller {dn}, equal {eq}\nmedian {ma:.1f}% $\\rightarrow$ {mb:.1f}%   p = {sign(up,dn):.3f}',
+                transform=ax.transAxes,ha='right',va='top',fontsize=6.8,color='#191919',linespacing=1.4)
+        print(arm,base,len(ks),len(A),len(B),up,dn,eq,round(ma,1),round(mb,1),round(sign(up,dn),3))
+fig.suptitle('Statement-trained DPO vs. baselines, on problems both won (scratch generation)',fontsize=8.5,y=.99)
+for i in range(2): axs[i][0].set_ylabel('Reduction difference (pp)\nDPO $-$ baseline')
 [fig.savefig(OUT/f'fig_paired_reduction.{e}',dpi=300,bbox_inches='tight') for e in ('pdf','png')]
-print(len(ks),round(ma,1),round(mb,1),up,dn)

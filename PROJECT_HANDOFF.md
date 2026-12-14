@@ -613,3 +613,10 @@ Change:
   - `results/report_figs/fig_bestof8_overview.{pdf,png}`: Table 2 best-of-8 as three aligned horizontal-bar panels (correct, wins, median reduction); grey untrained, blue DPO, orange GRPO.
   - `results/report_figs/fig_paired_reduction.{pdf,png}`: sorted per-problem difference (DPO minus efficient prompt) on the 23 problems both runs won; 15 larger, 3 smaller, 5 equal; median 33.3% -> 55.0%; p = 0.008.
 - Note for the report text: 23 is the overlap of two 30-win runs, not a total.
+
+## Paired-reduction figure now 2x2 (2026-12-14, Claude)
+- `results/report_figs/fig_paired_reduction.{pdf,png}`: statement-trained DPO (scratch-scratchdpo) vs baselines on problems both won, sorted per-problem difference.
+  - Greedy vs efficient prompt: 7 shared, larger 5 / smaller 2, median 44.4% -> 56.9%, p = 0.453.
+  - Best-of-8 vs efficient prompt: 23 shared, 15 / 3 / 5 equal, 33.3% -> 55.0%, p = 0.008.
+  - Greedy vs untrained (scratch-base): 5 shared, 5 / 0, 43.2% -> 58.0%, p = 0.062.
+  - Best-of-8 vs untrained: 9 shared, 9 / 0, 21.5% -> 60.5%, p = 0.004.
