@@ -682,3 +682,5 @@ Change:
 ## Review of report draft v2 (2026-12-14, Claude)
 - v2 (9 pp incl. refs) uses NeurIPS template, fig_headroom_bands as Fig 1, own Table-2 bar chart as Fig 3, fig_paired_reduction 2x2 as Fig 4; numbers checked and match.
 - Remaining: body runs onto p8 (cut Fig 2, the 1.5B plots); eval-split contradiction (6.3 vs 6.8/Conclusion) still present; statistical-analysis paragraph should add bo8 vs standard-prompt p-values; 5.6 still lacks DPO pair count / beta / lr / epochs / correctness-DPO mix. Optional: title to "Assembly-Aware Code Generation", intro contribution bullets, trim 6.3.
+
+- **2026-12-14 · Claude Code (h76).** Report review correction: 6.3's "reserved evaluation cohort" is accurate. Per GRPO_RESULTS.md, jobs 54338/54339 scored the 14B GRPO arms (base 35, control 35, assembly 39 of 100) one-shot on the 100 reserved evaluation problems. The DPO and best-of-8 work is on validation only. The earlier review item "change 6.3 to validation set" is withdrawn; 6.8 and the Conclusion were reworded so they no longer claim the evaluation split is untouched.
