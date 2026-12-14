@@ -628,3 +628,6 @@ Change:
 - Rows: statement-trained DPO (scratch-scratchdpo), rewrite-trained DPO (dpo-scratch); cols: greedy, best-of-8; all vs efficient-base on problems both won.
   - Rewrite-trained DPO greedy: 8 shared, 5/3, 17.5% -> 14.0%, p = 0.727.
   - Rewrite-trained DPO best-of-8: 23 shared, larger 8 / smaller 14 / equal 1, 33.3% -> 21.4%, p = 0.286 (prompt cuts more; not significant).
+
+## Paired-reduction figure back to 1x2 (2026-12-14, Claude)
+- User chose the statement-trained DPO vs efficient prompt version (greedy + best-of-8). Rewrite-trained row numbers stay recorded in h60.
