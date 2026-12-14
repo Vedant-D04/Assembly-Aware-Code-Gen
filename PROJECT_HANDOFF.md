@@ -593,3 +593,11 @@ Change:
 
 ## 2026-12-14 01:25 UTC: complexity summary added (Claude)
 - `results/win_notes_new_runs.md` now ends with a per-run table of ALGO-/ALGO+ counts: 30/404 wins (7%) got asymptotically slower; best model (rewrite DPO) kept or improved complexity in 31/34 (91%), only 2 meaningful slowdowns (p03364, p03060). Showcase p03557: DPO kept binary search at count 444 while untrained/GRPO went O(n^2) at 561.
+
+## Future-work plan (2026-12-14, Claude)
+- Tree diagram: `results/future_work_tree.png` (also Mac `transfers/future_work_tree.png`).
+- Goal: lean, correct and portable code by default. Order of work 1 -> 2 -> 3; immediate checks any time.
+  1. Fix the signal: max-size test inputs; executed-instruction reward (perf/Valgrind gate, then static ranking).
+  2. Retrain on it: DPO + supervised term (lean habits of DPO with safer-DPO correctness); larger training set.
+  3. Generalize: multi-compiler reward (x86/ARM, GCC/Clang); application-specific optimization (GPU work renamed to this; ignore GPU for now).
+  - Immediate checks: DPO + lean prompt; held-out evaluation split for best models.
