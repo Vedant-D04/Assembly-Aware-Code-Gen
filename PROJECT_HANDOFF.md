@@ -601,3 +601,9 @@ Change:
   2. Retrain on it: DPO + supervised term (lean habits of DPO with safer-DPO correctness); larger training set.
   3. Generalize: multi-compiler reward (x86/ARM, GCC/Clang); application-specific optimization (GPU work renamed to this; ignore GPU for now).
   - Immediate checks: DPO + lean prompt; held-out evaluation split for best models.
+
+## Report figures (2026-12-14, Claude)
+- Report draft reviewed (9 pages incl. refs; target 4-7). Suggested: drop Figure 1 (token trade-off; Table 1 has the numbers), trim 5.3/6.3/6.4.
+- New figures in `results/report_figs/` (PDF + PNG), made by `bestof_tools/report_figures.py <outdir> <newruns dir>`:
+  - `fig_tradeoff`: best-of-8 strong correctness vs median reduction, marker size = wins, scratch and rewrite panels (Table 2 numbers).
+  - `fig_paired_reduction`: efficient prompt vs statement-trained DPO on 23 shared bo8 wins; median 33.3% -> 55.0%, DPO larger 15 / smaller 3 / equal 5, p = 0.008.
