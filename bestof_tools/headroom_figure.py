@@ -21,18 +21,25 @@ def hist(ax,v,title,xl,bins):
     m=st.median(v); ax.axvline(m,color='#191919',ls='--',lw=.8); ax.text(m,max(c)*1.03,f' median {m:.1f}%',fontsize=7,va='bottom')
     ax.set_ylim(0,max(c)*1.15); ax.set_title(title,fontsize=8,pad=4); ax.set_xlabel(xl,fontsize=7.5)
     ax.yaxis.grid(True,color='#e6e6e6',lw=.6); ax.set_axisbelow(True)
-fig,(af,*axs)=plt.subplots(1,3,figsize=(7.2,2.45),gridspec_kw={'wspace':.42,'width_ratios':[.75,1.3,1.1]})
+fig,AX=plt.subplots(2,2,figsize=(6.9,4.7),gridspec_kw={'wspace':.42,'hspace':.75}); af,axs,ad=AX[0][0],[AX[0][1],AX[1][0]],AX[1][1]
 F=[('All problems',746,'#c8c8c8'),('Qwen solved',313,'#9c9c9c'),('Timed (subset)',N,'#191919')]
 af.barh(range(3),[f[1] for f in F],color=[f[2] for f in F],height=.6,lw=0); af.invert_yaxis()
 af.set_yticks(range(3),[f[0] for f in F]); af.tick_params(axis='y',size=0); af.set_xticks([]); af.spines['bottom'].set_visible(False)
 for i,f in enumerate(F): af.text(f[1]+15,i,str(f[1]),va='center',fontsize=7.5)
-af.set_xlim(0,900); af.set_title('Problem subsets\n ',fontsize=8,pad=4)
-hist(axs[0],ins,f'Weighted instructions\nhuman leaner on {sum(x>0 for x in ins)} of {N}','Reduction by human solution (%)',list(range(-100,101,10)))
-hist(axs[1],tim,f'Runtime\nhuman faster on {sum(x>0 for x in tim)} of {N}','Reduction by human solution (%)',list(range(-10,41,5)))
-axs[0].set_ylabel('Number of problems'); axs[0].text(-98,axs[0].get_ylim()[1]*.55,'$\\leq -$100%\nclipped',fontsize=6,color='#666')
+af.set_xlim(0,900); af.set_title('(a) Problem subsets (Qwen2.5-Coder-14B)',fontsize=8,pad=4)
+hist(axs[0],ins,f'(b) Weighted instructions: human leaner on {sum(x>0 for x in ins)} of {N}','Reduction by human solution (%)',list(range(-100,101,10)))
+hist(axs[1],tim,f'(c) Runtime: human faster on {sum(x>0 for x in tim)} of {N}','Reduction by human solution (%)',list(range(-10,41,5)))
+axs[0].set_ylabel('Number of problems'); axs[1].set_ylabel('Number of problems'); axs[0].text(-98,axs[0].get_ylim()[1]*.55,'$\\leq -$100%\nclipped',fontsize=6,color='#666')
 fig.legend(handles=[Patch(color=BLUE,label='Human solution better than Qwen2.5-Coder-14B'),Patch(color=RED,label='Qwen2.5-Coder-14B better')],
-           loc='upper center',ncol=2,frameon=False,bbox_to_anchor=(.62,1.1),fontsize=7.5,handlelength=1.2)
-fig.text(.62,-.1,f'Both histograms use the same fastest human solution for each of the {N} timed problems (a subset of the 313 Qwen solved). Both faster and leaner on {both} of {N}.',ha='center',fontsize=7,color='#444')
+           loc='upper center',ncol=2,frameon=False,bbox_to_anchor=(.5,.99),fontsize=7.5,handlelength=1.2)
+# (d) inference-time strategies with Qwen2.5-Coder-1.5B on 100 validation problems; numbers from report Table 1 (teammate's runs)
+S=[('Standard prompt',10,90772),('Assembly-aware prompt',8,99694),('Iterative refinement\n(4 calls)',11,528219)]
+ad.barh(range(3),[x[2]/1000 for x in S],color=['#9c9c9c','#9c9c9c','#f47230'],height=.6,lw=0); ad.invert_yaxis()
+ad.set_yticks(range(3),[x[0] for x in S]); ad.tick_params(axis='y',size=0)
+for i,x in enumerate(S): ad.text(x[2]/1000+10,i,f'{x[2]/1000:.0f}k tokens, {x[1]}/100 correct',va='center',fontsize=7)
+ad.set_xlim(0,900); ad.set_xlabel('Total tokens used (thousands)',fontsize=7.5); ad.xaxis.grid(True,color='#e6e6e6',lw=.6); ad.set_axisbelow(True)
+ad.set_title('(d) Inference-time fixes, Qwen2.5-Coder-1.5B',fontsize=8,pad=4)
+fig.text(.5,.47,f'(b) and (c) use the same fastest human solution for each of the {N} timed problems, a subset of the 313 Qwen solved. Both faster and leaner on {both} of {N}.',ha='center',fontsize=7,color='#444')
 [fig.savefig(OUT/f'fig_headroom.{e}',dpi=300,bbox_inches='tight') for e in ('pdf','png')]
 # ---- C: stacked share bars
 E=[-1e9,0,10,25,50,1e9]; labs=['Qwen better','Human 0-10% better','10-25%','25-50%','50%+']; cols=[RED,'#c6dcf7','#84b9f3','#3f8fe6','#1a5fb0']
