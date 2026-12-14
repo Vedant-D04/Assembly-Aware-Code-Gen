@@ -646,3 +646,6 @@ Change:
 - `fig_headroom` now: (a) Qwen2.5-Coder-14B outcomes on 746 (313 pass / 373 wrong / 60 compile error, from data/qwen14b_baseline/comparison.csv); (b) gap to lowest-count human on the 313 passing, median 72.6%, human better 309 (98.7%); (c) runtime gap to fastest human on the 182 timed problems (recheck14b), median 13.4%, human better 173 (95.1%).
 - Usage: `bestof_tools/headroom_figure.py data/qwen14b_baseline/comparison.csv recheck14b/comparison.csv <outdir>`.
 - Note: report text's 51.86% is vs the fastest human on 182; panel (b) is vs the lowest-count human on 313.
+
+## Motivation figure simplified (2026-12-14, Claude)
+- `fig_headroom` is now two plain bar pairs (model vs best human, medians): weighted instructions 213 vs 59 on 313 passing problems (human better on 309); runtime 3.79 ms vs 3.29 ms on 182 timed problems (human faster on 173).
