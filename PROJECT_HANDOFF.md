@@ -620,3 +620,6 @@ Change:
   - Best-of-8 vs efficient prompt: 23 shared, 15 / 3 / 5 equal, 33.3% -> 55.0%, p = 0.008.
   - Greedy vs untrained (scratch-base): 5 shared, 5 / 0, 43.2% -> 58.0%, p = 0.062.
   - Best-of-8 vs untrained: 9 shared, 9 / 0, 21.5% -> 60.5%, p = 0.004.
+
+## Paired-reduction figure trimmed to 1x2 (2026-12-14, Claude)
+- User asked for only DPO vs efficient prompt: greedy (7 shared of 16/15 wins, 5/2, p = 0.453) and best-of-8 (23 shared of 30/30, 15/3/5, p = 0.008). Untrained-baseline rows dropped (numbers kept in h58).
