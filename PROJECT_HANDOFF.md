@@ -623,3 +623,8 @@ Change:
 
 ## Paired-reduction figure trimmed to 1x2 (2026-12-14, Claude)
 - User asked for only DPO vs efficient prompt: greedy (7 shared of 16/15 wins, 5/2, p = 0.453) and best-of-8 (23 shared of 30/30, 15/3/5, p = 0.008). Untrained-baseline rows dropped (numbers kept in h58).
+
+## Paired-reduction figure 2x2 vs efficient prompt (2026-12-14, Claude)
+- Rows: statement-trained DPO (scratch-scratchdpo), rewrite-trained DPO (dpo-scratch); cols: greedy, best-of-8; all vs efficient-base on problems both won.
+  - Rewrite-trained DPO greedy: 8 shared, 5/3, 17.5% -> 14.0%, p = 0.727.
+  - Rewrite-trained DPO best-of-8: 23 shared, larger 8 / smaller 14 / equal 1, 33.3% -> 21.4%, p = 0.286 (prompt cuts more; not significant).

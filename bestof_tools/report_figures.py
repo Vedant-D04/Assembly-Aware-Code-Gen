@@ -52,9 +52,9 @@ def cuts(run,arm):
         w=[x for x in rows if bestof.is_win(x) and bestof.passes_strong(x)]
         if w: o[r['problem_id']]=max(x['count_reduction_percent'] for x in w)
     return o
-DPO='scratch-scratchdpo'; BASES=[('efficient-base','efficient prompt')]
-fig,axs=plt.subplots(1,2,figsize=(6.9,2.5),sharey=True,gridspec_kw={'wspace':.08}); axs=[axs]
-for i,(base,bname) in enumerate(BASES):
+ROWS=[('scratch-scratchdpo','Statement-trained DPO'),('dpo-scratch','Rewrite-trained DPO')]; base,bname='efficient-base','efficient prompt'
+fig,axs=plt.subplots(2,2,figsize=(6.9,4.6),sharey=True,gridspec_kw={'hspace':.55,'wspace':.08})
+for i,(DPO,dname) in enumerate(ROWS):
     for j,(arm,aname) in enumerate([('greedy','Greedy'),('bo8','Best of 8')]):
         ax=axs[i][j]; A,B=cuts(base,arm),cuts(DPO,arm)
         ks=sorted(set(A)&set(B),key=lambda k:B[k]-A[k],reverse=True); d=[B[k]-A[k] for k in ks]
@@ -66,11 +66,11 @@ for i,(base,bname) in enumerate(BASES):
         ax.axhline(0,color='#666',lw=.6); ax.yaxis.grid(True,color=GRID,lw=.6); ax.set_axisbelow(True)
         ax.spines['left'].set_visible(True); ax.tick_params(axis='y',size=2); ax.set_xticks([]); ax.set_xlim(-.8,max(len(d),12)-.2)
         ma,mb=st.median(A[k] for k in ks),st.median(B[k] for k in ks)
-        ax.set_title(aname,fontsize=8,pad=4)
-        ax.set_xlabel(f'{len(ks)} problems won by both (wins: {'prompt' if i==0 else 'untrained'} {len(A)}, DPO {len(B)})',color=TXT2,fontsize=7)
+        ax.set_title(f'{dname}, {aname.lower()}',fontsize=8,pad=4)
+        ax.set_xlabel(f'{len(ks)} problems won by both (wins: prompt {len(A)}, DPO {len(B)})',color=TXT2,fontsize=7)
         ax.text(.97,.95,f'DPO larger {up}, smaller {dn}, equal {eq}\nmedian {ma:.1f}% $\\rightarrow$ {mb:.1f}%   p = {sign(up,dn):.3f}',
                 transform=ax.transAxes,ha='right',va='top',fontsize=6.8,color='#191919',linespacing=1.4)
-        print(arm,base,len(ks),len(A),len(B),up,dn,eq,round(ma,1),round(mb,1),round(sign(up,dn),3))
-fig.suptitle('Statement-trained DPO vs. efficient prompt on problems both won (scratch generation)',fontsize=8.5,y=1.04)
-axs[0][0].set_ylabel('Reduction difference (pp)\nDPO $-$ efficient prompt')
+        print(arm,DPO,len(ks),len(A),len(B),up,dn,eq,round(ma,1),round(mb,1),round(sign(up,dn),3))
+fig.suptitle('DPO vs. efficient prompt on problems both won (scratch generation)',fontsize=8.5,y=.99)
+for i in range(2): axs[i][0].set_ylabel('Reduction difference (pp)\nDPO $-$ efficient prompt')
 [fig.savefig(OUT/f'fig_paired_reduction.{e}',dpi=300,bbox_inches='tight') for e in ('pdf','png')]
