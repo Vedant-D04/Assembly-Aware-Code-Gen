@@ -52,11 +52,13 @@ def cuts(run,arm):
         w=[x for x in rows if bestof.is_win(x) and bestof.passes_strong(x)]
         if w: o[r['problem_id']]=max(x['count_reduction_percent'] for x in w)
     return o
-ROWS=[('scratch-scratchdpo','Statement-trained DPO')]; base,bname='efficient-base','efficient prompt'
-fig,axs=plt.subplots(1,2,figsize=(6.9,2.5),sharey=True,gridspec_kw={'wspace':.08}); axs=[axs]
-for i,(DPO,dname) in enumerate(ROWS):
-    for j,(arm,aname) in enumerate([('greedy','Greedy'),('bo8','Best of 8')]):
-        ax=axs[i][j]; A,B=cuts(base,arm),cuts(DPO,arm)
+PANELS=[('scratch-scratchdpo','efficient-base','greedy','Scratch, greedy','prompt'),
+        ('scratch-scratchdpo','efficient-base','bo8','Scratch, best of 8','prompt'),
+        ('dpo-typical','val-typical-base','greedy','Rewriting, greedy','untrained'),
+        ('dpo-typical','val-typical-base','bo8','Rewriting, best of 8','untrained')]
+fig,axs=plt.subplots(2,2,figsize=(6.9,4.9),sharey=True,gridspec_kw={'wspace':.08,'hspace':.75})
+for ax,(DPO,base,arm,title,bname) in zip(axs.flat,PANELS):
+        A,B=cuts(base,arm),cuts(DPO,arm)
         ks=sorted(set(A)&set(B),key=lambda k:B[k]-A[k],reverse=True); d=[B[k]-A[k] for k in ks]
         up=sum(x>1e-9 for x in d); dn=sum(x<-1e-9 for x in d); eq=len(d)-up-dn
         cols=['#257de0' if x>1e-9 else ('#ec4647' if x<-1e-9 else '#9c9c9c') for x in d]
@@ -64,13 +66,14 @@ for i,(DPO,dname) in enumerate(ROWS):
         for k,x in enumerate(d):
             if abs(x)<=1e-9: ax.plot([k-.3,k+.3],[0,0],color='#9c9c9c',lw=2.2,solid_capstyle='butt')
         ax.axhline(0,color='#666',lw=.6); ax.yaxis.grid(True,color=GRID,lw=.6); ax.set_axisbelow(True)
-        ax.spines['left'].set_visible(True); ax.tick_params(axis='y',size=2); ax.set_xticks([]); ax.set_xlim(-.8,max(len(d),12)-.2)
+        ax.spines['left'].set_visible(True); ax.tick_params(axis='y',size=2); ax.set_xticks([]); ax.set_xlim(-.8,max(len(d),10)-.2)
         ma,mb=st.median(A[k] for k in ks),st.median(B[k] for k in ks)
-        ax.set_title(aname,fontsize=8,pad=4)
-        ax.set_xlabel(f'{len(ks)} problems won by both (wins: prompt {len(A)}, DPO {len(B)})',color=TXT2,fontsize=7)
-        ax.text(.97,.95,f'DPO larger {up}, smaller {dn}, equal {eq}\nmedian {ma:.1f}% $\\rightarrow$ {mb:.1f}%   p = {sign(up,dn):.3f}',
-                transform=ax.transAxes,ha='right',va='top',fontsize=6.8,color='#191919',linespacing=1.4)
-        print(arm,DPO,len(ks),len(A),len(B),up,dn,eq,round(ma,1),round(mb,1),round(sign(up,dn),3))
-fig.suptitle('Statement-trained DPO vs. efficient prompt on problems both won (scratch generation)',fontsize=8.5,y=1.04)
-axs[0][0].set_ylabel('Reduction difference (pp)\nDPO $-$ efficient prompt')
+        vs='efficient prompt' if bname=='prompt' else 'untrained'
+        ax.set_title(f'{title}\n{"Statement DPO vs. eff. prompt" if DPO=="scratch-scratchdpo" else "Original DPO vs. untrained"}',fontsize=7.5,pad=4)
+        ax.set_xlabel(f'{len(ks)} problems won by both\n(wins: {bname} {len(A)}, DPO {len(B)})',color=TXT2,fontsize=6.8)
+        pt='p < 0.001' if sign(up,dn)<.001 else f'p = {sign(up,dn):.3f}'
+        ax.text(.97,.97,f'larger {up}, smaller {dn}, equal {eq}\nmedian {ma:.1f}% $\\rightarrow$ {mb:.1f}%\n{pt}',
+                transform=ax.transAxes,ha='right',va='top',fontsize=6.5,color='#191919',linespacing=1.35)
+        print(arm,DPO,base,len(ks),len(A),len(B),up,dn,eq,round(ma,1),round(mb,1),sign(up,dn))
+[a.set_ylabel('Reduction difference (pp)\nDPO $-$ baseline') for a in axs[:,0]]
 [fig.savefig(OUT/f'fig_paired_reduction.{e}',dpi=300,bbox_inches='tight') for e in ('pdf','png')]

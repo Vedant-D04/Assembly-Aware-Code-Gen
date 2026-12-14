@@ -631,3 +631,9 @@ Change:
 
 ## Paired-reduction figure back to 1x2 (2026-12-14, Claude)
 - User chose the statement-trained DPO vs efficient prompt version (greedy + best-of-8). Rewrite-trained row numbers stay recorded in h60.
+
+## Paired-reduction figure final 2x2 (2026-12-14, Claude)
+- Rows: scratch (statement-trained DPO vs efficient prompt), rewriting (original DPO dpo-typical vs untrained val-typical-base). Cols: greedy, best-of-8.
+  - Rewriting greedy: 7 shared (wins 24 / 19), DPO larger 7 / 0, median 7.4% -> 60.5%, p = 0.016.
+  - Rewriting best-of-8: 30 shared (wins 66 / 34), 26 / 3 / 1 equal, 23.3% -> 45.1%, p < 0.001.
+- Use for the claim: on rewriting, DPO cuts deeper on the same problems; its lower win count (34 vs 66) comes from correctness loss (39 vs 88 correct), not weaker efficiency.
