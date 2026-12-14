@@ -667,3 +667,11 @@ Change:
 
 ## Motivation figure final: 3 panels (2026-12-14, Claude)
 - User dropped panel (d) (1.5B). `fig_headroom` is now one row: (a) 746 -> 313 -> 182 subsets, (b) instruction histogram median 51.9%, (c) runtime histogram median 13.4%, same 182 fastest-human solutions.
+
+## Report review checklist, to apply on Vaanya's next draft (2026-12-14, Claude)
+- Title: "Assembly-Aware Code Generation (AACG)" (user decision).
+- Fix: 6.3 reports GRPO on the reserved evaluation cohort, but 6.8/Conclusion say that cohort is untouched; reconcile.
+- Add bo8 vs standard-prompt significance: rewrite DPO 16 -> 28 p = 0.012, statement DPO p = 0.013, correctness DPO p = 0.039, efficient prompt p = 0.001.
+- Add final DPO details: pair count, beta 0.5, lr 5e-6, 1 epoch, fresh LoRA, correctness-DPO mix direction 1 : correctness 2.
+- Reconcile 747 (5.1) vs 746 (baseline). Reference fig_headroom in 6.1 and fig_paired_reduction in 6.5; say 182 = completed timing search.
+- Cuts: drop token figure; shrink 5.3/6.2 and Table 1; trim 6.3 detail; shorten 6.4, 5.2; abstract to ~170 words.
