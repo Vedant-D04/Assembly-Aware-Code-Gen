@@ -637,3 +637,7 @@ Change:
   - Rewriting greedy: 7 shared (wins 24 / 19), DPO larger 7 / 0, median 7.4% -> 60.5%, p = 0.016.
   - Rewriting best-of-8: 30 shared (wins 66 / 34), 26 / 3 / 1 equal, 23.3% -> 45.1%, p < 0.001.
 - Use for the claim: on rewriting, DPO cuts deeper on the same problems; its lower win count (34 vs 66) comes from correctness loss (39 vs 88 correct), not weaker efficiency.
+
+## Motivation figure (2026-12-14, Claude)
+- `results/report_figs/fig_headroom.{pdf,png}` from `bestof_tools/headroom_figure.py recheck14b/comparison.csv <outdir>`.
+- Sorted per-problem human vs Qwen2.5-Coder-14B reductions on 182 matched passing pairs: instructions median 51.9%, human better 157 (86.3%), 7 bars clipped at -100%; runtime median 13.4%, human better 173 (95.1%). For report section 1 / 6.1.
