@@ -641,3 +641,8 @@ Change:
 ## Motivation figure (2026-12-14, Claude)
 - `results/report_figs/fig_headroom.{pdf,png}` from `bestof_tools/headroom_figure.py recheck14b/comparison.csv <outdir>`.
 - Sorted per-problem human vs Qwen2.5-Coder-14B reductions on 182 matched passing pairs: instructions median 51.9%, human better 157 (86.3%), 7 bars clipped at -100%; runtime median 13.4%, human better 173 (95.1%). For report section 1 / 6.1.
+
+## Motivation figure redone on the full 746-problem study (2026-12-14, Claude)
+- `fig_headroom` now: (a) Qwen2.5-Coder-14B outcomes on 746 (313 pass / 373 wrong / 60 compile error, from data/qwen14b_baseline/comparison.csv); (b) gap to lowest-count human on the 313 passing, median 72.6%, human better 309 (98.7%); (c) runtime gap to fastest human on the 182 timed problems (recheck14b), median 13.4%, human better 173 (95.1%).
+- Usage: `bestof_tools/headroom_figure.py data/qwen14b_baseline/comparison.csv recheck14b/comparison.csv <outdir>`.
+- Note: report text's 51.86% is vs the fastest human on 182; panel (b) is vs the lowest-count human on 313.
