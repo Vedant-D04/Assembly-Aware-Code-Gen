@@ -590,3 +590,6 @@ Change:
 - Kept on all 7 setups: statement DPO 80%, rewrite DPO 79%, safer DPO 71% / 56%, generic 65%, rewrite-DPO scratch 64%, lean 57%, untrained 50% / 48%, GRPO 47% / 50%.
 - Safer DPO lost the learned style (reads like the untrained model), which explains its small cuts. GRPO typical p02256 used an inline x86 __asm__ gcd (x86-only exploit).
 - ALGO- (worse complexity that passes small tests) in every run (3-17%), often on the same problems (p01151 in 6 runs, p03364 in 5). Hazards: statement DPO 4/30 (p00101, p02900 sieve to 1e4, p02937 overflow, p03611 OOB), safer DPO typical 5/70 (p02936 adj[n][n] VLA, p01151 int-overflow memo key, p00734, p03364, p01360), GRPO typical 4/68.
+
+## 2026-12-14 01:25 UTC: complexity summary added (Claude)
+- `results/win_notes_new_runs.md` now ends with a per-run table of ALGO-/ALGO+ counts: 30/404 wins (7%) got asymptotically slower; best model (rewrite DPO) kept or improved complexity in 31/34 (91%), only 2 meaningful slowdowns (p03364, p03060). Showcase p03557: DPO kept binary search at count 444 while untrained/GRPO went O(n^2) at 561.

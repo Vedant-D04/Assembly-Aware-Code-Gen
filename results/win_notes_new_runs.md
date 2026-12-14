@@ -296,3 +296,26 @@ Style: Reformat-and-tidy rewrites close to the untrained model; keeps iostream i
 - p03834 [IO,STR]
 - p03863 [MINOR]
 - p03967 [MINOR]
+
+## Time complexity: how often the lean code got asymptotically slower (all 11 runs)
+
+Tag ALGO- = fewer static instructions but a worse algorithm that still passed the small tests; ALGO+ = genuinely better complexity.
+
+| Run | Worse (ALGO-) | Better (ALGO+) | Kept or improved |
+|---|---|---|---|
+| Untrained, plain prompt (scratch) | 2/16 (p01151, p03277) | 0 | 14/16 |
+| Untrained, generic prompt | 2/23 (p01151, p02937) | 0 | 21/23 |
+| Untrained, lean prompt | 3/30 (p00946, p01151, p03364) | 1 | 27/30 |
+| Rewrite-trained DPO (scratch) | 3/28 (p00946, p01151, p03364) | 3 | 25/28 |
+| Statement-trained DPO | 4/30 (p00946, p02937, p03060, p03364) | 3 | 26/30 |
+| Safer DPO (scratch) | 4/24 (p00946, p01151, p02937, p03823) | 0 | 20/24 |
+| GRPO (scratch) | 2/15 (p01151, p03275) | 0 | 13/15 |
+| Untrained (rewrite) | 3/66 (p00609, p00803, p03557) | 4 | 63/66 |
+| **DPO (rewrite, best model)** | **3/34 (p03060, p03086, p03364)** | **3 (p00780, p00836, p03075)** | **31/34 (91%)** |
+| Safer DPO (rewrite) | 2/70 (p02937, p03785) | 2 | 68/70 |
+| GRPO (rewrite) | 2/68 (p03364, p03557) | 4 | 66/68 |
+| **All** | **30/404 (7%)** | | **374/404 (93%)** |
+
+- For the best model, p03086 is O(n^2) on n <= 10 (harmless), so only 2/34 (6%) are meaningful slowdowns.
+- The same few problems recur: p01151 (memo dropped) in 6 runs, p03364 (O(N^3) -> O(N^4)) in 5, p00946 and p02937 in 4 each; these 4 problems account for 19 of the 30 cases. It is the metric's blind spot (static size plus small tests), at similar rates for trained and untrained models; rewrites (3-9%) are safer than from scratch (9-17%).
+- Showcase, p03557 (count triples, n up to 1e5): the untrained model and GRPO switched binary search to O(n^2) linear scans for count 561; rewrite DPO kept sort plus binary search and still reached 444 (seed 586) through stdio and arrays. Its three correct samples (444, 445, 449) all kept binary search. Counter-examples where DPO took the slower route: p03364 and p03060.
