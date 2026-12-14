@@ -649,3 +649,7 @@ Change:
 
 ## Motivation figure simplified (2026-12-14, Claude)
 - `fig_headroom` is now two plain bar pairs (model vs best human, medians): weighted instructions 213 vs 59 on 313 passing problems (human better on 309); runtime 3.79 ms vs 3.29 ms on 182 timed problems (human faster on 173).
+
+## Motivation figure as histograms (2026-12-14, Claude)
+- `fig_headroom` now two histograms: instruction reduction by lowest-count human on 313 passing problems (median 72.6%, human better 309) and runtime reduction by fastest human on 182 (median 13.4%, human faster 173).
+- 182 = problems whose exhaustive human-timing search (356,279 programs) had completed, in processing order, out of 313; not a quality filter.
