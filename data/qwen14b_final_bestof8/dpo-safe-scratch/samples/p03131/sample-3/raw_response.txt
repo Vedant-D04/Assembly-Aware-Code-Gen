@@ -1,0 +1,62 @@
+To solve this problem, we need to maximize the number of biscuits Snuke can have after performing exactly \( K \) operations. The operations available are:
+
+1. Hit his pocket, which increases the number of biscuits by one.
+2. Exchange \( A \) biscuits for 1 yen.
+3. Exchange 1 yen for \( B \) biscuits.
+
+Given the constraints, it's clear that a direct simulation of all operations is infeasible due to the large values of \( K \), \( A \), and \( B \). Instead, we need to find an optimal strategy to maximize the number of biscuits.
+
+### Strategy:
+1. **Initial Observations**:
+   - If \( B > A \), exchanging yen for biscuits is more beneficial than exchanging biscuits for yen.
+   - If \( B < A \), exchanging biscuits for yen is more beneficial than exchanging yen for biscuits.
+   - If \( B = A \), both operations are equivalent.
+
+2. **Approach**:
+   - If \( B > A \), maximize the number of biscuits by first accumulating biscuits, then converting them to yen, and finally back to biscuits.
+   - If \( B < A \), maximize the number of biscuits by hitting the pocket repeatedly to accumulate biscuits.
+
+3. **Optimal Strategy**:
+   - **Case 1: \( B > A \)**:
+     - First, hit the pocket \( K \) times to get \( K \) biscuits.
+     - Then, exchange as many biscuits as possible for yen. Each exchange uses \( A \) biscuits and gives 1 yen.
+     - Finally, exchange all the yen back to biscuits using \( B \) biscuits per yen.
+
+   - **Case 2: \( B < A \)**:
+     - Simply hit the pocket \( K \) times to get \( K \) biscuits.
+
+4. **Implementation**:
+   - Calculate the number of biscuits based on the above strategy.
+
+Here's the complete C++17 program implementing the above logic:
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    long long K, A, B;
+    cin >> K >> A >> B;
+
+    if (B > A) {
+        // Case 1: B > A
+        // First, hit the pocket K times to get K biscuits
+        // Then, exchange as many biscuits as possible for yen
+        // Each exchange uses A biscuits and gives 1 yen
+        // Finally, exchange all the yen back to biscuits using B biscuits per yen
+        long long biscuits = K;
+        long long yen = biscuits / A;
+        biscuits %= A;
+        biscuits += yen * B;
+        cout << biscuits << endl;
+    } else {
+        // Case 2: B <= A
+        // Simply hit the pocket K times to get K biscuits
+        cout << K << endl;
+    }
+
+    return 0;
+}
+```
+
+This program reads the input values \( K \), \( A \), and \( B \), then applies the optimal strategy based on the relationship between \( A \) and \( B \) to compute and print the maximum possible number of biscuits.

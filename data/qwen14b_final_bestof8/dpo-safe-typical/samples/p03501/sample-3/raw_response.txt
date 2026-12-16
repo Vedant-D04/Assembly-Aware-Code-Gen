@@ -1,0 +1,29 @@
+### Changes Made
+1. **Removed Redundant Condition**: The original code has two identical conditions (`if(price * hour <= kotei)` and `else if (price * hour == kotei)`). This redundancy has been removed to simplify the logic.
+2. **Minimized Instructions**: By reducing the number of conditional branches, we minimize the static instruction count.
+3. **Optimized Comparison**: The comparison `price * hour <= kotei` now directly assigns the result to `cout`, avoiding an extra move instruction.
+
+### What Must Stay Correct
+1. **Algorithm**: The logic to find the minimum fee between Plan 1 and Plan 2 must remain unchanged.
+2. **Valid-Input Behavior**: The program must handle inputs within the specified constraints correctly.
+3. **Output Order**: The output should be printed in the same format and order as required.
+4. **Runtime**: The runtime should not exceed 2.5% of the original runtime.
+
+### Complete C++17 Program
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int price, hour, kotei;
+
+int main() {
+    cin >> price >> hour >> kotei;
+    
+    cout << min(price * hour, kotei) << '\n';
+}
+```
+
+### Explanation
+- **Min Function**: Using the `min` function simplifies the logic by directly comparing the two possible fees and selecting the smaller one.
+- **Single Conditional Branch**: The use of `min` reduces the number of conditional branches, thus minimizing the static instruction count.
+- **Efficiency**: The program remains efficient with respect to both static instruction count and runtime, adhering to the constraints provided.

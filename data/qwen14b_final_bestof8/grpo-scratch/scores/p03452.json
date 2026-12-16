@@ -1,0 +1,134 @@
+{
+  "problem_id": "p03452",
+  "seed_count": 581.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "compile_error",
+      "generated_tokens": 470,
+      "input_tokens": 728,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/greedy/p03452/solution.cpp: In lambda function:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/greedy/p03452/solution.cpp:22:25: error: use of \u2018find\u2019 before deduction of \u2018auto\u2019\n   22 |             parent[u] = find(parent[u]);\n      |                         ^~~~\n",
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 311,
+      "input_tokens": 728,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p03452/sample-1/solution.cpp: In lambda function:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p03452/sample-1/solution.cpp:18:25: error: use of \u2018find\u2019 before deduction of \u2018auto\u2019\n   18 |             parent[x] = find(parent[x]);\n      |                         ^~~~\n",
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 706,
+      "input_tokens": 728,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p03452/sample-2/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p03452/sample-2/solution.cpp:61:18: error: redeclaration of \u2018std::vector<bool> visited\u2019\n   61 |     vector<bool> visited(N + 1, false);\n      |                  ^~~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p03452/sample-2/solution.cpp:25:18: note: \u2018std::vector<bool> visited\u2019 previously declared here\n   25 |     vector<bool> visited(N + 1, false);\n      |                  ^~~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p03452/sample-2/solution.cpp:63:5: error: \u2018function\u2019 was not declared in this scope\n   63 |     function<bool(int)> dfs = [&](int node) -> bool {\n      |     ^~~~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p03452/sample-2/solution.cpp:5:1: note: \u2018std::function\u2019 is defined in header \u2018<functional>\u2019; did you forget to \u2018#include <functional>\u2019?\n    4 | #include <unordered_set>\n  +++ |+#include <functional>\n    5 | \n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p03452/sample-2/solution.cpp:63:14: error: expected primary-expression before \u2018bool\u2019\n   63 |     function<bool(int)> dfs = [&](int node) -> bool {\n      |              ^~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p03452/sample-2/solution.cpp:85:13: error: \u2018dfs\u2019 was not declared in this scope\n   85 |         if (dfs(i)) {\n      |             ^~~\n",
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 388,
+      "input_tokens": 728,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p03452/sample-3/solution.cpp: In lambda function:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p03452/sample-3/solution.cpp:22:24: error: use of \u2018find\u2019 before deduction of \u2018auto\u2019\n   22 |             int root = find(parent[u]);\n      |                        ^~~~\n",
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 551,
+      "input_tokens": 728,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p03452/sample-4/solution.cpp: In lambda function:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p03452/sample-4/solution.cpp:29:25: error: use of \u2018find\u2019 before deduction of \u2018auto\u2019\n   29 |             parent[u] = find(parent[u]);\n      |                         ^~~~\n",
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 515,
+      "input_tokens": 728,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p03452/sample-5/solution.cpp: In lambda function:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p03452/sample-5/solution.cpp:22:24: error: use of \u2018find\u2019 before deduction of \u2018auto\u2019\n   22 |             int root = find(parent[u]);\n      |                        ^~~~\n",
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 816,
+      "input_tokens": 728,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 358,
+      "weighted_instruction_count": 360.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_pass",
+          "wall_ms": 4.957193,
+          "child_cpu_ms": 2.6130000000001985
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.433465,
+          "child_cpu_ms": 2.3409999999959297
+        },
+        {
+          "number": 3,
+          "status": "sample_pass",
+          "wall_ms": 4.306358,
+          "child_cpu_ms": 2.272000000001384
+        },
+        {
+          "number": 4,
+          "status": "sample_fail",
+          "actual_excerpt": "Yes\n",
+          "expected_excerpt": "No\n"
+        },
+        {
+          "number": 5,
+          "status": "sample_pass",
+          "wall_ms": 4.233167,
+          "child_cpu_ms": 2.2289999999998145
+        }
+      ],
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 452,
+      "input_tokens": 728,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p03452/sample-7/solution.cpp: In lambda function:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p03452/sample-7/solution.cpp:22:23: error: use of \u2018find\u2019 before deduction of \u2018auto\u2019\n   22 |             int par = find(parent[x]);\n      |                       ^~~~\n",
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 440,
+      "input_tokens": 728,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p03452/sample-8/solution.cpp: In lambda function:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p03452/sample-8/solution.cpp:23:25: error: use of \u2018find\u2019 before deduction of \u2018auto\u2019\n   23 |             parent[x] = find(parent[x]);\n      |                         ^~~~\n",
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": [
+    "generated-129"
+  ]
+}

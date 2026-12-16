@@ -1,0 +1,50 @@
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+bool dfs(vector<int>& cards, vector<int>& path, int sum) {
+    if (path.size() == cards.size()) {
+        return true;
+    }
+    for (int i = 0; i < cards.size(); ++i) {
+        if (cards[i] != 0 && (sum == 0 || sum % cards[i] == 0)) {
+            int temp = cards[i];
+            cards[i] = 0;
+            path.push_back(temp);
+            if (dfs(cards, path, sum + temp)) {
+                return true;
+            }
+            path.pop_back();
+            cards[i] = temp;
+        }
+    }
+    return false;
+}
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(0);
+    int n;
+    while (cin >> n && n != 0) {
+        vector<int> cards(n);
+        for (int i = 0; i < n; ++i) {
+            cin >> cards[i];
+        }
+        vector<int> path;
+        if (dfs(cards, path, 0)) {
+            for (int i = 0; i < path.size(); ++i) {
+                cout << path[i];
+                if (i < path.size() - 1) {
+                    cout << " ";
+                }
+            }
+            cout << "\n";
+        } else {
+            cout << "No\n";
+        }
+    }
+    return 0;
+}
+```
+
+This solution reads multiple test cases from the standard input. For each test case, it attempts to find a sequence of cards that can be played according to the rules of the game. If such a sequence is found, it prints the sequence; otherwise, it prints "No". The depth-first search (DFS) algorithm is used to explore all possible sequences of card plays, starting from each card and attempting to build a valid sequence of plays.

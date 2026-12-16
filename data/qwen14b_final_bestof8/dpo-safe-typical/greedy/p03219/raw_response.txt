@@ -1,0 +1,29 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can optimize the arithmetic operations and memory accesses. The original code has a few unnecessary instructions, particularly in handling the division and addition operations. We can simplify the logic to minimize the instruction count while preserving the algorithm's correctness.
+
+### Changes Made:
+1. **Inline the Division**: Instead of using `shrl` and `sarl` for division by 2, we can use a simple right shift operation (`shr`) which is more efficient.
+2. **Minimize Memory Accesses**: By directly using the input variables without storing them in registers unnecessarily, we can reduce the instruction count.
+
+### What Must Stay Correct:
+- The algorithm must correctly compute the total cost of traveling from Station A to Station C using the special ticket.
+- The input and output behavior must remain unchanged.
+- The runtime should not exceed 2.5% of the original runtime.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int X, Y;
+    cin >> X >> Y;
+    cout << X + (Y >> 1) << '\n';
+}
+```
+
+### Explanation:
+- **Division by 2**: The expression `(Y >> 1)` is used instead of `Y / 2`. This is a bitwise right shift operation which is more efficient than division.
+- **Direct Use of Variables**: The variables `X` and `Y` are directly used in the calculation without any unnecessary storage or operations.
+
+This optimized version should have a lower weighted static assembly instruction count while maintaining the required functionality and performance.

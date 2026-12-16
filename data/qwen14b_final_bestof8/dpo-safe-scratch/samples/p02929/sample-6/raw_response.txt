@@ -1,0 +1,71 @@
+To solve this problem, we need to determine the number of ways to perform \( N \) operations on a sequence of \( 2N \) squares such that all squares become white. Each operation involves choosing two distinct squares and inverting the colors of the squares between them, inclusive.
+
+The key insight is to recognize that the operations must be chosen such that they collectively change the sequence from its initial configuration to a fully white configuration. The challenge is to count the valid sequences of operations.
+
+Here's a step-by-step approach to solve the problem:
+
+1. **Understand the Inversion Operation**: When you invert the colors of squares between two indices \( i \) and \( j \), the number of inversions (changes from black to white or white to black) is determined by the parity of the number of black squares between \( i \) and \( j \).
+
+2. **Counting Valid Sequences**: For each black square, we need to ensure that it gets flipped an odd number of times to become white. This means that the intervals chosen for inversion must cover each black square an odd number of times.
+
+3. **Dynamic Programming Approach**: We can use dynamic programming to count the number of ways to achieve the desired configuration. Define a DP table where `dp[i][j]` represents the number of ways to make the first \( i \) squares white using \( j \) operations.
+
+4. **Modulo Operation**: Since the result needs to be computed modulo \( 10^9 + 7 \), ensure all arithmetic operations respect this modulo constraint.
+
+5. **Implementation Details**:
+   - Initialize the DP table with appropriate base cases.
+   - Iterate through possible states and update the DP table based on valid transitions.
+   - Finally, the answer will be stored in `dp[2N][N]`.
+
+Here is the complete C++17 implementation:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+typedef long long ll;
+const ll MOD = 1e9 + 7;
+
+int main(){
+    ios::sync_with_stdio(false);
+    cin.tie(0);
+    
+    int N;
+    string S;
+    cin >> N >> S;
+    
+    // dp[i][j] = number of ways to make the first i squares white using j operations
+    vector<vector<ll>> dp(2*N+1, vector<ll>(N+1, 0));
+    
+    // Base case: 1 way to have 0 squares white with 0 operations
+    dp[0][0] = 1;
+    
+    for(int i=1; i<=2*N; ++i){
+        for(int j=0; j<=N; ++j){
+            // Option 1: Do not use the i-th square in the current operation
+            if(j > 0){
+                dp[i][j] = (dp[i][j] + dp[i-1][j-1]) % MOD;
+            }
+            
+            // Option 2: Use the i-th square in the current operation
+            for(int k=1; k<i; ++k){
+                // Check if the interval [k, i] contains an odd number of black squares
+                int black_count = 0;
+                for(int l=k; l<=i; ++l){
+                    if(S[l-1] == 'B'){
+                        black_count++;
+                    }
+                }
+                if(black_count % 2 == 1){
+                    dp[i][j] = (dp[i][j] + dp[k-1][j-1]) % MOD;
+                }
+            }
+        }
+    }
+    
+    cout << dp[2*N][N] << "\n";
+    return 0;
+}
+```
+
+This solution uses dynamic programming to count the number of valid ways to make all squares white. It iterates through all possible configurations and updates the DP table based on valid transitions, ensuring that the result is computed modulo \( 10^9 + 7 \).

@@ -1,0 +1,51 @@
+To solve this problem efficiently, we need to consider the movement of the player and the timing of giving candies to the bears. Here's the step-by-step approach:
+
+1. **Movement Calculation**: The player starts at position 0 and needs to reach position E. The distance the player needs to cover is simply \(E\).
+
+2. **Coin Collection Timing**: Each bear produces a coin after \(T\) units of time after receiving a candy. Since the player can give a candy instantaneously, the player should wait \(T\) units of time after giving a candy to each bear to collect the corresponding coin.
+
+3. **Total Time Calculation**: The total time required is the sum of the time taken to move to each bear, give a candy, wait for the coin, and then move to the next bear. Finally, add the time to move from the last bear to the exit.
+
+Here's the optimized C++17 code implementing this logic:
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    long long N, E, T;
+    cin >> N >> E >> T;
+
+    long long last_position = 0;
+    long long total_time = 0;
+
+    for(long long i = 0; i < N; ++i) {
+        long long x;
+        cin >> x;
+        // Move to the bear
+        total_time += x - last_position;
+        // Wait for the coin
+        total_time += T;
+        // Update last position
+        last_position = x;
+    }
+
+    // Move to the exit
+    total_time += E - last_position;
+
+    cout << total_time << '\n';
+
+    return 0;
+}
+```
+
+### Explanation:
+- **Fast I/O**: We use `ios::sync_with_stdio(false)` and `cin.tie(nullptr)` to ensure fast input and output.
+- **Loop through Bears**: For each bear, calculate the time to move to the bear, wait for the coin, and update the last position.
+- **Final Move**: After handling all bears, move to the exit.
+- **Output**: Print the total time required.
+
+This solution ensures minimal computation and avoids unnecessary operations, making it efficient both in terms of time and space complexity.

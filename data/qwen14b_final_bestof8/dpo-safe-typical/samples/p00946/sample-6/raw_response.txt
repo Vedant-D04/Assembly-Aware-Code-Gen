@@ -1,0 +1,61 @@
+### Changes Made
+1. **Removed Unnecessary Set Operations**: The original code used a `set` to track which numbers have been moved to the front. This was not necessary and led to unnecessary operations. Instead, we use a `vector` to keep track of the order of the elements.
+2. **Simplified Loop Logic**: By directly manipulating the vector, we can avoid the overhead of set operations and simplify the loop logic.
+3. **Optimized Memory Access Patterns**: The optimized code ensures better cache locality by minimizing random access and focusing on contiguous memory access patterns.
+
+### What Must Stay Correct
+1. **Algorithm**: The core logic of moving the specified integer to the head of the sequence must remain intact.
+2. **Valid-Input Behavior**: The program must correctly handle all valid inputs and maintain the expected behavior.
+3. **Output Order**: The final output must match the expected sequence after all requests have been processed.
+4. **Runtime**: The runtime must remain within 2.5% of the original.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+using namespace std;
+
+typedef long long int lli;
+
+int main() {
+    int n, m;
+    cin >> n >> m;
+    vector<int> e(m, 0);
+    vector<int> order(n);
+    
+    // Initialize the order vector with the sequence 1, 2, ..., n
+    for(int i = 0; i < n; ++i) {
+        order[i] = i + 1;
+    }
+    
+    // Process each request
+    for(int i = 0; i < m; ++i) {
+        cin >> e[i];
+        // Find the index of e[i] in the order vector
+        auto it = find(order.begin(), order.end(), e[i]);
+        if(it != order.end()) {
+            // Move e[i] to the front
+            int idx = distance(order.begin(), it);
+            order.erase(it);
+            order.insert(order.begin(), e[i]);
+        }
+    }
+    
+    // Output the final order
+    for(int i = 0; i < n; ++i) {
+        cout << order[i] << '\n';
+    }
+    
+    return 0;
+}
+```
+
+### Explanation of Optimizations
+1. **Direct Manipulation of Vector**: Instead of using a `set` to track used elements, we directly manipulate the `order` vector. This avoids the overhead of set operations and simplifies the logic.
+2. **Efficient Loop Logic**: By directly modifying the `order` vector, we ensure that each request is processed efficiently without unnecessary checks or operations.
+3. **Memory Access Patterns**: The program now focuses on contiguous memory access patterns, which can lead to better cache performance and reduced instruction count.
+
+This optimized version should have a lower weighted static assembly instruction count while maintaining the required functionality and performance characteristics.

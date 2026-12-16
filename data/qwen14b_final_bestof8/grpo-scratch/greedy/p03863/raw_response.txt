@@ -1,0 +1,25 @@
+```cpp
+#include <iostream>
+#include <string>
+
+int main() {
+    std::string s;
+    std::cin >> s;
+
+    int n = s.size();
+    if (n % 2 == 0) {
+        std::cout << "Second" << std::endl;
+    } else {
+        std::cout << "First" << std::endl;
+    }
+
+    return 0;
+}
+```
+
+This solution works as follows:
+
+1. The game can be analyzed based on the parity (odd or even) of the length of the string `s`.
+2. If the length of `s` is even, Aoki will always win because Takahashi will always leave an odd-length string for Aoki, and vice versa.
+3. If the length of `s` is odd, Takahashi will always win because he can always leave an even-length string for Aoki, and vice versa.
+4. Therefore, the solution simply checks the length of the string and prints "First" if the length is odd, and "Second" if the length is even.

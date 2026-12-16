@@ -1,0 +1,101 @@
+To solve this problem, we need to determine if it's possible to fill the remaining cells in the grid such that the sum of the top-left and bottom-right cells equals the sum of the top-right and bottom-left cells for every 2x2 subgrid. 
+
+Here is a compact and efficient implementation in C++17:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int R, C, N;
+    cin >> R >> C >> N;
+
+    vector<vector<int>> grid(R + 1, vector<int>(C + 1, -1));
+
+    for (int i = 0; i < N; ++i) {
+        int r, c, a;
+        cin >> r >> c >> a;
+        grid[r][c] = a;
+    }
+
+    bool possible = true;
+
+    for (int r = 1; r <= R - 1; ++r) {
+        for (int c = 1; c <= C - 1; ++c) {
+            int tl = grid[r][c];
+            int tr = grid[r][c + 1];
+            int bl = grid[r + 1][c];
+            int br = grid[r + 1][c + 1];
+
+            if (tl == -1) {
+                if (tr != -1 && bl != -1) {
+                    tl = tr + bl - br;
+                    if (tl < 0) possible = false;
+                } else if (tr != -1 && br != -1) {
+                    tl = br - tr;
+                    if (tl < 0) possible = false;
+                } else if (bl != -1 && br != -1) {
+                    tl = br - bl;
+                    if (tl < 0) possible = false;
+                }
+                grid[r][c] = tl;
+            } else if (tr == -1) {
+                if (tl != -1 && bl != -1) {
+                    tr = tl + br - bl;
+                    if (tr < 0) possible = false;
+                } else if (tl != -1 && br != -1) {
+                    tr = br - bl;
+                    if (tr < 0) possible = false;
+                } else if (bl != -1 && br != -1) {
+                    tr = bl - br;
+                    if (tr < 0) possible = false;
+                }
+                grid[r][c + 1] = tr;
+            } else if (bl == -1) {
+                if (tl != -1 && tr != -1) {
+                    bl = tl + br - tr;
+                    if (bl < 0) possible = false;
+                } else if (tl != -1 && br != -1) {
+                    bl = br - tr;
+                    if (bl < 0) possible = false;
+                } else if (tr != -1 && br != -1) {
+                    bl = tr - br;
+                    if (bl < 0) possible = false;
+                }
+                grid[r + 1][c] = bl;
+            } else if (br == -1) {
+                if (tl != -1 && tr != -1) {
+                    br = tl + tr - bl;
+                    if (br < 0) possible = false;
+                } else if (tl != -1 && bl != -1) {
+                    br = tl - bl;
+                    if (br < 0) possible = false;
+                } else if (tr != -1 && bl != -1) {
+                    br = bl - tr;
+                    if (br < 0) possible = false;
+                }
+                grid[r + 1][c + 1] = br;
+            }
+
+            if (!possible) break;
+        }
+        if (!possible) break;
+    }
+
+    cout << (possible ? "Yes" : "No") << "\n";
+    return 0;
+}
+```
+
+This solution works as follows:
+
+1. **Initialization**: We read the dimensions of the grid `R` and `C`, and the number of filled cells `N`. We initialize a grid with `-1` to represent unfilled cells.
+
+2. **Reading Filled Cells**: We read the coordinates and values of the filled cells and store them in the grid.
+
+3. **Filling the Grid**: For each 2x2 subgrid, we check if any cell is unfilled (`-1`). If a cell is unfilled, we calculate its value based on the other three cells in the subgrid. If any calculated value is negative, it means it's impossible to satisfy the conditions, and we set `possible` to `false`.
+
+4. **Output**: Finally, we print "Yes" if it's possible to fill the grid according to the conditions, otherwise "No".

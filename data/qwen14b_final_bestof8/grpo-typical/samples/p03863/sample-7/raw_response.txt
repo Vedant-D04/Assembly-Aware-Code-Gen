@@ -1,0 +1,24 @@
+### Changes Made:
+1. **Removed Unnecessary Operations**: The original code included several unnecessary operations that did not contribute to the logic of determining the winner. These have been removed to simplify the code.
+2. **Reduced Instruction Count**: By directly calculating the result without intermediate steps, the number of instructions has been reduced.
+3. **Optimized Conditional Logic**: The conditional logic has been optimized to use fewer instructions while preserving the same logic.
+
+### What Must Stay Correct:
+- The algorithm must determine the correct winner based on the rules provided.
+- The output must match the sample outputs for the given inputs.
+- The runtime must remain within 2.5% of the original.
+
+### Complete C++17 Program:
+```cpp
+#include <iostream>
+#include <string>
+
+int main() {
+    std::string s;
+    std::cin >> s;
+    std::cout << ((s[0] == s.back()) ^ (s.length() % 2)) ? "First" : "Second";
+    return 0;
+}
+```
+
+This optimized version reduces the weighted static assembly instruction count while maintaining the required functionality and constraints.

@@ -1,0 +1,290 @@
+{
+  "problem_id": "p03517",
+  "seed_count": 1138.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 304,
+      "input_tokens": 1264,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 881,
+      "weighted_instruction_count": 897.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "-1\n",
+          "expected_excerpt": "60\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 5.39799,
+          "child_cpu_ms": 2.8850000000009146
+        },
+        {
+          "number": 3,
+          "status": "sample_pass",
+          "wall_ms": 5.395705,
+          "child_cpu_ms": 2.9199999999995896
+        },
+        {
+          "number": 4,
+          "status": "sample_fail",
+          "actual_excerpt": "-1\n",
+          "expected_excerpt": "171\n"
+        }
+      ],
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 305,
+      "input_tokens": 1264,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 467,
+      "weighted_instruction_count": 467.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "-1\n",
+          "expected_excerpt": "60\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.881718,
+          "child_cpu_ms": 2.56200000000284
+        },
+        {
+          "number": 3,
+          "status": "runtime_error",
+          "exit_code": -11,
+          "error": ""
+        },
+        {
+          "number": 4,
+          "status": "runtime_error",
+          "exit_code": -11,
+          "error": ""
+        }
+      ],
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 264,
+      "input_tokens": 1264,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 200,
+      "weighted_instruction_count": 200.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "-1\n",
+          "expected_excerpt": "60\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 5.160059,
+          "child_cpu_ms": 2.7959999999982443
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "-1\n",
+          "expected_excerpt": "118901402\n"
+        },
+        {
+          "number": 4,
+          "status": "sample_fail",
+          "actual_excerpt": "-1\n",
+          "expected_excerpt": "171\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 502,
+      "input_tokens": 1264,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03517/sample-3/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03517/sample-3/solution.cpp:35:21: error: reference to \u2018count\u2019 is ambiguous\n   35 |         if(x)edge[++count].a=x;\n      |                     ^~~~~\nIn file included from /usr/include/c++/11/algorithm:74,\n                 from /scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03517/sample-3/solution.cpp:2:\n/usr/include/c++/11/pstl/glue_algorithm_defs.h:101:1: note: candidates are: \u2018template<class _ExecutionPolicy, class _ForwardIterator, class _Tp> __pstl::__internal::__enable_if_execution_policy<_ExecutionPolicy, typename std::iterator_traits<_II>::difference_type> std::count(_ExecutionPolicy&&, _ForwardIterator, _ForwardIterator, const _Tp&)\u2019\n  101 | count(_ExecutionPolicy&& __exec, _ForwardIterator __first, _ForwardIterator __last, const _Tp& __value);\n      | ^~~~~\nIn file included from /usr/include/c++/11/algorithm:62,\n                 from /scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03517/sample-3/solution.cpp:2:\n/usr/include/c++/11/bits/stl_algo.h:4059:5: note:                 \u2018template<class _IIter, class _Tp> typename std::iterator_traits< <template-parameter-1-1> >::difference_type std::count(_IIter, _IIter, const _Tp&)\u2019\n 4059 |     count(_InputIterator __first, _InputIterator __last, const _Tp& __value)\n      |     ^~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03517/sample-3/solution.cpp:10:10: note:                 \u2018int count\u2019\n   10 | int ans, count;\n      |          ^~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03517/sample-3/solution.cpp:39:19: error: reference to \u2018count\u2019 is ambiguous\n   39 |         if(x)edge[count].b=x;\n      |                   ^~~~~\nIn file included from /usr/include/c++/11/algorithm:74,\n                 from /scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03517/sample-3/solution.cpp:2:\n/usr/include/c++/11/pstl/glue_algorithm_defs.h:101:1: note: candidates are: \u2018template<class _ExecutionPolicy, class _ForwardIterator, class _Tp> __pstl::__internal::__enable_if_execution_policy<_ExecutionPolicy, typename std::iterator_traits<_II>::difference_type> std::count(_ExecutionPolicy&&, _ForwardIterator, _ForwardIterator, const _Tp&)\u2019\n  101 | count(_ExecutionPolicy&& __exec, _ForwardIterator __first, _ForwardIterator __last, const _Tp& __value);\n      | ^~~~~\nIn file included from /usr/include/c++/11/algorithm:62,\n                 from /scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03517/sample-3/solution.cpp:2:\n/usr/include/c++/11/bits/stl_algo.h:4059:5: note:                 \u2018template<class _IIter, class _Tp> typename std::iterator_traits< <template-parameter-1-1> >::difference_type std::count(_IIter, _IIter, const _Tp&)\u2019\n 4059 |     count(_InputIterator __first, _InputIterator __last, const _Tp& __value)\n      |     ^~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03517/sample-3/solution.cpp:10:10: note:                 \u2018int count\u2019\n   10 | int ans, count;\n      |          ^~~~~\n",
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 417,
+      "input_tokens": 1264,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 303,
+      "weighted_instruction_count": 303.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "-1\n",
+          "expected_excerpt": "60\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 5.749275,
+          "child_cpu_ms": 3.2549999999993418
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "717848414\n",
+          "expected_excerpt": "118901402\n"
+        },
+        {
+          "number": 4,
+          "status": "sample_fail",
+          "actual_excerpt": "-1\n",
+          "expected_excerpt": "171\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 395,
+      "input_tokens": 1264,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 711,
+      "weighted_instruction_count": 717.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "0",
+          "expected_excerpt": "60\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "0",
+          "expected_excerpt": "-1\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "0",
+          "expected_excerpt": "118901402\n"
+        },
+        {
+          "number": 4,
+          "status": "sample_fail",
+          "actual_excerpt": "0",
+          "expected_excerpt": "171\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 361,
+      "input_tokens": 1264,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 950,
+      "weighted_instruction_count": 964.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "-1\n",
+          "expected_excerpt": "60\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 5.043047,
+          "child_cpu_ms": 2.7100000000004343
+        },
+        {
+          "number": 3,
+          "status": "sample_pass",
+          "wall_ms": 4.916789,
+          "child_cpu_ms": 2.62999999999991
+        },
+        {
+          "number": 4,
+          "status": "runtime_error",
+          "exit_code": -11,
+          "error": ""
+        }
+      ],
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 420,
+      "input_tokens": 1264,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 391,
+      "weighted_instruction_count": 391.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "-1",
+          "expected_excerpt": "60\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 5.273091,
+          "child_cpu_ms": 2.8319999999997236
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "733849614",
+          "expected_excerpt": "118901402\n"
+        },
+        {
+          "number": 4,
+          "status": "runtime_error",
+          "exit_code": -11,
+          "error": ""
+        }
+      ],
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 793,
+      "input_tokens": 1264,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03517/sample-8/solution.cpp:14:37: error: reference to \u2018rank\u2019 is ambiguous\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03517/sample-8/solution.cpp:19:36: error: no matching function for call to \u2018find(int&)\u2019\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03517/sample-8/solution.cpp:20:32: error: \u2018fy\u2019 was not declared in this scope; did you mean \u2018fx\u2019?\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03517/sample-8/solution.cpp:28:44: error: no matching function for call to \u2018find(int&)\u2019\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03517/sample-8/solution.cpp: In function \u2018bool check(int)\u2019:\n   14 |         for(int i=1;i<=n;i++)p[i]=i,rank[i]=0;\n      |                                     ^~~~\n      |                           ^~~~\n   19 |                         int fx=find(c[e[i].u]),fy=find(c[e[i].v]);\n      |                                ~~~~^~~~~~~~~~~\n      |                                ~~~~^~~~~~~~~~~\n   20 |                         if(fx!=fy){\n      |                                ^~\n      |                                fx\n   28 |                                 int fx=find(e[i].u),fy=find(e[i].v);\n      |                                        ~~~~^~~~~~~~",
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": [
+    "generated-053"
+  ]
+}

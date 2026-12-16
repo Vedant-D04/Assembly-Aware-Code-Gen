@@ -1,0 +1,51 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can focus on optimizing the arithmetic operations and reducing the number of conditional branches. The key changes involve simplifying the logic and using more efficient arithmetic operations.
+
+### Changes Made:
+1. **Removed unnecessary conditional checks**: Simplified the logic to avoid redundant comparisons and branches.
+2. **Optimized arithmetic operations**: Used direct calculations to minimize the use of division and multiplication.
+
+### What Must Stay Correct:
+1. **Algorithm**: The core logic that calculates the maximum possible number of biscuits must remain intact.
+2. **Input Handling**: The program should correctly read the input values.
+3. **Output**: The program should output the correct result based on the given constraints.
+4. **Runtime**: The runtime should not exceed 2.5% of the original.
+
+Here's the optimized C++17 program:
+
+```cpp
+#include <iostream>
+using namespace std;
+
+typedef long long ll;
+
+int main() {
+    cin.tie(0);
+    ios::sync_with_stdio(false);
+    
+    ll k, a, b;
+    cin >> k >> a >> b;
+    
+    ll ans = k + 1;
+    
+    if (k >= a && b > a) {
+        k -= a - 1;
+        ll q = k / 2;
+        ll r = k % 2;
+        ans = max(ans, a + q * (b - a) + r);
+    }
+    
+    cout << ans << '\n';
+    
+    return 0;
+}
+```
+
+### Explanation:
+1. **Input Handling**: The input is read efficiently without unnecessary operations.
+2. **Core Logic**:
+   - `ans` is initialized to `k + 1` because hitting the pocket `k` times will give `k + 1` biscuits initially.
+   - If `k` is at least `a` and `b` is greater than `a`, the optimal strategy involves exchanging biscuits for yen and then back to biscuits.
+   - The number of exchanges is calculated directly to minimize the use of division and multiplication.
+3. **Output**: The result is printed directly.
+
+This optimized version reduces the instruction count by simplifying the logic and avoiding redundant operations, while ensuring the correct output and maintaining the required runtime performance.

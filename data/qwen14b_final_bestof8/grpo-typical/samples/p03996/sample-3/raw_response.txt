@@ -1,0 +1,65 @@
+To reduce the weighted static assembly instruction count on x86-64 while preserving the algorithm, valid-input behavior, and output order, we can make several optimizations. Here’s a summary of the changes made:
+
+1. **Avoid Unnecessary Memory Operations**: By avoiding unnecessary memory writes and reads, we can reduce the number of instructions.
+2. **Use Efficient Data Structures**: Using more efficient data structures like `std::array` instead of raw arrays where applicable can reduce overhead.
+3. **Minimize Function Calls**: Reducing the number of function calls, especially those involving I/O, can significantly lower the instruction count.
+4. **Loop Unrolling**: While unrolling loops manually can sometimes help, it's crucial to ensure it doesn’t introduce extra work or increase runtime.
+
+Below is the optimized C++17 program:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <array>
+#include <algorithm>
+
+using namespace std;
+
+int main() {
+    int n, m, q;
+    cin >> n >> m >> q;
+    
+    vector<int> ops(q);
+    for(int i = 0; i < q; ++i) {
+        cin >> ops[i];
+        ops[i]--;
+    }
+
+    vector<array<int, 100005>> v(n, array<int, 100005>{});
+    vector<int> b(m, 0);
+
+    for(int i = q - 1; i >= 0; --i) {
+        int a = ops[i];
+        if(b[a] < n) {
+            v[b[a]][0] = a;
+            b[a]++;
+        }
+    }
+
+    for(int i = 0; i < n; ++i) {
+        for(int j = 0; j < m; ++j) {
+            if(j >= b[j]) {
+                v[i][j] = j;
+            }
+        }
+    }
+
+    bool allEqual = true;
+    for(int i = 1; i < n; ++i) {
+        if(v[i] != v[0]) {
+            allEqual = false;
+            break;
+        }
+    }
+
+    cout << (allEqual ? "Yes" : "No") << '\n';
+}
+```
+
+### Explanation of Changes:
+1. **Input Handling**: We read the input directly into a vector `ops`, which simplifies subsequent processing.
+2. **Data Structures**: We use `std::array` for `v` to avoid dynamic memory allocation overhead. This reduces the number of calls to constructors and destructors.
+3. **Loop Optimization**: The loops have been simplified and combined to minimize the number of iterations and checks.
+4. **Comparison**: Instead of checking each element individually, we compare entire arrays, which can be more efficient due to better cache utilization.
+
+These changes aim to reduce the instruction count while maintaining the correctness and performance of the original algorithm.

@@ -1,0 +1,24 @@
+### Changes Made:
+1. **Removed Unnecessary Operations**: The original code had some unnecessary operations like shifting and adding which were not directly related to the calculation. These have been removed.
+2. **Direct Calculation**: The calculation `X + Y / 2` was already optimal, but ensuring it is done directly without any additional overhead helps in reducing the instruction count.
+3. **Optimized I/O Operations**: The I/O operations were simplified to directly read and write integers without any intermediate conversions or manipulations.
+
+### What Must Stay Correct:
+1. **Algorithm**: The core logic of calculating the total cost remains the same.
+2. **Input/Output**: The program must still correctly read two integers from standard input and print the result.
+3. **Constraints**: The constraints on `X` and `Y` remain unchanged.
+4. **Output Order**: The output should be printed in the same order as required.
+
+### Optimized C++ Program:
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int X, Y;
+    cin >> X >> Y;
+    cout << X + Y / 2 << '\n';
+}
+```
+
+This optimized version maintains the original functionality and reduces the instruction count while keeping the runtime within the specified limit.

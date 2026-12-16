@@ -1,0 +1,204 @@
+{
+  "problem_id": "p02635",
+  "seed_count": 619.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 280,
+      "input_tokens": 446,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 390,
+      "weighted_instruction_count": 408.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_pass",
+          "wall_ms": 5.534685,
+          "child_cpu_ms": 3.004000000000673
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "12\n",
+          "expected_excerpt": "14\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "439539502\n",
+          "expected_excerpt": "113434815\n"
+        }
+      ],
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 784,
+      "input_tokens": 446,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p02635/sample-1/solution.cpp: In function \u2018long long int modInverse(long long int, int)\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p02635/sample-1/solution.cpp:18:12: error: \u2018power\u2019 was not declared in this scope\n   18 |     return power(a, p - 2);\n      |            ^~~~~\n",
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 883,
+      "input_tokens": 446,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 342,
+      "weighted_instruction_count": 366.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_pass",
+          "wall_ms": 5.403063,
+          "child_cpu_ms": 2.955000000000041
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "21\n",
+          "expected_excerpt": "14\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "112871851\n",
+          "expected_excerpt": "113434815\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 534,
+      "input_tokens": 446,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p02635/sample-3/solution.cpp: In function \u2018long long int modInverse(long long int, long long int)\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p02635/sample-3/solution.cpp:19:12: error: \u2018power\u2019 was not declared in this scope\n   19 |     return power(a, m - 2);\n      |            ^~~~~\n",
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 279,
+      "input_tokens": 446,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 360,
+      "weighted_instruction_count": 370.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "10",
+          "expected_excerpt": "4\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "96",
+          "expected_excerpt": "14\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "664356293",
+          "expected_excerpt": "113434815\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 831,
+      "input_tokens": 446,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 352,
+      "weighted_instruction_count": 427.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "6\n",
+          "expected_excerpt": "4\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "70\n",
+          "expected_excerpt": "14\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "115338168\n",
+          "expected_excerpt": "113434815\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 859,
+      "input_tokens": 446,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p02635/sample-6/solution.cpp: In function \u2018long long int modInverse(long long int, int)\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p02635/sample-6/solution.cpp:17:12: error: \u2018power\u2019 was not declared in this scope\n   17 |     return power(a, p - 2, p);\n      |            ^~~~~\n",
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 400,
+      "input_tokens": 446,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p02635/sample-7/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p02635/sample-7/solution.cpp:38:22: error: \u2018mod_inverse\u2019 was not declared in this scope\n   38 |             w = (w * mod_inverse(j+1, MOD)) % MOD;\n      |                      ^~~~~~~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p02635/sample-7/solution.cpp:41:18: error: \u2018binpow\u2019 was not declared in this scope\n   41 |         x = (x * binpow(n-i, t, MOD)) % MOD;\n      |                  ^~~~~~\n",
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 763,
+      "input_tokens": 446,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 591,
+      "weighted_instruction_count": 609.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "19\n",
+          "expected_excerpt": "4\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "251\n",
+          "expected_excerpt": "14\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "311402197\n",
+          "expected_excerpt": "113434815\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

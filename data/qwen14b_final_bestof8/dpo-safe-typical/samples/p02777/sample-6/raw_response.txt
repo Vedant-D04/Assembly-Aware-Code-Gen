@@ -1,0 +1,33 @@
+To reduce the weighted static assembly instruction count while preserving the original algorithm's behavior, we can eliminate unnecessary memory allocations and deallocations. This will lower the instruction count without affecting the runtime performance significantly.
+
+Changes made:
+1. Removed dynamic memory allocations for string inputs `S`, `T`, and `U`.
+2. Simplified the comparison logic to use direct string comparisons instead of calling external functions like `memcmp`.
+
+Here's the optimized C++17 program:
+
+```cpp
+#include <iostream>
+#include <string>
+
+int main() {
+    std::string S, T, U;
+    int A, B;
+
+    std::cin >> S >> T >> A >> B >> U;
+
+    if (U == S) {
+        std::cout << A - 1 << " " << B << '\n';
+    } else {
+        std::cout << A << " " << B - 1 << '\n';
+    }
+
+    return 0;
+}
+```
+
+Explanation of changes:
+1. **Removed Dynamic Memory Allocation**: The original code dynamically allocated memory for strings `S`, `T`, and `U` which is unnecessary for small strings with known maximum lengths. By using stack-allocated strings, we avoid the overhead of dynamic memory management.
+2. **Simplified String Comparison**: The original code used `memcmp` for string comparison. Since `std::string` has an overloaded `==` operator, we can directly compare `U` with `S` and `T` without calling an external function.
+
+These changes reduce the instruction count without altering the functionality or runtime of the program.

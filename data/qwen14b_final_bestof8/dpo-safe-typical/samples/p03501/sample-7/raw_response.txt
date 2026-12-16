@@ -1,0 +1,29 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can optimize the C++ code by avoiding redundant comparisons and directly computing the minimum fee without branching. This approach minimizes the use of conditional jumps and multiplications.
+
+### Changes Made:
+1. **Removed Redundant Comparisons**: The original code had multiple conditional checks that were unnecessary. By simplifying the logic, we can compute the minimum fee directly.
+2. **Direct Calculation**: Instead of comparing the results of the two plans separately, we can calculate both and then determine the minimum fee using a single comparison.
+
+### Code:
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int N, A, B;
+    cin >> N >> A >> B;
+    
+    int plan1 = A * N;
+    int min_fee = min(plan1, B);
+    
+    cout << min_fee << '\n';
+}
+```
+
+### Explanation:
+1. **Input Reading**: We read the input values `N`, `A`, and `B` from the standard input.
+2. **Fee Calculation**: We calculate the fee for Plan 1 (`plan1 = A * N`).
+3. **Minimum Fee Determination**: We use the `min` function to determine the minimum fee between Plan 1 and Plan 2 (`B`).
+4. **Output**: We print the minimum fee.
+
+This optimized code reduces the number of conditional branches and multiplications, leading to a lower weighted static assembly instruction count while maintaining the same functionality and output order.

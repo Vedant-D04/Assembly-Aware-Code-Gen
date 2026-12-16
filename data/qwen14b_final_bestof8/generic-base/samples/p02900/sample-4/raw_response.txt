@@ -1,0 +1,68 @@
+To solve this problem, we need to find the maximum number of coprime common divisors of two numbers \( A \) and \( B \). The key observation here is that the number of such divisors is equal to the number of distinct prime factors of the greatest common divisor (GCD) of \( A \) and \( B \).
+
+Here's the step-by-step approach:
+
+1. Compute the GCD of \( A \) and \( B \).
+2. Find all distinct prime factors of the GCD.
+3. The number of these distinct prime factors is the answer.
+
+Given the constraints \( 1 \leq A, B \leq 10^{12} \), we can efficiently compute the GCD using the Euclidean algorithm. To find the distinct prime factors, we can use trial division up to the square root of the GCD.
+
+Here's the complete C++ implementation:
+
+```cpp
+#include <iostream>
+#include <cmath>
+
+using namespace std;
+
+int main() {
+    long long A, B;
+    cin >> A >> B;
+
+    // Compute GCD using Euclidean algorithm
+    auto gcd = [](long long x, long long y) {
+        while (y != 0) {
+            long long temp = y;
+            y = x % y;
+            x = temp;
+        }
+        return x;
+    };
+
+    long long g = gcd(A, B);
+
+    // Count distinct prime factors of GCD
+    int prime_factors_count = 0;
+    long long n = g;
+
+    // Check for number of 2s that divide n
+    if (n % 2 == 0) {
+        prime_factors_count++;
+        while (n % 2 == 0) {
+            n /= 2;
+        }
+    }
+
+    // n must be odd at this point, thus skip even numbers
+    for (long long i = 3; i <= sqrt(n); i += 2) {
+        if (n % i == 0) {
+            prime_factors_count++;
+            while (n % i == 0) {
+                n /= i;
+            }
+        }
+    }
+
+    // This condition is to check if n is a prime number greater than 2
+    if (n > 2) {
+        prime_factors_count++;
+    }
+
+    cout << prime_factors_count << endl;
+
+    return 0;
+}
+```
+
+This implementation reads two integers \( A \) and \( B \) from standard input, computes their GCD, finds all distinct prime factors of the GCD, and outputs the count of these prime factors. The use of the Euclidean algorithm ensures that the GCD computation is efficient, and the trial division method for finding prime factors is optimized by skipping even numbers after checking for the factor 2.

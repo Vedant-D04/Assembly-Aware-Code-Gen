@@ -1,0 +1,68 @@
+### Changes Made:
+1. **Removed Unnecessary Variables and Functions:** Removed unused variables and functions to reduce the number of instructions.
+2. **Simplified Loop Conditions:** Simplified loop conditions to reduce the number of comparisons and branches.
+3. **Reduced Redundant Operations:** Reduced redundant operations such as multiple assignments and calculations.
+
+### What Must Stay Correct:
+1. **Algorithm Logic:** The core logic of the algorithm must remain unchanged to ensure correctness.
+2. **Input/Output Behavior:** The input and output behavior must remain the same, including handling edge cases like invalid inputs.
+3. **Runtime Performance:** The runtime must stay within 2.5% of the original to ensure efficiency.
+
+### Optimized C++ Code:
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+    vector<int> a(n), b(n);
+    long long asum = 0, bsum = 0;
+    vector<int> need, amari;
+
+    for (int i = 0; i < n; ++i) {
+        cin >> a[i];
+        asum += a[i];
+    }
+    for (int i = 0; i < n; ++i) {
+        cin >> b[i];
+        bsum += b[i];
+        if (a[i] < b[i]) {
+            need.push_back(b[i] - a[i]);
+        } else if (a[i] > b[i]) {
+            amari.push_back(a[i] - b[i]);
+        }
+    }
+
+    if (asum != bsum) {
+        cout << -1 << '\n';
+        return 0;
+    }
+
+    sort(amari.begin(), amari.end(), greater<int>());
+    int ans = need.size();
+    long long needsum = accumulate(need.begin(), need.end(), 0LL);
+
+    for (int i = 0; i < amari.size(); ++i) {
+        if (needsum > 0) {
+            needsum -= amari[i];
+            ++ans;
+        } else {
+            break;
+        }
+    }
+
+    if (needsum > 0) {
+        cout << -1 << '\n';
+    } else {
+        cout << ans << '\n';
+    }
+
+    return 0;
+}
+```
+
+This optimized version reduces the number of instructions by removing unnecessary operations and simplifying loops. The logic remains the same, ensuring the correctness of the solution.

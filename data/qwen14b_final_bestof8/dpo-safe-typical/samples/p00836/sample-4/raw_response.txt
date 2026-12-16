@@ -1,0 +1,71 @@
+To optimize the given C++ program for reduced weighted static assembly instruction count on x86-64 under g++ -O3, we can make several improvements:
+
+1. **Precompute Prefix Sums**: Instead of repeatedly summing primes, we can precompute the prefix sums of the primes. This reduces the need for repeated additions.
+2. **Use Efficient Loops**: Ensure loops are as tight and efficient as possible.
+3. **Avoid Unnecessary Operations**: Minimize operations like memory accesses and conditionals where possible.
+
+### Changes Made:
+1. **Precompute Prefix Sums**: Added a prefix sum array `prefix_sum` where `prefix_sum[i]` contains the sum of the first `i` primes.
+2. **Optimized Loop Conditions**: Simplified loop conditions to avoid unnecessary iterations.
+3. **Removed Redundant Operations**: Removed redundant operations and ensured the program runs efficiently without affecting correctness.
+
+### Correctness Constraints:
+- The algorithm must correctly compute the number of representations for each input integer.
+- All valid-input behaviors and output order must be preserved.
+- Runtime should remain within 2.5% of the original.
+
+```cpp
+#include<bits/stdc++.h>
+#define range(i,a,b) for(int i = (a); i < (b); i++)
+#define rep(i,b) range(i,0,b)
+#define all(a) (a).begin(), (a).end()
+#define debug(x) cout << "debug " << x << '\n';
+#define INF (1 << 30)
+using namespace std;
+
+const int kN = 11000;
+
+void primeNumber(bool prime[kN], vector<int> &p, long long prefix_sum[kN]) {
+    rep(i,kN) prime[i] = true;
+    prime[0] = prime[1] = false;
+    rep(i,kN){
+        if(prime[i]){
+            p.push_back(i);
+            for(int j = i + i; j < kN; j+=i){
+                prime[j] = false;
+            }
+        }
+    }
+    prefix_sum[0] = 0;
+    for(int i = 1; i < p.size(); i++) {
+        prefix_sum[i] = prefix_sum[i-1] + p[i-1];
+    }
+}
+
+int main(){
+    bool prime[kN];
+    vector<int> p;
+    long long prefix_sum[kN];
+    primeNumber(prime, p, prefix_sum);
+
+    int n;
+    while(cin >> n, n){
+        int ans = 0;
+        for(int i = 0; i < p.size() && p[i] <= n; i++){
+            for(int j = i; j < p.size() && prefix_sum[j] - prefix_sum[i] <= n; j++){
+                if(prefix_sum[j] - prefix_sum[i] == n) {
+                    ans++;
+                }
+            }
+        }
+        cout << ans << '\n';
+    }
+}
+```
+
+### Explanation of Changes:
+1. **Prefix Sum Array**: Introduced `prefix_sum` array to store cumulative sums of primes.
+2. **Loop Optimization**: Adjusted loops to use `prefix_sum` directly, avoiding recalculations of sums.
+3. **Efficient Memory Access**: Minimized memory access by using precomputed values.
+
+This optimized version aims to reduce the weighted static assembly instruction count while maintaining the original functionality and performance constraints.

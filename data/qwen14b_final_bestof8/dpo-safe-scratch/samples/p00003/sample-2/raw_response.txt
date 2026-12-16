@@ -1,0 +1,34 @@
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+bool isRightTriangle(int a, int b, int c) {
+    // Sort the sides to ensure c is the largest
+    int sides[3] = {a, b, c};
+    sort(sides, sides + 3);
+    // Check the Pythagorean theorem: a^2 + b^2 = c^2
+    return (sides[0] * sides[0] + sides[1] * sides[1] == sides[2] * sides[2]);
+}
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(0);
+
+    int N;
+    cin >> N;
+
+    while (N--) {
+        int a, b, c;
+        cin >> a >> b >> c;
+        if (isRightTriangle(a, b, c)) {
+            cout << "YES\n";
+        } else {
+            cout << "NO\n";
+        }
+    }
+
+    return 0;
+}
+```
+
+This C++ program reads the number of data sets, followed by the lengths of the sides for each data set. It then checks if the given sides can form a right triangle using the Pythagorean theorem. The sides are sorted to ensure that the largest side is considered as the hypotenuse. The program outputs "YES" if the sides form a right triangle and "NO" otherwise.

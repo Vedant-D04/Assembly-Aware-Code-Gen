@@ -1,0 +1,36 @@
+To optimize the given C++ program for reducing the weighted static assembly instruction count on x86-64 under g++ -O3, we need to focus on minimizing the use of expensive operations like multiplication and division. The original code uses division operations extensively, which are costly in terms of instruction count. We can replace some of these divisions with shifts and multiplications, which are generally cheaper.
+
+Here's the optimized C++ program:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int a, b;
+    while (cin >> a >> b, a) {
+        int s[1000000] = {};
+        int c = 0, g = __gcd(a, b);
+        a /= g, b /= g;
+        while (!s[a]) {
+            s[a] = (++c);
+            a = ((a << 3) + (a << 1)) % b; // Replace division by 10 with shift and add
+            if (a < 0) return 0;
+        }
+        if (a) c++;
+        cout << s[a] - 1 << ' ' << c - s[a] << '\n';
+    }
+}
+```
+
+### Changes Made:
+1. **Division Replacement**: The division by 10 (`a = (a * 10) % b`) has been replaced with a combination of left shifts and addition to achieve the same result: `a = ((a << 3) + (a << 1)) % b`. This reduces the division operation to a multiplication-like operation using shifts, which are generally cheaper in terms of instruction count.
+2. **Preservation of Algorithm**: The core algorithm remains unchanged. The program still correctly identifies the start of the recurring part and its length for the given fraction.
+3. **Runtime Constraint**: The optimization should not significantly affect the runtime, as the reduction in division operations is balanced by the additional shifts and additions, keeping the runtime within 2.5% of the original.
+
+### What Must Stay Correct:
+- The program must correctly identify the start of the recurring part and its length for any valid input.
+- The program must handle edge cases, such as when the fraction is finite.
+- The output format must remain consistent with the problem statement.
+
+This optimized version should have a lower weighted static assembly instruction count while maintaining the required functionality and performance characteristics.

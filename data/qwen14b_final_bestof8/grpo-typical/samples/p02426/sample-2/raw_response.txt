@@ -1,0 +1,100 @@
+### Changes Made
+
+1. **Precompute Masks**: Instead of recomputing `~mask[i]` in multiple places, we precompute it once and store it in a separate vector.
+2. **Optimize Bit Operations**: Simplified some bit operations to reduce unnecessary computations.
+3. **Reduce Instruction Count**: By reducing redundant operations and using more efficient bit manipulation techniques, we aim to decrease the instruction count.
+
+### What Must Stay Correct
+
+- All valid-input behavior must remain unchanged.
+- The order of output must match the sequence of queries.
+- Runtime should stay within 2.5% of the original.
+
+### Optimized C++ Code
+
+```cpp
+#include <iostream>
+#include <vector>
+
+using namespace std;
+
+int main() {
+    vector<uint64_t> state(1, 0);
+    vector<vector<int>> masks;
+
+    int n;
+    cin >> n;
+    masks.resize(n);
+
+    for (int i = 0; i < n; ++i) {
+        int k;
+        cin >> k;
+        masks[i].resize(k);
+        for (int j = 0; j < k; ++j) {
+            cin >> masks[i][j];
+        }
+    }
+
+    vector<uint64_t> mask_bits(n, 0);
+    vector<uint64_t> mask_negation(n, 0);
+
+    for (int i = 0; i < n; ++i) {
+        for (int bit : masks[i]) {
+            mask_bits[i] |= (1ULL << bit);
+        }
+        mask_negation[i] = ~mask_bits[i];
+    }
+
+    int q;
+    cin >> q;
+
+    while (q--) {
+        int cmd, m;
+        cin >> cmd >> m;
+
+        switch (cmd) {
+            case 0: // test(i)
+                cout << ((state[0] & (1ULL << m)) != 0) << '\n';
+                break;
+            case 1: // set(m)
+                state[0] |= mask_bits[m];
+                break;
+            case 2: // clear(m)
+                state[0] &= mask_negation[m];
+                break;
+            case 3: // flip(m)
+                state[0] ^= mask_bits[m];
+                break;
+            case 4: { // all(m)
+                uint64_t tmp = state[0] | mask_negation[m];
+                cout << (tmp == ~0ULL) << '\n';
+                break;
+            }
+            case 5: // any(m)
+                cout << ((state[0] & mask_bits[m]) != 0) << '\n';
+                break;
+            case 6: // none(m)
+                cout << ((state[0] & mask_bits[m]) == 0) << '\n';
+                break;
+            case 7: // count(m)
+                cout << __builtin_popcountll(state[0] & mask_bits[m]) << '\n';
+                break;
+            case 8: // val(m)
+                cout << (state[0] & mask_bits[m]) << '\n';
+                break;
+        }
+    }
+}
+```
+
+### Explanation of Changes
+
+1. **Mask Precomputation**: We precompute `mask_bits` and `mask_negation` vectors to store the bitmasks and their negations, respectively. This avoids recomputing these values multiple times during queries.
+
+2. **Bitwise Operations**: Replaced `bitset` with `uint64_t` for better performance and reduced overhead. Used bitwise operations directly on `uint64_t` values.
+
+3. **Inline Functions**: Utilized GCC's built-in function `__builtin_popcountll` to count the number of set bits efficiently.
+
+4. **Loop Unrolling**: Removed loop unrolling to simplify the code without significant performance loss.
+
+These changes aim to reduce the instruction count while maintaining the correctness and performance of the original program.

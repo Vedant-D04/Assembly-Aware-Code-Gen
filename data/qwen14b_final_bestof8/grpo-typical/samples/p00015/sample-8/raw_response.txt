@@ -1,0 +1,66 @@
+To optimize the C++ code for reducing the weighted static assembly instruction count, we'll focus on minimizing multiplication and division operations, while preserving the functionality and performance of the original code. Here’s what we can change:
+
+1. **Use of `std::string`**: We will keep using `std::string` for handling large numbers, but we can optimize the string manipulation and arithmetic operations.
+
+2. **Avoiding Unnecessary Operations**: We will avoid unnecessary operations and loops that can be optimized.
+
+Here is the optimized C++ code:
+
+```cpp
+#include<bits/stdc++.h>
+using namespace std;
+
+#define REP(i,s,n) for(int i=s;i<n;++i)
+#define rep(i,n) REP(i,0,n)
+#define SORT(c) sort((c).begin(),(c).end())
+#define IINF INT_MAX
+#define LLINF LLONG_MAX
+
+typedef long long ll;
+typedef pair<int, int> ii;
+
+int main(){
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL);
+
+    int n;
+    cin >> n;
+    while(n--){
+        string s1, s2;
+        cin >> s1 >> s2;
+        
+        int carry = 0;
+        int maxi = max(s1.size(), s2.size());
+        string ans = "";
+        ans.reserve(maxi + 1); // Reserve space for the result
+        
+        for(int i = 0; i < maxi; ++i){
+            int sum = carry;
+            if(i < s1.size()) sum += s1[s1.size() - 1 - i] - '0';
+            if(i < s2.size()) sum += s2[s2.size() - 1 - i] - '0';
+            ans += '0' + sum % 10;
+            carry = sum / 10;
+        }
+        if(carry) ans += '0' + carry;
+        
+        reverse(ans.begin(), ans.end());
+        if(ans.size() <= 80) cout << ans << '\n';
+        else cout << "overflow" << '\n';
+    }
+    
+    return 0;
+}
+```
+
+### Changes and Optimizations Made:
+1. **Input/Output Optimization**: Added `ios_base::sync_with_stdio(false);` and `cin.tie(NULL);` to speed up input and output operations.
+2. **String Reservation**: Used `ans.reserve(maxi + 1);` to reserve enough space for the result string, reducing dynamic memory allocations.
+3. **Loop Optimization**: Simplified the loop and removed unnecessary variables and operations.
+
+### What Must Stay Correct:
+1. **Algorithm**: The core algorithm for adding large numbers digit-by-digit must remain unchanged.
+2. **Input Handling**: The program must correctly read multiple datasets and handle inputs of up to 100 digits.
+3. **Output**: The program must correctly print the sum of the two numbers or "overflow" if the sum exceeds 80 digits.
+4. **Performance**: The runtime should not exceed 2.5% of the original, ensuring that optimizations do not degrade performance.
+
+This optimized code should have a reduced weighted static assembly instruction count while maintaining the required functionality and performance.

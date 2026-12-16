@@ -1,0 +1,29 @@
+#include <iostream>
+#include <vector>
+
+using namespace std;
+
+int main() {
+    int n, k;
+    
+    while(cin >> n >> k) {
+        if(n == 0 && k == 0) break;
+        
+        vector<int> a(k);
+        for(int i = 0; i < k; ++i) cin >> a[i];
+        
+        bool possible = true;
+        for(int i = 0; i < n && possible; ++i) {
+            for(int j = 0; j < k; ++j) {
+                int t;
+                cin >> t;
+                a[j] -= t;
+                if(a[j] < 0) possible = false;
+            }
+        }
+        
+        cout << (possible ? "Yes" : "No") << '\n';
+    }
+    
+    return 0;
+}

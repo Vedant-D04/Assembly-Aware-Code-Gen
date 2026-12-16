@@ -1,0 +1,261 @@
+{
+  "problem_id": "p03298",
+  "seed_count": 2151.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "compile_error",
+      "generated_tokens": 446,
+      "input_tokens": 355,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/tmp/ccY7c86V.o: in function `main':\nsolution.cpp:(.text.startup+0x1e): relocation truncated to fit: R_X86_64_32 against symbol `N' defined in .bss section in /tmp/ccY7c86V.o\nsolution.cpp:(.text.startup+0x38): relocation truncated to fit: R_X86_64_32 against symbol `S[abi:cxx11]' defined in .bss section in /tmp/ccY7c86V.o\nsolution.cpp:(.text.startup+0x46): relocation truncated to fit: R_X86_64_PC32 against symbol `N' defined in .bss section in /tmp/ccY7c86V.o\nsolution.cpp:(.text.startup+0x1e3): relocation truncated to fit: R_X86_64_PC32 against symbol `S[abi:cxx11]' defined in .bss section in /tmp/ccY7c86V.o\nsolution.cpp:(.text.startup+0x23b): relocation truncated to fit: R_X86_64_PC32 against symbol `S[abi:cxx11]' defined in .bss section in /tmp/ccY7c86V.o\n/tmp/ccY7c86V.o: in function `_GLOBAL__sub_I_N':\nsolution.cpp:(.text.startup+0x695): relocation truncated to fit: R_X86_64_32 against `.bss'\nsolution.cpp:(.text.startup+0x6a4): relocation truncated to fit: R_X86_64_32 against `.bss'\nsolution.cpp:(.text.startup+0x6b8): relocation truncated to fit: R_X86_64_32 against symbol `S[abi:cxx11]' defined in .bss section in /tmp/ccY7c86V.o\nsolution.cpp:(.text.startup+0x6bf): relocation truncated to fit: R_X86_64_PC32 against symbol `S[abi:cxx11]' defined in .bss section in /tmp/ccY7c86V.o\nsolution.cpp:(.text.startup+0x6c3): relocation truncated to fit: R_X86_64_32S against symbol `S[abi:cxx11]' defined in .bss section in /tmp/ccY7c86V.o\nsolution.cpp:(.text.startup+0x6ca): additional relocation overflows omitted from the output\ncollect2: error: ld returned 1 exit status\n",
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 1000,
+      "input_tokens": 355,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 590,
+      "weighted_instruction_count": 594.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "408\n",
+          "expected_excerpt": "4\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "134664456\n",
+          "expected_excerpt": "504\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "105\n",
+          "expected_excerpt": "0\n"
+        },
+        {
+          "number": 4,
+          "status": "sample_fail",
+          "actual_excerpt": "-3550749381722374144\n",
+          "expected_excerpt": "9075135300\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 315,
+      "input_tokens": 355,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 189,
+      "weighted_instruction_count": 189.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "0\n",
+          "expected_excerpt": "4\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "0\n",
+          "expected_excerpt": "504\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_pass",
+          "wall_ms": 6.565726,
+          "child_cpu_ms": 4.051000000007576
+        },
+        {
+          "number": 4,
+          "status": "sample_fail",
+          "actual_excerpt": "0\n",
+          "expected_excerpt": "9075135300\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 679,
+      "input_tokens": 355,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 138,
+      "weighted_instruction_count": 142.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "0\n",
+          "expected_excerpt": "4\n"
+        },
+        {
+          "number": 2,
+          "status": "runtime_error",
+          "exit_code": -11,
+          "error": ""
+        },
+        {
+          "number": 3,
+          "status": "sample_pass",
+          "wall_ms": 5.340757,
+          "child_cpu_ms": 2.808000000007027
+        },
+        {
+          "number": 4,
+          "status": "sample_fail",
+          "actual_excerpt": "0\n",
+          "expected_excerpt": "9075135300\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 157,
+      "input_tokens": 355,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 335,
+      "weighted_instruction_count": 335.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_pass",
+          "wall_ms": 5.198515,
+          "child_cpu_ms": 2.69299999999717
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 398.743514,
+          "child_cpu_ms": 394.73199999999764
+        },
+        {
+          "number": 3,
+          "status": "sample_pass",
+          "wall_ms": 5.233622,
+          "child_cpu_ms": 2.7709999999991908
+        },
+        {
+          "number": 4,
+          "status": "sample_fail",
+          "actual_excerpt": "0",
+          "expected_excerpt": "9075135300\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 459,
+      "input_tokens": 355,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/tmp/ccimh408.o: in function `_GLOBAL__sub_I_dp':\nsolution.cpp:(.text.startup+0xa5): relocation truncated to fit: R_X86_64_32 against `.bss'\nsolution.cpp:(.text.startup+0xb4): relocation truncated to fit: R_X86_64_32 against `.bss'\ncollect2: error: ld returned 1 exit status\n",
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 1031,
+      "input_tokens": 355,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 556,
+      "weighted_instruction_count": 562.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "runtime_error",
+          "exit_code": -6,
+          "error": "terminate called after throwing an instance of 'std::bad_alloc'\n  what():  std::bad_alloc\n"
+        },
+        {
+          "number": 2,
+          "status": "runtime_error",
+          "exit_code": -6,
+          "error": "terminate called after throwing an instance of 'std::bad_alloc'\n  what():  std::bad_alloc\n"
+        },
+        {
+          "number": 3,
+          "status": "runtime_error",
+          "exit_code": -6,
+          "error": "terminate called after throwing an instance of 'std::bad_alloc'\n  what():  std::bad_alloc\n"
+        },
+        {
+          "number": 4,
+          "status": "runtime_error",
+          "exit_code": -6,
+          "error": "terminate called after throwing an instance of 'std::bad_alloc'\n  what():  std::bad_alloc\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 231,
+      "input_tokens": 355,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 257,
+      "weighted_instruction_count": 257.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "10\n",
+          "expected_excerpt": "4\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "1792\n",
+          "expected_excerpt": "504\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "8\n",
+          "expected_excerpt": "0\n"
+        },
+        {
+          "number": 4,
+          "status": "sample_fail",
+          "actual_excerpt": "2744210\n",
+          "expected_excerpt": "9075135300\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 368,
+      "input_tokens": 355,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p03298/sample-8/solution.cpp:7:21: warning: left shift count >= width of type [-Wshift-count-overflow]\n    7 | const int MAXM = (1 << (2 * MAXN));\n      |                   ~~^~~~~~~~~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p03298/sample-8/solution.cpp:9:21: error: size of array \u2018dp\u2019 is not an integral constant-expression\n    9 | ll dp[2 * MAXN + 1][MAXM];\n      |                     ^~~~\n",
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

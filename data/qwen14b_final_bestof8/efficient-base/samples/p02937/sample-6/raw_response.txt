@@ -1,0 +1,65 @@
+To solve this problem efficiently, we need to determine if the string `t` is a subsequence of the concatenated string formed by repeating `s` many times. Given the constraints, directly generating the concatenated string is impractical due to its size. Instead, we can simulate the process of checking if `t` is a subsequence by iterating through `s` multiple times until we either find `t` as a subsequence or conclude that it isn't possible.
+
+Here's the C++17 implementation that achieves this:
+
+```cpp
+#include <iostream>
+#include <string>
+
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    string s, t;
+    cin >> s >> t;
+
+    int n = s.size();
+    int m = t.size();
+
+    if (m > n * 100) {
+        cout << "-1\n";
+        return 0;
+    }
+
+    int ti = 0; // Index for t
+    int repeat = 0; // Number of times s has been repeated
+
+    for (int si = 0; ; ++si) {
+        if (ti == m) {
+            break;
+        }
+        if (s[si] == t[ti]) {
+            ++ti;
+        }
+        if (si == n - 1) {
+            ++repeat;
+            si = -1; // Reset si to start of s again
+        }
+    }
+
+    if (ti == m) {
+        cout << (repeat * n + si + 1) << "\n";
+    } else {
+        cout << "-1\n";
+    }
+
+    return 0;
+}
+```
+
+### Explanation:
+1. **Fast I/O**: We use `ios::sync_with_stdio(false)` and `cin.tie(nullptr)` to speed up input and output operations.
+2. **Reading Input**: We read the strings `s` and `t`.
+3. **Initial Checks**: If the length of `t` is greater than 100 times the length of `s`, it's impossible for `t` to be a subsequence, so we immediately return `-1`.
+4. **Simulating Subsequence Check**:
+   - We iterate through `s` multiple times using a loop.
+   - For each character in `s`, we check if it matches the current character in `t`.
+   - If it matches, we move to the next character in `t`.
+   - When we reach the end of `s`, we increment the repeat count and reset the index `si` to start from the beginning of `s` again.
+5. **Determine Result**:
+   - If we have matched all characters in `t`, we calculate the position in the concatenated string and print it.
+   - If we finish iterating through `s` multiple times without matching all characters in `t`, we print `-1`.
+
+This approach ensures that we do not generate the large concatenated string explicitly, thus keeping the solution efficient and within the constraints.

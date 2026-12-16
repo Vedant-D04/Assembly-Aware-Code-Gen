@@ -1,0 +1,50 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we need to optimize the loop structure and minimize multiplication and division operations. The original code has a nested loop where the inner loop performs a binary search-like operation to find the largest tetrahedral number less than or equal to `a - i*i*i`. This can be optimized by precomputing more values and using a simpler loop structure.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <stdio.h>
+#include <algorithm>
+
+using namespace std;
+
+int main() {
+    int maxCubic = 53; // 53^3 = 148877 < 151200 < 54^3 = 157464
+    int maxTetra = 95; // 95 * 96 * 97 / 6 = 147440 < 151200 < 96 * 97 * 98 / 6 = 151200
+
+    int cubicTable[maxCubic + 1];
+    int tetraTable[maxTetra + 1];
+
+    for (int i = 0; i <= maxCubic; ++i) {
+        cubicTable[i] = i * i * i;
+    }
+
+    for (int i = 0; i <= maxTetra; ++i) {
+        tetraTable[i] = i * (i + 1) * (i + 2) / 6;
+    }
+
+    int a;
+    while (scanf("%d", &a), a) {
+        int ret = 0;
+        for (int i = 0; i <= maxCubic && cubicTable[i] <= a; ++i) {
+            int remaining = a - cubicTable[i];
+            for (int j = maxTetra; j >= 0 && tetraTable[j] <= remaining; --j) {
+                ret = max(ret, cubicTable[i] + tetraTable[j]);
+                break; // Since tetraTable is sorted in descending order, the first valid j is the largest
+            }
+        }
+        printf("%d\n", ret);
+    }
+}
+```
+
+### Changes Made:
+1. **Precompute Cubic and Tetrahedral Numbers**: Instead of computing these numbers on-the-fly, we precompute them up to the maximum possible values (53 for cubics and 95 for tetrahedrals) and store them in arrays. This reduces the need for repeated calculations.
+2. **Simplified Loop Structure**: The inner loop iterates from the maximum possible tetrahedral number downwards, breaking early once a valid value is found. This avoids unnecessary iterations and reduces the instruction count.
+
+### What Must Stay Correct:
+- **Algorithm**: The core logic of finding the maximum sum of a cubic and tetrahedral number that does not exceed the input value must remain unchanged.
+- **Valid-Input Behavior**: The program should handle all inputs correctly, including edge cases like the maximum input value of 151200.
+- **Output Order**: The output should match the order of the input values, with each output line corresponding to an input line.
+
+This optimized version should have a lower weighted static assembly instruction count while maintaining the required functionality and performance.

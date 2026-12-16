@@ -1,0 +1,174 @@
+{
+  "problem_id": "p00968",
+  "seed_count": 533.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 447,
+      "input_tokens": 847,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 856,
+      "weighted_instruction_count": 864.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_pass",
+          "wall_ms": 5.381892,
+          "child_cpu_ms": 2.92599999999954
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "-\n-\n-\n-\n+\n-\n-\n+\n+\n-\n+\n",
+          "expected_excerpt": "-\n-\n-\n+\n+\n-\n-\n+\n+\n-\n+\n"
+        }
+      ],
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 398,
+      "input_tokens": 847,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/usr/include/c++/11/bits/stl_algobase.h:1162:29: error: no match for \u2018operator==\u2019 (operand types are \u2018const Item\u2019 and \u2018const Item\u2019)\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p00968/sample-1/solution.cpp:52:43:   required from here\n 1162 |             if (!(*__first1 == *__first2))\n      |                  ~~~~~~~~~~~^~~~~~~~~~~~~",
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 476,
+      "input_tokens": 847,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p00968/sample-2/solution.cpp:66:28: error: no match for \u2018operator!=\u2019 (operand types are \u2018__gnu_cxx::__alloc_traits<std::allocator<Item>, Item>::value_type\u2019 {aka \u2018Item\u2019} and \u2018__gnu_cxx::__alloc_traits<std::allocator<Item>, Item>::value_type\u2019 {aka \u2018Item\u2019})\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p00968/sample-2/solution.cpp: In function \u2018int main()\u2019:\n   66 |             if (s0Items[i] != fileItems[i]) {\nIn file included from /usr/include/c++/11/iosfwd:40,",
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 520,
+      "input_tokens": 847,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 2356,
+      "weighted_instruction_count": 2372.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_pass",
+          "wall_ms": 5.279555,
+          "child_cpu_ms": 2.844999999998654
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "+\n+\n+\n+\n+\n-\n-\n-\n-\n-\n-\n",
+          "expected_excerpt": "-\n-\n-\n+\n+\n-\n-\n+\n+\n-\n+\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 447,
+      "input_tokens": 847,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 856,
+      "weighted_instruction_count": 864.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_pass",
+          "wall_ms": 5.236494,
+          "child_cpu_ms": 2.8140000000003162
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "-\n-\n-\n-\n+\n-\n-\n+\n+\n-\n+\n",
+          "expected_excerpt": "-\n-\n-\n+\n+\n-\n-\n+\n+\n-\n+\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 442,
+      "input_tokens": 847,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p00968/sample-5/solution.cpp:38:23: error: no match for \u2018operator!=\u2019 (operand types are \u2018__gnu_cxx::__alloc_traits<std::allocator<Item>, Item>::value_type\u2019 {aka \u2018Item\u2019} and \u2018__gnu_cxx::__alloc_traits<std::allocator<Item>, Item>::value_type\u2019 {aka \u2018Item\u2019})\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p00968/sample-5/solution.cpp: In function \u2018bool compareFiles(const string&, const string&)\u2019:\n   38 |         if (itemsA[i] != itemsB[i]) return compareItems(itemsA[i], itemsB[i]);\nIn file included from /usr/include/c++/11/iosfwd:40,",
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 486,
+      "input_tokens": 847,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 1165,
+      "weighted_instruction_count": 1173.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_pass",
+          "wall_ms": 5.137642,
+          "child_cpu_ms": 2.762000000000153
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "-\n-\n-\n+\n+\n-\n-\n-\n+\n-\n-\n",
+          "expected_excerpt": "-\n-\n-\n+\n+\n-\n-\n+\n+\n-\n+\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 522,
+      "input_tokens": 847,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p00968/sample-7/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p00968/sample-7/solution.cpp:54:25: error: no match for \u2018operator!=\u2019 (operand types are \u2018__gnu_cxx::__alloc_traits<std::allocator<Item>, Item>::value_type\u2019 {aka \u2018Item\u2019} and \u2018__gnu_cxx::__alloc_traits<std::allocator<Item>, Item>::value_type\u2019 {aka \u2018Item\u2019})\n   54 |             if (base[j] != current[j]) {\n",
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 489,
+      "input_tokens": 847,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 491,
+      "weighted_instruction_count": 491.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "+\n+\n",
+          "expected_excerpt": "+\n-\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "-\n-\n-\n-\n+\n-\n-\n+\n+\n+\n-\n",
+          "expected_excerpt": "-\n-\n-\n+\n+\n-\n-\n+\n+\n-\n+\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

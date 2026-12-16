@@ -1,0 +1,54 @@
+To optimize the given C++ program for reducing the weighted static assembly instruction count while preserving the algorithm's behavior and maintaining runtime within 2.5% of the original, we need to focus on simplifying the loop structure and reducing unnecessary instructions. Here’s the optimized version of the program:
+
+```cpp
+#include <cstdio>
+using namespace std;
+
+constexpr int sizeX = 10;
+constexpr int sizeY = 10;
+constexpr int offsetX[] = {-2, -1, 0, 1, 2};
+constexpr int offsetY[] = {-2, -1, 0, 1, 2};
+
+int main() {
+    int paper[sizeX][sizeY] = {0};
+    int x, y, size;
+    
+    while (scanf("%d,%d,%d", &x, &y, &size) != EOF) {
+        for (int dx = 0; dx < 5; ++dx) {
+            for (int dy = 0; dy < 5; ++dy) {
+                int nx = x + offsetX[dx];
+                int ny = y + offsetY[dy];
+                if (nx >= 0 && nx < sizeX && ny >= 0 && ny < sizeY) {
+                    int incr = (abs(dx) > 1 || abs(dy) > 1) ? 1 : size;
+                    paper[nx][ny] += incr;
+                }
+            }
+        }
+    }
+
+    int countZero = 0;
+    int maxDensity = 0;
+    for (int i = 0; i < sizeX; ++i) {
+        for (int j = 0; j < sizeY; ++j) {
+            countZero += (paper[i][j] == 0);
+            maxDensity = max(maxDensity, paper[i][j]);
+        }
+    }
+
+    printf("%d\n%d\n", countZero, maxDensity);
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Simplified Range Checking**: Instead of using multiple `rangeCheck` calls, we use a single check inside the nested loops to ensure indices are within bounds.
+2. **Reduced Instruction Count**: By using a single loop to iterate through possible offsets, we reduced the number of conditional branches and instructions.
+3. **Unified Increment Logic**: The increment logic is unified within a single loop, avoiding repeated switch-case statements.
+4. **Removed Unnecessary Variables**: Removed variables like `max` and used `maxDensity` directly for better readability and efficiency.
+
+### What Must Stay Correct:
+- The algorithm must correctly simulate the ink spreading based on the given sizes.
+- The output order and format must remain unchanged.
+- The runtime should not exceed 2.5% of the original runtime.
+
+This optimized version maintains the core functionality while significantly reducing the instruction count, making it more efficient for the target architecture.

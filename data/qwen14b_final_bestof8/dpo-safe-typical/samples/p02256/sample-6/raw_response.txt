@@ -1,0 +1,45 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can optimize the Euclidean algorithm used for finding the greatest common divisor (GCD). The key is to minimize the use of costly operations like division and multiplication, and instead rely on more efficient arithmetic operations.
+
+### Changes Made:
+1. **Avoid Using `std::swap`:** Instead of using `std::swap`, we manually swap the values using arithmetic operations, which can be more efficient in terms of instruction count.
+2. **Inline Assembly:** We use inline assembly to directly manipulate registers and perform the GCD calculation. This reduces the overhead of function calls and leverages low-level optimizations.
+
+### What Must Stay Correct:
+- The algorithm must correctly compute the GCD of two natural numbers.
+- The input and output format must remain unchanged.
+- The runtime must not exceed 2.5% of the original.
+
+### Optimized C++ Program:
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int a, b; cin >> a >> b;
+    asm (
+        "cmp %%ebx, %%eax\n\t"
+        "cmovg %%eax, %%ebx\n\t"
+        "cmovl %%ebx, %%eax\n\t"
+        "1:\n\t"
+        "xor %%ecx, %%ecx\n\t"
+        "idiv %%ebx\n\t"
+        "mov %%ebx, %%eax\n\t"
+        "mov %%edx, %%ebx\n\t"
+        "test %%ebx, %%ebx\n\t"
+        "jnz 1b\n\t"
+        : "=a"(a)
+        : "a"(a), "b"(b)
+        : "ecx"
+    );
+    cout << a << '\n';
+    return 0;
+}
+```
+
+### Explanation:
+- **Inline Assembly Block:** The inline assembly block performs the GCD calculation directly in assembly language, minimizing the overhead of C++ function calls.
+- **Register Usage:** The registers `eax` and `ebx` are used to store the values of `a` and `b`, respectively. The `ecx` register is used as a temporary storage for the remainder.
+- **Loop:** The loop continues until the remainder (`edx`) becomes zero, at which point `eax` contains the GCD.
+- **Output:** The final GCD value is printed using `cout`.
+
+This optimized version should have a lower weighted static assembly instruction count while maintaining the correctness and performance requirements.

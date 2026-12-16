@@ -1,0 +1,73 @@
+To solve this problem, we need to analyze the structure of the tree and determine the winner based on the optimal moves of Alice and Bob. The key insight is to count the number of subtrees rooted at each node, excluding the subtree rooted at the node itself. If the number of such subtrees is odd, Alice wins; otherwise, Bob wins.
+
+Here's the C++17 code to solve the problem:
+
+```cpp
+#include <iostream>
+#include <vector>
+
+using namespace std;
+
+vector<vector<int>> adj;
+vector<int> subtree_sizes;
+vector<bool> visited;
+
+void dfs(int node) {
+    visited[node] = true;
+    subtree_sizes[node] = 1;
+    for (int child : adj[node]) {
+        if (!visited[child]) {
+            dfs(child);
+            subtree_sizes[node] += subtree_sizes[child];
+        }
+    }
+}
+
+int main() {
+    int N;
+    cin >> N;
+    adj.resize(N + 1);
+    subtree_sizes.resize(N + 1, 0);
+    visited.resize(N + 1, false);
+
+    for (int i = 0; i < N - 1; ++i) {
+        int x, y;
+        cin >> x >> y;
+        adj[x].push_back(y);
+        adj[y].push_back(x);
+    }
+
+    // Start DFS from vertex 1
+    dfs(1);
+
+    int total_subtrees = N - 1; // Total edges in a tree with N vertices
+    int odd_subtrees = 0;
+
+    for (int i = 2; i <= N; ++i) {
+        if (subtree_sizes[i] % 2 == 1) {
+            odd_subtrees++;
+        }
+    }
+
+    // Alice wins if the number of odd-sized subtrees is odd
+    if (odd_subtrees % 2 == 1) {
+        cout << "Alice" << endl;
+    } else {
+        cout << "Bob" << endl;
+    }
+
+    return 0;
+}
+```
+
+### Explanation:
+
+1. **Graph Representation**: We use an adjacency list to represent the tree. Each node points to its connected neighbors.
+
+2. **DFS for Subtree Sizes**: We perform a depth-first search (DFS) starting from vertex 1 to calculate the size of each subtree. `subtree_sizes[node]` stores the number of nodes in the subtree rooted at `node`.
+
+3. **Counting Odd Subtrees**: After computing the subtree sizes, we count how many of these sizes are odd.
+
+4. **Determining the Winner**: If the number of odd-sized subtrees is odd, Alice wins. Otherwise, Bob wins.
+
+This approach ensures that we efficiently determine the winner by leveraging the properties of trees and optimal strategies in combinatorial games.

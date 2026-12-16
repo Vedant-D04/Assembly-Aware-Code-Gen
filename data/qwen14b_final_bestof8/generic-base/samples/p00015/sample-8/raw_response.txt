@@ -1,0 +1,72 @@
+To solve this problem efficiently, we need to handle large integers that exceed the capacity of standard integer types. We can use strings to represent and manipulate these large numbers. The key steps are:
+
+1. Read the number of datasets.
+2. For each dataset, read two large integers as strings.
+3. Implement a function to add two large integers represented as strings.
+4. Check if the resulting sum has more than 80 digits.
+5. Print the result accordingly.
+
+Here's the complete C++17 program that accomplishes this:
+
+```cpp
+#include <iostream>
+#include <string>
+#include <algorithm>
+
+std::string addLargeNumbers(const std::string& a, const std::string& b) {
+    std::string result;
+    int carry = 0;
+    int i = a.size() - 1;
+    int j = b.size() - 1;
+
+    while (i >= 0 || j >= 0 || carry > 0) {
+        int digitA = (i >= 0) ? a[i] - '0' : 0;
+        int digitB = (j >= 0) ? b[j] - '0' : 0;
+        int sum = digitA + digitB + carry;
+        carry = sum / 10;
+        result.push_back((sum % 10) + '0');
+        i--;
+        j--;
+    }
+
+    std::reverse(result.begin(), result.end());
+    return result;
+}
+
+int main() {
+    int N;
+    std::cin >> N;
+    std::string a, b;
+
+    while (N--) {
+        std::cin >> a >> b;
+        std::string sum = addLargeNumbers(a, b);
+        if (sum.size() > 80) {
+            std::cout << "overflow\n";
+        } else {
+            std::cout << sum << "\n";
+        }
+    }
+
+    return 0;
+}
+```
+
+### Explanation:
+
+1. **Reading Input**:
+   - We first read the number of datasets `N`.
+   - For each dataset, we read two strings `a` and `b` representing the large integers.
+
+2. **Adding Large Numbers**:
+   - The function `addLargeNumbers` takes two strings `a` and `b` and returns their sum as a string.
+   - We iterate from the least significant digit to the most significant digit, adding corresponding digits along with any carry.
+   - If one of the strings is shorter, we consider its missing digits as zero.
+   - We handle the carry-over for each addition and append the result to the `result` string.
+   - Finally, we reverse the `result` string to get the correct order of digits.
+
+3. **Checking Overflow**:
+   - After computing the sum, we check if its length exceeds 80 digits.
+   - If it does, we print "overflow". Otherwise, we print the sum.
+
+This implementation is efficient and avoids unnecessary operations, making it suitable for handling large integers with up to 100 digits.

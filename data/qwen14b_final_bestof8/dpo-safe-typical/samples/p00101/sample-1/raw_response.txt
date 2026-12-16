@@ -1,0 +1,48 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we need to optimize the string search and replacement logic. We will focus on reducing the number of multiplication instructions (which count as 3 each) and other potentially expensive operations.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <iostream>
+#include <string>
+
+int main() {
+    int n;
+    std::cin >> n;
+    std::string buf;
+
+    // Read the number of datasets
+    std::getline(std::cin, buf); // Consume the newline left in the buffer
+
+    for(int i = 0; i < n; ++i) {
+        std::getline(std::cin, buf);
+        size_t pos = 0;
+        while((pos = buf.find("Hoshino", pos)) != std::string::npos) {
+            buf.replace(pos, 7, "Hoshina");
+            pos += 7;
+        }
+        std::cout << buf << '\n';
+    }
+
+    return 0;
+}
+```
+
+### Changes and Considerations:
+
+1. **String Replacement**: Instead of manually replacing the character at each position, we use `std::string::replace` which is optimized for such operations. This reduces the complexity and potential for errors in manual character manipulation.
+
+2. **Loop and Position Management**: We use `size_t` for position management to avoid unnecessary type conversions and ensure compatibility with `std::string::find`.
+
+3. **Buffer Management**: The program reads the entire line at once using `std::getline`, which simplifies input handling and avoids issues with leftover newlines.
+
+4. **Avoid Unnecessary Operations**: By using `std::string::replace`, we avoid explicit loops over characters and manual memory management, reducing the overall instruction count.
+
+### What Must Stay Correct:
+
+- **Algorithm**: The core logic of finding and replacing "Hoshino" with "Hoshina" must remain intact.
+- **Input/Output**: The program must correctly read from standard input and write to standard output.
+- **Edge Cases**: The program should handle edge cases such as empty lines and multiple occurrences of "Hoshino" in a single line.
+- **Output Order**: The order of output must match the order of input datasets.
+
+This optimized version should maintain the desired functionality while potentially reducing the weighted static assembly instruction count.

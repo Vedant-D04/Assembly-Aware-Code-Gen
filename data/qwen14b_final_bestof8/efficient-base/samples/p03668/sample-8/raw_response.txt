@@ -1,0 +1,62 @@
+To solve this problem efficiently, we need to determine whether Alice or Bob has a winning strategy based on the structure of the tree. The key insight is to analyze the size of the subtree rooted at vertex 1. If the number of vertices in this subtree (excluding vertex 1 itself) is odd, Alice wins; otherwise, Bob wins.
+
+Here's the reasoning behind this:
+
+1. **Tree Structure**: Since the graph is a tree, removing any edge splits the tree into two disjoint subtrees.
+2. **Game Dynamics**: Each move removes a subtree that doesn't contain vertex 1, reducing the problem size.
+3. **Winning Condition**: The player who faces a subtree with an even number of vertices (excluding vertex 1) will always lose because they will eventually leave the opponent with a subtree of size 1, which is impossible to split further.
+
+Given this understanding, the solution boils down to counting the number of vertices in the subtree rooted at vertex 1 (excluding vertex 1 itself) and determining the winner based on whether this count is odd or even.
+
+Here's the C++ implementation:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+vector<int> adj[100001];
+int subtreeSize[100001];
+
+int dfs(int node, int parent) {
+    int size = 1;
+    for (int child : adj[node]) {
+        if (child != parent) {
+            size += dfs(child, node);
+        }
+    }
+    return subtreeSize[node] = size - 1;
+}
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int N;
+    cin >> N;
+
+    for (int i = 0; i < N - 1; ++i) {
+        int x, y;
+        cin >> x >> y;
+        adj[x].push_back(y);
+        adj[y].push_back(x);
+    }
+
+    dfs(1, -1);
+
+    if (subtreeSize[1] % 2 == 0) {
+        cout << "Bob\n";
+    } else {
+        cout << "Alice\n";
+    }
+
+    return 0;
+}
+```
+
+### Explanation:
+1. **Graph Representation**: We use an adjacency list to represent the tree.
+2. **DFS Traversal**: We perform a depth-first search (DFS) starting from vertex 1 to calculate the size of the subtree rooted at each vertex (excluding the vertex itself).
+3. **Subtree Size Calculation**: The `dfs` function returns the size of the subtree rooted at the current node, excluding the node itself.
+4. **Winning Determination**: After calculating the subtree sizes, we check the size of the subtree rooted at vertex 1. If it's even, Bob wins; if it's odd, Alice wins.
+
+This approach ensures that we efficiently determine the winner with a time complexity of \(O(N)\), which is optimal for the given constraints.

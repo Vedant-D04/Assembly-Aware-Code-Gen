@@ -1,0 +1,153 @@
+{
+  "problem_id": "p00609",
+  "seed_count": 715.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 177,
+      "input_tokens": 555,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 148,
+      "weighted_instruction_count": 166.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "0\n0\n",
+          "expected_excerpt": "2\n"
+        }
+      ],
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 268,
+      "input_tokens": 555,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 114,
+      "weighted_instruction_count": 126.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "0\n",
+          "expected_excerpt": "2\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 237,
+      "input_tokens": 555,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 186,
+      "weighted_instruction_count": 208.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "0\n",
+          "expected_excerpt": "2\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 386,
+      "input_tokens": 555,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/usr/include/c++/11/bits/predefined_ops.h:45:23: error: no match for \u2018operator<\u2019 (operand types are \u2018Point\u2019 and \u2018Point\u2019)\n/usr/include/c++/11/bits/predefined_ops.h:98:22: error: no match for \u2018operator<\u2019 (operand types are \u2018Point\u2019 and \u2018Point\u2019)\n/usr/include/c++/11/bits/predefined_ops.h:69:22: error: no match for \u2018operator<\u2019 (operand types are \u2018Point\u2019 and \u2018Point\u2019)\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00609/sample-3/solution.cpp:24:12:   required from here\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00609/sample-3/solution.cpp:24:12:   required from here\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00609/sample-3/solution.cpp:24:12:   required from here\n   45 |       { return *__it1 < *__it2; }\n      |                ~~~~~~~^~~~~~~~\n   98 |       { return __val < *__it; }\n      |                ~~~~~~^~~~~~~\n   69 |       { return *__it < __val; }\n      |                ~~~~~~^~~~~~~",
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 266,
+      "input_tokens": 555,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 192,
+      "weighted_instruction_count": 210.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "0\n",
+          "expected_excerpt": "2\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 284,
+      "input_tokens": 555,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/usr/include/c++/11/bits/predefined_ops.h:45:23: error: no match for \u2018operator<\u2019 (operand types are \u2018node\u2019 and \u2018node\u2019)\n/usr/include/c++/11/bits/predefined_ops.h:98:22: error: no match for \u2018operator<\u2019 (operand types are \u2018node\u2019 and \u2018node\u2019)\n/usr/include/c++/11/bits/predefined_ops.h:69:22: error: no match for \u2018operator<\u2019 (operand types are \u2018node\u2019 and \u2018node\u2019)\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00609/sample-5/solution.cpp:20:13:   required from here\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00609/sample-5/solution.cpp:20:13:   required from here\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00609/sample-5/solution.cpp:20:13:   required from here\n   45 |       { return *__it1 < *__it2; }\n      |                ~~~~~~~^~~~~~~~\n   98 |       { return __val < *__it; }\n      |                ~~~~~~^~~~~~~\n   69 |       { return *__it < __val; }\n      |                ~~~~~~^~~~~~~",
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 152,
+      "input_tokens": 555,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 64,
+      "weighted_instruction_count": 70.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "runtime_error",
+          "exit_code": -25,
+          "error": ""
+        }
+      ],
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 435,
+      "input_tokens": 555,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00609/sample-7/solution.cpp: In function \u2018void pushup(int)\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00609/sample-7/solution.cpp:11:13: error: \u2018min\u2019 was not declared in this scope\n   11 |     tr[u].l=min(tr[u<<1].l,tr[u<<1|1].l);\n      |             ^~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00609/sample-7/solution.cpp:12:13: error: \u2018max\u2019 was not declared in this scope\n   12 |     tr[u].r=max(tr[u<<1].r,tr[u<<1|1].r);\n      |             ^~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00609/sample-7/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00609/sample-7/solution.cpp:39:19: error: \u2018max\u2019 was not declared in this scope\n   39 |             int l=max(0,a-R),r=min(n-1,a+R);\n      |                   ^~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00609/sample-7/solution.cpp:40:18: error: \u2018r\u2019 was not declared in this scope\n   40 |             if(l>r)continue;\n      |                  ^\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00609/sample-7/solution.cpp:41:45: error: \u2018r\u2019 was not declared in this scope\n   41 |             int L=max(x[l],a-R);int R=min(x[r],a+R);\n      |                                             ^\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00609/sample-7/solution.cpp:41:39: error: \u2018min\u2019 was not declared in this scope; did you mean \u2018main\u2019?\n   41 |             int L=max(x[l],a-R);int R=min(x[r],a+R);\n      |                                       ^~~\n      |                                       main\n",
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 162,
+      "input_tokens": 555,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 184,
+      "weighted_instruction_count": 202.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "0\n",
+          "expected_excerpt": "2\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

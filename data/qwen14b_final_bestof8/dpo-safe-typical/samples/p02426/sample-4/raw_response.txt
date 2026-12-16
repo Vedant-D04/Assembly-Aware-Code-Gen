@@ -1,0 +1,80 @@
+To optimize the given C++ program for x86-64 architecture under g++ -O3, we need to reduce the weighted static assembly instruction count. The key is to minimize the use of expensive operations like multiplication and division, and optimize common patterns.
+
+Here's the optimized C++17 program:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <cstdint>
+
+using namespace std;
+
+int main() {
+    uint64_t state = 0;
+    int n;
+    cin >> n;
+    vector<uint64_t> mask(n);
+
+    for (int j = 0; j < n; ++j) {
+        int k;
+        cin >> k;
+        uint64_t m = 0;
+        for (int i = 0; i < k; ++i) {
+            int b;
+            cin >> b;
+            m |= 1ULL << b;
+        }
+        mask[j] = m;
+    }
+
+    int q;
+    cin >> q;
+    while (q--) {
+        int cmd, i;
+        cin >> cmd >> i;
+        switch (cmd) {
+            case 0: 
+                cout << ((state >> i) & 1) << '\n';
+                break;
+            case 1: 
+                state |= mask[i];
+                break;
+            case 2: 
+                state &= ~mask[i];
+                break;
+            case 3: 
+                state ^= mask[i];
+                break;
+            case 4: 
+                cout << ((~mask[i] & state) == 0) << '\n';
+                break;
+            case 5: 
+                cout << ((mask[i] & state) != 0) << '\n';
+                break;
+            case 6: 
+                cout << ((mask[i] & state) == 0) << '\n';
+                break;
+            case 7: 
+                cout << __builtin_popcountll(mask[i] & state) << '\n';
+                break;
+            case 8: 
+                cout << (mask[i] & state) << '\n';
+                break;
+        }
+    }
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Data Types**: Replaced `bitset<64>` with `uint64_t` for better performance and lower instruction count.
+2. **Bit Manipulation**: Used bitwise operations directly (`|`, `&`, `^`) instead of `bitset` methods.
+3. **Built-in Functions**: Utilized `__builtin_popcountll` for counting bits, which is more efficient than using `bitset::count()`.
+
+### What Must Stay Correct:
+1. **Algorithm**: The logic for handling the state and mask operations must remain unchanged.
+2. **Valid Input Behavior**: The program should correctly handle all valid inputs as specified in the problem statement.
+3. **Output Order**: The order of outputs for each query must match the order of queries provided.
+4. **Runtime**: The runtime should not exceed 2.5% of the original.
+
+By making these changes, the program is optimized for lower instruction counts without compromising correctness or runtime performance.

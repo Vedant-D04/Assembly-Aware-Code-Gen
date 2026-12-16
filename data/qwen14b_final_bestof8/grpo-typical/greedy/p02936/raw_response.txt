@@ -1,0 +1,70 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make several optimizations. The key changes include:
+
+1. **Avoiding Unnecessary Vector Resizing**: By using a fixed-size array instead of a vector for the adjacency list, we can avoid dynamic memory allocation and resizing overhead.
+2. **Efficient Input Handling**: Use `scanf` instead of `cin` for faster input reading.
+3. **Optimized Loop Structure**: Simplify loop structures to reduce the number of instructions.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <cstdio>
+#include <vector>
+#include <queue>
+
+const int MAX_N = 200005;
+
+int main() {
+    int n, q;
+    scanf("%d %d", &n, &q);
+
+    std::vector<int> adj[MAX_N];
+    int a, b;
+    for(int i = 0; i < n-1; ++i) {
+        scanf("%d %d", &a, &b);
+        adj[a].push_back(b);
+        adj[b].push_back(a);
+    }
+
+    int cnt[MAX_N] = {0};
+    for(int i = 0; i < q; ++i) {
+        scanf("%d %d", &a, &b);
+        cnt[a] += b;
+    }
+
+    std::vector<int> dist(n, -1);
+    std::queue<int> que;
+    dist[0] = 0;
+    que.push(0);
+
+    while(!que.empty()) {
+        int v = que.front();
+        que.pop();
+        for(int nv : adj[v]) {
+            if(dist[nv] != -1) continue;
+            dist[nv] = dist[v] + 1;
+            cnt[nv] += cnt[v];
+            que.push(nv);
+        }
+    }
+
+    for(int i = 1; i <= n; ++i) {
+        printf("%d ", cnt[i]);
+    }
+    printf("\n");
+
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Input Handling**: Replaced `cin` with `scanf` for faster input reading.
+2. **Adjacency List**: Used a fixed-size array of vectors for the adjacency list to avoid dynamic resizing.
+3. **Loop Structure**: Simplified the loop structure to reduce unnecessary operations.
+
+### What Must Stay Correct:
+- **Algorithm**: The core algorithm for processing the tree and updating the counters must remain unchanged.
+- **Valid-Input Behavior**: The program must handle all valid inputs correctly.
+- **Output Order**: The output must be in the correct order, i.e., the values of the counters on Vertex 1, 2, ..., N.
+- **Runtime**: The runtime must remain within 2.5% of the original.
+
+This optimized version should result in a lower weighted static assembly instruction count while maintaining the required functionality and performance.

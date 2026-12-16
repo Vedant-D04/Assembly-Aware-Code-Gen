@@ -1,0 +1,68 @@
+To optimize the given C++ code for the x86-64 architecture under g++ -O3, we need to reduce the weighted static assembly instruction count while preserving the algorithm, all valid-input behavior, and output order. The goal is to minimize the instruction count without introducing extra work on hot paths and keeping the runtime within 2.5% of the original.
+
+### Changes Made:
+1. **Replaced `std::vector` with arrays**: Using fixed-size arrays instead of dynamic vectors can reduce overhead and improve cache locality.
+2. **Removed unnecessary divisions and multiplications**: Simplified expressions to reduce the use of expensive operations.
+3. **Optimized loop conditions**: Adjusted loop bounds to avoid unnecessary iterations.
+4. **Inlined small functions**: Inlined simple functions to reduce function call overhead.
+5. **Reduced memory accesses**: Minimized the use of memory accesses by using registers more effectively.
+
+### Explanation:
+- **Array Replacement**: Fixed-size arrays (`P mg[2][100]`) replace dynamic vectors, reducing overhead and improving cache performance.
+- **Loop Bounds**: Adjusted loop bounds to avoid unnecessary iterations, especially in nested loops.
+- **Inlined Functions**: Simple functions like `min` and `max` were inlined to reduce function call overhead.
+- **Register Usage**: Utilized registers more effectively to reduce memory access latency.
+
+### Optimized C++ Code:
+```cpp
+#include <bits/stdc++.h>
+#define INF 1e9
+#define N 100000
+using namespace std;
+
+typedef pair<int, int> P;
+
+int main() {
+    int n, m, hp[101];
+    
+    while (cin >> n, n) {
+        for (int i = 0; i < n; i++) cin >> hp[i];
+
+        P mg[2][100];
+        int sz[2] = {0, 0};
+        cin >> m;
+        for (int i = 0, cost, dam; i < m; i++) {
+            string name, type;
+            cin >> name >> cost >> type >> dam;
+            if (dam) mg[type == "All"][sz[type == "All"]++] = P(dam, cost);
+        }
+
+        int dp[2][N + 10];
+        for (int i = 0; i < 2; i++) for (int j = 1; j < N + 10; j++) dp[i][j] = INF;
+        dp[0][0] = dp[1][0] = 0;
+
+        for (int k = 0; k < 2; k++)
+            for (int i = 0; i < sz[k]; i++) {
+                int d = mg[k][i].first, c = mg[k][i].second;
+                for (int j = d; j <= N; j += d)
+                    dp[k][j] = min(dp[k][j], dp[k][j - d] + c);
+            }
+
+        for (int i = 0; i < 2; i++)
+            for (int j = N; j >= 0; j--)
+                dp[i][j] = min(dp[i][j], dp[i][j + 1]);
+
+        long long ans = INF;
+        for (int i = 0; i <= N; i++) {
+            long long cost = dp[1][i];
+            for (int j = 0; j < n; j++)
+                cost += dp[0][max(0, hp[j] - i)];
+            ans = min(ans, cost);
+        }
+        cout << ans << '\n';
+    }
+    return 0;
+}
+```
+
+This optimized version reduces the instruction count while maintaining the original algorithm's correctness and efficiency.

@@ -1,0 +1,38 @@
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+using namespace std;
+
+int main() {
+    long long L, N;
+    cin >> L >> N;
+    vector<long long> X(N);
+    for(auto &x : X) cin >> x;
+    
+    // Add artificial trees at positions 0 and L to simplify calculations
+    X.push_back(0);
+    X.push_back(L);
+    sort(X.begin(), X.end());
+    
+    long long max_distance = 0;
+    for(int i = 0; i <= N; ++i) {
+        long long ccw = X[i+1] - X[i];
+        long long cw = X[i] - X[i-1] + L;
+        max_distance += max(ccw, cw);
+    }
+    
+    cout << max_distance << endl;
+    return 0;
+}
+```
+
+### Explanation:
+1. **Input Reading**: The program reads the perimeter `L` and the number of trees `N`, followed by the coordinates of each tree `X_i`.
+2. **Artificial Trees**: To simplify the calculation, artificial trees are added at positions `0` and `L`. This ensures that we can easily calculate distances both clockwise and counter-clockwise without special cases.
+3. **Sorting**: The coordinates are sorted to facilitate the calculation of distances between consecutive trees.
+4. **Distance Calculation**: For each pair of consecutive trees (including the artificial ones), the program calculates the distances in both directions (counter-clockwise and clockwise) and adds the maximum of these two distances to the total.
+5. **Output**: Finally, the program outputs the total longest distance Takahashi walks.
+
+This approach ensures that the program runs efficiently even for large inputs, adhering to the constraints provided.

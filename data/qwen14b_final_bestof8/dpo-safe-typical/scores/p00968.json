@@ -1,0 +1,204 @@
+{
+  "problem_id": "p00968",
+  "seed_count": 533.0,
+  "difftest_ready": true,
+  "assembly": "excerpts_32",
+  "candidates": [
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 845,
+      "input_tokens": 2625,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 175,
+      "weighted_instruction_count": 175.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "-\n-\n",
+          "expected_excerpt": "+\n-\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "-\n-\n-\n-\n-\n-\n-\n+\n+\n-\n-\n",
+          "expected_excerpt": "-\n-\n-\n+\n+\n-\n-\n+\n+\n-\n+\n"
+        }
+      ],
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 735,
+      "input_tokens": 2625,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 189,
+      "weighted_instruction_count": 189.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_pass",
+          "wall_ms": 5.344395,
+          "child_cpu_ms": 2.8079999999996996
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "-\n-\n-\n+\n+\n+\n-\n-\n+\n-\n+\n",
+          "expected_excerpt": "-\n-\n-\n+\n+\n-\n-\n+\n+\n-\n+\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 714,
+      "input_tokens": 2625,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 230,
+      "weighted_instruction_count": 230.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_pass",
+          "wall_ms": 5.598637,
+          "child_cpu_ms": 3.006999999999982
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "-\n-\n-\n+\n+\n+\n-\n-\n+\n-\n+\n",
+          "expected_excerpt": "-\n-\n-\n+\n+\n-\n-\n+\n+\n-\n+\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 744,
+      "input_tokens": 2625,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 1040,
+      "weighted_instruction_count": 1052.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "-\n+\n",
+          "expected_excerpt": "+\n-\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "-\n+\n-\n-\n+\n-\n+\n+\n-\n+\n-\n",
+          "expected_excerpt": "-\n-\n-\n+\n+\n-\n-\n+\n+\n-\n+\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 762,
+      "input_tokens": 2625,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 200,
+      "weighted_instruction_count": 200.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_pass",
+          "wall_ms": 5.499716,
+          "child_cpu_ms": 2.9799999999999827
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "+\n-\n+\n+\n-\n+\n-\n-\n+\n-\n+\n",
+          "expected_excerpt": "-\n-\n-\n+\n+\n-\n-\n+\n+\n-\n+\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 735,
+      "input_tokens": 2625,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p00968/sample-5/solution.cpp: In function \u2018bool comp(std::string&, std::string&, int, int)\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p00968/sample-5/solution.cpp:23:20: error: no match for \u2018operator[]\u2019 (operand types are \u2018int [1003]\u2019 and \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019})\n   23 |     while (ka < len[a] && kb < len[b]) {\n      |                    ^\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p00968/sample-5/solution.cpp:23:35: error: no match for \u2018operator[]\u2019 (operand types are \u2018int [1003]\u2019 and \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019})\n   23 |     while (ka < len[a] && kb < len[b]) {\n      |                                   ^\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p00968/sample-5/solution.cpp:27:32: error: no match for \u2018operator[]\u2019 (operand types are \u2018int [1003]\u2019 and \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019})\n   27 |                 while (ka < len[a] && '0' <= a[ka] && a[ka] <= '9')\n      |                                ^\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p00968/sample-5/solution.cpp:29:32: error: no match for \u2018operator[]\u2019 (operand types are \u2018int [1003]\u2019 and \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019})\n   29 |                 while (kb < len[b] && '0' <= b[kb] && b[kb] <= '9')\n      |                                ^\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p00968/sample-5/solution.cpp:42:22: error: no match for \u2018operator[]\u2019 (operand types are \u2018int [1003]\u2019 and \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019})\n   42 |     return (kb == len[b]) && (ka != len[a]);\n      |                      ^\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p00968/sample-5/solution.cpp:42:40: error: no match for \u2018operator[]\u2019 (operand types are \u2018int [1003]\u2019 and \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019})\n   42 |     return (kb == len[b]) && (ka != len[a]);\n      |                                        ^\n",
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 787,
+      "input_tokens": 2625,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 196,
+      "weighted_instruction_count": 196.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "-\n-\n",
+          "expected_excerpt": "+\n-\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "-\n-\n-\n-\n-\n-\n-\n+\n+\n-\n-\n",
+          "expected_excerpt": "-\n-\n-\n+\n+\n-\n-\n+\n+\n-\n+\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 748,
+      "input_tokens": 2625,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 202,
+      "weighted_instruction_count": 202.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "-\n+\n",
+          "expected_excerpt": "+\n-\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "+\n+\n+\n+\n-\n-\n+\n+\n-\n+\n-\n",
+          "expected_excerpt": "-\n-\n-\n+\n+\n-\n-\n+\n+\n-\n+\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 779,
+      "input_tokens": 2625,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p00968/sample-8/solution.cpp: In function \u2018bool comp(const string&, const string&, int)\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p00968/sample-8/solution.cpp:39:23: error: \u2018j\u2019 was not declared in this scope\n   39 |     return comp(a, b, j);\n      |                       ^\n",
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

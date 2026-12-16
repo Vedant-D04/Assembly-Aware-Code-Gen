@@ -1,0 +1,40 @@
+To solve the problem of finding the minimum cost to sort the given integers, we can use a greedy approach. The idea is to always swap the smallest unsorted element with the largest unsorted element to minimize the cost at each step. This is because swapping the smallest and largest elements will always result in the smallest possible sum for that step.
+
+Here's the complete C++17 program to achieve this:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+int main() {
+    int n;
+    std::cin >> n;
+    std::vector<int> w(n);
+    
+    for (int i = 0; i < n; ++i) {
+        std::cin >> w[i];
+    }
+    
+    // Sort the array to easily find the smallest and largest elements
+    std::sort(w.begin(), w.end());
+    
+    int min_cost = 0;
+    // Swap the smallest and largest elements until the array is sorted
+    for (int i = 0; i < n / 2; ++i) {
+        min_cost += w[i] + w[n - 1 - i];
+    }
+    
+    std::cout << min_cost << std::endl;
+    
+    return 0;
+}
+```
+
+### Explanation:
+1. **Input Reading**: We read the integer `n` and then read the `n` integers into a vector `w`.
+2. **Sorting**: We sort the vector `w`. Sorting helps us easily access the smallest and largest elements.
+3. **Calculating Minimum Cost**: We iterate through the first half of the sorted vector and add the sum of the corresponding elements from the start and end of the vector to `min_cost`.
+4. **Output**: Finally, we print the `min_cost`.
+
+This approach ensures that we always perform the swaps in a way that minimizes the total cost, and it runs efficiently within the given constraints.

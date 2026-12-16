@@ -1,0 +1,17 @@
+```cpp
+#include<cstdio>
+using namespace std;
+int n;
+int v[20],c[20];
+int f[1000];
+int main(){
+	scanf("%d",&n);
+	for(int i=1;i<=n;i++)scanf("%d",&v[i]);
+	for(int i=1;i<=n;i++)scanf("%d",&c[i]);
+	for(int i=1;i<=n;i++)
+		for(int j=50;j>=c[i];j--)
+			f[j]=max(f[j],f[j-c[i]]+v[i]-c[i]);
+	printf("%d",f[50]);
+	return 0;
+}
+```

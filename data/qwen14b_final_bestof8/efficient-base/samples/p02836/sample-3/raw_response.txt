@@ -1,0 +1,25 @@
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    string s;
+    cin >> s;
+    int n = s.size();
+    int hugs = 0;
+
+    for (int i = 0; i < n / 2; ++i) {
+        if (s[i] != s[n - i - 1]) {
+            ++hugs;
+        }
+    }
+
+    cout << hugs << '\n';
+    return 0;
+}
+```
+
+This solution reads the input string `s`, then iterates through the first half of the string comparing each character with its corresponding character from the end of the string. If they are not equal, it increments the `hugs` counter. Finally, it outputs the minimum number of hugs needed to make the string a palindrome. The use of `ios::sync_with_stdio(false)` and `cin.tie(nullptr)` ensures that input/output operations are as fast as possible.

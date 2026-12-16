@@ -1,0 +1,59 @@
+To solve this problem, we need to determine the minimum number of buses required such that each passenger can board a bus within their specified time window. The constraints are that each bus can carry up to \( C \) passengers, and each passenger must be able to board a bus between their arrival time \( T_i \) and \( T_i + K \).
+
+Here's a step-by-step approach to solve the problem:
+
+1. **Sort the Arrival Times**: Sorting helps in efficiently managing the passengers and ensuring that we can allocate them to buses in a way that minimizes the number of buses used.
+
+2. **Greedy Allocation**: Use a greedy approach to allocate passengers to buses. For each passenger, try to find the latest possible bus departure time within their window that can still accommodate them. If no such bus exists, start a new bus.
+
+3. **Implementation Details**:
+   - Use a priority queue (min-heap) to keep track of the latest departure times of the buses currently being used.
+   - For each passenger, check if the top of the heap (earliest departure time among the current buses) is within their window. If it is, remove that bus and add a new bus with a departure time \( T_i + K \).
+   - If the top of the heap is not within their window, add a new bus with a departure time \( T_i + K \).
+
+Here is the complete C++ implementation:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    
+    int N, C, K;
+    cin >> N >> C >> K;
+    
+    vector<int> T(N);
+    for(int i = 0; i < N; ++i) {
+        cin >> T[i];
+    }
+    
+    sort(T.begin(), T.end());
+    
+    priority_queue<long long, vector<long long>, greater<long long>> pq;
+    
+    for(int i = 0; i < N; ++i) {
+        if(pq.empty() || pq.top() < T[i]) {
+            // Start a new bus
+            pq.push(T[i] + K);
+        } else {
+            // Use the existing bus
+            pq.pop();
+            pq.push(pq.top() + K);
+        }
+    }
+    
+    cout << pq.size() << "\n";
+    
+    return 0;
+}
+```
+
+### Explanation:
+- **Sorting**: We sort the arrival times to process the passengers in order.
+- **Priority Queue**: We use a min-heap to keep track of the latest departure times of the buses.
+- **Bus Allocation**: For each passenger, we check if the earliest departure time in the heap is within their window. If it is, we reuse the bus by updating its departure time. If not, we start a new bus.
+- **Output**: The size of the priority queue at the end represents the minimum number of buses required.
+
+This approach ensures that we are always using the minimum number of buses by reusing buses as long as they can still accommodate passengers within their windows.

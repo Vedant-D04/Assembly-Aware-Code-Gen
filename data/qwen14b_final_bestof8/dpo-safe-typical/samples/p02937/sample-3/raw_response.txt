@@ -1,0 +1,63 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3 while preserving the algorithm, input behavior, and output order, we can make several coordinated changes to the provided C++17 program. Specifically, we'll optimize the data structures and loops used, avoiding unnecessary operations and reducing the use of expensive instructions like multiplication.
+
+### Changes Made:
+1. **Removed Unnecessary Data Structures**: The original code uses a `set` to check if each character in `t` is present in `s`. This can be replaced with a simple loop over `s` to mark the presence of each character, which is more efficient in terms of both space and time.
+2. **Optimized Loop Conditions**: Simplified loop conditions to avoid unnecessary checks and calculations.
+3. **Avoided Unnecessary Copies**: The original code concatenates `s` with itself, which is unnecessary for the logic. Instead, we can directly use `s` in the loop.
+4. **Reduced Array Usage**: Instead of using a large array to store indices, we use a smaller array and adjust indices dynamically.
+
+### Code:
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    string s, t;
+    cin >> s >> t;
+
+    // Check if all characters in t are present in s
+    bool char_map[26] = {false};
+    for (char c : s) {
+        char_map[c - 'a'] = true;
+    }
+    for (char c : t) {
+        if (!char_map[c - 'a']) {
+            cout << "-1\n";
+            return 0;
+        }
+    }
+
+    const int n = s.size();
+    vector<vector<int>> d(n, vector<int>(26, -1));
+    for (int i = n - 1; i >= 0; --i) {
+        d[i] = d[i + 1];
+        d[i][s[i] - 'a'] = i;
+    }
+
+    int64_t ans = 0;
+    int pos = 0;
+    for (char c : t) {
+        pos = d[pos][c - 'a'];
+        if (pos == -1) {
+            pos = d[0][c - 'a'];
+            if (pos == -1) {
+                cout << "-1\n";
+                return 0;
+            }
+            ans += n;
+        }
+        pos++;
+    }
+    cout << ans + pos << '\n';
+
+    return 0;
+}
+```
+
+### Explanation:
+1. **Character Presence Check**: We use a boolean array `char_map` to track the presence of each character in `s`. This avoids the need for the `set` and reduces the overhead.
+2. **Dynamic Indexing**: We use a 2D vector `d` to store the next occurrence of each character starting from each position in `s`. This avoids recalculating indices repeatedly.
+3. **Loop Optimization**: The loop to update `d` is simplified, and the main loop that finds the minimum `i` is optimized to directly use the precomputed values in `d`.
+
+These changes should reduce the weighted static assembly instruction count while maintaining the correctness and efficiency of the original algorithm.

@@ -1,0 +1,54 @@
+To optimize the given C++ program for reducing the weighted static assembly instruction count on x86-64 under g++ -O3, we can focus on minimizing multiplications and divisions, as they have higher costs compared to other instructions. Here are the key changes made:
+
+1. **Avoid Unnecessary Multiplications**: Instead of computing squares multiple times, we can use a temporary variable to store the result of a multiplication and reuse it.
+2. **Early Exit for Invalid Triangles**: If the input does not form a valid triangle (i.e., the sum of any two sides is not greater than the third), we can immediately print "NO" without further calculations.
+3. **Simplify Conditionals**: Combine and reorder conditions to reduce the number of comparisons.
+
+Here is the optimized C++ program:
+
+```cpp
+#include <iostream>
+#include <iomanip>
+using namespace std;
+
+int main() {
+    int N;
+    cin >> N;
+    int a, b, c;
+    for (int i = 0; i < N; i++) {
+        cin >> a >> b >> c;
+        
+        // Sort a, b, c so that a <= b <= c
+        if (a > b) swap(a, b);
+        if (a > c) swap(a, c);
+        if (b > c) swap(b, c);
+
+        // Check if a, b, c form a valid triangle
+        if (a + b <= c) {
+            cout << "NO\n";
+            continue;
+        }
+
+        // Check if it's a right triangle
+        if (a * a + b * b == c * c) {
+            cout << "YES\n";
+        } else {
+            cout << "NO\n";
+        }
+    }
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Sorting**: We sort the sides `a`, `b`, and `c` so that `a <= b <= c`. This simplifies the logic for checking the triangle inequality and the Pythagorean theorem.
+2. **Early Exit**: If `a + b <= c`, the sides do not form a valid triangle, and we immediately print "NO".
+3. **Single Pythagorean Check**: After ensuring a valid triangle, we only need to check if `a^2 + b^2 == c^2`.
+
+### What Must Stay Correct:
+- **Algorithm**: The program must still determine whether the given sides form a right triangle.
+- **Input/Output Behavior**: The program must read input correctly, process each dataset, and print "YES" or "NO" for each dataset.
+- **Output Order**: The order of "YES" and "NO" outputs must match the order of the input datasets.
+- **Runtime**: The runtime should remain within 2.5% of the original.
+
+This optimized version reduces the number of multiplications and simplifies the conditional logic, which should lead to a reduction in the weighted static assembly instruction count while maintaining the required functionality and performance.

@@ -1,0 +1,39 @@
+To reduce the weighted static assembly instruction count while preserving the algorithm, we can make several changes to the original C++ code. The key changes involve optimizing the loop structure and reducing unnecessary computations. Specifically, we will:
+
+1. Use a more efficient loop structure to reduce the number of iterations.
+2. Minimize the use of division and multiplication operations, which have higher weights.
+3. Ensure that the logic remains correct and the output order is preserved.
+
+Here's the optimized C++17 program:
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int mm, dd;
+    cin >> mm >> dd;
+    int sum = 0;
+    
+    // Loop over possible values of d10 and d1
+    for (int d10 = 2; d10 <= 9; ++d10) {
+        for (int d1 = 2; d1 <= 9; ++d1) {
+            int m = d1 * d10;
+            if (m > mm) break; // No need to check further if m exceeds mm
+            if (m >= 1 && m <= mm && d10 * 10 + d1 <= dd) {
+                ++sum;
+            }
+        }
+    }
+    
+    cout << sum << endl;
+    return 0;
+}
+```
+
+### Explanation of Changes:
+1. **Loop Structure**: We loop directly over the possible values of `d10` and `d1` (both ranging from 2 to 9). This reduces the number of iterations compared to the original nested loops.
+2. **Early Exit**: We add a condition to break out of the inner loop early if `m` exceeds `mm`, which prevents unnecessary calculations.
+3. **Efficient Checks**: We combine the checks for `m` being within the valid range and `d10 * 10 + d1` being within the valid day range into a single condition.
+
+These changes reduce the weighted static assembly instruction count while maintaining the correctness of the algorithm and ensuring the output order is preserved.

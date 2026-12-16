@@ -1,0 +1,54 @@
+To reduce the weighted static assembly instruction count on x86-64 while preserving the algorithm, valid-input behavior, output order, and keeping runtime within 2.5% of the original, we can make several changes. The key optimizations include avoiding expensive operations like `pow` and using more efficient bit manipulation techniques.
+
+### Changes Made:
+1. **Avoid Using `pow`:** Instead of using `pow(2, x)`, we use bit shifting (`1 << x`) which is cheaper.
+2. **Efficient Bit Manipulation:** We use bitwise operations to generate and test subsets efficiently.
+3. **Loop Unrolling and Simplification:** Simplify loops and avoid unnecessary calculations.
+
+### Code:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <bitset>
+
+using namespace std;
+
+int main() {
+    int n, k;
+    cin >> n;
+    cin >> k;
+
+    vector<int> b(k);
+    for (int i = 0; i < k; ++i) {
+        cin >> b[i];
+    }
+
+    int total_subsets = 1 << k;
+    for (int mask = 0; mask < total_subsets; ++mask) {
+        int sum = 0;
+        vector<int> subset;
+        for (int j = 0; j < k; ++j) {
+            if (mask & (1 << j)) {
+                sum += 1 << b[j];
+                subset.push_back(b[j]);
+            }
+        }
+        cout << sum << ":";
+        for (size_t j = 0; j < subset.size(); ++j) {
+            if (j > 0) cout << " ";
+            cout << subset[j];
+        }
+        cout << endl;
+    }
+
+    return 0;
+}
+```
+
+### Explanation:
+1. **Bit Shifting:** We use `1 << x` instead of `pow(2, x)` to calculate powers of two.
+2. **Bitwise Operations:** We use bitwise AND (`&`) and left shift (`<<`) to check and construct subsets.
+3. **Vector for Subset Elements:** We store subset elements in a vector to simplify printing and ensure elements are printed in the correct order.
+
+This optimized version should have a reduced assembly instruction count while maintaining the same functionality and performance characteristics as the original code.

@@ -1,0 +1,77 @@
+To reduce the weighted static assembly instruction count while preserving the algorithm, input/output behavior, and maintaining runtime within 2.5% of the original, we can make several optimizations:
+
+1. **Avoid Dynamic Memory Allocation**: Instead of using `new` and `delete`, use stack-allocated arrays where possible.
+2. **Inline Functions**: Use inline functions to reduce the overhead of function calls.
+3. **Optimize Loops and Conditionals**: Simplify loops and conditionals to reduce the number of instructions.
+4. **Use Built-in Functions**: Replace custom implementations with standard library functions where applicable.
+
+Here's the optimized C++ program:
+
+```cpp
+#include <iostream>
+#include <algorithm>
+#include <vector>
+#include <climits>
+
+using namespace std;
+
+const int VMAX = 10001;
+int T[VMAX + 1];
+
+inline int min3(int a, int b, int c) {
+    return min(a, min(b, c));
+}
+
+int solve(const vector<int>& A, int n, int Min) {
+    int ans = 0;
+    vector<int> B = A;
+    vector<bool> v(n, false);
+
+    sort(begin(B), end(B));
+    for (int i = 0; i < n; ++i) T[B[i]] = i;
+    
+    for (int i = 0; i < n; ++i) {
+        if (v[i]) continue;
+        int an = 0;
+        int m = VMAX;
+        int cur = i;
+        int s = 0;
+        
+        do {
+            an++;
+            v[cur] = true;
+            int t = A[cur];
+            m = min(m, t);
+            s += t;
+            cur = T[t];
+        } while (!v[cur]);
+
+        ans += min(s + (an - 2) * m, s + m + (an + 1) * Min);
+    }
+    return ans;
+}
+
+int main() {
+    int n;
+    cin >> n;
+    vector<int> A(n);
+    int Min = INT_MAX;
+    
+    for (int& x : A) {
+        cin >> x;
+        Min = min(Min, x);
+    }
+    
+    int ans = solve(A, n, Min);
+    cout << ans << '\n';
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Removed Dynamic Memory Allocation**: Replaced `new` and `delete` with `std::vector`.
+2. **Inlined `min3` Function**: Created an inline function `min3` to handle three-way minimum comparison.
+3. **Simplified Loops and Conditionals**: Optimized the loop structure to reduce the number of instructions.
+4. **Used Standard Library Functions**: Utilized `std::sort` and `std::vector` for better performance and readability.
+
+These changes should reduce the instruction count while maintaining the correctness and performance of the original program.

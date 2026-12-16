@@ -1,0 +1,236 @@
+{
+  "problem_id": "p03517",
+  "seed_count": 1138.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 541,
+      "input_tokens": 1311,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 1267,
+      "weighted_instruction_count": 1281.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "-1\n",
+          "expected_excerpt": "60\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.581337,
+          "child_cpu_ms": 2.451000000000647
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "733849614\n",
+          "expected_excerpt": "118901402\n"
+        },
+        {
+          "number": 4,
+          "status": "sample_fail",
+          "actual_excerpt": "-1\n",
+          "expected_excerpt": "171\n"
+        }
+      ],
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 556,
+      "input_tokens": 1311,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "In file included from /usr/include/c++/11/x86_64-redhat-linux/bits/c++allocator.h:33,\n                 from /usr/include/c++/11/bits/allocator.h:46,\n                 from /usr/include/c++/11/string:41,\n                 from /usr/include/c++/11/bits/locale_classes.h:40,\n                 from /usr/include/c++/11/bits/ios_base.h:41,\n                 from /usr/include/c++/11/ios:42,\n                 from /usr/include/c++/11/istream:38,\n                 from /usr/include/c++/11/sstream:38,\n                 from /usr/include/c++/11/complex:45,\n                 from /usr/include/c++/11/ccomplex:39,\n                 from /usr/include/c++/11/x86_64-redhat-linux/bits/stdc++.h:54,\n                 from /scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p03517/sample-1/solution.cpp:1:\n/usr/include/c++/11/ext/new_allocator.h: In instantiation of \u2018void __gnu_cxx::new_allocator<_Tp>::construct(_Up*, _Args&& ...) [with _Up = Edge; _Args = {int&, int&, const int&}; _Tp = Edge]\u2019:\n/usr/include/c++/11/bits/alloc_traits.h:516:17:   required from \u2018static void std::allocator_traits<std::allocator<_CharT> >::construct(std::allocator_traits<std::allocator<_CharT> >::allocator_type&, _Up*, _Args&& ...) [with _Up = Edge; _Args = {int&, int&, const int&}; _Tp = Edge; std::allocator_traits<std::allocator<_CharT> >::allocator_type = std::allocator<Edge>]\u2019\n/usr/include/c++/11/bits/vector.tcc:115:30:   required from \u2018std::vector<_Tp, _Alloc>::reference std::vector<_Tp, _Alloc>::emplace_back(_Args&& ...) [with _Args = {int&, int&, const int&}; _Tp = Edge; _Alloc = std::allocator<Edge>; std::vector<_Tp, _Alloc>::reference = Edge&]\u2019\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p03517/sample-1/solution.cpp:41:46:   required from here\n/usr/include/c++/11/ext/new_allocator.h:162:11: error: new initializer expression list treated as compound expression [-fpermissive]\n  162 |         { ::new((void *)__p) _Up(std::forward<_Args>(__args)...); }\n      |           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n/usr/include/c++/11/ext/new_allocator.h:162:11: error: no matching function for call to \u2018Edge::Edge(const int&)\u2019\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p03517/sample-1/solution.cpp:4:8: note: candidate: \u2018Edge::Edge()\u2019\n    4 | struct Edge {\n      |        ^~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p03517/sample-1/solution.cpp:4:8: note:   candidate expects 0 arguments, 1 provided\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p03517/sample-1/solution.cpp:4:8: note: candidate: \u2018constexpr Edge::Edge(const Edge&)\u2019\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p03517/sample-1/solution.cpp:4:8: note:   no known conversion for argument 1 from \u2018const int\u2019 to \u2018const Edge&\u2019\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p03517/sample-1/solution.cpp:4:8: note: candidate: \u2018constexpr Edge::Edge(Edge&&)\u2019\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p03517/sample-1/solution.cpp:4:8: note:   no known conversion for argument 1 from \u2018const int\u2019 to \u2018Edge&&\u2019\n",
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 589,
+      "input_tokens": 1311,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p03517/sample-2/solution.cpp: In lambda function:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p03517/sample-2/solution.cpp:27:40: error: use of \u2018find\u2019 before deduction of \u2018auto\u2019\n   27 |         if(parent[x] != x) parent[x] = find(parent[x]);\n      |                                        ^~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p03517/sample-2/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p03517/sample-2/solution.cpp:68:21: error: \u2018i\u2019 was not declared in this scope\n   68 |         if(unite(c, i)){\n      |                     ^\n",
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 683,
+      "input_tokens": 1311,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 1668,
+      "weighted_instruction_count": 1668.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "-1\n",
+          "expected_excerpt": "60\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 5.048647,
+          "child_cpu_ms": 2.76200000000415
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "733849614\n",
+          "expected_excerpt": "118901402\n"
+        },
+        {
+          "number": 4,
+          "status": "sample_fail",
+          "actual_excerpt": "-1\n",
+          "expected_excerpt": "171\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 828,
+      "input_tokens": 1311,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 1363,
+      "weighted_instruction_count": 1377.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "50\n",
+          "expected_excerpt": "60\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.774898,
+          "child_cpu_ms": 2.5289999999991153
+        },
+        {
+          "number": 3,
+          "status": "sample_pass",
+          "wall_ms": 4.61319,
+          "child_cpu_ms": 2.431999999995327
+        },
+        {
+          "number": 4,
+          "status": "sample_fail",
+          "actual_excerpt": "1133\n",
+          "expected_excerpt": "171\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 538,
+      "input_tokens": 1311,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 1416,
+      "weighted_instruction_count": 1428.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "-1",
+          "expected_excerpt": "60\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.807661,
+          "child_cpu_ms": 2.5739999999956353
+        },
+        {
+          "number": 3,
+          "status": "runtime_error",
+          "exit_code": -6,
+          "error": "free(): invalid pointer\n"
+        },
+        {
+          "number": 4,
+          "status": "sample_fail",
+          "actual_excerpt": "-1",
+          "expected_excerpt": "171\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 665,
+      "input_tokens": 1311,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p03517/sample-6/solution.cpp: In function \u2018bool unite(std::vector<int>&, std::vector<std::vector<int> >&, int, int, int)\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p03517/sample-6/solution.cpp:18:24: error: no matching function for call to \u2018std::vector<int>::push_back(<brace-enclosed initializer list>)\u2019\n   18 |     colors[u].push_back({v, w});\n      |     ~~~~~~~~~~~~~~~~~~~^~~~~~~~\nIn file included from /usr/include/c++/11/vector:67,\n                 from /usr/include/c++/11/functional:62,\n                 from /usr/include/c++/11/pstl/glue_algorithm_defs.h:13,\n                 from /usr/include/c++/11/algorithm:74,\n                 from /usr/include/c++/11/x86_64-redhat-linux/bits/stdc++.h:65,\n                 from /scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p03517/sample-6/solution.cpp:1:\n/usr/include/c++/11/bits/stl_vector.h:1187:7: note: candidate: \u2018void std::vector<_Tp, _Alloc>::push_back(const value_type&) [with _Tp = int; _Alloc = std::allocator<int>; std::vector<_Tp, _Alloc>::value_type = int]\u2019\n 1187 |       push_back(const value_type& __x)\n      |       ^~~~~~~~~\n/usr/include/c++/11/bits/stl_vector.h:1187:35: note:   no known conversion for argument 1 from \u2018<brace-enclosed initializer list>\u2019 to \u2018const value_type&\u2019 {aka \u2018const int&\u2019}\n 1187 |       push_back(const value_type& __x)\n      |                 ~~~~~~~~~~~~~~~~~~^~~\n/usr/include/c++/11/bits/stl_vector.h:1203:7: note: candidate: \u2018void std::vector<_Tp, _Alloc>::push_back(std::vector<_Tp, _Alloc>::value_type&&) [with _Tp = int; _Alloc = std::allocator<int>; std::vector<_Tp, _Alloc>::value_type = int]\u2019\n 1203 |       push_back(value_type&& __x)\n      |       ^~~~~~~~~\n/usr/include/c++/11/bits/stl_vector.h:1203:30: note:   no known conversion for argument 1 from \u2018<brace-enclosed initializer list>\u2019 to \u2018std::vector<int>::value_type&&\u2019 {aka \u2018int&&\u2019}\n 1203 |       push_back(value_type&& __x)\n      |                 ~~~~~~~~~~~~~^~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p03517/sample-6/solution.cpp:19:24: error: no matching function for call to \u2018std::vector<int>::push_back(<brace-enclosed initializer list>)\u2019\n   19 |     colors[v].push_back({u, w});\n      |     ~~~~~~~~~~~~~~~~~~~^~~~~~~~\nIn file included from /usr/include/c++/11/vector:67,\n                 from /usr/include/c++/11/functional:62,\n                 from /usr/include/c++/11/pstl/glue_algorithm_defs.h:13,\n                 from /usr/include/c++/11/algorithm:74,\n                 from /usr/include/c++/11/x86_64-redhat-linux/bits/stdc++.h:65,\n                 from /scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p03517/sample-6/solution.cpp:1:\n/usr/include/c++/11/bits/stl_vector.h:1187:7: note: candidate: \u2018void std::vector<_Tp, _Alloc>::push_back(const value_type&) [with _Tp = int; _Alloc = std::allocator<int>; std::vector<_Tp, _Alloc>::value_type = int]\u2019\n 1187 |       push_back(const value_type& __x)\n      |       ^~~~~~~~~\n/usr/include/c++/11/bits/stl_vector.h:1187:35: note:   no known conversion for argument 1 from \u2018<brace-enclosed initializer list>\u2019 to \u2018const value_type&\u2019 {aka \u2018const int&\u2019}\n 1187 |       push_back(const value_type& __x)\n      |                 ~~~~~~~~~~~~~~~~~~^~~\n/usr/include/c++/11/bits/stl_vector.h:1203:7: note: candidate: \u2018void std::vector<_Tp, _Alloc>::push_back(std::vector<_Tp, _Alloc>::value_type&&) [with _Tp = int; _Alloc = std::allocator<int>; std::vector<_Tp, _Alloc>::value_type = int]\u2019\n 1203 |       push_back(value_type&& __x)\n      |       ^~~~~~~~~\n/usr/include/c++/11/bits/stl_vector.h:1203:30: note:   no known conversion for argument 1 from \u2018<brace-enclosed initializer list>\u2019 to \u2018std::vector<int>::value_type&&\u2019 {aka \u2018int&&\u2019}\n 1203 |       push_back(value_type&& __x)\n      |                 ~~~~~~~~~~~~~^~~\n",
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 511,
+      "input_tokens": 1311,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p03517/sample-7/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p03517/sample-7/solution.cpp:42:45: error: lvalue required as increment operand\n   42 |                 if(!uf.join(ca = ++used.size(), cb = ++used.size())){\n      |                                    ~~~~~~~~~^~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p03517/sample-7/solution.cpp:42:65: error: lvalue required as increment operand\n   42 |                 if(!uf.join(ca = ++used.size(), cb = ++used.size())){\n      |                                                        ~~~~~~~~~^~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p03517/sample-7/solution.cpp:46:45: error: lvalue required as increment operand\n   46 |                 if(!uf.join(ca = ++used.size(), cb)){\n      |                                    ~~~~~~~~~^~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p03517/sample-7/solution.cpp:52:49: error: lvalue required as increment operand\n   52 |                 if(!uf.join(ca, cb = ++used.size())){\n      |                                        ~~~~~~~~~^~\n",
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 633,
+      "input_tokens": 1311,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 1053,
+      "weighted_instruction_count": 1065.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "70\n",
+          "expected_excerpt": "60\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.891186,
+          "child_cpu_ms": 2.621999999998792
+        },
+        {
+          "number": 3,
+          "status": "sample_pass",
+          "wall_ms": 4.745092,
+          "child_cpu_ms": 2.5260000000066896
+        },
+        {
+          "number": 4,
+          "status": "sample_fail",
+          "actual_excerpt": "852729430\n",
+          "expected_excerpt": "171\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": [
+    "generated-053"
+  ]
+}

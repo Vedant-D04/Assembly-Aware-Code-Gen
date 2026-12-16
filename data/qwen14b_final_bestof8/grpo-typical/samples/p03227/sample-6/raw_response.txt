@@ -1,0 +1,33 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can optimize the C++ code by minimizing the number of operations and function calls. The original code has several unnecessary operations, such as memory allocations and multiple calls to `std::ostream_insert`. We can simplify the code by directly handling the string operations without using high-level abstractions like `std::ostream_insert`.
+
+Here's the optimized C++ code:
+
+```cpp
+#include <iostream>
+#include <string>
+
+int main() {
+    std::string str;
+    std::cin >> str;
+
+    if (str.length() == 2) {
+        std::cout << str << '\n';
+    } else {
+        std::cout.put(str[2]).put(str[1]).put(str[0]).put('\n');
+    }
+
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Removed Unnecessary Headers**: Removed headers that were not used (`#include<set>`, `#include<map>`, etc.).
+2. **Simplified Input Handling**: Directly read the input string without unnecessary setup.
+3. **Optimized Output Handling**: Used `std::cout.put()` to directly output characters, which is more efficient than using `std::cout <<` for individual characters.
+
+### What Must Stay Correct:
+- The algorithm must still correctly handle strings of length 2 and 3.
+- The input and output behavior must remain the same.
+- The runtime should not exceed 2.5% of the original runtime.
+
+This optimized version should result in fewer instructions and a more efficient execution on x86-64 architecture when compiled with g++ -O3.

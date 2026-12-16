@@ -1,0 +1,38 @@
+To optimize the given C++ program for reducing the weighted static assembly instruction count on x86-64 under g++ -O3, we can make some coordinated changes while preserving the algorithm's correctness and behavior. The primary changes will involve reducing the number of multiplication and division instructions, which have higher weights.
+
+### Changes Made:
+1. **Removed Unnecessary Array Usage**: Instead of using an array to store the antenna positions, we directly use the variables `a`, `b`, `c`, `d`, and `e`. This reduces the overhead associated with array indexing and storage.
+2. **Reduced Comparison Operations**: By directly comparing the antenna positions without storing intermediate results, we minimize the number of instructions used.
+
+### What Must Stay Correct:
+- The algorithm must determine if there exists a pair of antennas that cannot communicate directly based on the given constraints.
+- The input/output behavior must remain consistent with the original problem statement.
+- The runtime must stay within 2.5% of the original.
+
+### Optimized C++ Program:
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int a, b, c, d, e, k;
+    cin >> a >> b >> c >> d >> e >> k;
+
+    if ((b - a) > k || (c - a) > k || (d - a) > k || (e - a) > k ||
+        (c - b) > k || (d - b) > k || (e - b) > k ||
+        (d - c) > k || (e - c) > k ||
+        (e - d) > k) {
+        cout << ":(";
+    } else {
+        cout << "Yay!";
+    }
+    return 0;
+}
+```
+
+### Explanation of Changes:
+- **Direct Variable Usage**: Instead of using an array, we directly use the variables `a`, `b`, `c`, `d`, and `e` to store the antenna positions. This reduces the need for array indexing and storage.
+- **Inline Comparisons**: We perform direct comparisons between the antenna positions without storing intermediate results. This minimizes the number of instructions and avoids unnecessary multiplication or division operations.
+
+### Conclusion:
+The optimized program maintains the same functionality and correctness as the original program while reducing the weighted static assembly instruction count. This should result in better performance under the given constraints.

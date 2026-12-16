@@ -1,0 +1,37 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can optimize the loop and variable usage. Specifically, we can minimize the use of multiplication and division operations, which have higher weights, and ensure that the logic remains the same.
+
+### Changes Made:
+1. **Removed unnecessary variables**: We no longer need `num` and `ans` separately since we can directly compute the result in a single pass.
+2. **Inline calculations**: Instead of storing intermediate results, we compute them directly in the output statement.
+3. **Loop optimization**: We maintain the loop structure but ensure minimal use of high-weight instructions.
+
+### What Must Stay Correct:
+- **Algorithm**: The logic to find the maximum price and apply the discount should remain unchanged.
+- **Input/Output**: The program should still read input correctly and print the final amount.
+- **Output Order**: The output should be printed in the same order as required.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(0);
+    int n;
+    cin >> n;
+    int max_price = 0;
+    int total = 0;
+    for(int i = 0; i < n; ++i) {
+        int x;
+        cin >> x;
+        total += x;
+        if(x > max_price) max_price = x;
+    }
+    cout << total - max_price / 2 << '\n';
+    return 0;
+}
+```
+
+This version reduces the use of high-weight instructions and maintains the required functionality.

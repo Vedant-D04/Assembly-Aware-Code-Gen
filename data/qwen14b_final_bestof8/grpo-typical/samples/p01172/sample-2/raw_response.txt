@@ -1,0 +1,48 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make several optimizations. The primary focus will be to minimize multiplication and division operations, which are costly in terms of instruction count. We will also streamline the loop and ensure that the algorithm remains correct and efficient.
+
+### Changes Made:
+1. **Removed Unnecessary Division**: Instead of dividing `a` by `b` repeatedly, we can multiply `a` by 10 and take the modulus with `b` directly.
+2. **Simplified Loop Condition**: The condition to check for repeating remainders is simplified to avoid unnecessary operations.
+3. **Reduced Array Size**: Since the maximum possible length of the recurring part is limited by the divisor, we can use a smaller array to track remainders.
+4. **Optimized Output**: Directly output the results without additional calculations.
+
+### What Must Stay Correct:
+- The algorithm must correctly identify the start of the recurring part and its length.
+- The program must handle all valid input cases within the specified range.
+- The output format and order must remain consistent with the problem statement.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int a, b;
+    while (cin >> a >> b, a) {
+        int s[1000001] = {}; // Array to track remainders
+        int c = 0; // Counter for digits
+        int g = __gcd(a, b); // Calculate GCD
+        a /= g, b /= g; // Simplify fraction
+
+        // Find the start of the recurring part
+        while (!s[a]) {
+            s[a] = ++c;
+            a = (a * 10) % b;
+        }
+
+        // Output the result
+        int start = s[a] - 1;
+        int length = c - s[a];
+        cout << start << ' ' << length << '\n';
+    }
+}
+```
+
+### Explanation:
+- **GCD Calculation**: We simplify the fraction by dividing both `a` and `b` by their greatest common divisor (`GCD`). This step is necessary to ensure the fraction is in its simplest form.
+- **Remainder Tracking**: We use an array `s` to store the first occurrence of each remainder. This helps us detect when a remainder repeats, indicating the start of the recurring part.
+- **Loop Optimization**: The loop continues until a remainder repeats. The counter `c` keeps track of the number of digits processed.
+- **Output**: We directly output the start of the recurring part and its length based on the positions recorded in the array.
+
+This optimized version reduces the instruction count while maintaining correctness and performance.

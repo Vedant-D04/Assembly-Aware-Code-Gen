@@ -1,0 +1,39 @@
+To reduce the weighted static assembly instruction count while preserving the algorithm's correctness and runtime, we can make several optimizations. Specifically, we can use integer arithmetic instead of string manipulation, which will reduce the number of memory accesses and comparisons.
+
+Here's the optimized C++17 program:
+
+```cpp
+#include <iostream>
+
+int main() {
+    int n;
+    std::cin >> n;
+
+    // Extract each digit
+    int d1 = n / 1000;
+    int d2 = (n / 100) % 10;
+    int d3 = (n / 10) % 10;
+    int d4 = n % 10;
+
+    // Check for three or more consecutive same digits
+    if (d1 == d2 && d2 == d3 || d2 == d3 && d3 == d4) {
+        std::cout << "Yes" << '\n';
+    } else {
+        std::cout << "No" << '\n';
+    }
+
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Integer Arithmetic**: Instead of reading the input as a string and comparing characters, we read it as an integer and extract each digit using integer division and modulo operations.
+2. **Reduced Memory Accesses**: By avoiding string manipulation, we reduce the number of memory accesses and comparisons.
+3. **Simplified Logic**: The logic remains simple, but now it operates directly on integers, which can be more efficient in terms of instruction count.
+
+### What Must Stay Correct:
+- **Algorithm**: The core logic of checking for three or more consecutive same digits must remain unchanged.
+- **Input/Output Behavior**: The program must still correctly read an integer from standard input and print "Yes" or "No" based on whether the integer is "good" or not.
+- **Constraints**: The constraints (1000 ≤ N ≤ 9999) must be respected.
+
+This optimized version should have fewer instructions and should run within the required performance constraints.

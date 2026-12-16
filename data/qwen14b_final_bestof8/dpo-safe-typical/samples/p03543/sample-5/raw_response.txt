@@ -1,0 +1,41 @@
+To reduce the weighted static assembly instruction count on x86-64 while preserving the algorithm's functionality, we can make several optimizations in the C++ code. The key changes involve reducing conditional checks and simplifying the logic to minimize the number of instructions. Here's the optimized version of the program:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    // Extract digits
+    int d3 = n % 10;
+    int d2 = (n / 10) % 10;
+    int d1 = (n / 100) % 10;
+    int d0 = n / 1000;
+
+    // Check for three or more consecutive same digits
+    if ((d0 == d1 && d1 == d2) || (d1 == d2 && d2 == d3)) {
+        cout << "Yes" << '\n';
+    } else {
+        cout << "No" << '\n';
+    }
+
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Input Handling**: Instead of reading into a string and then accessing individual characters, we directly read the integer `n` and extract its digits using modulo and division operations. This avoids the overhead of string manipulation and reduces the number of memory accesses.
+
+2. **Digit Extraction**: We extract the four digits of the number using arithmetic operations (`/` and `%`). This is more efficient than accessing characters in a string.
+
+3. **Condition Check**: The condition check remains the same but is now based on integer comparisons instead of character comparisons. This maintains the logic but simplifies the instruction sequence.
+
+### What Must Stay Correct:
+- **Algorithm**: The core logic of checking for three or more consecutive identical digits must remain unchanged.
+- **Valid-Input Behavior**: The program must correctly identify numbers with three or more consecutive identical digits and handle any input within the specified range (1000 to 9999).
+- **Output Order**: The output should be "Yes" or "No" followed by a newline character, matching the original specification.
+- **Runtime**: The optimized program should run within 2.5% of the original runtime to ensure performance is not significantly degraded.
+
+This optimized version should result in fewer assembly instructions, particularly by reducing the use of conditional branches and simplifying the data handling.

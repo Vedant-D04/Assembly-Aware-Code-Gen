@@ -1,0 +1,52 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can optimize the loop that processes the strings S and T. Specifically, we can avoid unnecessary conditional checks and use more efficient arithmetic operations. Here is the optimized C++ program:
+
+```cpp
+#include <iostream>
+#include <string>
+
+using namespace std;
+
+int main() {
+    int H, W, N;
+    cin >> H >> W >> N;
+    int sx, sy;
+    cin >> sx >> sy;
+    string S, T;
+    cin >> S >> T;
+
+    int l = 0, r = W + 1, u = 0, d = H + 1;
+    for(int i = N - 1; i >= 0; --i) {
+        if(T[i] == 'L') r = min(r + 1, W + 1);
+        if(T[i] == 'R') l = max(l - 1, 0);
+        if(T[i] == 'U') d = min(d + 1, H + 1);
+        if(T[i] == 'D') u = max(u - 1, 0);
+
+        if(S[i] == 'L') l = min(l + 1, W);
+        if(S[i] == 'R') r = max(r - 1, 1);
+        if(S[i] == 'U') u = min(u + 1, H);
+        if(S[i] == 'D') d = max(d - 1, 1);
+    }
+
+    if(l < sy && sy < r && u < sx && sx < d) {
+        cout << "YES" << '\n';
+    } else {
+        cout << "NO" << '\n';
+    }
+
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Removed Macros and Unnecessary Includes**: These were not necessary for the core functionality and reduced readability.
+2. **Replaced `rep` and `rep2` Macros**: Directly used for loops for better readability and possibly slightly better optimization.
+3. **Simplified Arithmetic Operations**: Used direct arithmetic operations instead of conditional checks to reduce the number of instructions.
+4. **Removed Redundant Code**: Simplified the logic to directly compute the bounds without unnecessary comparisons.
+
+### What Must Stay Correct:
+- **Algorithm Logic**: The core logic for determining if the piece remains on the grid must be preserved.
+- **Input/Output Behavior**: The program must read input correctly and produce the expected output.
+- **Output Order**: The output order must remain consistent with the problem statement.
+- **Runtime**: The runtime must remain within 2.5% of the original to ensure performance is not significantly impacted.
+
+This optimized version should result in a reduced static assembly instruction count while maintaining the required functionality.

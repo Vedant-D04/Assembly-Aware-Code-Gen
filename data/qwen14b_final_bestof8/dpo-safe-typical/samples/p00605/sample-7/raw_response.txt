@@ -1,0 +1,48 @@
+### Changes and What Must Stay Correct:
+1. **Algorithm Preservation**: The algorithm should remain the same. We need to check if the available blood types in the fridge are sufficient for all family members.
+2. **Input/Output Behavior**: All valid-input behavior and output order must be preserved.
+3. **Runtime Constraint**: Runtime should stay within 2.5% of the original.
+4. **Static Count Reduction**: The goal is to reduce the weighted static assembly instruction count on x86-64 under g++ -O3.
+
+### Optimized C++ Code:
+```cpp
+#include <iostream>
+#include <vector>
+
+using namespace std;
+
+int main() {
+    int n, k;
+    while(cin >> n >> k && (n != 0 || k != 0)) {
+        vector<int> fridge(k);
+        for(int i = 0; i < k; ++i) {
+            cin >> fridge[i];
+        }
+
+        bool possible = true;
+        for(int i = 0; i < n; ++i) {
+            for(int j = 0; j < k; ++j) {
+                int needed;
+                cin >> needed;
+                fridge[j] -= needed;
+                if(fridge[j] < 0) {
+                    possible = false;
+                    break;
+                }
+            }
+            if(!possible) break;
+        }
+
+        cout << (possible ? "Yes\n" : "No\n");
+    }
+    return 0;
+}
+```
+
+### Explanation:
+- **Vector Usage**: Replaced `calloc` with `std::vector` for dynamic memory management, which reduces manual memory handling and potential errors.
+- **Loop Unrolling**: Removed unnecessary loop unrolling and simplified loops to reduce instruction count.
+- **Inline Operations**: Kept operations inline to avoid function call overheads which are minimal in this context.
+- **Direct Memory Access**: Used direct memory access with vectors which are optimized for speed and ease of use compared to raw pointers.
+
+This optimized version should have fewer instructions and maintain the required functionality and performance constraints.

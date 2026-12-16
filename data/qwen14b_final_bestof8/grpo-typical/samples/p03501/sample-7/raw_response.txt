@@ -1,0 +1,31 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can optimize the C++ code by avoiding redundant calculations and comparisons. Here's the revised code with explanations of the changes made:
+
+### Changes Made:
+1. **Removed Redundant Comparison**: The original code had a redundant comparison `else if (price * hour == kotei)`, which is unnecessary because if `price * hour > kotei`, the result will always be `kotei`.
+2. **Simplified Conditional Logic**: The conditional logic is simplified to directly compare `price * hour` with `kotei` without redundant checks.
+3. **Minimized Instructions**: By reducing the number of conditional branches and operations, the instruction count is minimized.
+
+### Code:
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int N, A, B;
+    cin >> N >> A >> B;
+
+    int fee_plan1 = N * A;
+    if (fee_plan1 <= B) {
+        cout << fee_plan1 << '\n';
+    } else {
+        cout << B << '\n';
+    }
+}
+```
+
+### Explanation of the Optimized Code:
+- **Input Handling**: We read the three integers `N`, `A`, and `B` from standard input.
+- **Fee Calculation**: We calculate the fee for Plan 1 (`fee_plan1 = N * A`).
+- **Conditional Output**: We compare `fee_plan1` with `B`. If `fee_plan1` is less than or equal to `B`, we output `fee_plan1`; otherwise, we output `B`.
+
+This optimized version reduces the instruction count by removing redundant checks and simplifying the logic, while maintaining the same functionality and correctness as the original code.

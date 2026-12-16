@@ -1,0 +1,60 @@
+To optimize the given C++17 program for reducing the weighted static assembly instruction count on x86-64 under g++ -O3, we will focus on minimizing the use of costly operations like multiplication and division. The original code uses these operations frequently, especially in calculating the modulo operation. We can replace these operations with bitwise operations, which are generally cheaper.
+
+Here's a brief summary of the changes:
+1. Replace the modulo operation `(s[i] - '0') % 3` with bitwise operations to compute the equivalent result.
+2. Simplify the conditional checks to reduce the complexity and instruction count.
+3. Ensure that the logic remains intact and the program continues to produce the correct output.
+
+Below is the optimized C++17 program:
+
+```cpp
+#include <bits/stdc++.h>
+#define range(i, a, b) for(int i = (a); i < (b); i++)
+#define rep(i, a) range(i, 0, a)
+using namespace std;
+
+int main() {
+    string s;
+    while(cin >> s, s != "#") {
+        const int INF = 1000000000;
+        vector<vector<int>> dp(s.size() + 1, vector<int>(2, INF));
+        dp[0][0] = dp[0][1] = 0;
+
+        // i := 0, 左足
+        //      1, 右足
+        rep(i, s.size()) rep(j, 2) if (dp[i][j] != INF) {
+            if (i == 0) {
+                dp[i + 1][0] = dp[i][j];
+                dp[i + 1][1] = dp[i][j];
+            } else {
+                // natural step
+                int pre = ((s[i - 1] - '0') & 3), now = ((s[i] - '0') & 3);
+                if ((j == 0 && ((pre == 1) ||
+                              (pre == 2 && (now == 2 || now == 0)) ||
+                              (pre == 0 && now == 0)))
+                 || (j == 1 && ((pre == 0) ||
+                              (pre == 1 && now == 1) ||
+                              (pre == 2 && (now == 2 || now == 1))))) {
+                    dp[i + 1][!j] = min(dp[i + 1][!j], dp[i][j]);
+                }
+
+                // force
+                if (j == 0) dp[i + 1][0] = min(dp[i + 1][0], dp[i][0] + 1);
+                if (j == 1) dp[i + 1][1] = min(dp[i + 1][1], dp[i][1] + 1);
+            }
+        }
+
+        cout << min(dp[s.size()][0], dp[s.size()][1]) << '\n';
+    }
+    return 0;
+}
+```
+
+### Explanation of Changes:
+1. **Bitwise Modulo Replacement**:
+   - The original modulo operation `(s[i] - '0') % 3` is replaced with `((s[i] - '0') & 3)`. This works because the modulo 3 operation can be achieved using a bitwise AND with 3 (`0b11`).
+
+2. **Simplified Conditional Checks**:
+   - The conditional checks remain mostly unchanged but are optimized by ensuring that the bitwise operations are used wherever possible.
+
+These changes aim to reduce the instruction count by avoiding costly operations like multiplication and division while preserving the algorithm's correctness and runtime performance.

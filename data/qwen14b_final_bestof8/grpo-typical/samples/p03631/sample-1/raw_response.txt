@@ -1,0 +1,46 @@
+To reduce the weighted static assembly instruction count while preserving the algorithm, input/output behavior, and runtime, we can make the following changes:
+
+1. **Remove String Handling**: Instead of using `std::string` for input, use an integer type (`int`) which will reduce the number of instructions related to string handling.
+2. **Direct Comparison**: Directly compare the digits of the integer to determine if it is a palindrome, avoiding the need for additional function calls or complex string operations.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <iostream>
+
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+    
+    // Extract digits
+    int hundreds = n / 100;
+    int units = n % 10;
+    
+    // Check if the number is a palindrome
+    if (hundreds == units) {
+        cout << "Yes" << '\n';
+    } else {
+        cout << "No" << '\n';
+    }
+    
+    return 0;
+}
+```
+
+### Explanation of Changes:
+1. **Input Handling**:
+   - Changed `std::string n;` to `int n;` to directly read the integer input.
+
+2. **Digit Extraction**:
+   - `int hundreds = n / 100;` extracts the hundreds place digit.
+   - `int units = n % 10;` extracts the units place digit.
+
+3. **Comparison**:
+   - Directly compared the extracted hundreds and units digits to determine if the number is a palindrome.
+
+4. **Output**:
+   - Used `std::cout` to print "Yes" or "No" based on the comparison.
+
+These changes reduce the complexity and the number of instructions involved in the program, particularly by avoiding string manipulation and reducing the overhead associated with `std::string`. This should result in fewer static assembly instructions without affecting the performance or correctness of the program.

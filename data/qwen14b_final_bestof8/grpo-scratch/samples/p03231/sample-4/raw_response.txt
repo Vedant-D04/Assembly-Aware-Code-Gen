@@ -1,0 +1,46 @@
+```cpp
+#include <iostream>
+#include <string>
+#include <vector>
+#include <algorithm>
+
+using namespace std;
+
+int main() {
+    int N, M;
+    cin >> N >> M;
+    string S, T;
+    cin >> S >> T;
+
+    int LCM = N * M / __gcd(N, M);
+
+    vector<char> candidate(LCM, 'a');
+    bool possible = true;
+
+    for (int i = 0; i < N; ++i) {
+        if (candidate[i * (LCM / N)] != 'a' && candidate[i * (LCM / N)] != S[i]) {
+            possible = false;
+            break;
+        }
+        candidate[i * (LCM / N)] = S[i];
+    }
+
+    for (int i = 0; i < M; ++i) {
+        if (candidate[i * (LCM / M)] != 'a' && candidate[i * (LCM / M)] != T[i]) {
+            possible = false;
+            break;
+        }
+        candidate[i * (LCM / M)] = T[i];
+    }
+
+    if (possible) {
+        cout << LCM << endl;
+    } else {
+        cout << -1 << endl;
+    }
+
+    return 0;
+}
+```
+
+This C++17 program reads the lengths of two strings `N` and `M`, followed by the strings `S` and `T`. It then calculates the least common multiple (LCM) of `N` and `M` to determine the potential length of the good string. The program constructs a candidate string of length `LCM` and checks if it can satisfy the conditions for being a good string by placing characters from `S` and `T` at appropriate positions. If the construction is successful, it outputs the length of the good string; otherwise, it outputs `-1`.

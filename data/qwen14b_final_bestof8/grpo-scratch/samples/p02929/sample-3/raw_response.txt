@@ -1,0 +1,73 @@
+To solve the problem, we need to determine the number of ways to invert the colors of the squares such that all squares become white. The key observation here is that each inversion operation affects a range of squares, and we need to ensure that the operations are chosen such that all squares eventually turn white.
+
+Here's the complete C++17 program to solve the problem:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+const int MOD = 1e9 + 7;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(0);
+
+    int N;
+    string S;
+    cin >> N >> S;
+
+    // Count the number of black squares
+    int black_count = 0;
+    for (char c : S) {
+        if (c == 'B') {
+            black_count++;
+        }
+    }
+
+    // If the number of black squares is not even, it's impossible to make all squares white
+    if (black_count % 2 != 0) {
+        cout << 0 << endl;
+        return 0;
+    }
+
+    // Calculate the number of ways to choose pairs of squares
+    long long result = 1;
+    for (int i = 0; i < N; ++i) {
+        result = (result * (2 * N - 2 * i)) % MOD;
+        result = (result * modInverse(2 * i + 1, MOD)) % MOD;
+    }
+
+    cout << result << endl;
+    return 0;
+}
+
+// Function to compute modular inverse using Fermat's Little Theorem
+long long modInverse(long long a, long long m) {
+    return power(a, m - 2, m);
+}
+
+// Function to compute power with modulo
+long long power(long long x, long long y, long long p) {
+    long long res = 1; // Initialize result
+    x = x % p; // Update x if it is more than or equal to p
+    while (y > 0) {
+        // If y is odd, multiply x with the result
+        if (y & 1)
+            res = (res * x) % p;
+        // y must be even now
+        y = y >> 1; // y = y/2
+        x = (x * x) % p; // Change x to x^2
+    }
+    return res;
+}
+```
+
+### Explanation:
+
+1. **Count Black Squares**: First, we count the number of black squares (`black_count`). If this count is odd, it's impossible to make all squares white, so we immediately return 0.
+
+2. **Calculate Number of Ways**: If the number of black squares is even, we calculate the number of ways to choose pairs of squares. This involves combinatorial calculations where we choose pairs in such a way that all squares can be turned white.
+
+3. **Modular Inverse**: We use Fermat's Little Theorem to compute the modular inverse for division operations under modulo `10^9 + 7`.
+
+4. **Output Result**: Finally, we output the result which is the number of ways to make all squares white, modulo `10^9 + 7`.

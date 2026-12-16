@@ -1,0 +1,30 @@
+```cpp
+#include <iostream>
+#include <cmath>
+
+int main() {
+    long long N;
+    std::cin >> N;
+
+    // Function to count the number of digits in a number
+    auto numDigits = [](long long n) -> int {
+        return static_cast<int>(std::log10(n)) + 1;
+    };
+
+    int minDigits = 1e9; // Initialize with a large number
+
+    // Iterate over possible values of A
+    for (long long A = 1; A * A <= N; ++A) {
+        if (N % A == 0) {
+            long long B = N / A;
+            int digitsAB = std::max(numDigits(A), numDigits(B));
+            minDigits = std::min(minDigits, digitsAB);
+        }
+    }
+
+    std::cout << minDigits << std::endl;
+    return 0;
+}
+```
+
+This C++17 program reads an integer \( N \) from standard input and calculates the minimum value of \( F(A, B) \) where \( A \times B = N \). The function \( F(A, B) \) is defined as the maximum number of digits between \( A \) and \( B \). The program iterates over possible values of \( A \) up to the square root of \( N \) to find pairs \((A, B)\) such that \( N = A \times B \), calculates the number of digits for each pair, and keeps track of the minimum number of digits found. Finally, it outputs the minimum number of digits.

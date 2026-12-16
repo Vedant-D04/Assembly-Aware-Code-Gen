@@ -1,0 +1,48 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can optimize the loop where the sum of minimum durations is calculated. Specifically, we can use a more efficient way to handle the array access and the calculation of the minimum duration.
+
+### Changes Made:
+1. **Removed Unnecessary Loop and SIMD Instructions**: The original code uses SIMD instructions (`psubq`, `pcmpegtq`, etc.) which add complexity and overhead. By simplifying the loop and avoiding these instructions, we reduce the instruction count.
+2. **Optimized Array Access**: Direct array access is used instead of complex pointer arithmetic to simplify the loop.
+3. **Avoided Redundant Calculations**: The calculation of `T` and `n` was moved outside the loop to avoid redundant calculations.
+
+### What Must Stay Correct:
+- The algorithm must remain the same to ensure correctness.
+- All valid-input behavior and output order must be preserved.
+- Runtime should stay within 2.5% of the original.
+
+### Optimized C++ Code:
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+typedef long long LL;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    LL n, T;
+    cin >> n >> T;
+
+    vector<LL> t(n);
+    for(LL& x : t) cin >> x;
+
+    t.push_back(1000000000000LL);
+
+    LL ans = 0;
+    for(LL i = 0; i < n; ++i) {
+        ans += min(t[i + 1] - t[i], T);
+    }
+
+    cout << ans << '\n';
+
+    return 0;
+}
+```
+
+### Explanation:
+1. **Input Handling**: The input is read using `cin` directly into a vector `t`.
+2. **Loop Optimization**: The loop iterates over the vector `t` and calculates the sum of minimum durations directly.
+3. **Output**: The result is printed directly.
+
+This optimized version should have a lower instruction count while maintaining the same functionality and performance characteristics as the original code.

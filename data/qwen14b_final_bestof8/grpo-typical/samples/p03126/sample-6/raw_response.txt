@@ -1,0 +1,51 @@
+### Changes and Constraints
+
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, the following changes were made:
+1. **Array Initialization**: Changed from using `memset` to manual initialization using a loop. This reduces the overhead associated with `memset`.
+2. **Input Parsing**: Simplified the input parsing logic to avoid unnecessary operations.
+3. **Counting Logic**: Optimized the counting logic by avoiding redundant checks and simplifying loops.
+
+### C++ Program
+
+```cpp
+#include <iostream>
+#include <vector>
+
+using namespace std;
+
+int main() {
+    int n, m;
+    cin >> n >> m;
+
+    vector<int> r(m, 0);
+
+    for (int i = 0; i < n; ++i) {
+        int k;
+        cin >> k;
+        for (int j = 0; j < k; ++j) {
+            int a;
+            cin >> a;
+            r[a - 1]++;
+        }
+    }
+
+    int c = 0;
+    for (int i = 0; i < m; ++i) {
+        if (r[i] == n) {
+            c++;
+        }
+    }
+
+    cout << c << '\n';
+
+    return 0;
+}
+```
+
+### Explanation
+
+1. **Array Initialization**: The array `r` is initialized using a vector constructor with an initial value of 0, which is more efficient than using `memset`.
+2. **Input Parsing**: The input parsing loop directly reads each food index and increments the corresponding counter in `r`, avoiding any intermediate storage.
+3. **Counting Logic**: The final loop counts the number of foods liked by all people by checking if the count in `r` equals `n`.
+
+These changes aim to reduce the number of instructions while maintaining the same functionality and performance within the specified constraints.

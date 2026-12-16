@@ -1,0 +1,47 @@
+```cpp
+#include <iostream>
+#include <vector>
+#include <unordered_map>
+
+int main() {
+    std::ios::sync_with_stdio(false);
+    std::cin.tie(nullptr);
+
+    int n, m;
+    std::cin >> n >> m;
+
+    std::vector<int> sequence(n);
+    for (int i = 0; i < n; ++i) {
+        sequence[i] = i + 1;
+    }
+
+    std::unordered_map<int, int> position;
+    for (int i = 0; i < n; ++i) {
+        position[sequence[i]] = i;
+    }
+
+    for (int i = 0; i < m; ++i) {
+        int element;
+        std::cin >> element;
+
+        if (position.find(element) == position.end()) continue;
+
+        int index = position[element];
+        if (index != 0) {
+            // Move the element to the front
+            std::swap(sequence[0], sequence[index]);
+            // Update the positions
+            position[sequence[index]] = index;
+            position[sequence[0]] = 0;
+        }
+    }
+
+    for (int i = 0; i < n; ++i) {
+        std::cout << sequence[i] << "\n";
+    }
+
+    return 0;
+}
+```
+
+This C++17 program reads the input values for `n` and `m`, initializes the sequence from 1 to `n`, and uses an unordered map to keep track of the positions of each element in the sequence. For each request, it moves the specified element to the head of the sequence while maintaining the order of the other elements. Finally, it outputs the modified sequence.

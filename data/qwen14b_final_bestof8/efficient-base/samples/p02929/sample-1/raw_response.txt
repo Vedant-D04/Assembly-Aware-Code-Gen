@@ -1,0 +1,76 @@
+To solve this problem efficiently, we need to count the number of ways to flip pairs of squares such that all squares become white. The key observation here is that flipping a pair of squares changes the parity (odd/even nature) of the number of black squares in the range between them. Therefore, we need to ensure that the initial configuration of black squares allows us to achieve the desired final state through a series of flips.
+
+Here's a step-by-step breakdown of the approach:
+
+1. **Count Black Squares**: First, count the total number of black squares in the string `S`. Let's call this count `black_count`.
+
+2. **Check Parity**: If `black_count` is odd, it's impossible to make all squares white because each flip operation will always change an even number of black squares to white. Therefore, if `black_count` is odd, the answer is `0`.
+
+3. **Dynamic Programming Approach**: If `black_count` is even, we can use dynamic programming to count the number of valid ways to flip the squares. We define `dp[i][j]` as the number of ways to flip the first `i` pairs of squares such that there are `j` black squares remaining. The transitions are based on whether the current pair of squares being flipped contains zero, one, or two black squares.
+
+4. **Modulo Operation**: Since the result needs to be modulo \(10^9 + 7\), ensure all operations respect this constraint.
+
+Here's the complete C++17 program implementing the above logic:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+typedef long long ll;
+const ll MOD = 1e9 + 7;
+
+int main(){
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int N;
+    cin >> N;
+    string S;
+    cin >> S;
+
+    int black_count = 0;
+    for(char c : S){
+        if(c == 'B') black_count++;
+    }
+
+    // If the number of black squares is odd, it's impossible to make all squares white
+    if(black_count % 2 != 0){
+        cout << "0\n";
+        return 0;
+    }
+
+    // Initialize dp array
+    vector<vector<ll>> dp(N+1, vector<ll>(black_count+1, 0));
+    dp[0][0] = 1; // Base case: 1 way to have 0 black squares with 0 flips
+
+    // Fill the dp table
+    for(int i = 1; i <= N; ++i){
+        for(int j = 0; j <= black_count; ++j){
+            dp[i][j] = dp[i-1][j]; // No flip
+            if(j >= 2){
+                dp[i][j] = (dp[i][j] + dp[i-1][j-2]) % MOD; // Flip a pair with 2 black squares
+            }
+            if(j >= 1 && j < black_count){
+                dp[i][j] = (dp[i][j] + dp[i-1][j-1] * (i - 1)) % MOD; // Flip a pair with 1 black square
+            }
+            if(j < black_count){
+                dp[i][j] = (dp[i][j] + dp[i-1][j] * (i - 1)) % MOD; // Flip a pair with 0 black squares
+            }
+        }
+    }
+
+    cout << dp[N][0] << "\n";
+}
+```
+
+### Explanation:
+- **Initialization**: We initialize `dp[0][0]` to 1 because there's exactly one way to have zero black squares with zero flips.
+- **Transition**:
+  - `dp[i][j]` is updated by considering three cases:
+    - Not flipping the current pair (`dp[i-1][j]`).
+    - Flipping a pair with two black squares (`dp[i-1][j-2]`).
+    - Flipping a pair with one black square (`dp[i-1][j-1] * (i - 1)`).
+    - Flipping a pair with zero black squares (`dp[i-1][j] * (i - 1)`).
+- **Result**: The result is stored in `dp[N][0]`, which represents the number of ways to make all squares white after `N` flips.
+
+This solution efficiently computes the required number of ways using dynamic programming, ensuring it runs within the constraints and produces the correct result modulo \(10^9 + 7\).

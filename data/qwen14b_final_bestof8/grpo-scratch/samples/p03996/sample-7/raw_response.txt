@@ -1,0 +1,34 @@
+```cpp
+#include <iostream>
+#include <vector>
+#include <unordered_map>
+
+using namespace std;
+
+int main() {
+    long long N, M;
+    cin >> N >> M;
+    long long Q;
+    cin >> Q;
+    
+    unordered_map<long long, long long> freq;
+    for(long long i = 0; i < Q; ++i){
+        long long a;
+        cin >> a;
+        freq[a]++;
+    }
+    
+    bool possible = true;
+    for(const auto& [a, count] : freq){
+        if(count % N != 0){
+            possible = false;
+            break;
+        }
+    }
+    
+    cout << (possible ? "Yes" : "No") << endl;
+    return 0;
+}
+```
+
+This program reads the input values for N, M, and Q, followed by the sequence of operations a_1, a_2, ..., a_Q. It uses an unordered_map to count the frequency of each operation. After counting, it checks if the frequency of each operation is divisible by N. If all frequencies are divisible by N, it prints "Yes", indicating that it is possible to make all N arrays exactly the same. Otherwise, it prints "No".

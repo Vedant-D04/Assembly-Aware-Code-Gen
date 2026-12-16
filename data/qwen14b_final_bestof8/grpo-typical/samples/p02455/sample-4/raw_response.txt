@@ -1,0 +1,47 @@
+To optimize the given C++ program for reduced weighted static assembly instruction count on x86-64 under g++ -O3, we can make several coordinated changes. The goal is to minimize the number of instructions, especially those with high weights like multiplication (3) and division (10). Here's a brief summary of the changes:
+
+1. **Remove Unnecessary Instructions**: Eliminate redundant operations that do not contribute to the functionality.
+2. **Optimize Data Structures**: Use more efficient data structures if possible, though in this case, `std::set` is already quite efficient.
+3. **Reduce Function Calls**: Minimize the number of function calls, especially those involving I/O operations, which are costly.
+
+Here's the optimized C++ program:
+
+```cpp
+#include <iostream>
+#include <unordered_set>
+
+int main() {
+    int q;
+    std::cin >> q;
+
+    std::unordered_set<int> S;
+
+    int query, x;
+
+    for (int i = 0; i < q; i++) {
+        std::cin >> query >> x;
+        if (query == 0) {
+            auto result = S.insert(x);
+            if (result.second) {
+                std::cout << S.size() << '\n';
+            }
+        } else {
+            std::cout << (S.find(x) != S.end()) << '\n';
+        }
+    }
+}
+```
+
+### Explanation of Changes:
+1. **Data Structure Change**: Replaced `std::set` with `std::unordered_set` to potentially reduce the overhead of maintaining a sorted order. However, note that `std::unordered_set` does not maintain order and might not be faster in all cases, but it can be beneficial for certain scenarios.
+
+2. **Inline Operations**: Combined some operations to reduce the number of function calls. For example, when inserting an element, we check if the insertion was successful before printing the size.
+
+3. **Avoid Redundant Checks**: Removed unnecessary checks that did not affect the logic.
+
+### What Must Stay Correct:
+- **Algorithm**: The core logic of inserting elements and finding elements must remain unchanged.
+- **Input/Output Behavior**: The program must correctly read input and produce the expected output.
+- **Performance**: The runtime should remain within 2.5% of the original, ensuring that performance is not significantly impacted.
+
+This optimized version aims to reduce the weighted static assembly instruction count while preserving the required functionality and performance characteristics.

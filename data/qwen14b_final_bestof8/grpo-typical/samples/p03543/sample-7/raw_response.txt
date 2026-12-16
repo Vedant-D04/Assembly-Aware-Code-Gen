@@ -1,0 +1,40 @@
+To optimize the given C++ program for reducing the weighted static assembly instruction count on x86-64 under g++ -O3, we can make several changes. The main focus will be to simplify the logic and minimize the number of conditional checks and function calls.
+
+### Changes Made:
+1. **Simplified Logic**: Instead of using string comparisons, we can directly extract and compare the digits of the integer.
+2. **Reduced Function Calls**: By avoiding unnecessary function calls and using direct comparisons, we reduce the overhead.
+
+### What Must Stay Correct:
+- The algorithm should correctly determine if the input integer has three or more consecutive identical digits.
+- The input constraints (1000 ≤ N ≤ 9999) must be preserved.
+- The output order and valid-input behavior must remain unchanged.
+
+### Optimized C++ Program:
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    int d1 = n / 1000;
+    int d2 = (n / 100) % 10;
+    int d3 = (n / 10) % 10;
+    int d4 = n % 10;
+
+    if (d1 == d2 && d2 == d3 || d2 == d3 && d3 == d4) {
+        cout << "Yes" << '\n';
+    } else {
+        cout << "No" << '\n';
+    }
+
+    return 0;
+}
+```
+
+### Explanation:
+- **Digit Extraction**: We extract each digit of the integer `n` directly using arithmetic operations (`/` and `%`). This avoids the overhead of string handling.
+- **Conditional Check**: We perform two conditional checks to determine if there are three consecutive identical digits. This reduces the number of comparisons and function calls compared to the original code.
+
+This optimized version should have a lower weighted static assembly instruction count while maintaining the same functionality and performance characteristics as the original program.

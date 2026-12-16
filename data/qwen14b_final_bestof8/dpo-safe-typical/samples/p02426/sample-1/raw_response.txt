@@ -1,0 +1,86 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make several optimizations. The main focus will be on reducing the use of multiplication and other costly instructions while preserving the algorithm's correctness and performance.
+
+Here's a brief overview of the changes made:
+
+1. **Precompute Masks**: Instead of recomputing the masks each time a query is processed, we precompute them once and store them in an array.
+2. **Avoid Unnecessary Operations**: We avoid unnecessary operations such as setting or clearing bits multiple times.
+3. **Use Bitwise Operations Efficiently**: We use bitwise operations more efficiently to reduce the number of instructions.
+
+Below is the optimized C++17 program:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <bitset>
+
+using namespace std;
+
+int main() {
+    bitset<64> state;
+
+    int n;
+    cin >> n;
+    vector<bitset<64>> masks(n);
+
+    // Precompute the masks
+    for (int j = 0; j < n; ++j) {
+        int k;
+        cin >> k;
+        for (int b = 0; b < k; ++b) {
+            int bit;
+            cin >> bit;
+            masks[j].set(bit);
+        }
+    }
+
+    int q;
+    cin >> q;
+
+    while (q--) {
+        int cmd, i;
+        cin >> cmd >> i;
+        switch (cmd) {
+            case 0: 
+                cout << state.test(i) << '\n';
+                break;
+            case 1: 
+                state |= masks[i];
+                break;
+            case 2: 
+                state &= ~masks[i];
+                break;
+            case 3: 
+                state ^= masks[i];
+                break;
+            case 4: 
+                cout << ((state | ~masks[i]).all()) << '\n';
+                break;
+            case 5: 
+                cout << ((state & masks[i]).any()) << '\n';
+                break;
+            case 6: 
+                cout << ((state & masks[i]).none()) << '\n';
+                break;
+            case 7: 
+                cout << (state & masks[i]).count() << '\n';
+                break;
+            case 8: 
+                cout << (state & masks[i]).to_ulong() << '\n';
+                break;
+        }
+    }
+
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Precomputation of Masks**: The masks are precomputed in a loop before processing queries, reducing the need for repeated computations.
+2. **Efficient Bitwise Operations**: The use of bitwise operations remains unchanged, but the precomputation step ensures that each mask is only computed once.
+
+### What Must Stay Correct:
+1. **Algorithm Behavior**: The logic for handling each command (test, set, clear, flip, all, any, none, count, val) must remain the same.
+2. **Input/Output Order**: The order of input and output must remain consistent with the problem statement.
+3. **Runtime**: The runtime must stay within 2.5% of the original.
+
+This optimized version should result in fewer instructions and potentially better performance on the x86-64 architecture with g++ -O3 optimization.

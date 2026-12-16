@@ -1,0 +1,191 @@
+{
+  "problem_id": "p03452",
+  "seed_count": 581.0,
+  "difftest_ready": true,
+  "assembly": "excerpts_32",
+  "candidates": [
+    {
+      "status": "compile_error",
+      "generated_tokens": 687,
+      "input_tokens": 2317,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/usr/include/c++/11/ext/new_allocator.h:162:11: error: new initializer expression list treated as compound expression [-fpermissive]\n/usr/include/c++/11/ext/new_allocator.h:162:11: error: no matching function for call to \u2018Edge::Edge(long long int&)\u2019\n/usr/include/c++/11/ext/new_allocator.h:162:11: error: new initializer expression list treated as compound expression [-fpermissive]\n/usr/include/c++/11/ext/new_allocator.h:162:11: error: no matching function for call to \u2018Edge::Edge(long long int)\u2019\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/greedy/p03452/solution.cpp:20:26:   required from here\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/greedy/p03452/solution.cpp:21:26:   required from here\n  162 |         { ::new((void *)__p) _Up(std::forward<_Args>(__args)...); }\n      |           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/greedy/p03452/solution.cpp:6:8: note: candidate: \u2018Edge::Edge()\u2019\n    6 | struct Edge {\n  162 |         { ::new((void *)__p) _Up(std::forward<_Args>(__args)...); }\n      |           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/greedy/p03452/solution.cpp:6:8: note: candidate: \u2018Edge::Edge()\u2019\n    6 | struct Edge {",
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 625,
+      "input_tokens": 2317,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 694,
+      "weighted_instruction_count": 694.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "No\n",
+          "expected_excerpt": "Yes\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.442383,
+          "child_cpu_ms": 2.3559999999989145
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "No\n",
+          "expected_excerpt": "Yes\n"
+        },
+        {
+          "number": 4,
+          "status": "sample_pass",
+          "wall_ms": 4.338812,
+          "child_cpu_ms": 2.276000000005496
+        },
+        {
+          "number": 5,
+          "status": "sample_pass",
+          "wall_ms": 4.29506,
+          "child_cpu_ms": 2.288000000001844
+        }
+      ],
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 687,
+      "input_tokens": 2317,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p03452/sample-2/solution.cpp: In function \u2018void add_edge(std::vector<std::pair<int, long long int> >&, int, int, ll)\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p03452/sample-2/solution.cpp:7:10: error: \u2018__gnu_cxx::__alloc_traits<std::allocator<std::pair<int, long long int> >, std::pair<int, long long int> >::value_type\u2019 {aka \u2018struct std::pair<int, long long int>\u2019} has no member named \u2018emplace_back\u2019\n    7 |     G[u].emplace_back(v, w);\n      |          ^~~~~~~~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p03452/sample-2/solution.cpp:8:10: error: \u2018__gnu_cxx::__alloc_traits<std::allocator<std::pair<int, long long int> >, std::pair<int, long long int> >::value_type\u2019 {aka \u2018struct std::pair<int, long long int>\u2019} has no member named \u2018emplace_back\u2019\n    8 |     G[v].emplace_back(u, -w);\n      |          ^~~~~~~~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p03452/sample-2/solution.cpp: In function \u2018bool solve()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p03452/sample-2/solution.cpp:20:18: error: invalid initialization of reference of type \u2018std::vector<std::pair<int, long long int> >&\u2019 from expression of type \u2018std::vector<std::pair<int, long long int> > [N]\u2019\n   20 |         add_edge(G, l, r, d);\n      |                  ^\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p03452/sample-2/solution.cpp:6:45: note: in passing argument 1 of \u2018void add_edge(std::vector<std::pair<int, long long int> >&, int, int, ll)\u2019\n    6 | inline void add_edge(vector<pair<int, ll>> &G, int u, int v, ll w) {\n      |                      ~~~~~~~~~~~~~~~~~~~~~~~^\n",
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 672,
+      "input_tokens": 2317,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/usr/include/c++/11/ext/new_allocator.h:162:11: error: new initializer expression list treated as compound expression [-fpermissive]\n/usr/include/c++/11/ext/new_allocator.h:162:11: error: no matching function for call to \u2018Edge::Edge(long long int&)\u2019\n/usr/include/c++/11/ext/new_allocator.h:162:11: error: new initializer expression list treated as compound expression [-fpermissive]\n/usr/include/c++/11/ext/new_allocator.h:162:11: error: no matching function for call to \u2018Edge::Edge(long long int)\u2019\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p03452/sample-3/solution.cpp:20:26:   required from here\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p03452/sample-3/solution.cpp:21:26:   required from here\n  162 |         { ::new((void *)__p) _Up(std::forward<_Args>(__args)...); }\n      |           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p03452/sample-3/solution.cpp:6:8: note: candidate: \u2018Edge::Edge()\u2019\n    6 | struct Edge {\n  162 |         { ::new((void *)__p) _Up(std::forward<_Args>(__args)...); }\n      |           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p03452/sample-3/solution.cpp:6:8: note: candidate: \u2018Edge::Edge()\u2019\n    6 | struct Edge {",
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 685,
+      "input_tokens": 2317,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 669.0,
+      "count_reduction_percent": -15.146299483648882,
+      "arm": "sample",
+      "draw": 4,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 5,
+        "original_total": 5,
+        "generated_passed": 74,
+        "generated_total": 74,
+        "generated_excluded": 1,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 693,
+      "input_tokens": 2317,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/usr/include/c++/11/ext/new_allocator.h:162:11: error: new initializer expression list treated as compound expression [-fpermissive]\n/usr/include/c++/11/ext/new_allocator.h:162:11: error: no matching function for call to \u2018Edge::Edge(long long int&)\u2019\n/usr/include/c++/11/ext/new_allocator.h:162:11: error: new initializer expression list treated as compound expression [-fpermissive]\n/usr/include/c++/11/ext/new_allocator.h:162:11: error: no matching function for call to \u2018Edge::Edge(long long int)\u2019\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p03452/sample-5/solution.cpp:20:26:   required from here\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p03452/sample-5/solution.cpp:21:26:   required from here\n  162 |         { ::new((void *)__p) _Up(std::forward<_Args>(__args)...); }\n      |           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p03452/sample-5/solution.cpp:6:8: note: candidate: \u2018Edge::Edge()\u2019\n    6 | struct Edge {\n  162 |         { ::new((void *)__p) _Up(std::forward<_Args>(__args)...); }\n      |           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p03452/sample-5/solution.cpp:6:8: note: candidate: \u2018Edge::Edge()\u2019\n    6 | struct Edge {",
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 521,
+      "input_tokens": 2317,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 586.0,
+      "count_reduction_percent": -0.8605851979345955,
+      "arm": "sample",
+      "draw": 6,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 5,
+        "original_total": 5,
+        "generated_passed": 74,
+        "generated_total": 74,
+        "generated_excluded": 1,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 609,
+      "input_tokens": 2317,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p03452/sample-7/solution.cpp: In function \u2018void add_edge(int, int, int)\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p03452/sample-7/solution.cpp:16:5: error: reference to \u2018next\u2019 is ambiguous\n   16 |     next[M] = head[u];\n      |     ^~~~\nIn file included from /usr/include/c++/11/bits/stl_algobase.h:66,\n                 from /usr/include/c++/11/bits/specfun.h:45,\n                 from /usr/include/c++/11/cmath:1935,\n                 from /usr/include/c++/11/x86_64-redhat-linux/bits/stdc++.h:41,\n                 from /scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p03452/sample-7/solution.cpp:1:\n/usr/include/c++/11/bits/stl_iterator_base_funcs.h:213:5: note: candidates are: \u2018template<class _InputIterator> constexpr _InputIterator std::next(_InputIterator, typename std::iterator_traits<_Iter>::difference_type)\u2019\n  213 |     next(_InputIterator __x, typename\n      |     ^~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p03452/sample-7/solution.cpp:9:17: note:                 \u2018int next [200000]\u2019\n    9 | int head[MAXN], next[MAXM];\n      |                 ^~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p03452/sample-7/solution.cpp: In function \u2018bool dfs(int, int)\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p03452/sample-7/solution.cpp:23:35: error: reference to \u2018next\u2019 is ambiguous\n   23 |     for (int i = head[u]; ~i; i = next[i]) {\n      |                                   ^~~~\nIn file included from /usr/include/c++/11/bits/stl_algobase.h:66,\n                 from /usr/include/c++/11/bits/specfun.h:45,\n                 from /usr/include/c++/11/cmath:1935,\n                 from /usr/include/c++/11/x86_64-redhat-linux/bits/stdc++.h:41,\n                 from /scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p03452/sample-7/solution.cpp:1:\n/usr/include/c++/11/bits/stl_iterator_base_funcs.h:213:5: note: candidates are: \u2018template<class _InputIterator> constexpr _InputIterator std::next(_InputIterator, typename std::iterator_traits<_Iter>::difference_type)\u2019\n  213 |     next(_InputIterator __x, typename\n      |     ^~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p03452/sample-7/solution.cpp:9:17: note:                 \u2018int next [200000]\u2019\n    9 | int head[MAXN], next[MAXM];\n      |                 ^~~~\n",
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 706,
+      "input_tokens": 2317,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 535,
+      "weighted_instruction_count": 535.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_pass",
+          "wall_ms": 4.92863,
+          "child_cpu_ms": 2.5829999999977815
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.462733,
+          "child_cpu_ms": 2.336000000001448
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "No\n",
+          "expected_excerpt": "Yes\n"
+        },
+        {
+          "number": 4,
+          "status": "sample_pass",
+          "wall_ms": 4.281824,
+          "child_cpu_ms": 2.222999999998976
+        },
+        {
+          "number": 5,
+          "status": "sample_pass",
+          "wall_ms": 4.217047,
+          "child_cpu_ms": 2.214999999999634
+        }
+      ],
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": [
+    "generated-129"
+  ]
+}

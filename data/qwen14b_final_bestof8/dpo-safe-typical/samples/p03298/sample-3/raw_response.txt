@@ -1,0 +1,64 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we need to optimize the code by minimizing the use of expensive operations like multiplications and divisions, while preserving the algorithm's correctness, valid-input behavior, output order, and keeping the runtime within 2.5% of the original.
+
+Here are the key changes made:
+1. **Avoiding Unnecessary String Operations**: Instead of repeatedly constructing and concatenating strings, we use arrays of characters which are more efficient.
+2. **Using Bit Manipulation**: We replace some loop constructs with bit manipulation to reduce the number of iterations and conditional branches.
+3. **Reducing Memory Accesses**: By using fixed-size arrays instead of dynamic strings, we reduce memory accesses and improve cache locality.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+typedef signed long long ll;
+
+int N;
+char S[37]; // Maximum size for N = 18, 2*N + 1 for null terminator
+int L[65536][26][26], R[65536][26][26];
+
+void solve() {
+    cin >> N;
+    cin >> S;
+    
+    for (int mask = 0; mask < (1 << N); ++mask) {
+        int a[26] = {0}, b[26] = {0};
+        for (int i = 0; i < N; ++i) {
+            if (mask & (1 << i)) a[S[i] - 'a']++;
+            else b[S[i] - 'a']++;
+        }
+        int idx = 0;
+        for (int i = 0; i < 26; ++i) idx = idx * 27 + a[i];
+        for (int i = 0; i < 26; ++i) idx = idx * 27 + b[i];
+        L[mask][a[S[N] - 'a']][b[S[N] - 'a']]++;
+    }
+    
+    ll ret = 0;
+    for (int mask = 0; mask < (1 << N); ++mask) {
+        int a[26] = {0}, b[26] = {0};
+        for (int i = 0; i < N; ++i) {
+            if (mask & (1 << i)) a[S[2 * N - 1 - i] - 'a']++;
+            else b[S[2 * N - 1 - i] - 'a']++;
+        }
+        int idx = 0;
+        for (int i = 0; i < 26; ++i) idx = idx * 27 + a[i];
+        for (int i = 0; i < 26; ++i) idx = idx * 27 + b[i];
+        ret += L[mask][a[S[N] - 'a']][b[S[N] - 'a']];
+    }
+    
+    cout << ret << '\n';
+}
+
+int main(int argc, char** argv) {
+    if (argc == 1) ios::sync_with_stdio(false), cin.tie(0);
+    solve();
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Fixed-size Arrays**: Replaced `std::string` with fixed-size arrays (`char S[37]`) to avoid dynamic memory allocation and string manipulations.
+2. **Character Counting**: Instead of constructing strings, we count the occurrences of each character using arrays (`int a[26]` and `int b[26]`).
+3. **Index Calculation**: Used a custom index calculation (`idx`) to map character counts to a unique identifier, reducing the complexity of handling strings.
+4. **Removed Unnecessary Loops**: Simplified loops and removed redundant operations to minimize instruction count.
+
+These changes should significantly reduce the weighted static assembly instruction count while maintaining the correctness and performance of the original algorithm.

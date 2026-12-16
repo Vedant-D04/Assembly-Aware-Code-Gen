@@ -1,0 +1,62 @@
+To solve this problem, we need to simulate the process of giving candies to bears and collecting coins, considering the constraints provided. The key is to efficiently calculate the minimum time required for Shik to perform these actions.
+
+Here's the complete C++17 program to solve the problem:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+using namespace std;
+
+int main() {
+    int N;
+    long long E, T;
+    cin >> N >> E >> T;
+    
+    vector<long long> x(N);
+    for (int i = 0; i < N; ++i) {
+        cin >> x[i];
+    }
+    
+    // Calculate the time to give candies to each bear and collect the coins
+    long long total_time = 0;
+    long long current_position = 0;
+    
+    for (int i = 0; i < N; ++i) {
+        // Move to the bear's position
+        total_time += abs(x[i] - current_position);
+        current_position = x[i];
+        
+        // Wait for the coin
+        total_time += T;
+        
+        // Move to the next bear's position or to the exit if it's the last bear
+        if (i == N - 1) {
+            total_time += abs(E - current_position);
+        } else {
+            total_time += abs(x[i + 1] - current_position);
+        }
+        current_position = x[i + 1];
+    }
+    
+    // Output the total time
+    cout << total_time << endl;
+    
+    return 0;
+}
+```
+
+### Explanation:
+
+1. **Input Reading**: We read the number of bears `N`, the position of the exit `E`, and the time `T` after which a bear produces a coin. We then read the positions of the bears into a vector `x`.
+
+2. **Simulation**:
+   - We initialize `total_time` to 0 and `current_position` to 0 (the starting position).
+   - For each bear, we first move to the bear's position, which takes `abs(x[i] - current_position)` time.
+   - We then wait for the coin to be produced, which takes `T` time.
+   - After picking up the coin, we move to either the next bear's position or directly to the exit if it's the last bear. This takes `abs(x[i + 1] - current_position)` time for the next bear or `abs(E - current_position)` for the exit.
+
+3. **Output**: Finally, we print the total time required to complete all actions.
+
+This solution efficiently calculates the minimum time by simulating the process step-by-step, ensuring that all constraints are met.

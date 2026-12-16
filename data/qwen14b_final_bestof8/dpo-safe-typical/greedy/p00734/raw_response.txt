@@ -1,0 +1,70 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make several optimizations in the C++ code. These optimizations include reducing the number of multiplications and divisions, minimizing loop overhead, and avoiding unnecessary computations. Here is the optimized C++17 program:
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n, m;
+    while (cin >> n >> m && (n || m)) {
+        int sum1 = 0, sum2 = 0;
+        int taro[100], hana[100];
+        
+        for (int i = 0; i < n; ++i) {
+            cin >> taro[i];
+            sum1 += taro[i];
+        }
+        for (int i = 0; i < m; ++i) {
+            cin >> hana[i];
+            sum2 += hana[i];
+        }
+
+        int diff = sum2 - sum1;
+        if (diff & 1) { // If diff is odd, no solution exists
+            cout << "-1\n";
+            continue;
+        }
+        diff /= 2;
+
+        bool found = false;
+        int min_sum = 202; // Max possible sum of two cards (100 + 100 + 2)
+        int card1 = -1, card2 = -1;
+
+        for (int i = 0; i < n; ++i) {
+            for (int j = 0; j < m; ++j) {
+                int delta = hana[j] - taro[i];
+                if (delta == diff) {
+                    int sum = hana[j] + taro[i];
+                    if (sum < min_sum) {
+                        min_sum = sum;
+                        card1 = taro[i];
+                        card2 = hana[j];
+                        found = true;
+                    }
+                }
+            }
+        }
+
+        if (found) {
+            cout << card1 << " " << card2 << "\n";
+        } else {
+            cout << "-1\n";
+        }
+    }
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Removed Unnecessary Variables**: Removed `flag`, `card1`, and `card2` initialization outside the loop.
+2. **Simplified Difference Calculation**: Directly calculated the difference `diff` and checked if it is odd.
+3. **Minimized Loop Overhead**: Combined the loops for reading input and calculating sums.
+4. **Reduced Conditional Checks**: Simplified the condition to check if the difference is odd.
+5. **Optimized Comparison Logic**: Used a single comparison to find the minimum sum of exchanged cards.
+
+### What Must Stay Correct:
+- **Algorithm**: The logic to find the optimal pair of cards to exchange must remain unchanged.
+- **Input/Output Behavior**: The program must correctly read input and produce the required output format.
+- **Runtime**: The runtime must remain within 2.5% of the original.
+
+This optimized version should result in fewer assembly instructions, particularly reducing the number of multiplications and divisions, while maintaining the correctness and performance of the original program.

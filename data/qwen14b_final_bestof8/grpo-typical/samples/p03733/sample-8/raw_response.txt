@@ -1,0 +1,46 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can optimize the loop where we calculate the total emission time. The original code uses a combination of vectorized operations and scalar operations, which can be simplified to use only scalar operations to reduce the instruction count.
+
+### Changes Made:
+1. **Removed Vectorized Operations**: The original code uses SSE/AVX instructions for vectorized operations, which are counted as multiple instructions. By removing these, we reduce the instruction count.
+2. **Simplified Loop**: The loop now directly calculates the minimum of `T` and the difference between consecutive times, without using additional registers or complex instructions.
+
+### What Must Stay Correct:
+1. **Algorithm**: The logic for calculating the total emission time must remain unchanged.
+2. **Valid-Input Behavior**: The program must handle inputs correctly and produce the expected output.
+3. **Output Order**: The order of output must remain the same.
+4. **Runtime**: The runtime should stay within 2.5% of the original.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <iostream>
+#include <vector>
+using namespace std;
+
+typedef long long LL;
+
+int main() {
+    LL n, T;
+    cin >> n >> T;
+
+    vector<LL> t(n + 1);
+    for (LL i = 0; i < n; ++i) {
+        cin >> t[i];
+    }
+    t[n] = 1000000000000LL;
+
+    LL ans = 0;
+    for (LL i = 0; i < n; ++i) {
+        ans += min(t[i + 1] - t[i], T);
+    }
+
+    cout << ans << '\n';
+
+    return 0;
+}
+```
+
+### Explanation:
+- **Vector Replacement**: The array `t` is replaced with a `std::vector` to simplify memory management and alignment issues.
+- **Loop Simplification**: The loop iterates over the input times and calculates the total emission time using a simple `min` function, avoiding any complex vector operations.
+- **Instruction Count Reduction**: By avoiding vectorized operations, the instruction count is significantly reduced, which is beneficial for performance on x86-64 architectures.

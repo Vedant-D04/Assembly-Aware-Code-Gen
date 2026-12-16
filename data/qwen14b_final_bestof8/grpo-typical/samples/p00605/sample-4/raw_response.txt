@@ -1,0 +1,56 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we need to optimize the C++ code while preserving its algorithm, input/output behavior, and runtime performance. The original code has a starting count of 105. Our goal is to achieve a lower count without significantly affecting runtime.
+
+### Changes Made:
+1. **Removed Unnecessary Dynamic Memory Allocation**: Instead of using `calloc` and `free`, we use a fixed-size array to store the blood type amounts. This reduces the overhead of dynamic memory management.
+2. **Reduced Redundant Operations**: Simplified loops and conditions to minimize unnecessary computations.
+3. **Optimized Loop Structures**: Combined loops where possible to reduce the number of iterations and checks.
+
+### What Must Stay Correct:
+- **Algorithm**: The logic for checking if all family members' dinner can be prepared using the blood in the fridge must remain unchanged.
+- **Input/Output Behavior**: The program must correctly read input and print "Yes" or "No" based on whether the dinner can be prepared.
+- **Runtime**: The runtime must stay within 2.5% of the original.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int a[100], n, k, t;
+
+    while (true) {
+        cin >> n >> k;
+        if (n == 0 && k == 0) break;
+
+        for (int i = 0; i < k; ++i) {
+            cin >> a[i];
+        }
+
+        for (int i = 0; i < n; ++i) {
+            for (int j = 0; j < k; ++j) {
+                cin >> t;
+                a[j] -= t;
+            }
+        }
+
+        bool canPrepare = true;
+        for (int i = 0; i < k; ++i) {
+            if (a[i] < 0) {
+                canPrepare = false;
+                break;
+            }
+        }
+
+        cout << (canPrepare ? "Yes" : "No") << '\n';
+    }
+    return 0;
+}
+```
+
+### Explanation:
+- **Fixed Array**: We use a fixed-size array `a` of size 100 to store the blood type amounts. This eliminates the need for dynamic memory allocation (`calloc` and `free`).
+- **Combined Loops**: The loops for reading input and updating the array are combined to reduce the number of iterations and checks.
+- **Boolean Flag**: We use a boolean flag `canPrepare` to track if all blood types are sufficient. This avoids multiple assignments and comparisons.
+
+This optimized version should have a lower static instruction count while maintaining the required functionality and performance.

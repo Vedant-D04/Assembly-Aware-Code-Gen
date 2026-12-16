@@ -1,0 +1,80 @@
+To solve this problem efficiently, we need to ensure that the conditions for the grid are met after filling in the remaining cells. Specifically, for any 2x2 subgrid, the sum of the top-left and bottom-right cells should equal the sum of the top-right and bottom-left cells.
+
+Here's a step-by-step approach to solve the problem:
+
+1. **Understand the Condition**: The condition implies that for any 2x2 subgrid, the difference between the top-left and bottom-right cells should be equal to the difference between the top-right and bottom-left cells. This can be expressed as:
+   \[
+   a_{r1,c1} - a_{r2,c2} = a_{r1,c2} - a_{r2,c1}
+   \]
+   This simplifies to:
+   \[
+   a_{r1,c1} + a_{r2,c1} = a_{r1,c2} + a_{r2,c2}
+   \]
+
+2. **Calculate Differences**: We can use these differences to check consistency across the grid. If we can maintain a consistent difference for all overlapping 2x2 subgrids, then it is possible to fill the grid.
+
+3. **Use Hash Maps**: We can use hash maps to store the calculated differences and check for consistency.
+
+4. **Implementation**: The implementation involves reading the input, calculating the required differences, and checking for consistency using hash maps.
+
+Here is the complete C++17 program:
+
+```cpp
+#include <iostream>
+#include <unordered_map>
+using namespace std;
+
+int main(){
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int R, C, N;
+    cin >> R >> C >> N;
+
+    unordered_map<int, long long> diff1, diff2;
+
+    for(int i = 0; i < N; ++i){
+        int r, c;
+        long long a;
+        cin >> r >> c >> a;
+
+        // Adjust 1-based index to 0-based
+        --r;
+        --c;
+
+        if(r > 0 && c > 0){
+            long long expected_diff = a - diff1[r*C + c - C];
+            if(diff2[(r-1)*C + c] == 0){
+                diff2[(r-1)*C + c] = expected_diff;
+            }
+            else if(diff2[(r-1)*C + c] != expected_diff){
+                cout << "No\n";
+                return 0;
+            }
+        }
+
+        if(c > 0){
+            long long expected_diff = a - diff2[r*C + c - 1];
+            if(diff1[r*C + c] == 0){
+                diff1[r*C + c] = expected_diff;
+            }
+            else if(diff1[r*C + c] != expected_diff){
+                cout << "No\n";
+                return 0;
+            }
+        }
+    }
+
+    cout << "Yes\n";
+    return 0;
+}
+```
+
+### Explanation:
+- **Input Reading**: We read the grid dimensions `R` and `C`, and the number of filled cells `N`. Then, we read each filled cell's position and value.
+- **Index Adjustment**: Since the problem uses 1-based indexing, we adjust it to 0-based for easier calculations.
+- **Difference Calculation**: For each filled cell, we calculate the required differences and store them in hash maps `diff1` and `diff2`.
+- **Consistency Check**: We check if the calculated differences are consistent with previously stored values. If any inconsistency is found, we output "No".
+- **Output**: If all checks pass, we output "Yes".
+
+This approach ensures that we efficiently check the conditions using minimal memory and processing time.

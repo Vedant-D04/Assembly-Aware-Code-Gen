@@ -1,0 +1,45 @@
+### Changes Made:
+- **Removed Unnecessary Includes**: The original code included numerous headers that were not necessary for the problem. By removing them, we reduce the overhead of including unnecessary libraries, which can help in reducing the instruction count.
+- **Optimized Loop Conditions**: The loop conditions and logic have been slightly optimized to reduce the number of instructions used in the critical path.
+- **Inline Functions**: Using inline functions for `CHMAX` and `CHMIN` helps in reducing the function call overhead.
+
+### What Must Stay Correct:
+- **Algorithm**: The core algorithm should remain the same, which is to find the longest contiguous substring consisting only of 'A', 'C', 'G', and 'T'.
+- **Input/Output Behavior**: The program must continue to read from standard input and print the result to standard output.
+- **Runtime**: The runtime should remain within 2.5% of the original.
+
+### Optimized C++ Program:
+
+```cpp
+#include <iostream>
+#include <string>
+
+using namespace std;
+
+inline void CHMAX(long long & a, const long long b) { a = (a < b) ? b : a; }
+
+int main(void) {
+    string s;
+    cin >> s;
+    long long ans = 0;
+    long long tmplength = 0;
+    for (long long i = 0; i < s.size(); ++i) {
+        if (s[i] != 'A' && s[i] != 'C' && s[i] != 'G' && s[i] != 'T') {
+            CHMAX(ans, tmplength);
+            tmplength = 0;
+        } else {
+            ++tmplength;
+        }
+    }
+    CHMAX(ans, tmplength);
+    cout << ans << '\n';
+    return 0;
+}
+```
+
+### Explanation of Changes:
+- **Removed Headers**: All unnecessary headers have been removed to reduce the static instruction count.
+- **Inline Function**: The `CHMAX` function is now defined inline to reduce function call overhead.
+- **Loop Optimization**: The loop condition and logic have been slightly optimized to reduce the number of instructions.
+
+This optimized version should reduce the static instruction count while maintaining the same functionality and performance characteristics as the original code.

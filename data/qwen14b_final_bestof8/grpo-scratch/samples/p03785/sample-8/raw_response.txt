@@ -1,0 +1,65 @@
+To solve this problem, we need to determine the minimum number of buses required such that each passenger can board a bus within their specified time window. The key idea is to use a greedy approach to schedule buses efficiently.
+
+Here's the complete C++17 program to solve the problem:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+int main() {
+    int N, C, K;
+    std::cin >> N >> C >> K;
+
+    std::vector<int> T(N);
+    for (int i = 0; i < N; ++i) {
+        std::cin >> T[i];
+    }
+
+    // Sort the arrival times
+    std::sort(T.begin(), T.end());
+
+    int bus_count = 0;
+    int current_bus_capacity = 0;
+    int last_departure_time = 0;
+
+    for (int i = 0; i < N; ++i) {
+        if (current_bus_capacity == C || T[i] > last_departure_time + K) {
+            // We need a new bus
+            ++bus_count;
+            current_bus_capacity = 1;
+            last_departure_time = T[i] + K;
+        } else {
+            // Add this passenger to the current bus
+            ++current_bus_capacity;
+        }
+    }
+
+    std::cout << bus_count << std::endl;
+    return 0;
+}
+```
+
+### Explanation:
+
+1. **Input Reading**:
+   - Read the number of passengers `N`, the bus capacity `C`, and the time window `K`.
+   - Read the arrival times `T` for each passenger.
+
+2. **Sorting**:
+   - Sort the arrival times to process passengers in chronological order.
+
+3. **Greedy Scheduling**:
+   - Initialize `bus_count` to zero to keep track of the number of buses used.
+   - Initialize `current_bus_capacity` to zero to track the number of passengers on the current bus.
+   - Initialize `last_departure_time` to zero to track the latest possible departure time for the current bus.
+
+4. **Iterate Through Passengers**:
+   - For each passenger, check if the current bus is full (`current_bus_capacity == C`) or if the passenger's arrival time exceeds the allowed window (`T[i] > last_departure_time + K`).
+   - If either condition is true, start a new bus and update the `bus_count`, reset `current_bus_capacity`, and set `last_departure_time` to `T[i] + K`.
+   - Otherwise, add the passenger to the current bus by incrementing `current_bus_capacity`.
+
+5. **Output**:
+   - Print the total number of buses required.
+
+This approach ensures that we use the minimum number of buses by always filling each bus to its capacity before starting a new one, and ensuring that each passenger boards a bus within their allowed time window.

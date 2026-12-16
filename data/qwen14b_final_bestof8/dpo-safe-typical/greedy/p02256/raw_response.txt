@@ -1,0 +1,30 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can optimize the Euclidean algorithm used for finding the greatest common divisor (GCD). The original code uses the modulo operation (`%`), which is relatively expensive in terms of instruction count. We can replace it with a series of subtraction operations, which are cheaper.
+
+Here's the optimized C++17 program:
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int x, y; cin >> x >> y;
+    if (x < y) swap(x, y);
+    while (y > 0) {
+        x -= y;
+        if (x < y) swap(x, y);
+    }
+    cout << x << '\n';
+}
+```
+
+### Changes Made:
+1. **Replaced Modulo Operation with Subtraction**: Instead of using `x % y`, we repeatedly subtract `y` from `x` until `x` becomes less than `y`. This reduces the cost of the modulo operation.
+2. **Swapped Values Conditionally**: After each subtraction, we check if `x` is less than `y` and swap them if necessary to ensure that `x` is always greater than or equal to `y`.
+
+### What Must Stay Correct:
+- **Algorithm**: The Euclidean algorithm must remain intact to ensure the correctness of the GCD calculation.
+- **Input/Output Behavior**: The program must still read two integers from standard input and print their GCD to standard output.
+- **Constraints**: The program must handle inputs within the range of 1 to \(10^9\).
+- **Runtime**: The runtime should not exceed 2.5% of the original runtime.
+
+This optimized version should have a lower weighted static assembly instruction count while maintaining the required functionality and performance characteristics.

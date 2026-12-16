@@ -1,0 +1,69 @@
+To solve this problem, we need to consider the possible transformations of the string \( S \) by performing the specified operation between 0 and \( K \) times. The operation allows us to move a '1' to the left of any '0'. This operation can be thought of as a way to rearrange the positions of '1's relative to '0's.
+
+Here's a step-by-step approach to solve the problem:
+
+1. **Count the number of '0's and '1's** in the string \( S \). Let's denote the number of '0's as \( n_0 \) and the number of '1's as \( n_1 \).
+
+2. **Understand the transformation**: Each '1' can be moved to any position to the left of any '0'. Therefore, the problem reduces to finding the number of distinct ways to arrange \( n_1 \) '1's among \( n_0 + n_1 \) positions.
+
+3. **Use combinatorics**: The number of ways to choose \( n_1 \) positions out of \( n_0 + n_1 \) for the '1's is given by the binomial coefficient \( \binom{n_0 + n_1}{n_1} \).
+
+4. **Modulo operation**: Since the result needs to be computed modulo \( 998244353 \), we need to compute the binomial coefficient under this modulus.
+
+5. **Efficient computation**: Given the constraints, direct computation of factorials might lead to overflow or performance issues. Instead, we use modular arithmetic properties to compute the binomial coefficient efficiently.
+
+Here is the complete C++17 program implementing the above logic:
+
+```cpp
+#include <iostream>
+#include <vector>
+
+const int MOD = 998244353;
+
+// Function to compute (base^exp) % MOD
+long long power(long long base, long long exp) {
+    long long result = 1;
+    while (exp > 0) {
+        if (exp & 1) result = (result * base) % MOD;
+        base = (base * base) % MOD;
+        exp >>= 1;
+    }
+    return result;
+}
+
+// Function to compute nCr % MOD using Fermat's Little Theorem
+long long nCr(int n, int r) {
+    if (r > n) return 0;
+    long long num = 1, den = 1;
+    for (int i = 0; i < r; ++i) {
+        num = (num * (n - i)) % MOD;
+        den = (den * (i + 1)) % MOD;
+    }
+    return (num * power(den, MOD - 2)) % MOD;
+}
+
+int main() {
+    std::string S;
+    long long K;
+    std::cin >> S >> K;
+
+    int n0 = 0, n1 = 0;
+    for (char c : S) {
+        if (c == '0') ++n0;
+        else ++n1;
+    }
+
+    // The number of distinct strings is given by the number of ways to choose n1 positions out of n0 + n1
+    long long result = nCr(n0 + n1, n1);
+
+    std::cout << result << std::endl;
+    return 0;
+}
+```
+
+### Explanation:
+- **power function**: Computes \( \text{base}^\text{exp} \% \text{MOD} \) using exponentiation by squaring.
+- **nCr function**: Computes the binomial coefficient \( \binom{n}{r} \% \text{MOD} \) using Fermat's Little Theorem to handle the division under modulo.
+- **Main function**: Reads the input string \( S \) and integer \( K \), counts the number of '0's and '1's, computes the binomial coefficient, and outputs the result.
+
+This solution efficiently handles the constraints and computes the required number of distinct strings modulo \( 998244353 \).

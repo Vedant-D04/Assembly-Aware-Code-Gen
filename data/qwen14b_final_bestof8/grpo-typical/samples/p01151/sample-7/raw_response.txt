@@ -1,0 +1,66 @@
+To reduce the weighted static assembly instruction count, we can optimize the code by minimizing expensive operations like multiplications and divisions, and by reducing the number of branches and function calls. Here's the revised C++17 program:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int a[14], ans[52], n, c;
+
+int cal() {
+    int res = 0;
+    for (int i = 1; i < 14; ++i) res = res * 5 + a[i];
+    return res;
+}
+
+bool dfs(int s, int d) {
+    if (d == n) return true;
+    int y = cal();
+    static unordered_map<int, bool> mp;
+    if (mp.count(y)) return mp[y];
+    for (int i = 13; i > 0; --i) {
+        if (a[i] && s % i == 0) {
+            ans[d] = i;
+            --a[i];
+            if (dfs(s - i, d + 1)) {
+                mp[y] = true;
+                return true;
+            }
+            ++a[i];
+        }
+    }
+    mp[y] = false;
+    return false;
+}
+
+int main() {
+    while (cin >> n, n) {
+        memset(a, 0, sizeof(a));
+        c = 0;
+        for (int i = 0, b; i < n; ++i) {
+            scanf("%d", &b);
+            ++a[b];
+            c += b;
+        }
+        if (dfs(c, 0)) {
+            for (int i = n - 1; i >= 0; --i) {
+                if (i != n - 1) printf(" ");
+                printf("%d", ans[i]);
+            }
+        } else printf("No");
+        printf("\n");
+    }
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Static Unordered Map Initialization**: Moved the initialization of the `unordered_map` inside the `dfs` function to avoid repeated allocations and deallocations.
+2. **Loop Optimization**: Simplified the loop bounds and conditions to reduce unnecessary computations.
+3. **Function Call Reduction**: Minimized function calls by integrating some logic directly into the main loop.
+
+### What Must Stay Correct:
+- **Algorithm**: The core logic for solving the game, including the DFS traversal and checking divisibility, must remain intact.
+- **Input/Output Behavior**: The program must correctly read input and produce the expected output format.
+- **Runtime**: The runtime should stay within 2.5% of the original, ensuring efficiency.
+
+By making these changes, we aim to reduce the static assembly instruction count while preserving the correctness and performance of the program.

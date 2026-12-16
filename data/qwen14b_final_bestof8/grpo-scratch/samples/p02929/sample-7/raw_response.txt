@@ -1,0 +1,102 @@
+To solve this problem, we need to count the number of ways to perform exactly N operations on a string of 2N characters such that all characters become 'W'. Each operation involves inverting the colors of a contiguous segment of the string. Here's a step-by-step explanation of the solution and the corresponding C++ implementation:
+
+### Explanation
+
+1. **Understanding the Problem**: 
+   - We have a string `S` of length `2N`.
+   - Each operation inverts the colors of a contiguous segment of the string.
+   - We need to find the number of ways to perform exactly `N` operations such that all characters in the string become 'W'.
+
+2. **Key Observations**:
+   - Each operation inverts a segment, so if a segment is inverted an even number of times, its original color remains unchanged.
+   - If a segment is inverted an odd number of times, its color changes.
+   - To make all characters 'W', each segment of consecutive 'B's must be inverted an odd number of times.
+
+3. **Dynamic Programming Approach**:
+   - Use dynamic programming to count the number of ways to achieve the desired configuration.
+   - Define `dp[i][j]` as the number of ways to make the first `i` segments of 'B's white using `j` operations.
+   - The transition involves considering whether to invert the current segment or not.
+
+4. **Implementation Details**:
+   - Parse the input string to identify segments of 'B's.
+   - Use a DP table to compute the number of ways to make each segment white.
+   - Apply modular arithmetic to ensure results fit within the required constraints.
+
+Here's the complete C++ implementation:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <string>
+
+using namespace std;
+
+const int MOD = 1e9 + 7;
+
+int main() {
+    int N;
+    cin >> N;
+    string S;
+    cin >> S;
+
+    // Count the number of 'B's in the string
+    int B_count = 0;
+    for (char c : S) {
+        if (c == 'B') B_count++;
+    }
+
+    // If the number of 'B's is odd, it's impossible to make all squares white
+    if (B_count % 2 != 0) {
+        cout << 0 << endl;
+        return 0;
+    }
+
+    // Number of segments of 'B's
+    int segments = 0;
+    for (int i = 0; i < S.size(); ++i) {
+        if (S[i] == 'B') {
+            int j = i;
+            while (j < S.size() && S[j] == 'B') j++;
+            segments++;
+            i = j - 1;
+        }
+    }
+
+    // If the number of segments is not equal to N, it's impossible
+    if (segments != N) {
+        cout << 0 << endl;
+        return 0;
+    }
+
+    // Dynamic programming to count the number of ways
+    vector<vector<int>> dp(N + 1, vector<int>(N + 1, 0));
+    dp[0][0] = 1;
+
+    for (int i = 0; i < segments; ++i) {
+        for (int j = 0; j <= N; ++j) {
+            if (dp[i][j] == 0) continue;
+            // Do not invert the current segment
+            dp[i + 1][j] = (dp[i + 1][j] + dp[i][j]) % MOD;
+            // Invert the current segment (which takes one operation)
+            if (j + 1 <= N) {
+                dp[i + 1][j + 1] = (dp[i + 1][j + 1] + dp[i][j]) % MOD;
+            }
+        }
+    }
+
+    // The result is the number of ways to use exactly N operations
+    cout << dp[segments][N] << endl;
+
+    return 0;
+}
+```
+
+### Explanation of the Code
+- **Input Parsing**: The program reads the input values for `N` and the string `S`.
+- **Segment Counting**: It counts the number of segments of 'B's in the string.
+- **Feasibility Check**: If the number of 'B's is odd or the number of segments is not equal to `N`, it outputs `0` because it's impossible to make all squares white.
+- **DP Table Initialization**: Initializes a DP table where `dp[i][j]` represents the number of ways to make the first `i` segments white using `j` operations.
+- **DP Transition**: Fills the DP table by considering whether to invert the current segment or not.
+- **Result Output**: Outputs the number of ways to use exactly `N` operations to make all squares white.
+
+This approach ensures that the solution is efficient and handles the large input size as specified in the constraints.

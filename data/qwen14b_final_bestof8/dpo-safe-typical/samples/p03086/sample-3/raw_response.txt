@@ -1,0 +1,31 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can optimize the loop that processes each character of the string. The original code has a series of conditional checks and operations that can be simplified to reduce the number of instructions.
+
+Here's the optimized version of the C++ program:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    string s;
+    cin >> s;
+    int ans = 0, tmplength = 0;
+    for (char c : s) {
+        tmplength = (c == 'A' || c == 'C' || c == 'G' || c == 'T') ? tmplength + 1 : 0;
+        ans = max(ans, tmplength);
+    }
+    cout << ans << '\n';
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Loop Simplification**: The loop now directly updates `tmplength` based on whether the current character is an ACGT character. This eliminates the need for separate conditional branches.
+2. **Inline Function Calls**: By using `max` instead of manually comparing and updating `ans`, we reduce the number of instructions.
+
+### What Must Stay Correct:
+1. **Algorithm**: The logic to find the longest ACGT substring must remain the same.
+2. **Input/Output Behavior**: The program should still read from standard input and print the result to standard output.
+3. **Runtime**: The runtime should remain within 2.5% of the original.
+
+This optimized version should have fewer assembly instructions, particularly reducing the number of conditional jumps and comparisons.

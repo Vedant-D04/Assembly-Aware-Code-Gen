@@ -1,0 +1,32 @@
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+#include <array>
+
+int main() {
+    int n;
+    std::cin >> n;
+    
+    std::vector<std::array<int, 6>> dices(n);
+    for (auto& dice : dices) {
+        for (int i = 0; i < 6; ++i) {
+            std::cin >> dice[i];
+        }
+        std::sort(dice.begin(), dice.end());
+    }
+    
+    std::sort(dices.begin(), dices.end());
+    
+    for (int i = 1; i < n; ++i) {
+        if (dices[i] == dices[i-1]) {
+            std::cout << "No\n";
+            return 0;
+        }
+    }
+    
+    std::cout << "Yes\n";
+    return 0;
+}
+```
+This solution reads the number of dices \( n \) and then reads the face values for each die. It sorts the faces of each die and then sorts the list of dice. If any two consecutive dice in the sorted list are identical, it outputs "No". Otherwise, it outputs "Yes". The use of `std::sort` ensures that the faces and the list of dices are compared efficiently.

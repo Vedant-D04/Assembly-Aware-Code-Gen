@@ -1,0 +1,44 @@
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+typedef long long ll;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(0);
+    
+    int N;
+    cin >> N;
+    
+    vector<ll> A(N), B(N), C(N);
+    for(int i = 0; i < N; ++i) {
+        cin >> A[i];
+    }
+    for(int i = 0; i < N; ++i) {
+        cin >> B[i];
+    }
+    for(int i = 0; i < N; ++i) {
+        cin >> C[i];
+    }
+    
+    sort(A.begin(), A.end());
+    sort(B.begin(), B.end());
+    sort(C.begin(), C.end());
+    
+    ll ans = 0;
+    
+    for(int i = 0; i < N; ++i) {
+        ll b = B[i];
+        int j = lower_bound(A.begin(), A.end(), b - 1) - A.begin();
+        int k = lower_bound(C.begin(), C.end(), b + 1) - C.begin();
+        ans += (ll)(i - j) * (ll)(N - k);
+    }
+    
+    cout << ans << endl;
+    
+    return 0;
+}
+```
+
+This solution reads the input values, sorts the arrays `A`, `B`, and `C`, and then iterates through the sorted array `B` to count the number of valid combinations for building altars. The use of `lower_bound` helps efficiently find the ranges for valid `A` and `C` values for each `B` value. The final count is printed as the result.

@@ -1,0 +1,41 @@
+To reduce the weighted static assembly instruction count on x86-64 while preserving the algorithm, valid-input behavior, and output order, we can use an `unordered_set` instead of a `set`. This change will reduce the number of operations required for insertion and lookup, which are the most frequent operations in this problem.
+
+Here's the optimized C++17 program:
+
+```cpp
+#include <iostream>
+#include <unordered_set>
+
+int main() {
+    int q;
+    std::cin >> q;
+
+    std::unordered_set<int> S;
+
+    int query, x;
+
+    for (int i = 0; i < q; i++) {
+        std::cin >> query >> x;
+        if (query == 0) {
+            S.insert(x);
+            std::cout << S.size() << '\n';
+        } else {
+            std::cout << (S.find(x) != S.end()) << '\n';
+        }
+    }
+
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Data Structure Change**: Replaced `std::set` with `std::unordered_set`. This change reduces the overhead associated with maintaining a balanced binary search tree, which is used in `std::set`.
+2. **Find Operation Simplification**: Simplified the find operation by directly printing the result of the boolean expression `(S.find(x) != S.end())`.
+
+### What Must Stay Correct:
+- **Algorithm**: The core logic of inserting elements into the set and checking their presence must remain unchanged.
+- **Valid-Input Behavior**: The program must correctly handle inputs within the specified constraints.
+- **Output Order**: The output order must match the sequence of operations provided in the input.
+- **Runtime**: The runtime must remain within 2.5% of the original, ensuring that performance is not significantly impacted.
+
+By using an `unordered_set`, we reduce the number of expensive operations (like balancing a tree), which should lead to a decrease in the weighted static assembly instruction count while maintaining the required functionality and performance.

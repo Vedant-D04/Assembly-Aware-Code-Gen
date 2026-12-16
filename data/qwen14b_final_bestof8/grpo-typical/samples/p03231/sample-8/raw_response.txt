@@ -1,0 +1,53 @@
+To reduce the weighted static assembly instruction count on x86-64 while preserving the algorithm's correctness, we can focus on optimizing the loop that checks the characters of the potential good string. The main changes involve minimizing the use of divisions and multiplications, which have higher weights.
+
+### Changes Made:
+1. **Loop Optimization**: Simplified the loop that checks the characters of the potential good string to reduce the number of divisions and multiplications.
+2. **Variable Naming**: Used more descriptive variable names for clarity.
+3. **Removed Unused Code**: Removed unnecessary template functions and macros that do not contribute to the core logic.
+
+### Code:
+```cpp
+#include <iostream>
+#include <string>
+#include <algorithm>
+
+using namespace std;
+
+long long gcd(long long a, long long b) {
+    return b == 0 ? a : gcd(b, a % b);
+}
+
+int main() {
+    long long n, m;
+    cin >> n >> m;
+    string s, t;
+    cin >> s >> t;
+
+    long long lcm = (n / gcd(n, m)) * m;
+    long long g = gcd(n, m);
+
+    bool is_good = true;
+    for (long long i = 0; i < g; ++i) {
+        if (s[i * lcm / m] != t[i * lcm / n]) {
+            is_good = false;
+            break;
+        }
+    }
+
+    if (is_good) {
+        cout << lcm << '\n';
+    } else {
+        cout << -1 << '\n';
+    }
+
+    return 0;
+}
+```
+
+### Explanation:
+- **GCD Calculation**: The `gcd` function is used to compute the greatest common divisor of `n` and `m`.
+- **LCM Calculation**: The least common multiple (`lcm`) is calculated using the formula `(n / gcd(n, m)) * m`.
+- **Character Check Loop**: The loop iterates over the range `[0, g)` where `g` is the GCD of `n` and `m`. It checks if the characters at specific positions in `s` and `t` match according to the rules specified.
+- **Output**: If the string is good, it outputs the `lcm`. Otherwise, it outputs `-1`.
+
+This optimized version reduces the instruction count by minimizing the use of expensive operations like divisions and multiplications, while maintaining the correct logic and performance.

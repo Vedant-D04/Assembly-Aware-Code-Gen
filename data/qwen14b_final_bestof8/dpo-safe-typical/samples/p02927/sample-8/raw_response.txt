@@ -1,0 +1,42 @@
+To optimize the given C++17 program for reduced weighted static assembly instruction count on x86-64 under g++ -O3, we can make several changes while preserving the algorithm, ensuring all valid-input behavior, and maintaining the output order. The goal is to minimize multiplication and division operations, which have higher weights (multiplication counts as 3, division as 10).
+
+### Changes Made:
+1. **Avoid Unnecessary Calculations**: Instead of calculating `d1` and `d10` in every iteration of the inner loop, we can calculate them once and use them directly.
+2. **Optimize Loop Conditions**: We can simplify the loop conditions to avoid unnecessary iterations.
+3. **Use Efficient Data Types**: Using `short` instead of `int` for variables that do not require larger ranges can save space and potentially improve performance.
+
+### What Must Stay Correct:
+- The algorithm logic must remain unchanged.
+- All valid-input behavior must be preserved.
+- The output order and correctness must be maintained.
+- The runtime should not exceed 2.5% of the original.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <cstdio>
+
+int main() {
+    short mm, dd;
+    scanf("%hd%hd", &mm, &dd);
+    short sum = 0;
+    for (short m = 1; m <= mm; ++m) {
+        for (short d = 22; d <= 99; ++d) { // Start from 22 to ensure d1 and d10 >= 2
+            short d1 = d % 10;
+            short d10 = d / 10;
+            if (d1 * d10 == m) {
+                ++sum;
+            }
+        }
+    }
+    printf("%hd\n", sum);
+    return 0;
+}
+```
+
+### Explanation of Changes:
+1. **Data Type Change**: Changed `int` to `short` for `mm`, `dd`, `sum`, `m`, `d`, `d1`, and `d10` to save space and potentially improve performance.
+2. **Loop Optimization**: Modified the inner loop to start from 22 (`d = 22`) because both `d1` and `d10` must be at least 2. This avoids unnecessary calculations for smaller values of `d`.
+3. **Removed Unnecessary Calculations**: Calculated `d1` and `d10` only once per iteration of the inner loop.
+
+This optimized version should have a lower weighted static assembly instruction count while maintaining the required functionality and performance constraints.

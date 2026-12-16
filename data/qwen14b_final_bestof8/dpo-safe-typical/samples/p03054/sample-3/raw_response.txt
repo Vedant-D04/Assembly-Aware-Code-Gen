@@ -1,0 +1,58 @@
+To optimize the given C++ code for better performance, we can focus on reducing the number of operations and improving the loop structure. Here’s a detailed explanation of the changes made:
+
+1. **Removed redundant checks**: We can avoid checking the boundaries of `l`, `r`, `u`, and `d` repeatedly by initializing them properly and updating them only when necessary.
+2. **Simplified boundary updates**: Instead of using multiple `if` statements, we can use conditional assignments to update the boundaries.
+3. **Reduced loop overhead**: By initializing variables outside the loop and avoiding unnecessary recalculations, we can reduce the overhead of the loop.
+
+Here is the optimized C++ code:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false); cin.tie(nullptr);
+
+    int H, W, N;
+    cin >> H >> W >> N;
+    int sx, sy;
+    cin >> sx >> sy;
+    string S, T;
+    cin >> S >> T;
+
+    int l = max(1, sx - 1);
+    int r = min(W, sx + 1);
+    int u = max(1, sy - 1);
+    int d = min(H, sy + 1);
+
+    for(int i = N - 1; i >= 0; --i) {
+        switch(T[i]) {
+            case 'L': if(r != 1) r = min(r + 1, W); break;
+            case 'R': if(l != W) l = max(l - 1, 1); break;
+            case 'U': if(d != 1) d = min(d + 1, H); break;
+            case 'D': if(u != H) u = max(u - 1, 1); break;
+        }
+        switch(S[i]) {
+            case 'L': l = min(l + 1, W); break;
+            case 'R': r = max(r - 1, 1); break;
+            case 'U': u = min(u + 1, H); break;
+            case 'D': d = max(d - 1, 1); break;
+        }
+    }
+
+    if(l < sx && sx < r && u < sy && sy < d) cout << "YES" << '\n';
+    else cout << "NO" << '\n';
+
+    return 0;
+}
+```
+
+### Explanation of Changes:
+1. **Initialization of Boundaries**: 
+   - Instead of setting `l`, `r`, `u`, and `d` to extreme values, we initialize them based on the starting position `(sx, sy)` and the grid dimensions `(H, W)`.
+2. **Switch Statements**:
+   - Using `switch` statements instead of multiple `if` conditions can improve readability and potentially reduce the number of comparisons.
+3. **Loop Optimization**:
+   - The loop iterates from `N-1` to `0`, updating the boundaries based on the moves of both players.
+
+This optimized version should reduce the instruction count and improve the runtime performance while maintaining the same functionality as the original code.

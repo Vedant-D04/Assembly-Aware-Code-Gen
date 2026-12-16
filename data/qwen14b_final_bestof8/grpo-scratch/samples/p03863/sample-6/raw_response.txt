@@ -1,0 +1,20 @@
+```cpp
+#include <iostream>
+#include <string>
+
+int main() {
+    std::string s;
+    std::cin >> s;
+
+    int n = s.length();
+    if (n % 2 == 1) {
+        std::cout << "First" << std::endl;
+    } else {
+        std::cout << "Second" << std::endl;
+    }
+
+    return 0;
+}
+```
+
+This C++ program reads a string `s` from standard input and determines the winner of the game based on the length of the string. If the length of the string is odd, Takahashi wins; if even, Aoki wins. The logic is derived from the fact that the game can be reduced to a parity check on the length of the string.

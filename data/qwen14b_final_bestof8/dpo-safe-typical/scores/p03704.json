@@ -1,0 +1,258 @@
+{
+  "problem_id": "p03704",
+  "seed_count": 587.0,
+  "difftest_ready": true,
+  "assembly": "excerpts_32",
+  "candidates": [
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 818,
+      "input_tokens": 2129,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 413,
+      "weighted_instruction_count": 453.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "3\n",
+          "expected_excerpt": "2\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 5.544036,
+          "child_cpu_ms": 2.985000000002458
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "3840\n",
+          "expected_excerpt": "1920\n"
+        }
+      ],
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 415,
+      "input_tokens": 2129,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 490,
+      "weighted_instruction_count": 498.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "4",
+          "expected_excerpt": "2\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 5.146191,
+          "child_cpu_ms": 2.7189999999919223
+        },
+        {
+          "number": 3,
+          "status": "timeout"
+        }
+      ],
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 686,
+      "input_tokens": 2129,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 358,
+      "weighted_instruction_count": 388.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "12222221517\n",
+          "expected_excerpt": "2\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 5.433303,
+          "child_cpu_ms": 2.935000000000798
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "9987517144\n",
+          "expected_excerpt": "1920\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 515,
+      "input_tokens": 2129,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 91,
+      "weighted_instruction_count": 97.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "0\n",
+          "expected_excerpt": "2\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 5.255132,
+          "child_cpu_ms": 2.8079999999945926
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "1\n",
+          "expected_excerpt": "1920\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 573,
+      "input_tokens": 2129,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 1315,
+      "weighted_instruction_count": 1321.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "timeout"
+        },
+        {
+          "number": 2,
+          "status": "timeout"
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "0\n",
+          "expected_excerpt": "1920\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 791,
+      "input_tokens": 2129,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 413,
+      "weighted_instruction_count": 453.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "3\n",
+          "expected_excerpt": "2\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 5.107626,
+          "child_cpu_ms": 2.649000000001678
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "3840\n",
+          "expected_excerpt": "1920\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 754,
+      "input_tokens": 2129,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 557.0,
+      "count_reduction_percent": 5.1107325383304945,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 1.0002354251540173,
+      "paired_interval_95": [
+        0.9904790014731143,
+        1.0137643093764046
+      ],
+      "arm": "sample",
+      "draw": 6,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 3,
+        "original_total": 3,
+        "generated_passed": 150,
+        "generated_total": 150,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 839,
+      "input_tokens": 2129,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p03704/sample-7/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p03704/sample-7/solution.cpp:37:29: error: \u2018work\u2019 was not declared in this scope; did you mean \u2018fork\u2019?\n   37 |             ans += bnt[9] * work(delta / 10, i - 2);\n      |                             ^~~~\n      |                             fork\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p03704/sample-7/solution.cpp:40:35: error: \u2018work\u2019 was not declared in this scope; did you mean \u2018fork\u2019?\n   40 |             ans += bnt[tmp + 9] * work((delta - tmp * num[i]) / 10, i - 2);\n      |                                   ^~~~\n      |                                   fork\n",
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 911,
+      "input_tokens": 2129,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 413,
+      "weighted_instruction_count": 453.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "3\n",
+          "expected_excerpt": "2\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.945421,
+          "child_cpu_ms": 2.620000000010947
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "3840\n",
+          "expected_excerpt": "1920\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

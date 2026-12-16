@@ -1,0 +1,65 @@
+To solve this problem efficiently, we need to simulate the sequence of operations described in the problem statement. The key observation is that each operation involves appending an element to the sequence and then reversing the sequence. This can be optimized using a deque (double-ended queue) in C++ to allow efficient appends and reversals.
+
+Here's the complete C++ program that implements this solution:
+
+```cpp
+#include <iostream>
+#include <deque>
+#include <vector>
+
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int n;
+    cin >> n;
+
+    deque<int> b;
+    vector<int> result(n);
+
+    for (int i = 0; i < n; ++i) {
+        int a;
+        cin >> a;
+        b.push_back(a);
+        reverse(b.begin(), b.end());
+    }
+
+    for (int i = 0; i < n; ++i) {
+        result[i] = b[i];
+    }
+
+    for (int i = 0; i < n; ++i) {
+        if (i > 0) cout << ' ';
+        cout << result[i];
+    }
+    cout << '\n';
+
+    return 0;
+}
+```
+
+### Explanation:
+
+1. **Fast I/O**: We use `ios::sync_with_stdio(false)` and `cin.tie(nullptr)` to speed up input and output operations.
+
+2. **Data Structures**:
+   - A `deque<int>` named `b` is used to store the sequence `b` because it allows efficient appends at the back and reversals.
+   - A `vector<int>` named `result` is used to store the final sequence `b` after all operations.
+
+3. **Reading Input**:
+   - We read the integer `n` which represents the length of the sequence.
+   - We then read each integer `a_i` and perform the two operations: append `a_i` to `b` and reverse `b`.
+
+4. **Processing Operations**:
+   - For each element `a_i`, we append it to the deque `b`.
+   - We then reverse the deque `b` using `reverse(b.begin(), b.end())`.
+
+5. **Storing Results**:
+   - After processing all operations, we store the elements of `b` into the `result` vector.
+
+6. **Output**:
+   - We print the elements of the `result` vector with spaces in between.
+
+This approach ensures that the solution is both correct and efficient, adhering to the constraints and requirements of the problem.

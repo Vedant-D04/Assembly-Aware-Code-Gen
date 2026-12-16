@@ -1,0 +1,66 @@
+To solve this problem, we need to compute the median of medians of all contiguous subsequences of a given sequence \(a\). Given the constraints, a direct approach that computes all medians would be inefficient. Instead, we can use a more efficient method that leverages data structures to keep track of the medians of subsequences.
+
+Here's a step-by-step plan for the solution:
+
+1. **Compute Medians of Subsequences**: For each starting point \(l\) in the array, maintain a multiset to store the elements of the current subsequence. As we extend the subsequence by including more elements (increasing \(r\)), we update the multiset and compute the median of the current subsequence.
+
+2. **Store All Medians**: As we compute the median for each subsequence, we store these medians in another multiset.
+
+3. **Compute the Median of Medians**: Once all medians are stored, we can directly access the median of this multiset since it is already sorted.
+
+Below is the complete C++ implementation following the above plan:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <set>
+
+using namespace std;
+
+int main() {
+    int N;
+    cin >> N;
+    vector<int> a(N);
+    for (int i = 0; i < N; ++i) {
+        cin >> a[i];
+    }
+
+    // Multiset to store all medians
+    multiset<int> all_medians;
+
+    // Iterate over all possible starting points
+    for (int l = 0; l < N; ++l) {
+        // Multiset to store the current subsequence
+        multiset<int> current_subseq;
+        for (int r = l; r < N; ++r) {
+            // Add the current element to the subsequence
+            current_subseq.insert(a[r]);
+
+            // Compute the median of the current subsequence
+            int size = r - l + 1;
+            auto it = current_subseq.begin();
+            advance(it, size / 2);
+            int median = *it;
+
+            // Insert the median into the set of all medians
+            all_medians.insert(median);
+        }
+    }
+
+    // Find the median of all medians
+    int total_medians = N * (N + 1) / 2;
+    auto it = all_medians.begin();
+    advance(it, total_medians / 2);
+    cout << *it << endl;
+
+    return 0;
+}
+```
+
+### Explanation:
+- **Multiset Usage**: We use `multiset` to store elements because it allows us to efficiently find the median (middle element) and supports duplicate values.
+- **Nested Loops**: The outer loop iterates over all possible starting indices \(l\), and the inner loop extends the subsequence to include more elements by varying \(r\).
+- **Median Calculation**: For each subsequence, we determine its median by accessing the middle element of the multiset representing the current subsequence.
+- **Final Median**: After collecting all medians in `all_medians`, we find the median of this set by accessing the element at the position `(total_medians / 2)`.
+
+This approach ensures that we efficiently compute and manage the medians of all subsequences within the constraints.

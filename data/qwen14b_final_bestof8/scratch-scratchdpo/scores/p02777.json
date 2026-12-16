@@ -1,0 +1,114 @@
+{
+  "problem_id": "p02777",
+  "seed_count": 132.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "compile_error",
+      "generated_tokens": 87,
+      "input_tokens": 353,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/greedy/p02777/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/greedy/p02777/solution.cpp:8:9: error: \u2018strcmp\u2019 was not declared in this scope\n    8 |     if(!strcmp(s,u))a--;\n      |         ^~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/greedy/p02777/solution.cpp:2:1: note: \u2018strcmp\u2019 is defined in header \u2018<cstring>\u2019; did you forget to \u2018#include <cstring>\u2019?\n    1 | #include <cstdio>\n  +++ |+#include <cstring>\n    2 | int main(){\n",
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 89,
+      "input_tokens": 353,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p02777/sample-1/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p02777/sample-1/solution.cpp:10:12: error: \u2018strcmp\u2019 was not declared in this scope\n   10 |         if(strcmp(s,u)==0) a--;\n      |            ^~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p02777/sample-1/solution.cpp:3:1: note: \u2018strcmp\u2019 is defined in header \u2018<cstring>\u2019; did you forget to \u2018#include <cstring>\u2019?\n    2 | #include <algorithm>\n  +++ |+#include <cstring>\n    3 | \n",
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 96,
+      "input_tokens": 353,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p02777/sample-2/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p02777/sample-2/solution.cpp:8:8: error: \u2018strcmp\u2019 was not declared in this scope\n    8 |     if(strcmp(s,u)==0)printf(\"%d %d\\n\",a-1,b);\n      |        ^~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p02777/sample-2/solution.cpp:2:1: note: \u2018strcmp\u2019 is defined in header \u2018<cstring>\u2019; did you forget to \u2018#include <cstring>\u2019?\n    1 | #include <stdio.h>\n  +++ |+#include <cstring>\n    2 | int main(){\n",
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 68,
+      "input_tokens": 353,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p02777/sample-3/solution.cpp:3:1: warning: ISO C++ forbids declaration of \u2018main\u2019 with no type [-Wreturn-type]\n    3 | main(){\n      | ^~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p02777/sample-3/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p02777/sample-3/solution.cpp:5:13: error: \u2018strcmp\u2019 was not declared in this scope\n    5 |         if(!strcmp(s,u))a--;\n      |             ^~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p02777/sample-3/solution.cpp:2:1: note: \u2018strcmp\u2019 is defined in header \u2018<cstring>\u2019; did you forget to \u2018#include <cstring>\u2019?\n    1 | #include<cstdio>\n  +++ |+#include <cstring>\n    2 | char s[11],t[11],u[11];int a,b;\n",
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 87,
+      "input_tokens": 353,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p02777/sample-4/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p02777/sample-4/solution.cpp:9:12: error: \u2018strcmp\u2019 was not declared in this scope\n    9 |         if(strcmp(s,u)==0)\n      |            ^~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p02777/sample-4/solution.cpp:2:1: note: \u2018strcmp\u2019 is defined in header \u2018<cstring>\u2019; did you forget to \u2018#include <cstring>\u2019?\n    1 | #include<stdio.h>\n  +++ |+#include <cstring>\n    2 | int main()\n",
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 80,
+      "input_tokens": 353,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 25,
+      "weighted_instruction_count": 25.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "3 3",
+          "expected_excerpt": "2 4\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.971559,
+          "child_cpu_ms": 2.6700000000001722
+        }
+      ],
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 83,
+      "input_tokens": 353,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p02777/sample-6/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p02777/sample-6/solution.cpp:8:13: error: \u2018strcmp\u2019 was not declared in this scope\n    8 |         if(!strcmp(S,U)) A--;\n      |             ^~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p02777/sample-6/solution.cpp:2:1: note: \u2018strcmp\u2019 is defined in header \u2018<cstring>\u2019; did you forget to \u2018#include <cstring>\u2019?\n    1 | #include <cstdio>\n  +++ |+#include <cstring>\n    2 | char S[11],T[11],U[11];\n",
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 81,
+      "input_tokens": 353,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p02777/sample-7/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p02777/sample-7/solution.cpp:9:13: error: \u2018strcmp\u2019 was not declared in this scope\n    9 |         if(!strcmp(s,u)) a--;\n      |             ^~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p02777/sample-7/solution.cpp:2:1: note: \u2018strcmp\u2019 is defined in header \u2018<cstring>\u2019; did you forget to \u2018#include <cstring>\u2019?\n    1 | #include <cstdio>\n  +++ |+#include <cstring>\n    2 | using namespace std;\n",
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 81,
+      "input_tokens": 353,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p02777/sample-8/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p02777/sample-8/solution.cpp:6:12: error: \u2018strcmp\u2019 was not declared in this scope\n    6 |         if(strcmp(U,S)==0) printf(\"%d %d\\n\",A-1,B);\n      |            ^~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p02777/sample-8/solution.cpp:2:1: note: \u2018strcmp\u2019 is defined in header \u2018<cstring>\u2019; did you forget to \u2018#include <cstring>\u2019?\n    1 | #include <cstdio>\n  +++ |+#include <cstring>\n    2 | int main(){\n",
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

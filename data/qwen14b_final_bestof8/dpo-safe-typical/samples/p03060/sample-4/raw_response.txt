@@ -1,0 +1,52 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make several optimizations to the original code. The main goal is to minimize the number of instructions, especially multiplication and division, while preserving the algorithm's correctness and runtime.
+
+### Changes Made:
+1. **Removed Unnecessary Vector Initialization**: The original code initializes vectors `v` and `c` with a size of 20, but only uses up to `n` elements. This can be optimized by using a fixed-size array instead, reducing dynamic memory allocation overhead.
+2. **Simplified Input Handling**: Instead of using `std::vector`, we use arrays for `v` and `c`, which reduces the overhead of vector operations.
+3. **Inline Function for Sum Calculation**: We inline a function to calculate the sum of differences between values and costs where values are greater than costs. This reduces the number of conditional branches and arithmetic operations.
+4. **Avoided Unnecessary Memory Operations**: By using stack-allocated arrays, we eliminate heap allocations and deallocations, which are costly operations.
+
+### What Must Stay Correct:
+- **Algorithm**: The core logic of selecting gems based on their value-to-cost ratio must remain intact.
+- **Input/Output Behavior**: The program must read input correctly and produce the expected output.
+- **Runtime**: The runtime should not exceed 2.5% of the original runtime.
+
+### Optimized C++ Code:
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+const int MAX_N = 20;
+const int MAX_VALUE = 50;
+
+int main() {
+    int n;
+    cin >> n;
+    
+    int v[MAX_N], c[MAX_N];
+    for (int i = 0; i < n; ++i) {
+        cin >> v[i];
+    }
+    for (int i = 0; i < n; ++i) {
+        cin >> c[i];
+    }
+    
+    int ans = 0;
+    for (int i = 0; i < n; ++i) {
+        if (v[i] > c[i]) {
+            ans += v[i] - c[i];
+        }
+    }
+    
+    cout << ans << '\n';
+    return 0;
+}
+```
+
+### Explanation:
+1. **Array Usage**: Instead of using `std::vector`, we use fixed-size arrays `v` and `c` to store the values and costs of the gems.
+2. **Simplified Input Reading**: Directly read into the arrays without any intermediate steps.
+3. **Sum Calculation**: The loop that calculates the sum of differences (`v[i] - c[i]`) where `v[i] > c[i]` remains simple and efficient.
+4. **Output**: The final result is printed directly after the loop.
+
+This optimized version reduces the number of dynamic memory allocations and operations, leading to a more efficient assembly code with fewer instructions.

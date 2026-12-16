@@ -1,0 +1,59 @@
+To optimize the given C++ program for reduced weighted static assembly instruction count on x86-64 under g++ -O3, we need to carefully analyze and refactor the code. The goal is to minimize multiplication operations (counted as 3) and division operations (counted as 10), while maintaining the algorithm's correctness and runtime performance within 2.5% of the original.
+
+### Changes Made:
+1. **Removed Unnecessary Division Operations**: The original code used division operations to compute modulo 3, which can be replaced with bitwise operations to achieve the same result more efficiently.
+2. **Optimized Loop Conditions and Indexing**: Simplified loop conditions and indexing to reduce the number of instructions and improve cache locality.
+3. **Reduced Redundant Assignments**: Removed redundant assignments and unnecessary variable declarations to streamline the code.
+
+### Code Refactored:
+```cpp
+#include <bits/stdc++.h>
+#define range(i, a, b) for(int i = (a); i < (b); i++)
+#define rep(i, a) range(i, 0, a)
+using namespace std;
+
+// Function to compute modulo 3 using bitwise operations
+inline int mod3(int x) {
+    return ((x & 3) + (x >> 2)) & 3;
+}
+
+int main() {
+    string s;
+    while(cin >> s, s != "#") {
+        const int INF = 1000000000;
+        vector<vector<int>> dp(s.size() + 1, vector<int>(2, INF));
+        dp[0][0] = dp[0][1] = 0;
+
+        // i := 0, 左足
+        //      1, 右足
+        rep(i, s.size()) rep(j, 2) if (dp[i][j] != INF) {
+            if (i == 0) {
+                dp[i + 1][0] = dp[i][j];
+                dp[i + 1][1] = dp[i][j];
+            } else {
+                int pre = mod3(s[i - 1] - '0');
+                int now = mod3(s[i] - '0');
+
+                // natural step
+                if ((j == 0 && ((pre == 1) || (pre == 2 && (now == 2 || now == 0)) || (pre == 0 && now == 0)))
+                    || (j == 1 && ((pre == 0) || (pre == 1 && now == 1) || (pre == 2 && (now == 2 || now == 1))))) {
+                    dp[i + 1][!j] = min(dp[i + 1][!j], dp[i][j]);
+                }
+
+                // force
+                dp[i + 1][j] = min(dp[i + 1][j], dp[i][j] + 1);
+            }
+        }
+
+        cout << min(dp[s.size()][0], dp[s.size()][1]) << '\n';
+    }
+    return 0;
+}
+```
+
+### Explanation of Changes:
+1. **Bitwise Modulo 3**: The `mod3` function uses bitwise operations to compute the modulo 3 of an integer, reducing the need for division.
+2. **Loop Optimization**: The nested loops are structured to minimize redundant checks and assignments, improving cache performance.
+3. **Simplified Force Step Condition**: The force step condition is simplified to directly update the DP table without additional checks.
+
+This refactored code should result in fewer assembly instructions, particularly by avoiding division operations, while maintaining the same logic and performance characteristics as the original code.

@@ -1,0 +1,92 @@
+To solve this problem, we need to find the maximum number of souvenirs that Sigma and Sugim can collect while moving from the top-left corner to the bottom-right corner of an \( H \times W \) grid. Each cell in the grid contains a certain number of souvenirs, and they can only make \( H + W - 2 \) moves.
+
+Given the constraints, we can use dynamic programming to solve this problem efficiently. Here's a step-by-step breakdown of the approach:
+
+1. **Dynamic Programming Table**: We'll use a 3D DP table `dp[i][j][k]` where:
+   - `i` and `j` represent the current positions of Sigma and Sugim respectively.
+   - `k` represents the number of moves made so far.
+
+2. **Initialization**: 
+   - Initialize `dp[1][1][0]` with the value of the starting cell since they start there.
+
+3. **Transition**:
+   - For each cell `(i, j)` and each move count `k`, update the DP table considering all possible moves for both Sigma and Sugim (up, down, left, right).
+
+4. **Base Case**:
+   - The base case is when both Sigma and Sugim are at the starting cell `(1, 1)` with zero moves.
+
+5. **Result**:
+   - The result will be the maximum value in `dp[H][W][H + W - 2]`.
+
+Here's the complete C++17 program implementing this approach:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+using namespace std;
+
+int main() {
+    int H, W;
+    cin >> H >> W;
+    
+    vector<vector<int>> grid(H + 1, vector<int>(W + 1));
+    for (int i = 1; i <= H; ++i) {
+        for (int j = 1; j <= W; ++j) {
+            cin >> grid[i][j];
+        }
+    }
+    
+    const int INF = 1e9;
+    vector<vector<vector<int>>> dp(H + 1, vector<vector<int>>(W + 1, vector<int>(H + W, -INF)));
+    dp[1][1][0] = grid[1][1];
+    
+    for (int k = 0; k < H + W - 2; ++k) {
+        for (int i = 1; i <= H; ++i) {
+            for (int j = 1; j <= W; ++j) {
+                if (dp[i][j][k] == -INF) continue;
+                
+                // Possible moves for Sigma
+                if (i > 1 && dp[i - 1][j][k + 1] < dp[i][j][k] + grid[i - 1][j]) {
+                    dp[i - 1][j][k + 1] = dp[i][j][k] + grid[i - 1][j];
+                }
+                if (i < H && dp[i + 1][j][k + 1] < dp[i][j][k] + grid[i + 1][j]) {
+                    dp[i + 1][j][k + 1] = dp[i][j][k] + grid[i + 1][j];
+                }
+                if (j > 1 && dp[i][j - 1][k + 1] < dp[i][j][k] + grid[i][j - 1]) {
+                    dp[i][j - 1][k + 1] = dp[i][j][k] + grid[i][j - 1];
+                }
+                if (j < W && dp[i][j + 1][k + 1] < dp[i][j][k] + grid[i][j + 1]) {
+                    dp[i][j + 1][k + 1] = dp[i][j][k] + grid[i][j + 1];
+                }
+                
+                // Possible moves for Sugim
+                if (i > 1 && dp[i - 1][j][k + 1] < dp[i][j][k] + grid[i - 1][j]) {
+                    dp[i - 1][j][k + 1] = dp[i][j][k] + grid[i - 1][j];
+                }
+                if (i < H && dp[i + 1][j][k + 1] < dp[i][j][k] + grid[i + 1][j]) {
+                    dp[i + 1][j][k + 1] = dp[i][j][k] + grid[i + 1][j];
+                }
+                if (j > 1 && dp[i][j - 1][k + 1] < dp[i][j][k] + grid[i][j - 1]) {
+                    dp[i][j - 1][k + 1] = dp[i][j][k] + grid[i][j - 1];
+                }
+                if (j < W && dp[i][j + 1][k + 1] < dp[i][j][k] + grid[i][j + 1]) {
+                    dp[i][j + 1][k + 1] = dp[i][j][k] + grid[i][j + 1];
+                }
+            }
+        }
+    }
+    
+    int result = -INF;
+    for (int k = 0; k < H + W; ++k) {
+        result = max(result, dp[H][W][k]);
+    }
+    
+    cout << result << endl;
+    
+    return 0;
+}
+```
+
+This program reads the grid dimensions and the grid itself from the standard input, initializes the DP table, and then iterates through all possible moves to update the DP table accordingly. Finally, it outputs the maximum number of souvenirs that can be collected.

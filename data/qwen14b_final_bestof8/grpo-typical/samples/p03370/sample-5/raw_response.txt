@@ -1,0 +1,50 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can optimize the code by minimizing multiplication and division operations. The key changes involve simplifying the calculation of the remaining Moto after making one of each kind of doughnut and then determining how many additional doughnuts can be made with the leftover Moto.
+
+Here's the optimized C++17 program:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    cin.sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int N;
+    cin >> N;
+    vector<int> needs(N);
+    int total_min = 0;
+
+    for (int i = 0; i < N; ++i) {
+        cin >> needs[i];
+        total_min += needs[i];
+    }
+
+    int X;
+    cin >> X;
+
+    int leftover = X - total_min;
+    int max_additional = 0;
+
+    for (int i = 0; i < N; ++i) {
+        max_additional = max(max_additional, leftover / needs[i]);
+    }
+
+    cout << N + max_additional << '\n';
+
+    return 0;
+}
+```
+
+### Explanation of Changes:
+1. **Removed Template Function**: The template function `get_value` was removed to simplify the code and reduce unnecessary function calls.
+2. **Direct Vector Initialization**: Instead of using a separate function to initialize the vector, the vector is directly initialized and filled in a loop.
+3. **Simplified Calculation**: The calculation of the remaining Moto (`leftover`) is done in a single step after reading all the inputs.
+4. **Loop for Maximum Additional Doughnuts**: A loop is used to determine the maximum number of additional doughnuts that can be made with the leftover Moto, avoiding the use of `min_element` and division in a single operation.
+
+### What Must Stay Correct:
+- **Algorithm**: The core logic of making at least one of each kind of doughnut and then maximizing the number of additional doughnuts must remain unchanged.
+- **Input/Output Behavior**: The program must still read the input correctly and produce the correct output.
+- **Runtime**: The runtime should remain within 2.5% of the original, ensuring that the optimization does not introduce significant overhead.
+
+This optimized version should have a lower weighted static assembly instruction count while maintaining the required functionality and performance characteristics.

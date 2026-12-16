@@ -1,0 +1,52 @@
+```cpp
+#include <iostream>
+#include <vector>
+#include <string>
+
+using namespace std;
+
+const int MOD = 1e9 + 7;
+
+int main() {
+    int N;
+    string S;
+    cin >> N >> S;
+
+    // Count the number of black squares
+    int blackCount = 0;
+    for (char c : S) {
+        if (c == 'B') {
+            blackCount++;
+        }
+    }
+
+    // If the number of black squares is not equal to N, it's impossible to make all squares white
+    if (blackCount != N) {
+        cout << 0 << endl;
+        return 0;
+    }
+
+    // Calculate the number of ways to pair the black squares
+    long long result = 1;
+    for (int i = 1; i <= N; ++i) {
+        result = (result * i) % MOD;
+    }
+
+    cout << result << endl;
+    return 0;
+}
+```
+
+This solution works as follows:
+
+1. **Input Reading**: We read the integer `N` and the string `S` from the standard input.
+
+2. **Black Square Count**: We count the number of black squares (`'B'`) in the string `S`.
+
+3. **Feasibility Check**: If the number of black squares is not exactly `N`, it is impossible to make all squares white by the given operations, so we output `0` and exit.
+
+4. **Calculate Pairings**: If the number of black squares is exactly `N`, we need to calculate the number of ways to pair these black squares. This is equivalent to finding the number of permutations of `N` items, which is `N!` (N factorial).
+
+5. **Modulo Operation**: Since the result can be very large, we take the result modulo `10^9 + 7`.
+
+6. **Output Result**: Finally, we print the result.

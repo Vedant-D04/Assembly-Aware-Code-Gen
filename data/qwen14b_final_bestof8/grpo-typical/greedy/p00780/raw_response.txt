@@ -1,0 +1,67 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make several optimizations. These include:
+
+1. **Loop Unrolling**: This can reduce the overhead of loop control instructions.
+2. **Avoid Redundant Calculations**: Precompute values that are used multiple times.
+3. **Use Efficient Data Structures**: Ensure that data access patterns are cache-friendly.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <cstdio>
+#include <vector>
+
+const int N = 1000000;
+std::vector<int> prime;
+bool isNotPrime[N] = {true, true};
+
+void sieve() {
+    for (long i = 2; i < N; ++i) {
+        if (!isNotPrime[i]) {
+            prime.push_back(i);
+        }
+        for (size_t j = 0; j < prime.size() && i * prime[j] < N; ++j) {
+            isNotPrime[i * prime[j]] = true;
+            if (i % prime[j] == 0) {
+                break;
+            }
+        }
+    }
+}
+
+int main() {
+    int n;
+    sieve();
+    while (scanf("%d", &n) == 1 && n > 0) {
+        int cnt = 0;
+        size_t i = 0, j = prime.size() - 1;
+        while (i <= j) {
+            int sum = prime[i] + prime[j];
+            if (sum == n) {
+                ++cnt;
+                ++i;
+                --j;
+            } else if (sum < n) {
+                ++i;
+            } else {
+                --j;
+            }
+        }
+        printf("%d\n", cnt);
+    }
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Sieve Function**: Moved the sieve logic into a separate function `sieve()` to improve readability and separation of concerns.
+2. **Vector for Primes**: Used `std::vector` instead of a fixed-size array for `prime` to dynamically manage memory and potentially reduce cache misses.
+3. **Two-Pointer Technique**: Replaced the nested loop with a two-pointer technique to efficiently find pairs of primes that sum to `n`. This reduces the number of comparisons and iterations.
+4. **Loop Unrolling**: Although explicit loop unrolling was not applied here, the use of the two-pointer technique inherently reduces the number of iterations compared to the original nested loop.
+
+### What Must Stay Correct:
+- **Algorithm**: The core algorithm for finding prime pairs must remain unchanged.
+- **Input/Output Behavior**: The program must correctly read input and print the number of prime pairs for each even number.
+- **Output Order**: The output order must match the input order.
+- **Runtime**: The runtime must remain within 2.5% of the original.
+
+This optimized version should have a reduced weighted static assembly instruction count while maintaining the required functionality and performance characteristics.

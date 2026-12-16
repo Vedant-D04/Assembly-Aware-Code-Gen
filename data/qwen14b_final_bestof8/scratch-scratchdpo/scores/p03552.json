@@ -1,0 +1,261 @@
+{
+  "problem_id": "p03552",
+  "seed_count": 162.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "compile_error",
+      "generated_tokens": 144,
+      "input_tokens": 550,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/greedy/p03552/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/greedy/p03552/solution.cpp:7:25: error: \u2018max\u2019 was not declared in this scope\n    7 |                 f[i][j]=max(a[j]-y,f[i+1][j-1]);\n      |                         ^~~\n",
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 173,
+      "input_tokens": 550,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03552/sample-1/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03552/sample-1/solution.cpp:8:33: error: \u2018max\u2019 was not declared in this scope\n    8 |                         f[i][j]=max(f[i-1][j]+(a[i]-x),f[i-1][j-1]+(a[i]-y));\n      |                                 ^~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03552/sample-1/solution.cpp:12:37: error: \u2018abs\u2019 was not declared in this scope; did you mean \u2018ans\u2019?\n   12 |                         ans=min(ans,abs(f[i][j]-x));\n      |                                     ^~~\n      |                                     ans\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03552/sample-1/solution.cpp:12:29: error: \u2018min\u2019 was not declared in this scope; did you mean \u2018main\u2019?\n   12 |                         ans=min(ans,abs(f[i][j]-x));\n      |                             ^~~\n      |                             main\n",
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 203,
+      "input_tokens": 550,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 205,
+      "weighted_instruction_count": 205.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "0\n",
+          "expected_excerpt": "900\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "810\n",
+          "expected_excerpt": "900\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_pass",
+          "wall_ms": 4.479614,
+          "child_cpu_ms": 2.3359999999987835
+        },
+        {
+          "number": 4,
+          "status": "sample_fail",
+          "actual_excerpt": "0\n",
+          "expected_excerpt": "999999999\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 169,
+      "input_tokens": 550,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 199,
+      "weighted_instruction_count": 199.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "100",
+          "expected_excerpt": "900\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "990",
+          "expected_excerpt": "900\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "1",
+          "expected_excerpt": "0\n"
+        },
+        {
+          "number": 4,
+          "status": "sample_pass",
+          "wall_ms": 4.54268,
+          "child_cpu_ms": 2.4079999999999657
+        }
+      ],
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 175,
+      "input_tokens": 550,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 66,
+      "weighted_instruction_count": 66.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "0\n",
+          "expected_excerpt": "900\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "0\n",
+          "expected_excerpt": "900\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_pass",
+          "wall_ms": 4.699038,
+          "child_cpu_ms": 2.468000000002135
+        },
+        {
+          "number": 4,
+          "status": "sample_fail",
+          "actual_excerpt": "0\n",
+          "expected_excerpt": "999999999\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 319,
+      "input_tokens": 550,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 113,
+      "weighted_instruction_count": 113.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "90",
+          "expected_excerpt": "900\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "-90",
+          "expected_excerpt": "900\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_pass",
+          "wall_ms": 4.626047,
+          "child_cpu_ms": 2.405999999998798
+        },
+        {
+          "number": 4,
+          "status": "sample_fail",
+          "actual_excerpt": "-999999999",
+          "expected_excerpt": "999999999\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 200,
+      "input_tokens": 550,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 381,
+      "weighted_instruction_count": 381.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_pass",
+          "wall_ms": 5.094726,
+          "child_cpu_ms": 2.594999999999459
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "100\n",
+          "expected_excerpt": "900\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_pass",
+          "wall_ms": 4.570631,
+          "child_cpu_ms": 2.3749999999989058
+        },
+        {
+          "number": 4,
+          "status": "sample_fail",
+          "actual_excerpt": "1\n",
+          "expected_excerpt": "999999999\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 386,
+      "input_tokens": 550,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03552/sample-7/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03552/sample-7/solution.cpp:16:41: error: \u2018max\u2019 was not declared in this scope\n   16 |                                 f[i][j]=max(f[i][j],g[i+1][j]-a[i]);\n      |                                         ^~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03552/sample-7/solution.cpp:18:41: error: \u2018min\u2019 was not declared in this scope; did you mean \u2018main\u2019?\n   18 |                                 g[i][j]=min(g[i][j],f[i+1][j]+a[i]);\n      |                                         ^~~\n      |                                         main\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03552/sample-7/solution.cpp:21:41: error: \u2018max\u2019 was not declared in this scope\n   21 |                                 f[i][j]=max(f[i][j],g[i][j-1]-a[j]);\n      |                                         ^~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03552/sample-7/solution.cpp:23:41: error: \u2018min\u2019 was not declared in this scope; did you mean \u2018main\u2019?\n   23 |                                 g[i][j]=min(g[i][j],f[i][j-1]+a[j]);\n      |                                         ^~~\n      |                                         main\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03552/sample-7/solution.cpp:28:23: error: \u2018abs\u2019 was not declared in this scope\n   28 |         printf(\"%d\\n\",abs(f[0][N-1]));\n      |                       ^~~\n",
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 268,
+      "input_tokens": 550,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 148,
+      "weighted_instruction_count": 148.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "90",
+          "expected_excerpt": "900\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "90",
+          "expected_excerpt": "900\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_pass",
+          "wall_ms": 4.595641,
+          "child_cpu_ms": 2.375000000000682
+        },
+        {
+          "number": 4,
+          "status": "sample_pass",
+          "wall_ms": 4.560169,
+          "child_cpu_ms": 2.3619999999970887
+        }
+      ],
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

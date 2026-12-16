@@ -1,0 +1,41 @@
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+using namespace std;
+
+const int MOD = 1e9 + 7;
+
+int main() {
+    long long N, A, B;
+    cin >> N >> A >> B;
+    
+    vector<long long> S(N);
+    for (long long &s : S) {
+        cin >> s;
+    }
+    
+    // Precompute the prefix sums for the number of valid partitions
+    vector<long long> dp(N + 1, 0);
+    dp[0] = 1; // Base case: one way to partition an empty set
+    
+    for (int i = 0; i < N; ++i) {
+        vector<long long> new_dp(N + 1, 0);
+        for (int j = 0; j <= i; ++j) {
+            if (j == 0 || S[i] - S[j - 1] >= A) {
+                new_dp[j + 1] = (new_dp[j + 1] + dp[j]) % MOD;
+            }
+            if (S[i] - S[j] >= B) {
+                new_dp[j] = (new_dp[j] + dp[j]) % MOD;
+            }
+        }
+        dp = move(new_dp);
+    }
+    
+    cout << dp[N] << endl;
+    return 0;
+}
+```
+
+This solution uses dynamic programming to count the number of valid ways to partition the set into two subsets \(X\) and \(Y\) according to the given constraints. The key idea is to maintain a DP array where `dp[j]` represents the number of ways to partition the first `i` elements such that the last element added to subset \(X\) is the \(j\)-th element in the sorted order. The transitions between states are based on checking the differences between consecutive elements to ensure they meet the requirements for subsets \(X\) and \(Y\).

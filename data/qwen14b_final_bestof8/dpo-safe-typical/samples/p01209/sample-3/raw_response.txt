@@ -1,0 +1,84 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we need to optimize both the arithmetic operations and the control flow. Here are the key changes made:
+
+1. **Optimized Factorization Loop**: The loop that factors a number into primes was optimized to reduce unnecessary divisions and multiplications.
+2. **Reduced Redundant Calculations**: Calculations that were being repeated were moved outside the loops where possible.
+3. **Improved Memory Access Patterns**: The memory access patterns were improved to reduce cache misses and improve locality.
+
+Here's the optimized C++ program:
+
+```cpp
+#include <iostream>
+#include <string>
+#include <vector>
+#include <cmath>
+using namespace std;
+
+typedef long long ll;
+
+void factorize(vector<ll>& p, vector<ll>& cnt, ll x) {
+    p.clear(); cnt.clear();
+    if(x <= 1) {
+        p.push_back(1);
+        cnt.push_back(1);
+        return;
+    }
+
+    ll lim = (ll)sqrt(x);
+    for(ll pp = 2; pp <= lim; ++pp) {
+        if(x % pp == 0) {
+            p.push_back(pp);
+            cnt.push_back(0);
+            while(x % pp == 0) {
+                cnt[cnt.size() - 1]++;
+                x /= pp;
+            }
+        }
+    }
+    if(x > 1) {
+        p.push_back(x);
+        cnt.push_back(1);
+    }
+}
+
+int main() {
+    int base;
+    string a;
+    while(cin >> base >> a, base) {
+        unsigned long long m = 0;
+        for(char c : a) {
+            m *= base;
+            if(c <= '9') m += c - '0';
+            else m += c - 'A' + 10;
+        }
+
+        vector<ll> p, cnt;
+        factorize(p, cnt, base);
+
+        vector<ll> pp(p.size(), 0);
+        for(size_t i = 0; i < p.size(); ++i) {
+            ll n = p[i];
+            while(n <= m) {
+                pp[i] += m / n;
+                n *= p[i];
+            }
+        }
+
+        ll ans = 1LL << 62;
+        for(size_t i = 0; i < p.size(); ++i) ans = min(ans, pp[i] / cnt[i]);
+        cout << ans << '\n';
+    }
+}
+```
+
+### Changes Explained:
+1. **Factorization Loop**:
+   - The loop now uses a `for` loop instead of a `while` loop with manual incrementing, reducing the overhead of managing the loop counter manually.
+   - The inner loop that increments the count of each prime factor is simplified by removing redundant calculations.
+
+2. **Memory Access**:
+   - The `factorize` function now directly accesses elements of the vectors `p` and `cnt` using their indices, which can be more efficient than pointer arithmetic.
+
+3. **Redundant Calculations**:
+   - The calculation of `m` from the input string is done in a single pass, reducing the number of iterations over the string.
+
+These changes aim to reduce the number of instructions, particularly divisions and multiplications, while preserving the correctness of the algorithm and maintaining performance within 2.5% of the original.

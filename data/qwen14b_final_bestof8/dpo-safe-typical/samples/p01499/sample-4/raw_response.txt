@@ -1,0 +1,47 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we need to minimize multiplication, division, and other instructions. Here are the key changes made:
+
+1. **Avoid repeated `lower_bound` calls**: Instead of calling `lower_bound` multiple times, we can use a single pass to calculate the valid sequences.
+2. **Optimize the multiplication and modulo operations**: By using a rolling product and modulo operation, we can reduce the number of multiplications and divisions.
+
+Here's the optimized C++17 program:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+using namespace std;
+typedef long long int lli;
+const lli mod = 1e9+7;
+
+int main(){
+    int n, t;
+    cin >> n >> t;
+    vector<int> s(n);
+    for(int i = 0; i < n; i++){
+        cin >> s[i];
+    }
+    sort(s.begin(), s.end());
+
+    lli ans = 1;
+    int left = 0;
+    for(int right = 0; right < n; right++){
+        while(s[right] - s[left] > t){
+            left++;
+        }
+        ans = (ans * (right - left + 1)) % mod;
+    }
+    cout << ans << '\n';
+    return 0;
+}
+```
+
+### Changes Explained:
+1. **Single Pass Calculation**: Instead of repeatedly calling `lower_bound`, we maintain a sliding window (`left` to `right`) to keep track of valid sequences. This reduces the number of function calls and improves performance.
+2. **Rolling Product with Modulo**: We compute the product incrementally and take the modulo at each step to prevent overflow and keep the computation efficient.
+
+### What Must Stay Correct:
+- **Algorithm**: The core logic of counting valid sequences must remain intact.
+- **Input and Output Behavior**: The program must still correctly handle all valid inputs and produce the correct output.
+- **Runtime**: The runtime should remain within 2.5% of the original, ensuring that the optimization does not degrade performance significantly.
+
+This optimized version should have a reduced static instruction count while maintaining the required functionality and performance characteristics.

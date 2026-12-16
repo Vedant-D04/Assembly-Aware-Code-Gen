@@ -1,0 +1,31 @@
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+    vector<int> w(n);
+    for (int i = 0; i < n; ++i) {
+        cin >> w[i];
+    }
+    
+    // Sort the array
+    sort(w.begin(), w.end());
+    
+    // Calculate the minimum cost
+    int min_cost = 0;
+    for (int i = 0; i < n / 2; ++i) {
+        min_cost += (w[i] + w[n - i - 1]);
+    }
+    
+    cout << min_cost << endl;
+    
+    return 0;
+}
+```
+
+This program reads the number of integers `n` and the list of integers `w` from the standard input. It then sorts the list of integers and calculates the minimum cost to sort them by pairing the smallest and largest elements, the second smallest and second largest elements, and so on, summing the pairs. Finally, it outputs the minimal cost.

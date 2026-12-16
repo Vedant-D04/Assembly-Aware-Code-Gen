@@ -1,0 +1,32 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make several optimizations in the C++ code. The primary focus will be to minimize multiplications and divisions, as they have higher weights (3 for multiplication and 10 for division). We will also ensure that the algorithm remains correct and that the runtime stays within 2.5% of the original.
+
+### Changes Made:
+1. **Removed Unnecessary Variables**: We removed the `ans` variable and directly computed the result in the output statement.
+2. **Inline Calculations**: We inlined the calculation of the adjustment directly into the output statement to avoid storing intermediate results.
+3. **Conditional Logic Simplification**: We used a single conditional branch to determine whether to adjust the rating or not.
+
+### Code:
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+typedef long long ll;
+
+int main() {
+  ll N, R;
+  cin >> N >> R;
+
+  if(N < 10){
+    R += 100 * (10 - N);
+  }
+  cout << R << '\n';
+
+  return 0;
+}
+```
+
+### Explanation:
+- **Input Reading**: We read the input values `N` and `R`.
+- **Conditional Adjustment**: If `N` is less than 10, we adjust `R` by adding `100 * (10 - N)`.
+- **Output**: We directly print the adjusted `R`.
+
+This approach minimizes the use of temporary variables and ensures that the logic remains straightforward and efficient. The weighted instruction count should be reduced while maintaining the correctness of the algorithm and keeping the runtime within the required constraints.

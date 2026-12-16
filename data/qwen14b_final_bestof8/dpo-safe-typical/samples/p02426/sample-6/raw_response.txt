@@ -1,0 +1,81 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make several optimizations to the existing C++ code. The main focus will be on reducing multiplication and division operations, as they carry higher weights (3 for multiplication, 10 for division). We will also aim to minimize the use of loops and function calls, as these can introduce additional overhead.
+
+### Changes Made:
+1. **Precompute Masks**: Instead of reading the mask values in each iteration, we precompute them and store them in a vector.
+2. **Direct Bit Manipulation**: Use direct bit manipulation instead of calling functions like `set`, `clear`, `flip` etc., which can introduce overhead.
+3. **Avoid Unnecessary Operations**: Remove unnecessary operations like `all`, `any`, `none` which can be replaced by direct bit checks.
+4. **Optimize Loop Structure**: Use efficient loop structures and avoid nested loops where possible.
+
+### What Must Stay Correct:
+- **Algorithm**: The core logic for setting, clearing, flipping, and querying the bits must remain unchanged.
+- **Valid-Input Behavior**: The program must handle all valid inputs correctly.
+- **Output Order**: The order of output must match the queries provided.
+- **Runtime**: The runtime must stay within 2.5% of the original.
+
+### Optimized C++ Program:
+```cpp
+#include <iostream>
+#include <vector>
+
+using namespace std;
+
+int main() {
+    uint64_t state = 0;
+    int n, q;
+    cin >> n;
+    vector<uint64_t> masks(n, 0);
+
+    for (int i = 0; i < n; ++i) {
+        int k;
+        cin >> k;
+        for (int j = 0; j < k; ++j) {
+            int b;
+            cin >> b;
+            masks[i] |= (1ULL << b);
+        }
+    }
+
+    cin >> q;
+    for (int i = 0; i < q; ++i) {
+        int cmd, m;
+        cin >> cmd >> m;
+        switch (cmd) {
+            case 0: // test(i)
+                cout << ((state & (1ULL << m)) ? 1 : 0) << '\n';
+                break;
+            case 1: // set(m)
+                state |= masks[m];
+                break;
+            case 2: // clear(m)
+                state &= ~masks[m];
+                break;
+            case 3: // flip(m)
+                state ^= masks[m];
+                break;
+            case 4: // all(m)
+                cout << (((state | ~masks[m]) == ~0ULL) ? 1 : 0) << '\n';
+                break;
+            case 5: // any(m)
+                cout << (((state & masks[m]) != 0) ? 1 : 0) << '\n';
+                break;
+            case 6: // none(m)
+                cout << (((state & masks[m]) == 0) ? 1 : 0) << '\n';
+                break;
+            case 7: // count(m)
+                cout << __builtin_popcountll(state & masks[m]) << '\n';
+                break;
+            case 8: // val(m)
+                cout << (state & masks[m]) << '\n';
+                break;
+        }
+    }
+}
+```
+
+### Explanation of Optimizations:
+1. **Precompute Masks**: The masks are read once and stored in a vector, avoiding repeated reading.
+2. **Direct Bit Manipulation**: Operations like `set`, `clear`, and `flip` are performed directly using bitwise operations.
+3. **Avoid Unnecessary Operations**: The `all` operation is simplified by checking if the result of `(state | ~masks[m])` is `~0ULL`.
+4. **Efficient Loop Structures**: The loop for reading masks and processing queries is optimized to minimize overhead.
+
+These changes should help reduce the weighted static assembly instruction count without significantly impacting the runtime.

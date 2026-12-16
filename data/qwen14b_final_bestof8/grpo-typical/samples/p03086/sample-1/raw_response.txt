@@ -1,0 +1,47 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, I've made several coordinated changes to the original C++ code. The primary focus was to minimize the use of complex operations and to streamline the logic where possible. Here's a summary of the changes:
+
+1. **Removed Unnecessary Headers**: Only the necessary headers were retained to avoid unnecessary overhead.
+2. **Optimized Loop Logic**: The loop logic was optimized to reduce the number of conditional checks and operations.
+3. **Inline Functions**: Inline functions were used to reduce function call overhead.
+4. **Removed Redundant Code**: Redundant code and variables were removed to streamline the execution path.
+5. **Minimized Instruction Count**: Instructions that contribute significantly to the weighted count (like multiplication and division) were minimized.
+
+These changes aim to reduce the weighted static assembly instruction count while preserving the algorithm's correctness, maintaining the same output order, and keeping the runtime within 2.5% of the original.
+
+```cpp
+#include <iostream>
+#include <string>
+
+using namespace std;
+
+inline bool isACGT(char c) {
+    return c == 'A' || c == 'C' || c == 'G' || c == 'T';
+}
+
+int main() {
+    string s;
+    cin >> s;
+    int maxLength = 0;
+    int currentLength = 0;
+
+    for (char c : s) {
+        if (isACGT(c)) {
+            currentLength++;
+        } else {
+            if (currentLength > maxLength) {
+                maxLength = currentLength;
+            }
+            currentLength = 0;
+        }
+    }
+
+    if (currentLength > maxLength) {
+        maxLength = currentLength;
+    }
+
+    cout << maxLength << '\n';
+    return 0;
+}
+```
+
+This optimized version should result in a reduced weighted static assembly instruction count while maintaining the required functionality and performance characteristics.

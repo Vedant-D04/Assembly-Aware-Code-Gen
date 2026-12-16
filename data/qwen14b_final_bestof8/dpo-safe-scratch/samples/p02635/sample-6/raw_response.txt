@@ -1,0 +1,87 @@
+To solve this problem, we need to count the number of distinct strings that can be obtained by performing the specified operation between 0 and K times on the given string S. The operation involves selecting a pair of positions (i, j) where S[i] is '0' and S[j] is '1', removing the '1' at position j, and inserting it immediately to the left of the '0' at position i.
+
+The key observation here is that the order of operations matters, but since we are only interested in the final string configuration, we can use combinatorial mathematics to determine the number of possible configurations.
+
+Here's a step-by-step approach to solve the problem:
+
+1. **Count the number of '0's and '1's** in the string S.
+2. **Calculate the total number of possible swaps** between '0' and '1'. This is given by the product of the number of '0's and the number of '1's.
+3. **Use combinatorics** to determine the number of distinct permutations of the string that can be achieved by performing up to K swaps.
+4. **Modulo operation** to ensure the result fits within the required range.
+
+Here is the complete C++ program to solve the problem:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+const int MOD = 998244353;
+
+// Function to compute factorial modulo MOD
+vector<long long> factorial(int n) {
+    vector<long long> fact(n + 1, 1);
+    for (int i = 2; i <= n; ++i) {
+        fact[i] = fact[i - 1] * i % MOD;
+    }
+    return fact;
+}
+
+// Function to compute modular inverse using Fermat's Little Theorem
+long long modInverse(long long a, int p) {
+    return power(a, p - 2, p);
+}
+
+// Function to compute power modulo p
+long long power(long long a, int p, int m) {
+    long long res = 1;
+    while (p > 0) {
+        if (p & 1)
+            res = res * a % m;
+        a = a * a % m;
+        p >>= 1;
+    }
+    return res;
+}
+
+// Function to compute nCr % MOD
+long long nCr(int n, int r, const vector<long long>& fact) {
+    if (r > n) return 0;
+    long long res = fact[n];
+    res = res * modInverse(fact[r], MOD) % MOD;
+    res = res * modInverse(fact[n - r], MOD) % MOD;
+    return res;
+}
+
+int main() {
+    string S;
+    long long K;
+    cin >> S >> K;
+
+    int zeros = 0, ones = 0;
+    for (char c : S) {
+        if (c == '0') zeros++;
+        else ones++;
+    }
+
+    // Calculate the total number of possible swaps
+    long long totalSwaps = (long long)zeros * ones;
+
+    // If K >= totalSwaps, we can perform all possible swaps
+    if (K >= totalSwaps) {
+        cout << (totalSwaps % MOD + 1) % MOD << endl;
+        return 0;
+    }
+
+    // Calculate the number of distinct strings using combinatorics
+    vector<long long> fact = factorial(zeros + ones);
+    long long result = 1;
+    for (int i = 0; i <= K; ++i) {
+        result = (result + nCr(totalSwaps, i, fact)) % MOD;
+    }
+
+    cout << result << endl;
+    return 0;
+}
+```
+
+This program reads the input string `S` and the integer `K`, counts the number of '0's and '1's, calculates the total number of possible swaps, and then uses combinatorial mathematics to determine the number of distinct strings that can be achieved by performing up to `K` swaps. The result is printed modulo 998244353.

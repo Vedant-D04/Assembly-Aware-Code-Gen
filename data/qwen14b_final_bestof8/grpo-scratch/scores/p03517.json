@@ -1,0 +1,290 @@
+{
+  "problem_id": "p03517",
+  "seed_count": 1138.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 631,
+      "input_tokens": 1264,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 1454,
+      "weighted_instruction_count": 1466.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "10\n",
+          "expected_excerpt": "60\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "20\n",
+          "expected_excerpt": "-1\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_pass",
+          "wall_ms": 4.311148,
+          "child_cpu_ms": 2.292999999998102
+        },
+        {
+          "number": 4,
+          "status": "runtime_error",
+          "exit_code": -11,
+          "error": ""
+        }
+      ],
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 768,
+      "input_tokens": 1264,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 2194,
+      "weighted_instruction_count": 2204.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "50\n",
+          "expected_excerpt": "60\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.486937,
+          "child_cpu_ms": 2.4009999999989873
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "16322845\n",
+          "expected_excerpt": "118901402\n"
+        },
+        {
+          "number": 4,
+          "status": "runtime_error",
+          "exit_code": -6,
+          "error": "double free or corruption (out)\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 1339,
+      "input_tokens": 1264,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 1965,
+      "weighted_instruction_count": 2024.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "-1\n",
+          "expected_excerpt": "60\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.460092,
+          "child_cpu_ms": 2.329999999993504
+        },
+        {
+          "number": 3,
+          "status": "sample_pass",
+          "wall_ms": 4.345294,
+          "child_cpu_ms": 2.299000000000717
+        },
+        {
+          "number": 4,
+          "status": "sample_fail",
+          "actual_excerpt": "-1\n",
+          "expected_excerpt": "171\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 620,
+      "input_tokens": 1264,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 2007,
+      "weighted_instruction_count": 2007.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "-1\n",
+          "expected_excerpt": "60\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.533259,
+          "child_cpu_ms": 2.409999999994028
+        },
+        {
+          "number": 3,
+          "status": "sample_pass",
+          "wall_ms": 4.373368,
+          "child_cpu_ms": 2.329000000003134
+        },
+        {
+          "number": 4,
+          "status": "sample_fail",
+          "actual_excerpt": "-1\n",
+          "expected_excerpt": "171\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 750,
+      "input_tokens": 1264,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 1081,
+      "weighted_instruction_count": 1103.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "0\n",
+          "expected_excerpt": "60\n"
+        },
+        {
+          "number": 2,
+          "status": "runtime_error",
+          "exit_code": -11,
+          "error": ""
+        },
+        {
+          "number": 3,
+          "status": "sample_pass",
+          "wall_ms": 4.753707,
+          "child_cpu_ms": 2.4940000000022167
+        },
+        {
+          "number": 4,
+          "status": "sample_fail",
+          "actual_excerpt": "0\n",
+          "expected_excerpt": "171\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 798,
+      "input_tokens": 1264,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/usr/include/c++/11/ext/new_allocator.h:162:11: error: new initializer expression list treated as compound expression [-fpermissive]\n/usr/include/c++/11/ext/new_allocator.h:162:11: error: no matching function for call to \u2018Edge::Edge(int)\u2019\n/usr/include/c++/11/ext/new_allocator.h:162:11: error: new initializer expression list treated as compound expression [-fpermissive]\n/usr/include/c++/11/ext/new_allocator.h:162:11: error: no matching function for call to \u2018Edge::Edge(const int&)\u2019\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p03517/sample-5/solution.cpp:78:42:   required from here\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p03517/sample-5/solution.cpp:86:38:   required from here\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p03517/sample-5/solution.cpp:87:38:   required from here\n  162 |         { ::new((void *)__p) _Up(std::forward<_Args>(__args)...); }\n      |           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p03517/sample-5/solution.cpp:40:8: note: candidate: \u2018Edge::Edge()\u2019\n   40 | struct Edge {\n  162 |         { ::new((void *)__p) _Up(std::forward<_Args>(__args)...); }\n      |           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p03517/sample-5/solution.cpp:40:8: note: candidate: \u2018Edge::Edge()\u2019\n   40 | struct Edge {",
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 655,
+      "input_tokens": 1264,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 1206,
+      "weighted_instruction_count": 1224.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "-1",
+          "expected_excerpt": "60\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.340963,
+          "child_cpu_ms": 2.2650000000012938
+        },
+        {
+          "number": 3,
+          "status": "sample_pass",
+          "wall_ms": 4.256816,
+          "child_cpu_ms": 2.264000000000266
+        },
+        {
+          "number": 4,
+          "status": "sample_fail",
+          "actual_excerpt": "-1",
+          "expected_excerpt": "171\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 711,
+      "input_tokens": 1264,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "In file included from /usr/include/c++/11/x86_64-redhat-linux/bits/c++allocator.h:33,\n                 from /usr/include/c++/11/bits/allocator.h:46,\n                 from /usr/include/c++/11/string:41,\n                 from /usr/include/c++/11/bits/locale_classes.h:40,\n                 from /usr/include/c++/11/bits/ios_base.h:41,\n                 from /usr/include/c++/11/ios:42,\n                 from /usr/include/c++/11/istream:38,\n                 from /usr/include/c++/11/sstream:38,\n                 from /usr/include/c++/11/complex:45,\n                 from /usr/include/c++/11/ccomplex:39,\n                 from /usr/include/c++/11/x86_64-redhat-linux/bits/stdc++.h:54,\n                 from /scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p03517/sample-7/solution.cpp:1:\n/usr/include/c++/11/ext/new_allocator.h: In instantiation of \u2018void __gnu_cxx::new_allocator<_Tp>::construct(_Up*, _Args&& ...) [with _Up = Edge; _Args = {int&, int&, int&}; _Tp = Edge]\u2019:\n/usr/include/c++/11/bits/alloc_traits.h:516:17:   required from \u2018static void std::allocator_traits<std::allocator<_CharT> >::construct(std::allocator_traits<std::allocator<_CharT> >::allocator_type&, _Up*, _Args&& ...) [with _Up = Edge; _Args = {int&, int&, int&}; _Tp = Edge; std::allocator_traits<std::allocator<_CharT> >::allocator_type = std::allocator<Edge>]\u2019\n/usr/include/c++/11/bits/vector.tcc:115:30:   required from \u2018std::vector<_Tp, _Alloc>::reference std::vector<_Tp, _Alloc>::emplace_back(_Args&& ...) [with _Args = {int&, int&, int&}; _Tp = Edge; _Alloc = std::allocator<Edge>; std::vector<_Tp, _Alloc>::reference = Edge&]\u2019\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p03517/sample-7/solution.cpp:62:33:   required from here\n/usr/include/c++/11/ext/new_allocator.h:162:11: error: new initializer expression list treated as compound expression [-fpermissive]\n  162 |         { ::new((void *)__p) _Up(std::forward<_Args>(__args)...); }\n      |           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n/usr/include/c++/11/ext/new_allocator.h:162:11: error: no matching function for call to \u2018Edge::Edge(int&)\u2019\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p03517/sample-7/solution.cpp:4:8: note: candidate: \u2018Edge::Edge()\u2019\n    4 | struct Edge {\n      |        ^~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p03517/sample-7/solution.cpp:4:8: note:   candidate expects 0 arguments, 1 provided\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p03517/sample-7/solution.cpp:4:8: note: candidate: \u2018constexpr Edge::Edge(const Edge&)\u2019\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p03517/sample-7/solution.cpp:4:8: note:   no known conversion for argument 1 from \u2018int\u2019 to \u2018const Edge&\u2019\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p03517/sample-7/solution.cpp:4:8: note: candidate: \u2018constexpr Edge::Edge(Edge&&)\u2019\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p03517/sample-7/solution.cpp:4:8: note:   no known conversion for argument 1 from \u2018int\u2019 to \u2018Edge&&\u2019\n",
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 750,
+      "input_tokens": 1264,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 1552,
+      "weighted_instruction_count": 1564.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "-1\n",
+          "expected_excerpt": "60\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.451629,
+          "child_cpu_ms": 2.3290000000102395
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "717923347\n",
+          "expected_excerpt": "118901402\n"
+        },
+        {
+          "number": 4,
+          "status": "sample_fail",
+          "actual_excerpt": "-1\n",
+          "expected_excerpt": "171\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": [
+    "generated-053"
+  ]
+}

@@ -1,0 +1,63 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make several optimizations to the provided C++ code. These optimizations will involve minimizing the use of high-cost instructions like multiplication and division, and reducing unnecessary memory operations.
+
+### Changes Made:
+1. **Removed Unnecessary Memory Operations**: The original code allocates and deallocates memory for the strings, which is unnecessary for this problem since the strings are fixed-length and don't need dynamic allocation.
+2. **Inline String Comparisons**: Instead of using `std::string` and its comparison methods, we can directly compare the strings using arrays and loops. This avoids the overhead of calling string functions.
+3. **Minimized Use of High-Cost Instructions**: The original code doesn't have any multiplications or divisions, but ensuring no new high-cost instructions are introduced is crucial.
+
+### What Must Stay Correct:
+- **Algorithm**: The logic to determine which string was chosen and adjust the counts accordingly.
+- **Valid Input Behavior**: The program should handle all valid inputs as specified in the constraints.
+- **Output Order**: The output format must remain the same, with the number of balls with string `S` followed by the number of balls with string `T`.
+- **Runtime**: The runtime must be within 2.5% of the original.
+
+Here is the optimized C++ program:
+
+```cpp
+#include <iostream>
+
+int main() {
+    char S[11], T[11], U[11];
+    int A, B;
+    
+    std::cin >> S >> T;
+    std::cin >> A >> B;
+    std::cin >> U;
+    
+    bool matchS = true;
+    bool matchT = true;
+    
+    // Compare U with S
+    for (int i = 0; S[i] != '\0'; ++i) {
+        if (U[i] != S[i]) {
+            matchS = false;
+            break;
+        }
+    }
+    
+    // Compare U with T
+    for (int i = 0; T[i] != '\0'; ++i) {
+        if (U[i] != T[i]) {
+            matchT = false;
+            break;
+        }
+    }
+    
+    if (matchS) {
+        --A;
+    } else if (matchT) {
+        --B;
+    }
+    
+    std::cout << A << " " << B << std::endl;
+    
+    return 0;
+}
+```
+
+### Explanation:
+1. **String Handling**: We use character arrays to store the strings `S`, `T`, and `U`. This avoids the overhead of `std::string` objects.
+2. **Inline Comparison**: We manually compare the characters of `U` with both `S` and `T` using loops. This ensures that we don't call any high-cost functions.
+3. **Output**: The final counts are printed in the required format.
+
+This optimized version should result in fewer assembly instructions and better performance while maintaining the correct behavior and output.

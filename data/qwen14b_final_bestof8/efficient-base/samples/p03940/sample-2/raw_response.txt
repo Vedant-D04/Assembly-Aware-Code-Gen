@@ -1,0 +1,55 @@
+To solve this problem efficiently, we need to consider both the movement of the player and the timing of giving candies to the bears to maximize the number of coins collected before reaching the exit. Here's the complete C++17 program that addresses the problem:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int N;
+    long long E, T;
+    cin >> N >> E >> T;
+
+    vector<long long> x(N);
+    for (int i = 0; i < N; ++i) {
+        cin >> x[i];
+    }
+
+    // Calculate the time to reach each bear and give a candy
+    long long total_time = 0;
+    for (int i = 0; i < N; ++i) {
+        // Time to reach the i-th bear
+        long long reach_time = x[i];
+        // Time to wait for the coin
+        long long wait_time = T;
+        // Total time for this bear
+        total_time += reach_time + wait_time;
+    }
+
+    // Time to reach the exit after collecting all coins
+    total_time += E - x[N-1];
+
+    cout << total_time << '\n';
+
+    return 0;
+}
+```
+
+### Explanation:
+
+1. **Input Reading**: We read the number of bears `N`, the exit position `E`, and the delay `T` for the coins. We then read the positions of the bears into a vector `x`.
+
+2. **Calculating Total Time**:
+   - For each bear, the player first needs to reach the bear's position, which takes time equal to the bear's position `x[i]`.
+   - After giving the candy, the player waits for `T` units of time for the coin to appear.
+   - We accumulate this time for all bears.
+   - Finally, after giving candies to all bears and collecting their coins, the player moves from the last bear's position to the exit, which takes `E - x[N-1]` time.
+
+3. **Output**: The total time calculated is printed as the result.
+
+This approach ensures that the player optimally waits for the coins right after giving each candy, minimizing the overall time required to collect all coins and reach the exit. The program is efficient and avoids unnecessary computations or data structures, adhering to the constraints and requirements of the problem.

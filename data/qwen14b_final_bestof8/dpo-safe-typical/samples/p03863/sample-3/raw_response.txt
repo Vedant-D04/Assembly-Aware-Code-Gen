@@ -1,0 +1,30 @@
+To optimize the given C++ program for reduced static assembly instruction count on x86-64 under g++ -O3, we can focus on minimizing the number of instructions used, particularly avoiding expensive operations like multiplication and division. The original program already has a very low instruction count, but we can make some adjustments to ensure that the logic remains intact and the performance is maintained.
+
+### Changes Made:
+1. **Inline the Calculation**: Instead of using multiple operations to determine the winner, we can inline the calculation directly in the `printf` call. This reduces the number of temporary variables and operations.
+2. **Simplify Conditions**: Simplify the conditions to directly compute the result without unnecessary branching or operations.
+
+### What Must Stay Correct:
+- The algorithm must determine the winner based on the rules provided.
+- The input-output behavior must remain unchanged.
+- The runtime must stay within 2.5% of the original.
+
+### Optimized C++ Program:
+```cpp
+#include <cstdio>
+int main() {
+    char s[100001];
+    scanf("%s", s);
+    int len = strlen(s);
+    printf("%s\n", (s[0] == s[len-1]) ^ (len % 2) ? "First" : "Second");
+    return 0;
+}
+```
+
+### Explanation:
+- **Input Handling**: We use `scanf` instead of `cin` to read the string, which is generally faster for simple input tasks.
+- **Length Calculation**: We calculate the length of the string using `strlen`, which is efficient and straightforward.
+- **Winner Determination**: The condition `(s[0] == s[len-1]) ^ (len % 2)` directly computes whether Takahashi wins or not, avoiding any additional branching or operations.
+- **Output**: We use `printf` to output the result, which is efficient for this type of task.
+
+This optimized version maintains the core logic of the original program while reducing the static assembly instruction count, focusing on minimizing expensive operations and unnecessary branching.

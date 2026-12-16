@@ -1,0 +1,35 @@
+#include <iostream>
+#include <vector>
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int N;
+    cin >> N;
+    vector<vector<char>> board(N, vector<char>(N));
+    for (int i = 0; i < N; ++i) {
+        cin >> board[i];
+    }
+
+    int result = 0;
+    for (int A = 0; A < N; ++A) {
+        for (int B = 0; B < N; ++B) {
+            bool isGood = true;
+            for (int i = 0; i < N; ++i) {
+                for (int j = 0; j < N; ++j) {
+                    if (board[(i + A) % N][(j + B) % N] != board[(j + A) % N][(i + B) % N]) {
+                        isGood = false;
+                        break;
+                    }
+                }
+                if (!isGood) break;
+            }
+            if (isGood) ++result;
+        }
+    }
+
+    cout << result << '\n';
+    return 0;
+}

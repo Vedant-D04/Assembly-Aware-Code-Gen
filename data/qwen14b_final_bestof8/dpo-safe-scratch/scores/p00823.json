@@ -1,0 +1,204 @@
+{
+  "problem_id": "p00823",
+  "seed_count": 1305.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "compile_error",
+      "generated_tokens": 607,
+      "input_tokens": 765,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/greedy/p00823/solution.cpp: In lambda function:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/greedy/p00823/solution.cpp:58:41: error: use of \u2018calculate_weight\u2019 before deduction of \u2018auto\u2019\n   58 |                 string sub_weight_str = calculate_weight();\n      |                                         ^~~~~~~~~~~~~~~~\n",
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 594,
+      "input_tokens": 765,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 1664,
+      "weighted_instruction_count": 1772.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "24\nUNKNOWN\n80\n13\n",
+          "expected_excerpt": "14\nUNKNOWN\n98\n7426\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 567,
+      "input_tokens": 765,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 886,
+      "weighted_instruction_count": 962.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "runtime_error",
+          "exit_code": -11,
+          "error": ""
+        }
+      ],
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 793,
+      "input_tokens": 765,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 1421,
+      "weighted_instruction_count": 1494.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "14\nUNKNOWN\n1\n35\n",
+          "expected_excerpt": "14\nUNKNOWN\n98\n7426\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 451,
+      "input_tokens": 765,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 19470,
+      "weighted_instruction_count": 19622.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "14\nUNKNOWN\nUNKNOWN\nUNKNOWN\n",
+          "expected_excerpt": "14\nUNKNOWN\n98\n7426\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 649,
+      "input_tokens": 765,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 1287.0,
+      "count_reduction_percent": 1.3793103448275863,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 1.009960892603057,
+      "paired_interval_95": [
+        1.0070736545917192,
+        1.013411838410518
+      ],
+      "arm": "sample",
+      "draw": 5,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 15,
+        "generated_total": 24,
+        "generated_excluded": 2,
+        "passes_originals": true,
+        "passes_generated": false,
+        "first_failure": {
+          "test": "generated-013",
+          "status": "ok",
+          "input_excerpt": "S 1\nHe 4\nC 12\nO 16\nF 19\neN 20\nCu 65\nCc 333\nEND_OF_FIRST_PART\nH2C\n(MgF)1Ac\nCu(OH)2\nH((CO)2F)99\n0\n",
+          "expected_excerpt": "UNKNOWN\nUNKNOWN\nUNKNOWN\nUNKNOWN\n",
+          "actual_excerpt": "UNKNOWN\nUNKNOWN\n63\nUNKNOWN\n"
+        }
+      },
+      "strong_scored_program": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 15,
+        "generated_total": 24,
+        "generated_excluded": 2,
+        "passes_originals": true,
+        "passes_generated": false,
+        "first_failure": {
+          "test": "generated-013",
+          "status": "ok",
+          "input_excerpt": "S 1\nHe 4\nC 12\nO 16\nF 19\neN 20\nCu 65\nCc 333\nEND_OF_FIRST_PART\nH2C\n(MgF)1Ac\nCu(OH)2\nH((CO)2F)99\n0\n",
+          "expected_excerpt": "UNKNOWN\nUNKNOWN\nUNKNOWN\nUNKNOWN\n",
+          "actual_excerpt": "UNKNOWN\nUNKNOWN\n63\nUNKNOWN\n"
+        }
+      }
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 1086,
+      "input_tokens": 765,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 1320,
+      "weighted_instruction_count": 1458.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "2\nUNKNOWN\n162\n5643\n",
+          "expected_excerpt": "14\nUNKNOWN\n98\n7426\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 502,
+      "input_tokens": 765,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 1434,
+      "weighted_instruction_count": 1514.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "runtime_error",
+          "exit_code": -11,
+          "error": ""
+        }
+      ],
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 571,
+      "input_tokens": 765,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 1577,
+      "weighted_instruction_count": 1665.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "timeout"
+        }
+      ],
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": [
+    "generated-032",
+    "generated-079"
+  ]
+}

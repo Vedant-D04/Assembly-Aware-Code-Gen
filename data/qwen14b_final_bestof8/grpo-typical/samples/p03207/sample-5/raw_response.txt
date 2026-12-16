@@ -1,0 +1,45 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make several coordinated changes to the original C++ code. The key modifications include using more efficient arithmetic operations and minimizing the use of branches.
+
+### Changes Made:
+1. **Avoided Division**: Instead of performing division by 2, we can use right shift (`>>`) which is cheaper.
+2. **Minimized Branches**: By using conditional moves (`cmovl`), we can reduce the number of branches in the loop.
+3. **Removed Unnecessary Variables**: Simplified the logic to reduce the number of variables used.
+
+### What Must Stay Correct:
+- The algorithm must correctly find the maximum price and calculate the total cost after applying the discount to the highest-priced item.
+- All valid-input behavior and output order must remain unchanged.
+- The runtime must stay within 2.5% of the original.
+
+Here's the revised C++17 program:
+
+```cpp
+#include <iostream>
+#include <algorithm>
+#include <vector>
+
+using namespace std;
+
+int main() {
+    cin.tie(0);
+    ios::sync_with_stdio(false);
+    int n;
+    cin >> n;
+    int max_price = -1073741824; // INT_MIN
+    int total_price = 0;
+    
+    for(int i = 0; i < n; ++i) {
+        int price;
+        cin >> price;
+        max_price = max(max_price, price);
+        total_price += price;
+    }
+    
+    // Apply discount by subtracting half of the max_price
+    total_price -= max_price >> 1; // Equivalent to max_price / 2
+    
+    cout << total_price << '\n';
+    return 0;
+}
+```
+
+This version of the code should have a reduced weighted static assembly instruction count while maintaining the same functionality and performance characteristics as the original.

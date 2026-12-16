@@ -1,0 +1,29 @@
+To optimize the given C++ program for x86-64 architecture under g++ -O3, we need to reduce the weighted static assembly instruction count while maintaining the same functionality and runtime. The provided code already has a low instruction count, but we can attempt to further optimize it by reducing the number of shifts and arithmetic operations.
+
+Here's the optimized version of the program:
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int X, Y;
+    cin >> X >> Y;
+    cout << X + (Y >> 1) << '\n';
+}
+```
+
+### Changes Made:
+1. **Removed Global Variables**: The global variables `X` and `Y` were removed. Instead, the program reads the input directly into local variables.
+2. **Replaced Division with Right Shift**: The division operation `Y / 2` was replaced with a right shift operation `Y >> 1`. This change reduces the instruction count and improves performance on integer divisions by powers of two.
+
+### What Must Stay Correct:
+- **Algorithm**: The logic of calculating the total cost remains unchanged.
+- **Input Handling**: The program should still read the input correctly from standard input.
+- **Output**: The program should still output the correct total cost.
+- **Constraints**: The constraints on `X` and `Y` remain the same, and `Y` is guaranteed to be an even number.
+
+### Original Compiler Assembly (Reduced):
+The optimized version should result in fewer instructions, particularly reducing the division operation to a shift, which is more efficient on modern processors.
+
+This optimized version should have a lower weighted static assembly instruction count while preserving the original functionality and performance characteristics.

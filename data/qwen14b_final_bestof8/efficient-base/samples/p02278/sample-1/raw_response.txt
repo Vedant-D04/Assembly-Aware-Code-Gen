@@ -1,0 +1,75 @@
+To solve the problem of finding the minimum cost to sort an array of integers using adjacent swaps, we can use the concept of cycle decomposition in permutations. The idea is to break the permutation into disjoint cycles and calculate the cost for each cycle separately.
+
+Here's the step-by-step approach:
+
+1. **Cycle Decomposition**: Decompose the permutation into disjoint cycles. Each cycle can be sorted independently.
+2. **Cost Calculation**: For a cycle of length `k`, the minimum cost to sort it is the sum of the two smallest elements in the cycle. This is because swapping the smallest two elements reduces the problem size by one.
+
+The steps in the code are as follows:
+1. Read the input values.
+2. Create a mapping from each element to its index to help identify cycles.
+3. Identify and process each cycle, calculating the cost for each cycle.
+4. Sum up the costs of all cycles to get the total minimum cost.
+
+Here is the complete C++17 program:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int n;
+    cin >> n;
+    vector<int> w(n);
+    vector<int> original_positions(n);
+    vector<bool> visited(n, false);
+
+    for (int i = 0; i < n; ++i) {
+        cin >> w[i];
+        original_positions[w[i]] = i;
+    }
+
+    long long total_cost = 0;
+
+    for (int i = 0; i < n; ++i) {
+        if (!visited[i]) {
+            int cycle_length = 0;
+            int min1 = INT_MAX, min2 = INT_MAX;
+            int current = i;
+            do {
+                visited[current] = true;
+                int original_index = original_positions[w[current]];
+                if (w[current] < min1) {
+                    min2 = min1;
+                    min1 = w[current];
+                } else if (w[current] < min2) {
+                    min2 = w[current];
+                }
+                current = original_index;
+                ++cycle_length;
+            } while (current != i);
+
+            if (cycle_length > 1) {
+                total_cost += (min1 + min2);
+            }
+        }
+    }
+
+    cout << total_cost << '\n';
+    return 0;
+}
+```
+
+### Explanation:
+1. **Input Reading**: We read `n` and the array `w`.
+2. **Mapping**: We create a `original_positions` vector to map each element to its original index.
+3. **Cycle Detection**: We use a `visited` vector to keep track of visited elements. For each unvisited element, we trace the cycle and calculate the minimum two elements in that cycle.
+4. **Cost Calculation**: For each cycle longer than 1, we add the sum of the two smallest elements to the total cost.
+5. **Output**: Finally, we print the total cost.
+
+This approach ensures that we efficiently find the minimum cost to sort the array using the described method.

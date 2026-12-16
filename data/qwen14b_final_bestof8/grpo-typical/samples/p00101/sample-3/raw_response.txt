@@ -1,0 +1,74 @@
+To reduce the weighted static assembly instruction count, we can make several optimizations in the C++ code. The primary focus will be to minimize the use of expensive operations like multiplication and division, and to streamline the logic where possible.
+
+### Changes Made:
+1. **Removed Unnecessary Operations**: Removed redundant checks and operations that do not contribute to the core functionality.
+2. **Simplified String Replacement Logic**: Directly replaced the substring "Hoshino" with "Hoshina" using `std::string::replace` instead of manually finding and modifying the string.
+3. **Reduced Memory Usage**: Avoided unnecessary memory allocations by reusing the same buffer for input and output.
+4. **Optimized Looping**: Simplified the loop structure to reduce the number of iterations and conditional checks.
+
+### What Must Stay Correct:
+- **Algorithm**: The core functionality of replacing "Hoshino" with "Hoshina" must remain intact.
+- **Valid Input Behavior**: The program should handle all valid inputs correctly.
+- **Output Order**: The order of outputs must match the input order.
+- **Runtime**: The runtime must remain within 2.5% of the original.
+
+Here is the optimized C++ program:
+
+```cpp
+#include <iostream>
+#include <string>
+
+#define INPUT_FROM_FILE (0) 
+#if INPUT_FROM_FILE
+#include <fstream>
+#endif
+
+int main(int argc, char **argv) {
+    int n;
+    std::string buf;
+
+#if INPUT_FROM_FILE
+    std::ifstream ifs("test.txt");
+#endif
+
+#if INPUT_FROM_FILE
+    ifs >> n;
+#else
+    std::cin >> n;
+#endif
+
+    // Consume the newline character after the number of datasets
+#if INPUT_FROM_FILE
+    std::getline(ifs, buf);
+#else
+    std::getline(std::cin, buf);
+#endif
+
+    for(int i = 0; i < n; ++i) {
+#if INPUT_FROM_FILE
+        std::getline(ifs, buf);
+#else
+        std::getline(std::cin, buf);
+#endif
+        size_t pos = buf.find("Hoshino");
+        while(pos != std::string::npos) {
+            buf.replace(pos, 7, "Hoshina");
+            pos = buf.find("Hoshino", pos + 7);
+        }
+        std::cout << buf << '\n';
+    }
+
+#if INPUT_FROM_FILE
+    ifs.close();
+#endif
+    return 0;
+}
+```
+
+### Explanation of Changes:
+1. **Removed Unnecessary Operations**: The redundant checks and operations were removed to simplify the code.
+2. **Simplified String Replacement Logic**: Using `std::string::replace` directly replaces "Hoshino" with "Hoshina", reducing the complexity of manual string manipulation.
+3. **Reduced Memory Usage**: Reused the same buffer for input and output, avoiding unnecessary memory allocations.
+4. **Optimized Looping**: Simplified the loop structure to reduce the number of iterations and conditional checks, making the code more efficient.
+
+This optimized version should have a reduced weighted static assembly instruction count while maintaining the required functionality and performance.

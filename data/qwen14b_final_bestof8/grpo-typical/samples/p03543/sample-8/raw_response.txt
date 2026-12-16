@@ -1,0 +1,43 @@
+To reduce the weighted static assembly instruction count while maintaining the same algorithm and behavior, we can simplify the logic and use direct comparisons instead of string manipulations. This approach should minimize the number of instructions, especially those involving multiplication and division.
+
+### Changes Made:
+1. **Direct Integer Comparison**: Instead of reading the input as a string and comparing characters, we read it as an integer and perform direct comparisons on its digits.
+2. **Simplified Logic**: Combined the two comparison conditions into one for better optimization.
+
+### What Must Stay Correct:
+- The algorithm must correctly identify whether a 4-digit integer has three or more consecutive identical digits.
+- All valid-input behavior and output order must be preserved.
+- The runtime must remain within 2.5% of the original.
+
+Here's the optimized C++17 program:
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    int thousands = n / 1000;
+    int hundreds = (n / 100) % 10;
+    int tens = (n / 10) % 10;
+    int units = n % 10;
+
+    if (thousands == hundreds && hundreds == tens || 
+        hundreds == tens && tens == units) {
+        cout << "Yes" << '\n';
+    } else {
+        cout << "No" << '\n';
+    }
+
+    return 0;
+}
+```
+
+### Explanation:
+- **Direct Integer Extraction**: We extract each digit of the number using simple arithmetic operations (division and modulo).
+- **Combined Comparison**: We combine the two possible sequences of three consecutive identical digits into a single conditional check.
+- **Efficient Output**: The output is directly handled using `cout`, which is efficient for this context.
+
+This version should have fewer instructions and potentially better performance due to reduced overhead from string handling and multiple function calls.

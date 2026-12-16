@@ -1,0 +1,56 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can optimize the loop that finds the factors of `N` and the digit counting process. Specifically, we can reduce the number of divisions and multiplications, which have higher weights.
+
+### Changes Made:
+1. **Factorization Loop Optimization**: Instead of iterating from `sqrt(N)` down to 1, we can iterate from 1 up to `sqrt(N)`. This reduces the number of iterations slightly and avoids unnecessary calculations.
+2. **Digit Counting Optimization**: Instead of using a loop to count digits, we can use logarithms to determine the number of digits directly. This reduces the number of divisions and multiplications needed.
+
+### What Must Stay Correct:
+- The algorithm must still find the minimum value of `F(A, B)` where `N = A * B`.
+- All valid-input behavior and output order must be preserved.
+- Runtime must remain within 2.5% of the original.
+
+Here's the optimized C++17 program:
+
+```cpp
+#include <iostream>
+#include <cmath>
+
+using namespace std;
+
+int main() {
+    long n;
+    cin >> n;
+
+    long double d_n = (long double)n;
+    long double a = sqrt(n);
+    long b = (long)a;
+    long c;
+
+    // Find the smallest factor pair (b, c) such that b * c = n
+    for (int i = 1; i <= b; ++i) {
+        if (n % i == 0) {
+            b = i;
+            c = n / i;
+            break;
+        }
+    }
+
+    // Calculate the number of digits using logarithm
+    int b_digits = floor(log10(b)) + 1;
+    int c_digits = floor(log10(c)) + 1;
+
+    if (b_digits > c_digits) {
+        cout << b_digits << '\n';
+    } else {
+        cout << c_digits << '\n';
+    }
+
+    return 0;
+}
+```
+
+### Explanation of Changes:
+1. **Factorization Loop**: Changed the loop to start from 1 and go up to `sqrt(N)`. This ensures we find the smallest factor pair efficiently.
+2. **Digit Counting**: Replaced the loop that counts digits with `log10` to calculate the number of digits directly. This reduces the number of divisions and multiplications.
+
+This optimized version should have a lower weighted static assembly instruction count while maintaining the required functionality and performance constraints.

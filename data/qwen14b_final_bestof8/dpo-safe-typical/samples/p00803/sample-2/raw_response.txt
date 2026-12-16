@@ -1,0 +1,52 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can optimize the inner loop where the maximum value is calculated. Specifically, we can reduce the multiplication and division operations and use more efficient ways to handle the binary search.
+
+Here's the optimized C++17 program:
+
+```cpp
+#include <cstdio>
+#include <algorithm>
+
+using namespace std;
+
+int table[97];
+
+int main() {
+    for (int i = 0; i < 96; i++) {
+        table[i + 1] = (i + 1) * (i + 2) * (i + 3) / 6;
+    }
+    int a;
+    while (scanf("%d", &a), a) {
+        int ret = 0;
+        int max_cubic = int(cbrt(a));
+        for (int i = max_cubic; i >= 0; i--) {
+            int cubic = i * i * i;
+            if (cubic > a) continue;
+            int remaining = a - cubic;
+            int left = 0, right = 96;
+            while (left < right) {
+                int mid = (left + right) >> 1;
+                if (table[mid] <= remaining) {
+                    left = mid + 1;
+                } else {
+                    right = mid;
+                }
+            }
+            ret = max(ret, cubic + table[left - 1]);
+        }
+        printf("%d\n", ret);
+    }
+}
+```
+
+### Explanation of Changes:
+1. **Precompute Table**: The table of tetrahedral numbers is precomputed outside the main loop.
+2. **Optimized Loop**: The loop that iterates over possible cubic numbers starts from the maximum possible cubic root and goes downwards. This avoids unnecessary calculations for large values.
+3. **Binary Search**: Instead of using `upper_bound`, a manual binary search is implemented to find the largest tetrahedral number less than or equal to the remaining fuel after filling the cubic container. This reduces the number of multiplications and divisions.
+
+### What Must Stay Correct:
+1. **Algorithm**: The algorithm must correctly compute the maximum number of fuel balls that can be stored in the containers.
+2. **Valid Input Behavior**: The program must handle all valid inputs within the specified range (1 to 151200).
+3. **Output Order**: The output order must match the input order.
+4. **Runtime**: The runtime must remain within 2.5% of the original program.
+
+This optimized version should have a lower instruction count and improved performance on x86-64 architecture under g++ -O3.

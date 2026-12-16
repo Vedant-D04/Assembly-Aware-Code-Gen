@@ -1,0 +1,88 @@
+To solve the problem of finding the minimum cost to sort the array using swaps, we need to carefully consider the cost associated with each swap. The cost of swapping two elements \( w_i \) and \( w_j \) is \( w_i + w_j \).
+
+### Approach
+
+1. **Understanding the Problem**: We need to sort the array in ascending order by performing the minimum number of swaps, where the cost of each swap is the sum of the two elements being swapped.
+  
+2. **Key Insight**: The optimal strategy is to always swap the smallest unsorted element with its correct position. This ensures that we minimize the cost because smaller elements contribute less to the total cost.
+
+3. **Algorithm**:
+   - Use a priority queue (min-heap) to efficiently get the smallest element.
+   - Track the current positions of each element using an unordered map.
+   - Iterate through the array and for each element, if it is not in its correct position, find the smallest element that can be swapped with it to move towards sorting.
+   - Calculate the cost of the swap and update the positions accordingly.
+
+4. **Implementation Details**:
+   - Use a priority queue to always get the smallest element.
+   - Use an unordered map to keep track of the current index of each element.
+   - For each element, if it is not in its correct position, swap it with the smallest element that can be moved to its correct position.
+   - Accumulate the cost of each swap.
+
+Here is the complete C++17 implementation:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <queue>
+#include <unordered_map>
+
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+    vector<int> w(n);
+    vector<int> sorted_w(n);
+    unordered_map<int, int> index_map;
+    
+    // Read input and store the elements
+    for (int i = 0; i < n; ++i) {
+        cin >> w[i];
+        sorted_w[i] = w[i];
+        index_map[w[i]] = i;
+    }
+    
+    // Sort the array to determine the correct positions
+    sort(sorted_w.begin(), sorted_w.end());
+    
+    // Min-heap to get the smallest element
+    priority_queue<int, vector<int>, greater<int>> min_heap(w.begin(), w.end());
+    
+    long long total_cost = 0;
+    
+    for (int i = 0; i < n; ++i) {
+        if (w[i] != sorted_w[i]) {
+            // Find the smallest element that can be swapped with w[i]
+            int smallest = min_heap.top();
+            min_heap.pop();
+            
+            // Swap the elements
+            int target_index = index_map[sorted_w[i]];
+            w[target_index] = w[i];
+            w[i] = smallest;
+            
+            // Update the index map
+            index_map[smallest] = target_index;
+            index_map[sorted_w[i]] = i;
+            
+            // Calculate the cost of the swap
+            total_cost += w[i] + w[target_index];
+        }
+    }
+    
+    cout << total_cost << endl;
+    
+    return 0;
+}
+```
+
+### Explanation
+
+- **Reading Input**: We read the number of elements `n` and the array `w`.
+- **Sorting**: We create a sorted version of the array `sorted_w` to know the correct positions of each element.
+- **Min-Heap**: We use a min-heap to always get the smallest element efficiently.
+- **Index Map**: We maintain an unordered map `index_map` to keep track of the current index of each element.
+- **Swapping**: For each element, if it is not in its correct position, we swap it with the smallest element that can be moved to its correct position, updating the index map and calculating the cost.
+- **Output**: Finally, we print the total cost.
+
+This approach ensures that we always make the optimal swap to minimize the total cost.

@@ -1,0 +1,213 @@
+{
+  "problem_id": "p03931",
+  "seed_count": 209.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "compile_error",
+      "generated_tokens": 466,
+      "input_tokens": 890,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/greedy/p03931/solution.cpp:19:26: error: no matching function for call to \u2018pow(__gnu_cxx::__alloc_traits<std::allocator<long long int>, long long int>::value_type&, int, const int&)\u2019\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/greedy/p03931/solution.cpp: In function \u2018int main()\u2019:\n   19 |         inv_fact[i] = pow(fact[i], MOD - 2, MOD);\n      |                       ~~~^~~~~~~~~~~~~~~~~~~~~~~",
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 367,
+      "input_tokens": 890,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 552,
+      "weighted_instruction_count": 562.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_pass",
+          "wall_ms": 5.859992,
+          "child_cpu_ms": 3.235000000000099
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 5.610388,
+          "child_cpu_ms": 3.114000000003614
+        },
+        {
+          "number": 4,
+          "status": "timeout"
+        }
+      ],
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 216,
+      "input_tokens": 890,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 138,
+      "weighted_instruction_count": 144.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "1\n",
+          "expected_excerpt": "3\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "3\n",
+          "expected_excerpt": "6\n"
+        },
+        {
+          "number": 4,
+          "status": "timeout"
+        }
+      ],
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 310,
+      "input_tokens": 890,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p03931/sample-3/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p03931/sample-3/solution.cpp:29:89: error: no unexpanded parameter packs in binary fold\n   29 |         if (__builtin_popcount(mask) > 0 && (a[0] ^ ... ^ a[__builtin_popcount(mask) - 1]) == k) {\n      |                                                                                         ^\n",
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 593,
+      "input_tokens": 890,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 187,
+      "weighted_instruction_count": 191.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "0\n",
+          "expected_excerpt": "3\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "1\n",
+          "expected_excerpt": "6\n"
+        },
+        {
+          "number": 4,
+          "status": "timeout"
+        }
+      ],
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 457,
+      "input_tokens": 890,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 547,
+      "weighted_instruction_count": 557.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "1\n",
+          "expected_excerpt": "3\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "1\n",
+          "expected_excerpt": "6\n"
+        },
+        {
+          "number": 4,
+          "status": "timeout"
+        }
+      ],
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 323,
+      "input_tokens": 890,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 224,
+      "weighted_instruction_count": 232.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "1\n",
+          "expected_excerpt": "3\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "0\n",
+          "expected_excerpt": "6\n"
+        },
+        {
+          "number": 4,
+          "status": "timeout"
+        }
+      ],
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 472,
+      "input_tokens": 890,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p03931/sample-7/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p03931/sample-7/solution.cpp:38:46: error: \u2018factorial\u2019 was not declared in this scope\n   38 |             result = (result + dp[mask][k] * factorial[cnt]) % MOD;\n      |                                              ^~~~~~~~~\n",
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 415,
+      "input_tokens": 890,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 515,
+      "weighted_instruction_count": 547.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "11",
+          "expected_excerpt": "3\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "4",
+          "expected_excerpt": "6\n"
+        },
+        {
+          "number": 4,
+          "status": "timeout"
+        }
+      ],
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

@@ -1,0 +1,45 @@
+To optimize the given C++ program for x86-64 under g++ -O3, we can focus on reducing the weighted static assembly instruction count. The primary optimization strategy involves simplifying the logic and minimizing unnecessary operations.
+
+### Changes Made:
+1. **Removed Unnecessary Memory Operations**: The original code had several memory-related instructions that were not necessary for the logic of the problem.
+2. **Simplified Logic**: By directly comparing the input strings and adjusting the counts, we reduced the need for complex conditional checks and function calls.
+3. **Minimized Function Calls**: The original code made multiple function calls for input and output. We replaced these with more direct operations.
+
+### What Must Stay Correct:
+1. **Algorithm**: The logic of comparing the input strings and adjusting the counts based on which string matches `U` must remain unchanged.
+2. **Valid-Input Behavior**: The program should handle inputs within the specified constraints correctly.
+3. **Output Order**: The output must remain in the same order (count of `S`, followed by count of `T`).
+4. **Runtime**: The runtime should be within 2.5% of the original.
+
+Here is the optimized C++ program:
+
+```cpp
+#include <iostream>
+#include <string>
+
+int main() {
+    std::string S, T, U;
+    int A, B;
+    
+    std::cin >> S >> T;
+    std::cin >> A >> B;
+    std::cin >> U;
+    
+    if (U == S) {
+        --A;
+    } else if (U == T) {
+        --B;
+    }
+    
+    std::cout << A << " " << B << '\n';
+    
+    return 0;
+}
+```
+
+### Explanation:
+- **Input/Output**: Directly using `std::cin` and `std::cout` to read from standard input and write to standard output.
+- **Logic**: Simplified the logic to decrement `A` or `B` directly based on whether `U` matches `S` or `T`.
+- **Avoided Unnecessary Operations**: Removed memory allocation and deallocation functions that were not needed.
+
+This optimized version should result in fewer static assembly instructions and improved performance while maintaining the correctness of the original algorithm.

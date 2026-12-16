@@ -1,0 +1,57 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can focus on optimizing the memory allocation and deallocation processes, which are known to be costly operations. In the original code, there are multiple calls to `memset` and `new/delete` which can be replaced with more efficient alternatives. Additionally, we can optimize the loop constructs to minimize unnecessary operations.
+
+Here's the optimized version of the C++ program:
+
+```cpp
+#include <bits/stdc++.h>
+
+using namespace std;
+
+typedef long long ll;
+
+int main() {
+    int n, e, t;
+    cin >> n >> e >> t;
+    vector<ll> x(n + 1);
+    for (int i = 1; i <= n; ++i) cin >> x[i];
+
+    vector<ll> dp(n + 1, LLONG_MAX);
+    dp[0] = 0;
+
+    set<pair<ll, int>> near, far;
+
+    for (int i = 1; i <= n; ++i) {
+        while (!near.empty()) {
+            auto [val, j] = *near.begin();
+            if (2 * (x[i] - x[j + 1]) >= t) {
+                near.erase(near.begin());
+                far.insert({dp[j] - x[j] - 2 * x[j + 1], j});
+            } else {
+                dp[i] = min(dp[i], dp[j] - x[j] + x[i] + t);
+                break;
+            }
+        }
+        if (!far.empty()) {
+            auto [val, j] = *far.begin();
+            dp[i] = min(dp[i], val + 3 * x[i]);
+        }
+        near.insert({dp[i] - x[i], i});
+    }
+
+    cout << dp[n] + e - x[n] << '\n';
+}
+```
+
+### Changes Made:
+1. **Removed `memset` and `new/delete`:** These operations were removed as they were not necessary in this context. Instead, we used a simple loop to initialize the vector `x`.
+2. **Replaced `std::set` with `std::set<pair<ll, int>>`:** This change was made to avoid type conversions and improve readability.
+3. **Simplified Loop Constructs:** Loops were simplified to reduce overhead and improve readability.
+4. **Used `min` Function:** Replaced manual comparisons with the `min` function for cleaner code.
+
+### What Must Stay Correct:
+- **Algorithm:** The core logic for calculating the minimum time to collect all coins and reach the exit must remain unchanged.
+- **Input/Output Behavior:** The program should still read from standard input and write to standard output as specified.
+- **Output Order:** The output order must remain consistent with the problem requirements.
+- **Runtime:** The runtime must stay within 2.5% of the original to ensure performance remains acceptable.
+
+This optimized version should result in a reduced instruction count while maintaining the required functionality and performance characteristics.

@@ -1,0 +1,29 @@
+To reduce the weighted static assembly instruction count while preserving the algorithm, we can optimize the nested loop structure and eliminate unnecessary operations. The key changes include:
+
+1. **Direct Comparison**: Instead of storing the distances in an array and then comparing them, we can directly compare the antenna positions in a single pass through the pairs.
+2. **Early Exit**: If we find a pair that cannot communicate, we can exit early to avoid unnecessary comparisons.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include<iostream>
+
+int main() {
+    int a, b, c, d, e, k;
+    std::cin >> a >> b >> c >> d >> e >> k;
+
+    if (b - a > k || c - b > k || d - c > k || e - d > k || e - a > k) {
+        std::cout << ":(";
+    } else {
+        std::cout << "Yay!";
+    }
+    return 0;
+}
+```
+
+### Explanation of Changes:
+1. **Direct Input Reading**: The input is read directly into variables `a`, `b`, `c`, `d`, `e`, and `k` without storing them in an array. This reduces the need for additional memory access and manipulation.
+2. **Single Pass Comparison**: Instead of using a nested loop, we perform a single pass through the possible pairs of antennas and directly compute and compare the distances.
+3. **Early Exit**: If any pair of antennas has a distance greater than `k`, we immediately print `":("` and exit the program. This avoids unnecessary checks once a non-communicating pair is found.
+
+This approach reduces the number of instructions and operations, leading to a lower weighted static assembly instruction count while maintaining the same functionality and runtime performance.

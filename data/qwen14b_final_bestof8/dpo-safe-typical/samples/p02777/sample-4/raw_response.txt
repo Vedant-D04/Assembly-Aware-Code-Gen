@@ -1,0 +1,34 @@
+To optimize the given C++ code for x86-64 architecture under g++ -O3, we need to focus on reducing the number of instructions, especially those with higher weights like multiplication (3) and division (10). The original code is already quite simple and efficient, but we can make some minor adjustments to potentially reduce the instruction count.
+
+### Changes Made:
+1. **Inline Comparisons**: Instead of using `if` statements, we can use conditional expressions directly in the output statements.
+2. **Minimize Memory Accesses**: By avoiding unnecessary memory accesses and using registers more efficiently, we can reduce the overall instruction count.
+
+### What Must Stay Correct:
+- The algorithm must remain the same: decrement `A` if `U == S`, otherwise decrement `B`.
+- All valid-input behavior and output order must be preserved.
+- The runtime must stay within 2.5% of the original.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    string S, T, U;
+    int A, B;
+    cin >> S >> T >> A >> B >> U;
+    
+    // Use conditional expressions to reduce instructions
+    cout << (U == S ? A - 1 : A) << " " << (U == T ? B - 1 : B) << '\n';
+    
+    return 0;
+}
+```
+
+### Explanation of Changes:
+1. **Inline Comparisons**: The original code used `if` statements to determine which value to decrement. The optimized version uses conditional expressions directly in the `cout` statement, reducing the number of instructions needed for branching and conditional execution.
+2. **Avoiding Unnecessary Variables**: The original code stored intermediate results in variables, which is not necessary in this context. By directly using the conditional expressions in the output statement, we eliminate the need for these variables and reduce the instruction count.
+
+This optimized version should result in a lower static assembly instruction count while maintaining the same functionality and performance characteristics as the original code.

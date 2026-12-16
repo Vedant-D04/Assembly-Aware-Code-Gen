@@ -1,0 +1,219 @@
+{
+  "problem_id": "p02386",
+  "seed_count": 329.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 185,
+      "input_tokens": 399,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 1464,
+      "weighted_instruction_count": 1478.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_pass",
+          "wall_ms": 4.844918,
+          "child_cpu_ms": 2.5399999999997647
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "No\n",
+          "expected_excerpt": "Yes\n"
+        }
+      ],
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 159,
+      "input_tokens": 399,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 1470,
+      "weighted_instruction_count": 1484.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_pass",
+          "wall_ms": 5.048589,
+          "child_cpu_ms": 2.6919999999996946
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "No\n",
+          "expected_excerpt": "Yes\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 155,
+      "input_tokens": 399,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p02386/sample-2/solution.cpp:15:32: error: use of deleted function \u2018std::unordered_set<_Value, _Hash, _Pred, _Alloc>::unordered_set() [with _Value = std::vector<int>; _Hash = std::hash<std::vector<int> >; _Pred = std::equal_to<std::vector<int> >; _Alloc = std::allocator<std::vector<int> >]\u2019\n/usr/include/c++/11/bits/unordered_set.h:135:7: error: use of deleted function \u2018std::_Hashtable<_Key, _Value, _Alloc, _ExtractKey, _Equal, _Hash, _RangeHash, _Unused, _RehashPolicy, _Traits>::_Hashtable() [with _Key = std::vector<int>; _Value = std::vector<int>; _Alloc = std::allocator<std::vector<int> >; _ExtractKey = std::__detail::_Identity; _Equal = std::equal_to<std::vector<int> >; _Hash = std::hash<std::vector<int> >; _RangeHash = std::__detail::_Mod_range_hashing; _Unused = std::__detail::_Default_ranged_hash; _RehashPolicy = std::__detail::_Prime_rehash_policy; _Traits = std::__detail::_Hashtable_traits<true, true, true>]\u2019\n/usr/include/c++/11/bits/hashtable.h:528:7: error: use of deleted function \u2018std::__detail::_Hashtable_base<_Key, _Value, _ExtractKey, _Equal, _Hash, _RangeHash, _Unused, _Traits>::_Hashtable_base() [with _Key = std::vector<int>; _Value = std::vector<int>; _ExtractKey = std::__detail::_Identity; _Equal = std::equal_to<std::vector<int> >; _Hash = std::hash<std::vector<int> >; _RangeHash = std::__detail::_Mod_range_hashing; _Unused = std::__detail::_Default_ranged_hash; _Traits = std::__detail::_Hashtable_traits<true, true, true>]\u2019\n/usr/include/c++/11/bits/hashtable_policy.h:1608:7: error: use of deleted function \u2018std::__detail::_Hash_code_base<_Key, _Value, _ExtractKey, _Hash, _RangeHash, _Unused, __cache_hash_code>::_Hash_code_base() [with _Key = std::vector<int>; _Value = std::vector<int>; _ExtractKey = std::__detail::_Identity; _Hash = std::hash<std::vector<int> >; _RangeHash = std::__detail::_Mod_range_hashing; _Unused = std::__detail::_Default_ranged_hash; bool __cache_hash_code = true]\u2019\n/usr/include/c++/11/bits/hashtable_policy.h:1214:7:   required from here\n/usr/include/c++/11/bits/unordered_set.h:97:11:   required from here\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p02386/sample-2/solution.cpp:23:33:   required from here\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p02386/sample-2/solution.cpp: In function \u2018int main()\u2019:\n   15 |     unordered_set<vector<int>> unique_dices;\n      |                                ^~~~~~~~~~~~\n      |       ^~~~~~~~~~~~~\nIn file included from /usr/include/c++/11/unordered_set:46,\n                 from /scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p02386/sample-2/solution.cpp:3:\n      |       ^~~~~~~~~~\nIn file included from /usr/include/c++/11/bits/hashtable.h:35,\n                 from /usr/include/c++/11/unordered_set:46,\n      |       ^~~~~~~~~~~~~~~\n/usr/include/c++/11/bits/hashtable_policy.h: In instantiation of \u2018std::__detail::_Hashtable_ebo_helper<_Nm, _Tp, true>::_Hashtable_ebo_helper() [with int _Nm = 1; _Tp = std::hash<std::vector<int> >]\u2019:",
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 191,
+      "input_tokens": 399,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 1119,
+      "weighted_instruction_count": 1181.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_pass",
+          "wall_ms": 5.069227,
+          "child_cpu_ms": 2.6669999999979765
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "No\n",
+          "expected_excerpt": "Yes\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 193,
+      "input_tokens": 399,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 666,
+      "weighted_instruction_count": 668.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_pass",
+          "wall_ms": 5.209749,
+          "child_cpu_ms": 2.7960000000000207
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "No\n",
+          "expected_excerpt": "Yes\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 206,
+      "input_tokens": 399,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 1581,
+      "weighted_instruction_count": 1593.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_pass",
+          "wall_ms": 5.368725,
+          "child_cpu_ms": 2.8839999999981103
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "No\n",
+          "expected_excerpt": "Yes\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 190,
+      "input_tokens": 399,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 1053,
+      "weighted_instruction_count": 1136.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_pass",
+          "wall_ms": 5.349715,
+          "child_cpu_ms": 2.8719999999999857
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "No\n",
+          "expected_excerpt": "Yes\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 187,
+      "input_tokens": 399,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 1466,
+      "weighted_instruction_count": 1480.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_pass",
+          "wall_ms": 5.23999,
+          "child_cpu_ms": 2.7750000000015262
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "No\n",
+          "expected_excerpt": "Yes\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 182,
+      "input_tokens": 399,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 1466,
+      "weighted_instruction_count": 1480.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_pass",
+          "wall_ms": 5.260774,
+          "child_cpu_ms": 2.8399999999999537
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "No\n",
+          "expected_excerpt": "Yes\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

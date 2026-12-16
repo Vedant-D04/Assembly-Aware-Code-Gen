@@ -1,0 +1,69 @@
+To solve this problem, we need to find the number of non-empty contiguous subsequences in the array \( A \) such that the sum of the subsequence modulo \( K \) equals the length of the subsequence. 
+
+Here's a step-by-step approach to solve this problem:
+
+1. **Prefix Sum and Remainder Calculation**:
+   - Use a prefix sum array to keep track of the cumulative sums of the elements.
+   - Calculate the remainder of each prefix sum when divided by \( K \).
+
+2. **Hash Map for Counting Remainders**:
+   - Use a hash map to count occurrences of each remainder. This helps in quickly finding how many times a particular remainder has appeared before.
+
+3. **Count Valid Subsequences**:
+   - For each prefix sum remainder, calculate the required remainder for a valid subsequence ending at the current position.
+   - Use the hash map to find how many times this required remainder has appeared before.
+
+4. **Edge Cases**:
+   - Handle edge cases where the subsequence starts from the first element.
+
+Here's the complete C++17 program implementing the above logic:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <unordered_map>
+
+int main() {
+    std::ios::sync_with_stdio(false);
+    std::cin.tie(nullptr);
+
+    int N, K;
+    std::cin >> N >> K;
+
+    std::vector<long long> A(N);
+    for (int i = 0; i < N; ++i) {
+        std::cin >> A[i];
+    }
+
+    std::unordered_map<int, int> remainder_count;
+    remainder_count[0] = 1; // To handle subarrays starting from index 0
+
+    long long current_sum = 0;
+    long long valid_subsequences = 0;
+
+    for (int i = 0; i < N; ++i) {
+        current_sum += A[i];
+        int current_remainder = current_sum % K;
+        int required_remainder = (current_remainder - (i + 1) + K) % K;
+
+        if (remainder_count.find(required_remainder) != remainder_count.end()) {
+            valid_subsequences += remainder_count[required_remainder];
+        }
+
+        remainder_count[current_remainder]++;
+    }
+
+    std::cout << valid_subsequences << std::endl;
+
+    return 0;
+}
+```
+
+### Explanation:
+- **Prefix Sum Calculation**: We maintain a running sum (`current_sum`) of the elements as we iterate through the array.
+- **Remainder Calculation**: For each element, we calculate the remainder of the current sum when divided by \( K \).
+- **Required Remainder**: For a subsequence ending at the current index to be valid, the difference between the current remainder and the index (plus one) should match the required remainder.
+- **Hash Map Usage**: The hash map `remainder_count` keeps track of how many times each remainder has been seen so far. This allows us to efficiently count the number of valid subsequences ending at the current index.
+- **Output**: Finally, we print the total count of valid subsequences.
+
+This solution efficiently handles the constraints and ensures that all possible non-empty contiguous subsequences are considered.

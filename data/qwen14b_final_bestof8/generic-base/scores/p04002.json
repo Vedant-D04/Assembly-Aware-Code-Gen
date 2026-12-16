@@ -1,0 +1,253 @@
+{
+  "problem_id": "p04002",
+  "seed_count": 564.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 234,
+      "input_tokens": 727,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 552,
+      "weighted_instruction_count": 552.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_pass",
+          "wall_ms": 4.640629,
+          "child_cpu_ms": 2.4459999999919546
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.266926,
+          "child_cpu_ms": 2.252000000002141
+        },
+        {
+          "number": 3,
+          "status": "timeout"
+        }
+      ],
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 362,
+      "input_tokens": 727,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 574.0,
+      "count_reduction_percent": -1.7730496453900708,
+      "arm": "sample",
+      "draw": 1,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 3,
+        "original_total": 3,
+        "generated_passed": 93,
+        "generated_total": 102,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": false,
+        "first_failure": {
+          "test": "generated-023",
+          "status": "runtime_error",
+          "input_excerpt": "4 488922964 8\n1 1\n1 4\n1 5\n2 3\n3 1\n3 2\n3 4\n4 4\n",
+          "expected_excerpt": "977845915\n1\n1\n3\n4\n0\n0\n0\n0\n0\n",
+          "actual_excerpt": ""
+        }
+      }
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 320,
+      "input_tokens": 727,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 786,
+      "weighted_instruction_count": 831.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "0\n0\n2\n1\n3\n0\n0\n0\n0\n0\n",
+          "expected_excerpt": "0\n0\n0\n2\n4\n0\n0\n0\n0\n0\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "2\n11\n18\n7\n13\n10\n3\n0\n0\n0\n",
+          "expected_excerpt": "4\n26\n22\n10\n2\n0\n0\n0\n0\n0\n"
+        },
+        {
+          "number": 3,
+          "status": "timeout"
+        }
+      ],
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 339,
+      "input_tokens": 727,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 572.0,
+      "count_reduction_percent": -1.4184397163120568,
+      "arm": "sample",
+      "draw": 3,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 3,
+        "original_total": 3,
+        "generated_passed": 93,
+        "generated_total": 102,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": false,
+        "first_failure": {
+          "test": "generated-023",
+          "status": "runtime_error",
+          "input_excerpt": "4 488922964 8\n1 1\n1 4\n1 5\n2 3\n3 1\n3 2\n3 4\n4 4\n",
+          "expected_excerpt": "977845915\n1\n1\n3\n4\n0\n0\n0\n0\n0\n",
+          "actual_excerpt": ""
+        }
+      }
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 873,
+      "input_tokens": 727,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 763,
+      "weighted_instruction_count": 763.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n",
+          "expected_excerpt": "0\n0\n0\n2\n4\n0\n0\n0\n0\n0\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n",
+          "expected_excerpt": "4\n26\n22\n10\n2\n0\n0\n0\n0\n0\n"
+        },
+        {
+          "number": 3,
+          "status": "runtime_error",
+          "exit_code": -6,
+          "error": "terminate called after throwing an instance of 'std::bad_alloc'\n  what():  std::bad_alloc\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 385,
+      "input_tokens": 727,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/usr/include/c++/11/bits/stl_algo.h:2255:39: error: no match for \u2018operator<\u2019 (operand types are \u2018const std::pair<int, int>\u2019 and \u2018std::pair<long long int, long long int>\u2019)\n/usr/include/c++/11/bits/predefined_ops.h:69:22: error: no match for \u2018operator<\u2019 (operand types are \u2018std::pair<long long int, long long int>\u2019 and \u2018const std::pair<int, int>\u2019)\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p04002/sample-5/solution.cpp:31:37:   required from here\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p04002/sample-5/solution.cpp:31:37:   required from here\n 2255 |       return __i != __last && !(__val < *__i);\n      |                                ~~~~~~~^~~~~~~\n   69 |       { return *__it < __val; }\n      |                ~~~~~~^~~~~~~",
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 741,
+      "input_tokens": 727,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 617,
+      "weighted_instruction_count": 617.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_pass",
+          "wall_ms": 4.607856,
+          "child_cpu_ms": 2.4410000000010257
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.246396,
+          "child_cpu_ms": 2.265999999998769
+        },
+        {
+          "number": 3,
+          "status": "timeout"
+        }
+      ],
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 467,
+      "input_tokens": 727,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 424,
+      "weighted_instruction_count": 483.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n",
+          "expected_excerpt": "0\n0\n0\n2\n4\n0\n0\n0\n0\n0\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n",
+          "expected_excerpt": "4\n26\n22\n10\n2\n0\n0\n0\n0\n0\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "999999996000000016\n999999996000000012\n999999996000000008\n999999996000000004\n999999996000000000\n999999995999999996\n999999995999999992\n999999995999999988\n999999995999999984\n999999995999999980\n",
+          "expected_excerpt": "999999996000000004\n0\n0\n0\n0\n0\n0\n0\n0\n0\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 269,
+      "input_tokens": 727,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 575,
+      "weighted_instruction_count": 577.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_pass",
+          "wall_ms": 4.817711,
+          "child_cpu_ms": 2.5820000000003063
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.277078,
+          "child_cpu_ms": 2.2729999999953066
+        },
+        {
+          "number": 3,
+          "status": "timeout"
+        }
+      ],
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

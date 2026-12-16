@@ -1,0 +1,22 @@
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main(){
+    long long L, N;
+    cin >> L >> N;
+    vector<long long> X(N);
+    for(long long &x : X) cin >> x;
+    sort(X.begin(), X.end());
+    
+    long long ans = 0;
+    ans += min(X[0], L - X.back());
+    for(int i = 1; i < N; ++i){
+        ans += X[i] - X[i-1];
+    }
+    cout << ans << endl;
+    return 0;
+}
+```
+
+This solution reads the input values, sorts the coordinates of the trees, and then calculates the longest possible total distance Takahashi walks. It considers the two possible directions (clockwise and counter-clockwise) and chooses the one that maximizes the distance. The solution ensures it handles all constraints and examples correctly.

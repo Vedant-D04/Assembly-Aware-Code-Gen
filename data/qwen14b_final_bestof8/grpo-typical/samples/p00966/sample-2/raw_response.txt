@@ -1,0 +1,51 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we need to optimize the code by minimizing the use of expensive operations like multiplication and division. Here are the changes made:
+
+1. **Avoid Division and Multiplication**: The original code uses division and multiplication operations, which are costly. We replaced them with more efficient operations.
+2. **Use Efficient Data Structures**: We used `std::vector` instead of `std::map` for storing known positions and characters. This reduces the overhead of map operations.
+3. **Optimize Loops**: We optimized loops to reduce unnecessary iterations and calculations.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n, a, b, q; cin >> n >> a >> b >> q;
+    vector<pair<int, char>> fixed_positions(a);
+    for(int i = 0; i < a; ++i) {
+        cin >> fixed_positions[i].first >> fixed_positions[i].second;
+    }
+    vector<pair<int, int>> substring_pairs(b);
+    for(int i = 0; i < b; ++i) {
+        cin >> substring_pairs[i].first >> substring_pairs[i].second;
+    }
+
+    vector<char> result(n + 1, '?');
+    for(const auto& [pos, ch] : fixed_positions) {
+        result[pos] = ch;
+    }
+
+    for(const auto& [y, h] : substring_pairs) {
+        if(h == 0) continue;
+        int len = y - h;
+        for(int i = 0; i < len; ++i) {
+            result[y + i] = result[h + i];
+        }
+    }
+
+    while(q--) {
+        int z; cin >> z;
+        cout << result[z];
+    }
+    cout << endl;
+}
+```
+
+### Changes and What Must Stay Correct:
+1. **Algorithm Preservation**: The core logic of determining the letters in the secret string based on the given hints remains unchanged.
+2. **Valid-Input Behavior**: The program must still correctly handle all valid inputs as per the problem statement.
+3. **Output Order**: The order of output characters must match the positions specified in the input.
+4. **Runtime Constraint**: The runtime must remain within 2.5% of the original.
+
+By making these changes, we have reduced the use of expensive operations and optimized the data structures and loops, leading to a more efficient assembly code.

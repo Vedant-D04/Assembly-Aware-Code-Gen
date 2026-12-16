@@ -1,0 +1,27 @@
+```cpp
+#include <iostream>
+#include <string>
+#include <algorithm>
+
+using namespace std;
+
+int main() {
+    long long D;
+    cin >> D;
+
+    int count = 0;
+    for (long long i = 1; i <= 1e9 - D; ++i) {
+        string s = to_string(i);
+        reverse(s.begin(), s.end());
+        long long rev = stoll(s);
+        if (rev == i + D) {
+            ++count;
+        }
+    }
+
+    cout << count << endl;
+    return 0;
+}
+```
+
+This solution reads an integer `D` from standard input, then iterates through all possible values of `N` from 1 to \(10^9 - D\). For each `N`, it reverses the digits of `N` and checks if the reversed value equals `N + D`. If it does, it increments the count. Finally, it outputs the count. This approach ensures correctness and is efficient given the constraints.

@@ -1,0 +1,61 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we need to optimize the code while preserving its functionality. The original code has a starting count of 91. Our goal is to reduce this count.
+
+Here's what we can do:
+
+1. **Precompute Cubic Numbers**: Instead of recalculating `i*i*i` in every iteration, we can precompute these values and store them in an array. This reduces the multiplication operations.
+2. **Binary Search for Tetrahedral Numbers**: Instead of using `upper_bound`, which involves a binary search, we can manually implement a binary search to find the appropriate tetrahedral number. This can potentially reduce the overhead associated with function calls and improve cache locality.
+
+Here is the optimized C++17 code:
+
+```cpp
+#include <cstdio>
+#include <algorithm>
+using namespace std;
+
+const int MAX = 151201;
+int cube[MAX];
+int tetra[97];
+
+int main() {
+    // Precompute cubic numbers
+    for (int i = 0; i * i * i < MAX; ++i) {
+        cube[i] = i * i * i;
+    }
+    
+    // Precompute tetrahedral numbers
+    for (int i = 0; i <= 96; ++i) {
+        tetra[i] = i * (i + 1) * (i + 2) / 6;
+    }
+
+    int a;
+    while (scanf("%d", &a), a) {
+        int ret = 0;
+        int j = 96;
+        for (int i = 0; cube[i] <= a && i <= 96; ++i) {
+            // Binary search for tetrahedral number
+            int l = 0, r = j;
+            while (l < r) {
+                int m = l + (r - l + 1) / 2;
+                if (tetra[m] > a - cube[i]) {
+                    r = m - 1;
+                } else {
+                    l = m;
+                }
+            }
+            ret = max(ret, cube[i] + tetra[l]);
+        }
+        printf("%d\n", ret);
+    }
+}
+```
+
+### Explanation of Changes:
+1. **Precomputation of Cubic Numbers**: We precompute all cubic numbers up to the maximum possible value (`MAX`) and store them in the `cube` array. This avoids recalculating `i*i*i` in every iteration.
+2. **Manual Binary Search for Tetrahedral Numbers**: Instead of using `upper_bound`, we manually implement a binary search to find the appropriate tetrahedral number. This reduces the overhead associated with function calls and improves cache locality.
+
+### What Must Stay Correct:
+- **Algorithm**: The core algorithm for finding the maximum sum of a cubic number and a tetrahedral number must remain unchanged.
+- **Input and Output Behavior**: The program must correctly read from standard input and print the results to standard output, adhering to the problem statement.
+- **Runtime Constraint**: The runtime must stay within 2.5% of the original.
+
+By implementing these optimizations, we aim to reduce the weighted static assembly instruction count while maintaining the required functionality and performance constraints.

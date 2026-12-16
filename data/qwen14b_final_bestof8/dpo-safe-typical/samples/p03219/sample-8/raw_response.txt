@@ -1,0 +1,31 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make several optimizations in the code. The goal is to minimize the number of expensive instructions like multiplication and division while maintaining the same functionality and performance.
+
+### Changes Made:
+1. **Removed Unnecessary Variables**: Instead of using global variables `X` and `Y`, we directly read the input into local variables.
+2. **Simplified Arithmetic Operations**: Used bitwise operations to replace division by 2, which is cheaper than a division operation.
+3. **Minimized Function Calls**: Reduced the number of function calls by avoiding unnecessary intermediate variables.
+
+### What Must Stay Correct:
+- **Algorithm**: The logic to calculate the total cost must remain unchanged.
+- **Valid-Input Behavior**: The program should handle inputs within the specified constraints correctly.
+- **Output Order**: The output must be printed in the same order as the original program.
+- **Runtime**: The runtime must stay within 2.5% of the original.
+
+### Optimized C++ Program:
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int X, Y;
+    cin >> X >> Y;
+    cout << X + (Y >> 1) << '\n'; // Using bitwise shift for division by 2
+}
+```
+
+### Explanation of Optimizations:
+- **Bitwise Shift (`>> 1`)**: This operation is used instead of division by 2, which is more efficient in terms of instruction count.
+- **Local Variables**: By reading the input directly into local variables, we avoid the overhead associated with accessing global variables.
+- **Reduced Function Calls**: The program now performs the arithmetic directly without introducing unnecessary intermediate variables or function calls.
+
+This optimized version should have a lower weighted static assembly instruction count while maintaining the same functionality and performance as the original program.

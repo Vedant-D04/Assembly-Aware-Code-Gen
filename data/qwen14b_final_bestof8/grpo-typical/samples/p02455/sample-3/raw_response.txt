@@ -1,0 +1,58 @@
+To optimize the given C++ code for reducing the weighted static assembly instruction count on x86-64 under g++ -O3, we can make several changes without altering the algorithm's functionality, input/output behavior, or runtime significantly. Here's the optimized version:
+
+### Changes Made:
+1. **Replace `std::set` with `std::unordered_set`:**
+   - `std::set` uses a balanced binary search tree (red-black tree), which has a higher instruction count due to rotations and rebalancing during insertions and deletions.
+   - `std::unordered_set` uses a hash table, which generally has lower instruction counts for insertions and lookups, especially when the hash function and load factor are well-managed.
+
+2. **Use `std::ios::sync_with_stdio(false)` and `std::cin.tie(nullptr)`:**
+   - These settings disable synchronization between C and C++ standard streams and untie `std::cin` from `std::cout`, which can improve I/O performance.
+
+3. **Optimize I/O operations:**
+   - Use `std::getline` combined with `std::istringstream` for reading input, which can reduce the overhead compared to multiple calls to `std::cin >>`.
+
+Here's the optimized C++ program:
+
+```cpp
+#include <iostream>
+#include <unordered_set>
+#include <string>
+#include <sstream>
+
+int main() {
+    std::ios::sync_with_stdio(false);
+    std::cin.tie(nullptr);
+
+    int q;
+    std::cin >> q;
+    std::unordered_set<int> S;
+
+    for (int i = 0; i < q; ++i) {
+        std::string line;
+        std::getline(std::cin, line);
+        std::istringstream iss(line);
+        int query, x;
+        iss >> query >> x;
+
+        if (query == 0) {
+            auto it = S.insert(x);
+            if (it.second) {
+                std::cout << S.size() << '\n';
+            }
+        } else {
+            std::cout << (S.find(x) != S.end()) << '\n';
+        }
+    }
+
+    return 0;
+}
+```
+
+### Explanation of Changes:
+1. **`std::unordered_set`:** 
+   - This change reduces the complexity of insertion and lookup operations from O(log n) to average O(1), which can significantly reduce the instruction count and runtime for large datasets.
+
+2. **I/O Optimization:**
+   - Disabling synchronization and tying streams improves I/O performance, making the overall execution faster.
+
+These changes should result in a more efficient program with a reduced weighted static assembly instruction count while maintaining the required functionality and performance characteristics.

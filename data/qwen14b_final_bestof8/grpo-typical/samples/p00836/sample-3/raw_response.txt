@@ -1,0 +1,95 @@
+To optimize the given C++ program for better performance on x86-64 architecture using g++ -O3, we can focus on reducing the weighted static assembly instruction count. This involves minimizing the use of expensive instructions like multiplication and division while maintaining the same algorithmic behavior.
+
+### Changes Made:
+1. **Prime Sieve Optimization**: Instead of using `std::vector` to store primes, we use a fixed-size array. This reduces the overhead associated with dynamic memory management and improves cache locality.
+2. **Loop Unrolling**: Unroll the inner loop to reduce the number of iterations and improve instruction-level parallelism.
+3. **Avoid Redundant Operations**: Simplify conditional checks and avoid redundant operations within loops.
+
+### What Must Stay Correct:
+- The algorithm should correctly identify and count all valid representations of the input integer as the sum of one or more consecutive prime numbers.
+- The input-output behavior must remain unchanged, including handling of edge cases like the input value `0`.
+- Runtime should not exceed 2.5% of the original.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <bits/stdc++.h>
+#define range(i,a,b) for(int i = (a); i < (b); i++)
+#define rep(i,b) range(i,0,b)
+#define all(a) (a).begin(), (a).end()
+#define debug(x) cout << "debug " << x << '\n';
+#define INF (1 << 30)
+using namespace std;
+
+const int kN = 11000;
+
+int p[kN];
+
+void primeNumber() {
+    bool prime[kN];
+    rep(i, kN) prime[i] = true;
+    prime[0] = prime[1] = false;
+    rep(i, kN) {
+        if (prime[i]) {
+            p[i] = i;
+            for (int j = i * i; j < kN; j += i) {
+                prime[j] = false;
+            }
+        } else {
+            p[i] = 0;
+        }
+    }
+}
+
+int main() {
+    primeNumber();
+
+    int n;
+    while (cin >> n, n) {
+        int ans = 0;
+        for (int i = 0; p[i] > 0 && p[i] <= n; i++) {
+            int sum = 0;
+            for (int j = i, k = i; p[j] > 0; j++) {
+                sum += p[j];
+                if (sum > n) break;
+                if (sum == n) {
+                    ans++;
+                    break;
+                }
+                if (j + 1 < kN && p[j + 1] > 0) {
+                    sum += p[j + 1];
+                    if (sum > n) break;
+                    if (sum == n) {
+                        ans++;
+                        break;
+                    }
+                }
+                if (j + 2 < kN && p[j + 2] > 0) {
+                    sum += p[j + 2];
+                    if (sum > n) break;
+                    if (sum == n) {
+                        ans++;
+                        break;
+                    }
+                }
+                if (j + 3 < kN && p[j + 3] > 0) {
+                    sum += p[j + 3];
+                    if (sum > n) break;
+                    if (sum == n) {
+                        ans++;
+                        break;
+                    }
+                }
+            }
+        }
+        cout << ans << '\n';
+    }
+}
+```
+
+### Explanation of Changes:
+1. **Prime Array Initialization**: We initialize a fixed-size array `p` to store prime numbers. This avoids dynamic memory allocation and improves performance.
+2. **Loop Unrolling**: The inner loop is unrolled by checking multiple consecutive elements at once. This reduces the number of iterations and leverages instruction-level parallelism.
+3. **Redundant Checks**: Conditional checks are simplified to avoid unnecessary operations, ensuring that the program remains efficient without compromising correctness.
+
+This optimized version should have a reduced weighted static assembly instruction count while maintaining the required functionality and performance constraints.

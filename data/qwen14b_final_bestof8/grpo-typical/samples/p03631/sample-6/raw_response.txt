@@ -1,0 +1,43 @@
+To reduce the weighted static assembly instruction count on x86-64 while preserving the algorithm, valid-input behavior, output order, and keeping runtime within 2.5% of the original, we can optimize the C++ code. The original code uses a `std::string` to store the input and perform comparisons, which results in a higher instruction count due to string operations. By using an integer for input and performing arithmetic to check the palindrome condition, we can reduce the instruction count.
+
+### Changes Made:
+1. **Input Handling**: Instead of reading the input as a string, read it as an integer.
+2. **Palindrome Check**: Use arithmetic operations to extract digits and compare them.
+
+### What Must Stay Correct:
+- The program must correctly determine if a three-digit number is a palindrome.
+- The input must be a three-digit integer between 100 and 999.
+- The output must be "Yes" if the number is a palindrome and "No" otherwise.
+- The runtime must remain within 2.5% of the original.
+
+### Optimized C++ Program:
+```cpp
+#include <iostream>
+
+int main() {
+    int n;
+    std::cin >> n;
+    
+    // Extract digits
+    int hundreds = n / 100;
+    int units = n % 10;
+    
+    // Check if the number is a palindrome
+    if (hundreds == units) {
+        std::cout << "Yes\n";
+    } else {
+        std::cout << "No\n";
+    }
+    
+    return 0;
+}
+```
+
+### Explanation:
+- **Input Handling**: The input is read directly into an integer `n`, reducing the overhead of string handling.
+- **Digit Extraction**: 
+  - `hundreds` is obtained by integer division of `n` by 100.
+  - `units` is obtained using the modulus operation `n % 10`.
+- **Palindrome Check**: The condition `if (hundreds == units)` checks if the first and last digits are the same, which is sufficient for determining if a three-digit number is a palindrome.
+
+This approach reduces the instruction count by avoiding string operations and leveraging simple arithmetic, which is more efficient in terms of both static instruction count and runtime.

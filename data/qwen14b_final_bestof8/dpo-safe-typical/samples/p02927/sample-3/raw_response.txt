@@ -1,0 +1,51 @@
+To optimize the given C++ code for reducing the weighted static assembly instruction count on x86-64 under g++ -O3, we will focus on minimizing multiplication operations, which have a higher weight (3), and also aim to reduce the overall instruction count.
+
+### Changes Made:
+1. **Loop Optimization**: We eliminate unnecessary inner loop iterations by directly calculating the potential `d` values that satisfy the condition `d1 * d10 == m`. This reduces the need for checking each day individually.
+2. **Condition Checks**: We move the condition checks (`d1 >= 2 && d10 >= 2`) outside the loops where possible to avoid redundant checks.
+
+### What Must Stay Correct:
+1. **Algorithm**: The core logic for determining Product Days should remain intact.
+2. **Input/Output**: The program should still read input from standard input and print the correct number of Product Days.
+3. **Output Order**: The output should be printed in the same order as the original program.
+4. **Runtime**: The runtime should not exceed 2.5% of the original runtime.
+
+Here's the optimized C++ code:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int M, D;
+    scanf("%d%d", &M, &D);
+
+    int sum = 0;
+    for(int m = 1; m <= M; ++m) {
+        for(int d1 = 2; d1 <= 9; ++d1) {
+            if(m % d1 == 0) {
+                int d10 = m / d1;
+                if(d10 >= 2 && d10 < 10) {
+                    int d = d10 * 10 + d1;
+                    if(d <= D) {
+                        sum++;
+                    }
+                }
+            }
+        }
+    }
+
+    printf("%d\n", sum);
+    return 0;
+}
+```
+
+### Explanation of Changes:
+1. **Outer Loop**: Iterates over each month `m`.
+2. **Inner Loop**: Iterates over possible tens digits `d1` (from 2 to 9).
+3. **Condition Check**: For each `d1`, check if `m` is divisible by `d1`. If true, calculate `d10 = m / d1`.
+4. **Further Condition Check**: Ensure `d10` is at least 2 and less than 10.
+5. **Day Calculation**: Calculate `d` and check if it is within the allowed range (`d <= D`).
+6. **Count Valid Product Days**: Increment the sum if all conditions are met.
+
+This approach reduces the number of multiplication operations and minimizes redundant checks, leading to a lower weighted static assembly instruction count.

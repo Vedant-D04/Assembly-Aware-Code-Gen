@@ -1,0 +1,300 @@
+{
+  "problem_id": "p03733",
+  "seed_count": 93.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 77,
+      "input_tokens": 505,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 42,
+      "weighted_instruction_count": 42.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "4",
+          "expected_excerpt": "7\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "5",
+          "expected_excerpt": "8\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "-1294967296",
+          "expected_excerpt": "2000000000\n"
+        },
+        {
+          "number": 4,
+          "status": "sample_fail",
+          "actual_excerpt": "0",
+          "expected_excerpt": "1\n"
+        },
+        {
+          "number": 5,
+          "status": "sample_fail",
+          "actual_excerpt": "311",
+          "expected_excerpt": "67\n"
+        }
+      ],
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 88,
+      "input_tokens": 505,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03733/sample-1/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03733/sample-1/solution.cpp:11:25: error: no matching function for call to \u2018min(long long int, int&)\u2019\n   11 |                 ans+=min(x-lst,m);\n      |                      ~~~^~~~~~~~~\nIn file included from /usr/include/c++/11/algorithm:61,\n                 from /scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03733/sample-1/solution.cpp:2:\n/usr/include/c++/11/bits/stl_algobase.h:230:5: note: candidate: \u2018template<class _Tp> constexpr const _Tp& std::min(const _Tp&, const _Tp&)\u2019\n  230 |     min(const _Tp& __a, const _Tp& __b)\n      |     ^~~\n/usr/include/c++/11/bits/stl_algobase.h:230:5: note:   template argument deduction/substitution failed:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03733/sample-1/solution.cpp:11:25: note:   deduced conflicting types for parameter \u2018const _Tp\u2019 (\u2018long long int\u2019 and \u2018int\u2019)\n   11 |                 ans+=min(x-lst,m);\n      |                      ~~~^~~~~~~~~\nIn file included from /usr/include/c++/11/algorithm:61,\n                 from /scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03733/sample-1/solution.cpp:2:\n/usr/include/c++/11/bits/stl_algobase.h:278:5: note: candidate: \u2018template<class _Tp, class _Compare> constexpr const _Tp& std::min(const _Tp&, const _Tp&, _Compare)\u2019\n  278 |     min(const _Tp& __a, const _Tp& __b, _Compare __comp)\n      |     ^~~\n/usr/include/c++/11/bits/stl_algobase.h:278:5: note:   template argument deduction/substitution failed:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03733/sample-1/solution.cpp:11:25: note:   deduced conflicting types for parameter \u2018const _Tp\u2019 (\u2018long long int\u2019 and \u2018int\u2019)\n   11 |                 ans+=min(x-lst,m);\n      |                      ~~~^~~~~~~~~\nIn file included from /usr/include/c++/11/algorithm:62,\n                 from /scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03733/sample-1/solution.cpp:2:\n/usr/include/c++/11/bits/stl_algo.h:3449:5: note: candidate: \u2018template<class _Tp> constexpr _Tp std::min(std::initializer_list<_Tp>)\u2019\n 3449 |     min(initializer_list<_Tp> __l)\n      |     ^~~\n/usr/include/c++/11/bits/stl_algo.h:3449:5: note:   template argument deduction/substitution failed:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03733/sample-1/solution.cpp:11:25: note:   mismatched types \u2018std::initializer_list<_Tp>\u2019 and \u2018long long int\u2019\n   11 |                 ans+=min(x-lst,m);\n      |                      ~~~^~~~~~~~~\nIn file included from /usr/include/c++/11/algorithm:62,\n                 from /scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03733/sample-1/solution.cpp:2:\n/usr/include/c++/11/bits/stl_algo.h:3455:5: note: candidate: \u2018template<class _Tp, class _Compare> constexpr _Tp std::min(std::initializer_list<_Tp>, _Compare)\u2019\n 3455 |     min(initializer_list<_Tp> __l, _Compare __comp)\n      |     ^~~\n/usr/include/c++/11/bits/stl_algo.h:3455:5: note:   template argument deduction/substitution failed:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03733/sample-1/solution.cpp:11:25: note:   mismatched types \u2018std::initializer_list<_Tp>\u2019 and \u2018long long int\u2019\n   11 |                 ans+=min(x-lst,m);\n      |                      ~~~^~~~~~~~~\n",
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 101,
+      "input_tokens": 505,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 48,
+      "weighted_instruction_count": 48.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "5",
+          "expected_excerpt": "7\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.842235,
+          "child_cpu_ms": 2.563000000000315
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "3000000000",
+          "expected_excerpt": "2000000000\n"
+        },
+        {
+          "number": 4,
+          "status": "sample_pass",
+          "wall_ms": 4.780292,
+          "child_cpu_ms": 2.456000000000458
+        },
+        {
+          "number": 5,
+          "status": "sample_fail",
+          "actual_excerpt": "83",
+          "expected_excerpt": "67\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 104,
+      "input_tokens": 505,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 43.0,
+      "count_reduction_percent": 53.763440860215056,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 0.985728702884538,
+      "paired_interval_95": [
+        0.9780071715984869,
+        0.9953235354261369
+      ],
+      "arm": "sample",
+      "draw": 3,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 5,
+        "original_total": 5,
+        "generated_passed": 93,
+        "generated_total": 93,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 56,
+      "input_tokens": 505,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03733/sample-4/solution.cpp:4:1: warning: ISO C++ forbids declaration of \u2018main\u2019 with no type [-Wreturn-type]\n    4 | main(){\n      | ^~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03733/sample-4/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03733/sample-4/solution.cpp:6:34: error: \u2018max\u2019 was not declared in this scope\n    6 | while(n--)scanf(\"%lld\",&ans),ans=max(ans,last+=t);\n      |                                  ^~~\n",
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 131,
+      "input_tokens": 505,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 66.0,
+      "count_reduction_percent": 29.032258064516128,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 0.9901988474406641,
+      "paired_interval_95": [
+        0.9850569485657461,
+        0.9942487806078956
+      ],
+      "arm": "sample",
+      "draw": 5,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 5,
+        "original_total": 5,
+        "generated_passed": 93,
+        "generated_total": 93,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 108,
+      "input_tokens": 505,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 47,
+      "weighted_instruction_count": 47.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "4",
+          "expected_excerpt": "7\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "4",
+          "expected_excerpt": "8\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "1001000000",
+          "expected_excerpt": "2000000000\n"
+        },
+        {
+          "number": 4,
+          "status": "sample_pass",
+          "wall_ms": 4.517188,
+          "child_cpu_ms": 2.4049999999995464
+        },
+        {
+          "number": 5,
+          "status": "sample_fail",
+          "actual_excerpt": "57",
+          "expected_excerpt": "67\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 105,
+      "input_tokens": 505,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 47,
+      "weighted_instruction_count": 47.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_pass",
+          "wall_ms": 5.216026,
+          "child_cpu_ms": 2.752000000000976
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.817622,
+          "child_cpu_ms": 2.565999999999846
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "1999000000\n",
+          "expected_excerpt": "2000000000\n"
+        },
+        {
+          "number": 4,
+          "status": "sample_pass",
+          "wall_ms": 4.537971,
+          "child_cpu_ms": 2.444000000000557
+        },
+        {
+          "number": 5,
+          "status": "sample_fail",
+          "actual_excerpt": "-1369\n",
+          "expected_excerpt": "67\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 84,
+      "input_tokens": 505,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 42,
+      "weighted_instruction_count": 42.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "4\n",
+          "expected_excerpt": "7\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "5\n",
+          "expected_excerpt": "8\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "1000000001\n",
+          "expected_excerpt": "2000000000\n"
+        },
+        {
+          "number": 4,
+          "status": "sample_pass",
+          "wall_ms": 4.616803,
+          "child_cpu_ms": 2.44599999999906
+        },
+        {
+          "number": 5,
+          "status": "sample_fail",
+          "actual_excerpt": "58\n",
+          "expected_excerpt": "67\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

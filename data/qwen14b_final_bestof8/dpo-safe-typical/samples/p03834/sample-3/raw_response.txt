@@ -1,0 +1,30 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make several changes to the original C++ code. The goal is to minimize the number of instructions while preserving the algorithm, valid-input behavior, output order, and keeping the runtime within 2.5% of the original.
+
+Here's the optimized C++17 program:
+
+```cpp
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    char s[20];
+    cin >> s;
+    s[5] = ' ';
+    s[13] = ' ';
+    cout << s << '\n';
+}
+```
+
+### Changes Made:
+1. **Removed Unnecessary Headers**: We removed headers like `<cmath>`, `<vector>`, and `<algorithm>` since they are not used in the program.
+2. **Changed `string` to `char[]`**: Instead of using `std::string`, which involves dynamic memory allocation and more complex operations, we use a fixed-size character array `char s[20];`. This avoids the overhead of dynamic memory management and reduces the instruction count.
+3. **Direct Access**: We directly access the array elements to replace the commas with spaces, which is more efficient than using `s.at(5)` and `s.at(13)`.
+
+### What Must Stay Correct:
+- The program must still read a string of length 19 from standard input.
+- The program must replace the commas at positions 5 and 13 with spaces.
+- The program must output the modified string followed by a newline character.
+- The program must handle valid inputs correctly and maintain the order of the output.
+
+This optimized version should have a lower instruction count and maintain performance close to the original.

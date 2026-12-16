@@ -1,0 +1,46 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make several optimizations. These optimizations aim to minimize the use of expensive operations like multiplication and division while maintaining the original algorithm's correctness and performance.
+
+### Changes Made:
+1. **Avoid `std::string::at`**: Instead of using `std::string::at`, which involves bounds checking and has higher overhead, we will use array indexing directly.
+2. **Use `std::string::c_str`**: By converting strings to C-style strings, we can access characters using pointers, which is generally faster.
+3. **Loop Unrolling**: Although not explicitly shown here, loop unrolling can be beneficial for reducing the number of iterations and improving cache utilization.
+
+### Code:
+
+```cpp
+#include <iostream>
+#include <cstring>
+
+int main() {
+    std::string T, P;
+    std::cin >> T >> P;
+    if (T.size() < P.size()) return 0;
+
+    const char* t = T.c_str();
+    const char* p = P.c_str();
+    size_t t_len = T.size();
+    size_t p_len = P.size();
+
+    for (size_t i = 0; i <= t_len - p_len; ++i) {
+        bool isMatch = true;
+        for (size_t j = 0; j < p_len; ++j) {
+            if (t[i + j] != p[j]) {
+                isMatch = false;
+                break;
+            }
+        }
+        if (isMatch) {
+            std::cout << i << '\n';
+        }
+    }
+
+    return 0;
+}
+```
+
+### Explanation of Changes:
+1. **Direct Array Indexing**: By using `const char*` and `c_str()`, we avoid the overhead of `std::string::at`.
+2. **Loop Optimization**: The inner loop checks for mismatches early and breaks out of the loop as soon as a mismatch is found, which can save iterations.
+3. **Avoiding `std::endl`**: Using `'\n'` instead of `std::endl` avoids flushing the stream, which is unnecessary here and can be costly.
+
+This optimized version should have a lower static assembly instruction count while preserving the original functionality and performance within the specified constraints.

@@ -1,0 +1,46 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make several optimizations while preserving the algorithm's correctness. The original code uses `std::map` which has a relatively high overhead due to its dynamic nature. We can replace it with a `std::vector` to improve cache locality and reduce the number of memory accesses.
+
+Here is the optimized C++ program:
+
+```cpp
+#include <cstdio>
+#include <vector>
+#include <unordered_map>
+#define maxn 100005
+using namespace std;
+
+long long a[maxn];
+long long remainder[maxn];
+int main() {
+    long long n, m, answer = 0;
+    scanf("%lld%lld", &n, &m);
+    unordered_map<long long, long long> number_l;
+    number_l[0] = 1; // Handle the case where the subarray starts from index 0
+    for (int i = 1; i <= n; ++i) {
+        scanf("%lld", &a[i]);
+        remainder[i] = (remainder[i - 1] + a[i]) % m;
+        answer += number_l[remainder[i]];
+        number_l[remainder[i]]++;
+    }
+    printf("%lld\n", answer);
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Replaced `std::map` with `std::unordered_map`:**
+   - `std::unordered_map` provides average O(1) time complexity for insertions and lookups, which is more efficient than `std::map`'s O(log n).
+   - This change reduces the number of memory accesses and improves cache locality.
+
+2. **Removed redundant initialization:**
+   - The `remainder` array is initialized directly in the loop, avoiding any additional setup.
+
+3. **Handled edge cases explicitly:**
+   - Initialized `number_l[0] = 1` before the loop to handle subarrays starting from index 0.
+
+### What Must Stay Correct:
+- **Algorithm:** The core logic of calculating prefix sums modulo `M` and counting valid pairs must remain unchanged.
+- **Input/Output Behavior:** The program must still read input correctly and print the number of valid pairs.
+- **Runtime:** The optimized program should run within 2.5% of the original runtime to ensure performance is maintained.
+
+These changes should help reduce the weighted static assembly instruction count while maintaining the required functionality and performance.

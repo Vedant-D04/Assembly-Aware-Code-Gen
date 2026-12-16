@@ -1,0 +1,66 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we need to optimize the given C++ program. The original program uses the `std::set_difference` function, which may not be optimized for performance in terms of instruction count. We can achieve better performance by manually implementing the set difference operation using two pointers technique.
+
+Changes made:
+1. Removed the use of `std::set_difference`.
+2. Implemented the set difference operation using two pointers.
+3. Optimized the input and output operations.
+
+Here's the optimized C++ program:
+
+```cpp
+#include <bits/stdc++.h>
+
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int n, m;
+    cin >> n;
+    vector<int> a(n);
+    for(int i = 0; i < n; ++i) {
+        cin >> a[i];
+    }
+    cin >> m;
+    vector<int> b(m);
+    for(int i = 0; i < m; ++i) {
+        cin >> b[i];
+    }
+
+    int i = 0, j = 0;
+    while(i < n && j < m) {
+        if(a[i] < b[j]) {
+            cout << a[i] << '\n';
+            ++i;
+        } else if(a[i] > b[j]) {
+            ++j;
+        } else {
+            ++i;
+            ++j;
+        }
+    }
+    while(i < n) {
+        cout << a[i] << '\n';
+        ++i;
+    }
+
+    return 0;
+}
+```
+
+### Explanation of Changes:
+
+1. **Removed `std::set_difference`:** 
+   - The original program uses `std::set_difference`, which is a high-level function that might not be optimized for instruction count. By manually implementing the set difference operation, we can reduce the number of instructions.
+
+2. **Implemented Two Pointers Technique:**
+   - We use two pointers `i` and `j` to traverse through vectors `a` and `b`, respectively.
+   - If `a[i]` is less than `b[j]`, it means `a[i]` is not in `b`, so we print it.
+   - If `a[i]` is greater than `b[j]`, it means `b[j]` is not in `a`, so we move the pointer `j` forward.
+   - If `a[i]` is equal to `b[j]`, both elements are present in both sets, so we move both pointers forward.
+
+3. **Optimized Input and Output:**
+   - We removed unnecessary operations and directly used `cin` and `cout` without intermediate variables where possible.
+
+This optimized version should have fewer instructions and thus better performance in terms of the weighted static assembly instruction count while maintaining the same functionality and output order as the original program.

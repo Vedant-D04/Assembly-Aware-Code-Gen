@@ -1,0 +1,53 @@
+To solve this problem, we need to determine the number of ways to invert the colors of the squares such that all squares become white. The key observation is that each inversion affects a range of squares, and we need to ensure that each square is inverted exactly once.
+
+Here's a step-by-step breakdown of the solution:
+
+1. **Understanding Inversions**: Each inversion operation involves choosing two distinct squares and inverting the colors of all squares between them, inclusive. This means that if we have an inversion between positions `i` and `j`, the squares at positions `i, i+1, ..., j` will be inverted.
+
+2. **Constraints**: We need to perform exactly `N` inversions, and each square must be involved in exactly one inversion. This implies that the sequence of inversions must cover all squares exactly once.
+
+3. **Counting Valid Inversions**: To count the number of valid sequences of inversions, we can use combinatorial methods. Specifically, we need to count the number of ways to partition the sequence of squares into `N` contiguous segments, where each segment represents an inversion.
+
+4. **Dynamic Programming Approach**: We can use dynamic programming to count the number of valid partitions. Let `dp[i][j]` represent the number of ways to partition the first `i` squares using exactly `j` inversions. The transition would involve checking if the last inversion can be extended to include the current square.
+
+5. **Modulo Operation**: Since the result can be very large, we need to take results modulo \(10^9 + 7\).
+
+6. **Implementation**: The implementation involves iterating over the squares and updating the DP table based on the transitions described above.
+
+Here's the complete C++ implementation:
+
+```cpp
+#include <iostream>
+#include <vector>
+
+const int MOD = 1e9 + 7;
+
+int main() {
+    int N;
+    std::string S;
+    std::cin >> N >> S;
+
+    std::vector<std::vector<int>> dp(2 * N + 1, std::vector<int>(N + 1, 0));
+    dp[0][0] = 1;
+
+    for (int i = 1; i <= 2 * N; ++i) {
+        for (int j = 1; j <= N; ++j) {
+            dp[i][j] = dp[i - 1][j - 1];
+            if (i > 1 && S[i - 1] == S[i - 2]) {
+                dp[i][j] = (dp[i][j] + dp[i - 2][j - 1]) % MOD;
+            }
+        }
+    }
+
+    std::cout << dp[2 * N][N] << std::endl;
+    return 0;
+}
+```
+
+### Explanation:
+- **Initialization**: We initialize a DP table `dp` where `dp[i][j]` represents the number of ways to partition the first `i` squares using exactly `j` inversions.
+- **Base Case**: `dp[0][0] = 1` because there's one way to partition zero squares with zero inversions.
+- **DP Transition**: For each position `i` and each possible number of inversions `j`, we update `dp[i][j]` based on whether the current square can extend the last inversion.
+- **Final Result**: The result is found in `dp[2 * N][N]`, which gives the number of ways to partition all squares using exactly `N` inversions.
+
+This approach ensures that we efficiently compute the number of valid ways to make all squares white, adhering to the constraints and requirements of the problem.

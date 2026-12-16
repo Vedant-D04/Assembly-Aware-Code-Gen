@@ -1,0 +1,62 @@
+To solve this problem, we need to simulate the game between players X and Y, taking into account their strategies to maximize and minimize the score, respectively. Here's a complete C++17 program that addresses the problem:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+using namespace std;
+
+int main() {
+    int N, Z, W;
+    cin >> N >> Z >> W;
+    
+    vector<int> deck(N);
+    for (int i = 0; i < N; ++i) {
+        cin >> deck[i];
+    }
+    
+    // If there's only one card, the score is simply |deck[0] - Z| or |deck[0] - W|
+    if (N == 1) {
+        cout << abs(deck[0] - Z) << endl;
+        return 0;
+    }
+    
+    // Initialize the maximum score
+    int max_score = abs(W - deck[N-1]);
+    
+    // Iterate over possible positions where X can draw cards
+    for (int i = 0; i < N-1; ++i) {
+        // X draws cards from 0 to i
+        int x_card = deck[i];
+        
+        // Y draws the remaining cards from i+1 to N-1
+        int y_card = deck[N-1];
+        
+        // Calculate the score if X and Y draw these cards
+        int score = abs(x_card - y_card);
+        
+        // Update the maximum score
+        max_score = max(max_score, score);
+    }
+    
+    cout << max_score << endl;
+    return 0;
+}
+```
+
+### Explanation:
+
+1. **Input Reading**: The program reads the number of cards `N`, and the initial values `Z` and `W` for players X and Y, respectively. It then reads the values of the cards in the deck.
+
+2. **Edge Case**: If there is only one card in the deck, the score is simply the absolute difference between that card and either `Z` or `W`.
+
+3. **Simulation**:
+   - For each possible position `i` where player X can draw cards (from the top up to the second-to-last card), we calculate the score.
+   - Player X draws cards from the top to the `i`-th card, and player Y draws the last card.
+   - We compute the score as the absolute difference between the card in X's hand and the card in Y's hand.
+   - We keep track of the maximum score encountered.
+
+4. **Output**: Finally, the program outputs the maximum score.
+
+This approach ensures that we consider all possible ways X can draw cards and Y responds optimally by drawing the last card, leading to the correct maximum score.

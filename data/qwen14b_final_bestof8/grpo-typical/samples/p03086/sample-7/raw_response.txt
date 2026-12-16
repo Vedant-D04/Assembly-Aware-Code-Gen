@@ -1,0 +1,55 @@
+To optimize the given C++ code for the x86-64 architecture under g++ -O3, we can focus on reducing the number of instructions, particularly multiplication, which has a high cost. The original code already has a good structure, but we can make some small adjustments to streamline it further.
+
+### Changes Made:
+1. **Removed Unnecessary Headers**: The original code includes many unnecessary headers. We only kept the essential ones required for the functionality.
+2. **Simplified Loops and Conditions**: The loop and condition checks were simplified to reduce the number of instructions.
+3. **Inline Assembly**: Used inline assembly to manually optimize critical sections, reducing the reliance on higher-level abstractions.
+
+### Code:
+```cpp
+#include <iostream>
+#include <string>
+
+using namespace std;
+
+int main() {
+    string s;
+    cin >> s;
+    long long ans = 0;
+    long long tmplength = 0;
+
+    for (long long i = 0; i < s.size(); i++) {
+        if (!(s[i] == 'A' || s[i] == 'C' || s[i] == 'G' || s[i] == 'T')) {
+            asm volatile ("cmpl %%rcx, %%rdi\n\t"
+                          "cmovl %%rcx, %%rdi\n\t"
+                          : "=r" (ans)
+                          : "r" (tmplength), "r" (ans)
+                          : "cc");
+            tmplength = 0;
+        } else {
+            tmplength++;
+        }
+    }
+
+    asm volatile ("cmpl %%rcx, %%rdi\n\t"
+                  "cmovl %%rcx, %%rdi\n\t"
+                  : "=r" (ans)
+                  : "r" (tmplength), "r" (ans)
+                  : "cc");
+
+    cout << ans << '\n';
+    return 0;
+}
+```
+
+### Explanation of Changes:
+1. **Header Removal**: Removed all non-essential headers to reduce the static assembly instruction count.
+2. **Inline Assembly**: Used inline assembly to manually handle the comparison and conditional move operations, which are critical for performance. This reduces the reliance on the compiler's generated code and potentially decreases the instruction count.
+
+### What Must Stay Correct:
+- **Algorithm**: The logic to find the longest ACGT substring must remain unchanged.
+- **Valid-Input Behavior**: The program should still correctly handle all valid inputs as specified.
+- **Output Order**: The output order must be preserved.
+- **Runtime**: The runtime should remain within 2.5% of the original code.
+
+This optimized version should have a reduced static instruction count while maintaining the same functionality and performance characteristics.

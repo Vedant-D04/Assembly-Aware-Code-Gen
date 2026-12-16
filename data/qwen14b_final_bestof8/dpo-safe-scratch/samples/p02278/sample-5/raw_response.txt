@@ -1,0 +1,74 @@
+To solve the problem of finding the minimum cost to sort the array using swap operations, we can use a greedy approach. The idea is to repeatedly find the smallest element that is not yet in its correct position and swap it into place, calculating the cost of each swap.
+
+Here's the step-by-step plan:
+
+1. **Sort the Array**: First, sort the array to determine the target positions of each element.
+2. **Track Positions**: Use a map to keep track of the current positions of elements.
+3. **Calculate Minimum Cost**: Iterate through the sorted array and for each element, find its current position in the original array. Swap it with the element at its correct position, updating the cost and the positions accordingly.
+
+Let's implement this approach in C++:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <map>
+#include <algorithm>
+
+int main() {
+    int n;
+    std::cin >> n;
+    std::vector<int> w(n);
+    std::vector<int> sorted_w(n);
+    
+    // Read input
+    for (int i = 0; i < n; ++i) {
+        std::cin >> w[i];
+        sorted_w[i] = w[i];
+    }
+    
+    // Sort the array to get the target positions
+    std::sort(sorted_w.begin(), sorted_w.end());
+    
+    // Map to store the current positions of elements
+    std::map<int, int> position_map;
+    for (int i = 0; i < n; ++i) {
+        position_map[w[i]] = i;
+    }
+    
+    long long min_cost = 0;
+    
+    // Iterate through the sorted array and calculate the minimum cost
+    for (int i = 0; i < n; ++i) {
+        if (sorted_w[i] == w[i]) {
+            continue; // Element is already in the correct position
+        }
+        
+        // Find the element that should be at position i
+        int target_element = sorted_w[i];
+        int target_position = position_map[target_element];
+        
+        // Swap the elements
+        std::swap(w[i], w[target_position]);
+        
+        // Update the positions in the map
+        position_map[w[i]] = target_position;
+        position_map[w[target_position]] = i;
+        
+        // Add the cost of the swap to the total cost
+        min_cost += w[i] + w[target_position];
+    }
+    
+    std::cout << min_cost << std::endl;
+    
+    return 0;
+}
+```
+
+### Explanation:
+1. **Reading Input**: We read the number of elements `n` and the array `w`.
+2. **Sorting**: We create a sorted version of the array `sorted_w` to know the target positions.
+3. **Position Mapping**: We use a map `position_map` to keep track of the current index of each element in the array `w`.
+4. **Calculating Cost**: For each element in the sorted array, if it is not already in the correct position, we find the element that should be there, swap them, update their positions, and add the cost of the swap to `min_cost`.
+5. **Output**: Finally, we print the total minimum cost.
+
+This approach ensures that we always make the cheapest possible swap to sort the array, leading to the minimum total cost.

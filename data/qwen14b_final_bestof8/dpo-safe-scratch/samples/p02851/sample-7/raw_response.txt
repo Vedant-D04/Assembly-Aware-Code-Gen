@@ -1,0 +1,74 @@
+To solve this problem, we need to count the number of non-empty contiguous subsequences in the array \(A\) such that the sum of the subsequence modulo \(K\) equals the length of the subsequence. 
+
+Here's a step-by-step breakdown of the approach:
+
+1. **Prefix Sum Modulo Calculation**:
+   - We maintain a prefix sum array where each element at index \(i\) represents the cumulative sum of elements from \(A_1\) to \(A_i\).
+   - We also keep track of the modulo \(K\) of these prefix sums.
+
+2. **Using a Map for Efficient Counting**:
+   - We use a map (or unordered_map) to store the frequency of each prefix sum modulo \(K\). This helps in quickly finding how many times a particular prefix sum modulo has occurred.
+
+3. **Count Valid Subsequences**:
+   - For each position \(i\), we calculate the prefix sum modulo \(K\) up to \(i\).
+   - We then check if there exists a previous prefix sum modulo \(j\) (where \(j = (\text{current\_prefix\_sum} \% K + K - i \% K) \% K\)) such that the difference between the current and previous prefix sum modulo \(K\) equals \(i - j\).
+
+4. **Implementation Details**:
+   - We initialize the map with an entry for zero to handle cases where the subsequence itself starts from the first element.
+   - We iterate through the array, updating the prefix sum and checking the map to count valid subsequences.
+
+Here is the complete C++17 program implementing the above logic:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <unordered_map>
+
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int N, K;
+    cin >> N >> K;
+
+    vector<long long> A(N);
+    for (int i = 0; i < N; ++i) {
+        cin >> A[i];
+    }
+
+    long long sum = 0;
+    unordered_map<int, int> mod_count;
+    mod_count[0] = 1; // Base case for subsequence starting from index 0
+    int result = 0;
+
+    for (int i = 0; i < N; ++i) {
+        sum += A[i];
+        int current_mod = (sum % K + K) % K;
+        
+        // Calculate the required mod to find valid subsequences ending at i
+        int required_mod = (current_mod - (i + 1) + K) % K;
+        
+        // Check if there are any previous prefix sums with the required mod
+        if (mod_count.find(required_mod) != mod_count.end()) {
+            result += mod_count[required_mod];
+        }
+        
+        // Update the count of the current prefix sum modulo K
+        mod_count[current_mod]++;
+    }
+
+    cout << result << endl;
+    return 0;
+}
+```
+
+### Explanation of the Code:
+- **Input Reading**: The program reads the values of \(N\), \(K\), and the array \(A\).
+- **Prefix Sum Calculation**: As we iterate through the array, we maintain a running sum and compute its modulo \(K\).
+- **Map Usage**: We use an unordered_map `mod_count` to store the frequency of each prefix sum modulo \(K\).
+- **Valid Subsequence Counting**: For each index \(i\), we determine if there exists a previous prefix sum modulo that, when subtracted from the current one, results in a subsequence whose sum modulo \(K\) equals its length. This is done by checking the map for the `required_mod`.
+- **Output**: Finally, we print the count of valid subsequences.
+
+This solution efficiently handles the constraints and ensures that the program runs within the acceptable time limit for large inputs.

@@ -1,0 +1,160 @@
+{
+  "problem_id": "p01274",
+  "seed_count": 507.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 536,
+      "input_tokens": 605,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 398,
+      "weighted_instruction_count": 400.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "-2147483514\n",
+          "expected_excerpt": "232\n"
+        }
+      ],
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 645,
+      "input_tokens": 605,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 3114,
+      "weighted_instruction_count": 3124.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "2147483647\n",
+          "expected_excerpt": "232\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 603,
+      "input_tokens": 605,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/usr/include/c++/11/bits/stl_function.h:390:20: error: no match for \u2018operator>\u2019 (operand types are \u2018const State\u2019 and \u2018const State\u2019)\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p01274/sample-2/solution.cpp:38:16:   required from here\n  390 |       { return __x > __y; }\n      |                ~~~~^~~~~",
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 475,
+      "input_tokens": 605,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 505,
+      "weighted_instruction_count": 505.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "2147483647\n",
+          "expected_excerpt": "232\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 581,
+      "input_tokens": 605,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 386,
+      "weighted_instruction_count": 388.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "timeout"
+        }
+      ],
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 498,
+      "input_tokens": 605,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 622,
+      "weighted_instruction_count": 628.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "-2147483569\n",
+          "expected_excerpt": "232\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 415,
+      "input_tokens": 605,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p01274/sample-6/solution.cpp:26:37: error: no match for \u2018operator>>\u2019 (operand types are \u2018std::basic_istream<char>::__istream_type\u2019 {aka \u2018std::basic_istream<char>\u2019} and \u2018std::vector<bool>::reference\u2019)\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p01274/sample-6/solution.cpp:26:50: error: cannot bind non-const lvalue reference of type \u2018bool&\u2019 to an rvalue of type \u2018bool\u2019\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p01274/sample-6/solution.cpp:26:50: error: cannot bind non-const lvalue reference of type \u2018short int&\u2019 to a value of type \u2018bool\u2019\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p01274/sample-6/solution.cpp:26:50: error: cannot bind non-const lvalue reference of type \u2018short unsigned int&\u2019 to a value of type \u2018bool\u2019\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p01274/sample-6/solution.cpp:26:50:   required from here\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p01274/sample-6/solution.cpp: In function \u2018int main()\u2019:\n   26 |             cin >> name[i] >> mp[i] >> isSingle[i] >> damage[i];\n      |                                     ^~ ~~~~~~~~~~~\n/usr/include/c++/11/istream:168:7: note:   conversion of argument 1 would be ill-formed:\n   26 |             cin >> name[i] >> mp[i] >> isSingle[i] >> damage[i];\n      |                                        ~~~~~~~~~~^\n/usr/include/c++/11/istream:172:7: note:   conversion of argument 1 would be ill-formed:\n   26 |             cin >> name[i] >> mp[i] >> isSingle[i] >> damage[i];\n      |                                        ~~~~~~~~~~^\n/usr/include/c++/11/istream:175:7: note:   conversion of argument 1 would be ill-formed:\n   26 |             cin >> name[i] >> mp[i] >> isSingle[i] >> damage[i];\n      |                                        ~~~~~~~~~~^",
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 659,
+      "input_tokens": 605,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p01274/sample-7/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p01274/sample-7/solution.cpp:37:50: error: ISO C++ forbids comparison between pointer and integer [-fpermissive]\n   37 |             spells[i].target = (spells[i].target == \"Single\");\n",
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 603,
+      "input_tokens": 605,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 987.0,
+      "count_reduction_percent": -94.67455621301775,
+      "arm": "sample",
+      "draw": 8,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 32,
+        "generated_total": 33,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": false,
+        "first_failure": {
+          "test": "generated-047",
+          "status": "runtime_error",
+          "input_excerpt": "3\n8000 5 30000\n3\nFlare 1 Smnnle 11\nMeteor 62 All 6000\nUltimate 80 All 9999\n0\n",
+          "expected_excerpt": "241\n",
+          "actual_excerpt": ""
+        }
+      }
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

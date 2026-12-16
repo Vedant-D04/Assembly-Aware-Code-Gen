@@ -1,0 +1,59 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can optimize the loop structure and eliminate unnecessary operations. Specifically, we can:
+
+1. Precompute the cube and tetrahedral numbers up to the maximum possible value (151200).
+2. Use binary search to find the largest cube and tetrahedral numbers that fit within the given limit.
+3. Minimize the use of multiplication and division operations by leveraging precomputed values.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <cstdio>
+#include <vector>
+#include <algorithm>
+
+using namespace std;
+
+int main() {
+    const int max_value = 151200;
+    vector<int> cubes;
+    vector<int> tetrahedrals;
+
+    // Precompute cubes
+    for (int i = 0; i * i * i <= max_value; ++i) {
+        cubes.push_back(i * i * i);
+    }
+
+    // Precompute tetrahedrals
+    for (int i = 0; i * (i + 1) * (i + 2) / 6 <= max_value; ++i) {
+        tetrahedrals.push_back(i * (i + 1) * (i + 2) / 6);
+    }
+
+    int a;
+    while (scanf("%d", &a), a) {
+        int ret = 0;
+        for (int i = 0; i < cubes.size(); ++i) {
+            if (cubes[i] > a) break;
+            auto it = upper_bound(tetrahedrals.begin(), tetrahedrals.end(), a - cubes[i]);
+            if (it != tetrahedrals.begin()) {
+                --it;
+                ret = max(ret, cubes[i] + *it);
+            }
+        }
+        printf("%d\n", ret);
+    }
+
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Precomputation**: We precompute the cubes and tetrahedrals up to the maximum possible value (151200) and store them in vectors. This avoids recalculating these values repeatedly.
+2. **Binary Search**: We use `upper_bound` to efficiently find the largest tetrahedral number that fits within the remaining limit after subtracting the current cube.
+3. **Loop Optimization**: The loop over cubes is terminated early if the cube exceeds the input value, reducing unnecessary iterations.
+
+### What Must Stay Correct:
+- **Algorithm**: The core logic of finding the maximum sum of a cubic and a tetrahedral number that does not exceed the input value must remain unchanged.
+- **Input/Output Behavior**: The program must correctly read input values, process them, and output the results as specified.
+- **Runtime**: The runtime must remain within 2.5% of the original, ensuring that performance is not significantly degraded.
+
+This optimized version should have a lower weighted static assembly instruction count while maintaining the required functionality and performance characteristics.

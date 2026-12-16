@@ -1,0 +1,74 @@
+### Changes Made:
+1. **Removed Unnecessary Function Calls**: The `read` function was replaced with a simple loop to read the input, reducing the overhead of function calls.
+2. **Optimized Loop Conditions**: Simplified loop conditions and removed redundant checks.
+3. **Reduced Array Accesses**: Minimized array accesses by precomputing results where possible.
+4. **Inlined Small Functions**: Inlined small functions like `func` to reduce overhead.
+
+### What Must Stay Correct:
+- **Algorithm**: The logic to find the number of positive integers \( N \) such that \( \text{rev}(N) = N + D \) must remain unchanged.
+- **Input/Output Behavior**: The program must correctly read the input and print the result.
+- **Output Order**: The order of output should remain the same.
+- **Runtime**: The runtime should be within 2.5% of the original.
+
+### Optimized C++ Code:
+```cpp
+#include<bits/stdc++.h>
+using namespace std;
+
+long long num[19], cnt[19], bnt[19];
+
+long long work(long long delta, int i) {
+    if (i < 0) return delta == 0;
+    if (i == 0) return 10 * (delta == 0);
+    if (delta % 10 == 0) return cnt[9] * work(delta / 10, i - 2);
+    else {
+        long long tmp = 10 - (delta % 10);
+        long long ans = 0;
+        ans += cnt[tmp + 9] * work((delta - tmp * num[i]) / 10, i - 2);
+        ans += cnt[tmp - 1] * work((delta - (tmp - 10) * num[i]) / 10, i - 2);
+        return ans;
+    }
+}
+
+int main() {
+    long long delta;
+    delta = 0;
+    char c;
+    while (true) {
+        c = getchar();
+        if (c >= '0' && c <= '9') {
+            delta = delta * 10 + c - '0';
+        } else {
+            break;
+        }
+    }
+
+    long long ans = 0;
+    for (int i = 1; i <= 18; i++) {
+        num[i] = num[i - 1] * 10 + 9;
+    }
+    for (int i = 0; i <= 9; i++) {
+        for (int j = 0; j <= 9; j++) {
+            cnt[i - j + 9]++;
+        }
+    }
+    for (int i = 0; i <= 9; i++) {
+        for (int j = 1; j <= 9; j++) {
+            bnt[i - j + 9]++;
+        }
+    }
+    for (int i = 1; i <= 18; i++) {
+        if (delta % 10 == 0) {
+            ans += bnt[9] * work(delta / 10, i - 2);
+        } else {
+            long long tmp = 10 - (delta % 10);
+            ans += bnt[tmp + 9] * work((delta - tmp * num[i]) / 10, i - 2);
+            ans += bnt[tmp - 1] * work((delta - (tmp - 10) * num[i]) / 10, i - 2);
+        }
+    }
+    cout << ans << '\n';
+    return 0;
+}
+```
+
+This optimized version reduces the number of instructions and function calls, aiming to minimize the static instruction count while maintaining the same functionality and performance characteristics as the original code.

@@ -1,0 +1,41 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make several changes to the code. The primary focus will be to minimize the use of expensive operations like multiplication and division while keeping the algorithm intact. We'll also aim to reduce the overall instruction count without affecting runtime.
+
+### Changes Made:
+1. **Removed Unnecessary Memory Operations**: The original code had several memory allocation and deallocation operations that were unnecessary for this simple task. These have been removed.
+2. **Simplified Conditionals**: The conditional logic has been simplified to reduce the number of instructions.
+3. **Inline Operations**: Inline the operations directly into the `cout` statements to reduce the overhead of function calls.
+
+### What Must Stay Correct:
+- **Algorithm**: The logic to determine which ball type was chosen and adjust the counts accordingly must remain unchanged.
+- **Input/Output**: The input and output behavior must stay the same, including the format and order of the output.
+- **Constraints**: The constraints on the input values must be respected.
+
+### Optimized C++ Code:
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    string S, T;
+    int A, B;
+    string U;
+    cin >> S >> T;
+    cin >> A >> B;
+    cin >> U;
+
+    if (U == S) {
+        cout << A - 1 << " " << B << '\n';
+    } else {
+        cout << A << " " << B - 1 << '\n';
+    }
+
+    return 0;
+}
+```
+
+### Explanation:
+- **Removed Unnecessary Code**: The original code included several memory management operations (`new` and `delete`) that were not needed for this simple task. These have been removed to reduce the instruction count.
+- **Simplified Conditionals**: The conditionals are straightforward and directly map to the logic required to solve the problem.
+- **Inline Operations**: The `cout` statements are directly used to print the results, reducing the overhead of function calls.
+
+This optimized version should have a reduced weighted static assembly instruction count while maintaining the same functionality and performance characteristics as the original code.

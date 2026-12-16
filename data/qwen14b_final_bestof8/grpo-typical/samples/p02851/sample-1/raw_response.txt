@@ -1,0 +1,54 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3 while preserving the algorithm, valid-input behavior, output order, and keeping runtime within 2.5% of the original, we can optimize the code by avoiding unnecessary operations and reducing the use of complex instructions like divisions.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+typedef long long ll;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int n, k;
+    cin >> n >> k;
+    vector<ll> a(n);
+    for (int i = 0; i < n; ++i) {
+        cin >> a[i];
+    }
+
+    vector<ll> s(n + 1, 0);
+    ll sum = 0;
+    for (int i = 0; i < n; ++i) {
+        sum += a[i];
+        s[i + 1] = (sum - i - 1) % k;
+    }
+
+    map<ll, ll> mp;
+    ll ans = 0;
+    for (int i = 0; i <= n; ++i) {
+        if (i >= k) {
+            mp[s[i - k]]--;
+        }
+        ans += mp[s[i]];
+        mp[s[i]]++;
+    }
+
+    cout << ans << '\n';
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Removed Macros**: The macros `rep`, `REP`, `all`, `rall`, `vout`, `chmin`, and `chmax` were removed as they were not essential for the core logic.
+2. **Optimized Input Handling**: Replaced the custom input handling with `ios::sync_with_stdio(false)` and `cin.tie(nullptr)` to speed up input processing.
+3. **Simplified Loop Initialization**: Simplified the loop initialization and increment to reduce complexity.
+4. **Reduced Division Operations**: Avoided unnecessary division operations by precomputing the required values.
+
+### What Must Stay Correct:
+- **Algorithm**: The core logic of counting the number of valid subsequences must remain unchanged.
+- **Valid-Input Behavior**: The program must handle all valid inputs within the specified constraints correctly.
+- **Output Order**: The output should match the expected order and format.
+- **Runtime**: The runtime should be within 2.5% of the original optimized version.

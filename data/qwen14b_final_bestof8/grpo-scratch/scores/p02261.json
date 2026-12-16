@@ -1,0 +1,186 @@
+{
+  "problem_id": "p02261",
+  "seed_count": 316.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 517,
+      "input_tokens": 598,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 373,
+      "weighted_instruction_count": 373.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "D2 C3 H4 S4 C9 \nNot stable\nD2 C3 S4 H4 C9 \nNot stable\n",
+          "expected_excerpt": "D2 C3 H4 S4 C9\nStable\nD2 C3 S4 H4 C9\nNot stable\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.307741,
+          "child_cpu_ms": 2.2719999999996077
+        }
+      ],
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 684,
+      "input_tokens": 598,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 466,
+      "weighted_instruction_count": 466.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "D2 C3 H4 S4 C9\nStable\nD2 C3 S4 H4 C9\nStable\n",
+          "expected_excerpt": "D2 C3 H4 S4 C9\nStable\nD2 C3 S4 H4 C9\nNot stable\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.411002,
+          "child_cpu_ms": 2.324000000000881
+        }
+      ],
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 610,
+      "input_tokens": 598,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 436,
+      "weighted_instruction_count": 436.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "D2 C3 H4 S4 C9\nNot stable\nD2 C3 S4 H4 C9\nNot stable\n",
+          "expected_excerpt": "D2 C3 H4 S4 C9\nStable\nD2 C3 S4 H4 C9\nNot stable\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "S1 H1\nNot stable\nS1 H1\nNot stable\n",
+          "expected_excerpt": "S1 H1\nStable\nS1 H1\nStable\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 735,
+      "input_tokens": 598,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 487.0,
+      "count_reduction_percent": -54.11392405063291,
+      "arm": "sample",
+      "draw": 3,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 2,
+        "original_total": 2,
+        "generated_passed": 85,
+        "generated_total": 85,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 537,
+      "input_tokens": 598,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 393,
+      "weighted_instruction_count": 393.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "D2 C3 H4 S4 C9\nNot stable\nD2 C3 S4 H4 C9\nNot stable\n",
+          "expected_excerpt": "D2 C3 H4 S4 C9\nStable\nD2 C3 S4 H4 C9\nNot stable\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.442206,
+          "child_cpu_ms": 2.3879999999998347
+        }
+      ],
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 712,
+      "input_tokens": 598,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p02261/sample-5/solution.cpp:23:35: error: no match for \u2018operator==\u2019 (operand types are \u2018const value_type\u2019 {aka \u2018const Card\u2019} and \u2018const value_type\u2019 {aka \u2018const Card\u2019})\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p02261/sample-5/solution.cpp:26:35: error: no match for \u2018operator==\u2019 (operand types are \u2018const value_type\u2019 {aka \u2018const Card\u2019} and \u2018const value_type\u2019 {aka \u2018const Card\u2019})\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p02261/sample-5/solution.cpp: In function \u2018bool isStable(const std::vector<Card>&, const std::vector<Card>&)\u2019:\n   23 |                     if (sorted[k] == original[i]) {\nIn file included from /usr/include/c++/11/iosfwd:40,\n      |              ~~~~~~~~~~~~~~~~~~~~~~~^~~~~\n   26 |                     if (sorted[k] == original[j]) {\nIn file included from /usr/include/c++/11/iosfwd:40,",
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 620,
+      "input_tokens": 598,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/usr/include/c++/11/bits/predefined_ops.h:270:24: error: no match for \u2018operator==\u2019 (operand types are \u2018const Card\u2019 and \u2018const Card\u2019)\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p02261/sample-6/solution.cpp:19:26:   required from here\n  270 |         { return *__it == _M_value; }\n      |                  ~~~~~~^~~~~~~~~~~",
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 656,
+      "input_tokens": 598,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/usr/include/c++/11/bits/predefined_ops.h:270:24: error: no match for \u2018operator==\u2019 (operand types are \u2018const Card\u2019 and \u2018const Card\u2019)\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p02261/sample-7/solution.cpp:21:42:   required from here\n  270 |         { return *__it == _M_value; }\n      |                  ~~~~~~^~~~~~~~~~~",
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 607,
+      "input_tokens": 598,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 395,
+      "weighted_instruction_count": 395.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "D2 C3 H4 S4 C9 \nStable\nD2 C3 S4 H4 C9 \nStable\n",
+          "expected_excerpt": "D2 C3 H4 S4 C9\nStable\nD2 C3 S4 H4 C9\nNot stable\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.529625,
+          "child_cpu_ms": 2.442999999999973
+        }
+      ],
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

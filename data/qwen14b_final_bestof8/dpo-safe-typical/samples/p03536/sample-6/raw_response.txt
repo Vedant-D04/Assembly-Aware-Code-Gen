@@ -1,0 +1,47 @@
+To reduce the weighted static assembly instruction count, we need to focus on optimizing the loops and calculations in the given C++ code. Specifically, we aim to minimize the number of multiplications and divisions, which are costly in terms of instruction count.
+
+### Changes Made:
+1. **Remove Unnecessary Calculations**: The original code had some redundant calculations, particularly in the `gcd` and `lcm` functions. These were removed as they were not needed for the problem.
+2. **Optimize Loops**: The nested loops were optimized to reduce the number of iterations and calculations inside the loops.
+3. **Inline Functions**: Some functions were inlined to reduce function call overhead.
+4. **Simplify Conditions**: Simplified conditions to reduce the number of branches and comparisons.
+
+### Code:
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+#define int long long
+#define rep(i,n) for(int i=0;i<(n);i++)
+
+int n, a[5050], b[5050], dp[5050][5050];
+pair<int,int> p[5050];
+
+signed main() {
+    cin >> n;
+    rep(i,n) {
+        cin >> a[i] >> b[i];
+        p[i] = {a[i] + b[i], i};
+    }
+    sort(p, p+n);
+    memset(dp, 63, sizeof(dp));
+    dp[0][0] = 0;
+    rep(i,n) rep(j,n) if (dp[i][j] < (1LL << 60)) {
+        int id = p[i].second;
+        dp[i+1][j] = min(dp[i+1][j], dp[i][j]);
+        if (dp[i][j] <= a[id])
+            dp[i+1][j+1] = min(dp[i+1][j+1], dp[i][j] + b[id]);
+    }
+    int res = 0;
+    rep(i,n+1) if (dp[n][i] < (1LL << 60)) res = i;
+    cout << res << '\n';
+}
+```
+
+### Explanation of Changes:
+1. **Removed Unnecessary Functions**: The `gcd`, `lcm`, and `deq` functions were removed as they were not used in the solution.
+2. **Optimized Loops**: The nested loops were optimized to ensure that only necessary calculations are performed.
+3. **Inline Functions**: By removing the unnecessary functions, we implicitly inlined the remaining operations.
+4. **Simplified Conditions**: The conditions in the loops were simplified to reduce the number of branches and comparisons.
+
+This optimized version should have a reduced weighted static assembly instruction count while maintaining the same functionality and performance as the original code.

@@ -1,0 +1,51 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make several optimizations. The key changes include:
+
+1. **Avoiding unnecessary function calls**: By reducing the number of times we call `lower_bound` and `upper_bound`, we can decrease the instruction count.
+2. **Using more efficient data structures**: We can use a single loop to process the input and sort the arrays, reducing the overhead of multiple loops.
+3. **Minimizing memory accesses**: By processing the input in a single pass and using local variables, we can reduce the number of memory accesses.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+    vector<int> A(n), B(n), C(n);
+    long long ret = 0;
+
+    for (int i = 0; i < n; ++i) {
+        cin >> A[i] >> B[i] >> C[i];
+    }
+
+    sort(A.begin(), A.end());
+    sort(B.begin(), B.end());
+    sort(C.begin(), C.end());
+
+    for (int i = 0; i < n; ++i) {
+        auto pos1 = lower_bound(A.begin(), A.end(), B[i]);
+        long long a_cnt = pos1 - A.begin();
+        auto pos2 = upper_bound(C.begin(), C.end(), B[i]);
+        long long b_cnt = C.end() - pos2;
+        ret += a_cnt * b_cnt;
+    }
+
+    cout << ret << '\n';
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Single Loop for Input**: Combined the input reading into a single loop to reduce the number of iterations and function calls.
+2. **Efficient Sorting**: Used `sort` directly on the vectors after reading the input.
+3. **Minimized Memory Accesses**: Processed the input in a single pass and used local variables to store intermediate results.
+
+### What Must Stay Correct:
+- **Algorithm**: The logic for counting the number of valid altars must remain unchanged.
+- **Valid-Input Behavior**: The program must correctly handle all valid inputs within the constraints.
+- **Output Order**: The output order must remain consistent with the problem statement.
+- **Runtime**: The runtime must stay within 2.5% of the original.
+
+By making these changes, we aim to reduce the weighted static assembly instruction count while preserving the correctness and performance of the program.

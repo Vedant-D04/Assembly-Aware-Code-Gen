@@ -1,0 +1,44 @@
+```cpp
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    string s;
+    cin >> s;
+    int n = s.length();
+    
+    // Variables to keep track of the counts of Rock and Paper used by AtCoDeer
+    int rockCount = 0;
+    int paperCount = 0;
+    
+    // Variable to store AtCoDeer's score
+    int score = 0;
+    
+    for(int i = 0; i < n; ++i) {
+        if(s[i] == 'g') { // TopCoDeer plays Rock
+            if(rockCount > paperCount) {
+                // AtCoDeer can play Paper and win
+                ++paperCount;
+                ++score;
+            } else {
+                // AtCoDeer plays Rock to follow the condition
+                ++rockCount;
+            }
+        } else { // TopCoDeer plays Paper
+            if(paperCount < rockCount) {
+                // AtCoDeer can play Rock and win
+                ++rockCount;
+                ++score;
+            } else {
+                // AtCoDeer plays Paper to follow the condition
+                ++paperCount;
+            }
+        }
+    }
+    
+    cout << score << endl;
+    return 0;
+}
+```
+This solution reads the input string `s`, then iterates through it to determine the optimal gestures for AtCoDeer based on TopCoDeer's gestures (`g` for Rock and `p` for Paper). The strategy ensures that AtCoDeer maximizes his score by winning as many games as possible while adhering to the rule that the number of Paper gestures should not exceed the number of Rock gestures at any point. The final score is then printed to the standard output.

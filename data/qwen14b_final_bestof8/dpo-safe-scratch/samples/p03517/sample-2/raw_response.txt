@@ -1,0 +1,159 @@
+To solve this problem, we need to determine the minimum possible sum of the lengths of the edges in the minimum spanning tree (MST) of the graph \( G' \) after Ringo paints the vertices. Here's a step-by-step breakdown of the approach:
+
+1. **Understand the Problem**: 
+   - We have an undirected graph \( G \) with \( N \) vertices and \( M \) edges.
+   - Each vertex can be painted with one of \( K \) colors.
+   - Some vertices are already painted, and some are not.
+   - We need to paint the unpainted vertices such that the resulting graph \( G' \) (where vertices are replaced by their colors) has an MST with the minimum possible sum of edge weights.
+
+2. **Graph Transformation**:
+   - For each edge in \( G \), if both vertices are already painted with different colors, add an edge between these colors in \( G' \).
+   - If one or both vertices are not painted, consider all possible ways to paint them to minimize the total weight of the MST in \( G' \).
+
+3. **Algorithm**:
+   - Use Kruskal's algorithm to find the MST.
+   - Sort all edges by their weights.
+   - Use a union-find data structure to manage connected components.
+   - For unpainted vertices, try painting them in different colors and see which configuration results in the smallest MST.
+
+4. **Implementation Details**:
+   - Read input and initialize structures.
+   - Process each edge, handling cases where vertices are painted or not.
+   - Use a priority queue to efficiently get the smallest edges.
+   - Implement union-find to manage connected components.
+   - Calculate the MST weight and handle cases where \( G' \) cannot be connected.
+
+Here's the complete C++17 implementation:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+struct Edge {
+    int u, v, w;
+};
+
+bool cmp(Edge e1, Edge e2) {
+    return e1.w < e2.w;
+}
+
+int find(vector<int> &parent, int i) {
+    if (parent[i] == i) return i;
+    return parent[i] = find(parent, parent[i]);
+}
+
+void unionSet(vector<int> &parent, vector<int> &rank, int x, int y) {
+    int rootX = find(parent, x);
+    int rootY = find(parent, y);
+    if (rootX != rootY) {
+        if (rank[rootX] > rank[rootY]) {
+            parent[rootY] = rootX;
+        } else if (rank[rootX] < rank[rootY]) {
+            parent[rootX] = rootY;
+        } else {
+            parent[rootY] = rootX;
+            rank[rootX]++;
+        }
+    }
+}
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(0);
+
+    int N, M, K;
+    cin >> N >> M >> K;
+
+    vector<int> color(N + 1, 0);
+    for (int i = 1; i <= N; ++i) {
+        cin >> color[i];
+    }
+
+    vector<Edge> edges(M);
+    for (int i = 0; i < M; ++i) {
+        cin >> edges[i].u >> edges[i].v >> edges[i].w;
+    }
+
+    sort(edges.begin(), edges.end(), cmp);
+
+    vector<int> parent(K + 1);
+    vector<int> rank(K + 1, 0);
+    for (int i = 1; i <= K; ++i) {
+        parent[i] = i;
+    }
+
+    long long mstWeight = 0;
+    int edgesInMST = 0;
+
+    for (auto &edge : edges) {
+        int u = edge.u, v = edge.v, w = edge.w;
+        int colorU = color[u], colorV = color[v];
+
+        if (colorU == 0) {
+            if (colorV == 0) {
+                // Both vertices are unpainted, try all combinations
+                for (int c = 1; c <= K; ++c) {
+                    for (int d = 1; d <= K; ++d) {
+                        if (c != d) {
+                            int rootC = find(parent, c);
+                            int rootD = find(parent, d);
+                            if (rootC != rootD) {
+                                unionSet(parent, rank, rootC, rootD);
+                                mstWeight += w;
+                                edgesInMST++;
+                            }
+                        }
+                    }
+                }
+            } else {
+                // Only u is unpainted
+                int rootV = find(parent, colorV);
+                for (int c = 1; c <= K; ++c) {
+                    if (c != colorV) {
+                        int rootC = find(parent, c);
+                        if (rootC != rootV) {
+                            unionSet(parent, rank, rootC, rootV);
+                            mstWeight += w;
+                            edgesInMST++;
+                        }
+                    }
+                }
+            }
+        } else if (colorV == 0) {
+            // Only v is unpainted
+            int rootU = find(parent, colorU);
+            for (int d = 1; d <= K; ++d) {
+                if (d != colorU) {
+                    int rootD = find(parent, d);
+                    if (rootD != rootU) {
+                        unionSet(parent, rank, rootU, rootD);
+                        mstWeight += w;
+                        edgesInMST++;
+                    }
+                }
+            }
+        } else {
+            // Both vertices are painted
+            if (colorU != colorV) {
+                int rootU = find(parent, colorU);
+                int rootV = find(parent, colorV);
+                if (rootU != rootV) {
+                    unionSet(parent, rank, rootU, rootV);
+                    mstWeight += w;
+                    edgesInMST++;
+                }
+            }
+        }
+    }
+
+    if (edgesInMST < K - 1) {
+        cout << -1 << "\n";
+    } else {
+        cout << mstWeight << "\n";
+    }
+
+    return 0;
+}
+```
+
+This code reads the input, processes the edges according to the problem constraints, and calculates the MST weight using Kruskal's algorithm with a union-find data structure. It handles all edge cases, including when the resulting graph \( G' \) cannot be connected.

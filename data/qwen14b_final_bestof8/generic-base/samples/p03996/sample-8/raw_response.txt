@@ -1,0 +1,38 @@
+```cpp
+#include <iostream>
+#include <vector>
+#include <unordered_map>
+
+int main() {
+    int N, M, Q;
+    std::cin >> N >> M >> Q;
+    std::vector<int> operations(Q);
+    for(int i = 0; i < Q; ++i){
+        std::cin >> operations[i];
+    }
+
+    std::unordered_map<int, int> freq;
+    for(int op : operations){
+        ++freq[op];
+    }
+
+    bool possible = true;
+    for(const auto& [num, count] : freq){
+        if(count % N != 0){
+            possible = false;
+            break;
+        }
+    }
+
+    std::cout << (possible ? "Yes" : "No") << std::endl;
+    return 0;
+}
+```
+
+This solution works as follows:
+1. Read the input values for N, M, and Q.
+2. Read the sequence of operations into a vector.
+3. Use an unordered_map to count the frequency of each operation.
+4. Check if the frequency of each operation is divisible by N.
+5. If all frequencies are divisible by N, it is possible to make all N arrays identical, otherwise, it is not possible.
+6. Print "Yes" or "No" based on the check.

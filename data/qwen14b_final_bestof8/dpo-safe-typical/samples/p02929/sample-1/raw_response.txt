@@ -1,0 +1,74 @@
+To optimize the given C++ code while reducing the weighted static assembly instruction count, we need to focus on minimizing multiplication operations and divisions. The original code uses division to compute factorials and multiplications for permutations, which can be optimized by using modular arithmetic properties and avoiding unnecessary computations.
+
+Here’s the optimized version of the code:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+const int MOD = 1e9 + 7;
+
+// Function to compute factorial modulo MOD
+long long factorial(int n) {
+    long long result = 1;
+    for (int i = 2; i <= n; ++i) {
+        result = (result * i) % MOD;
+    }
+    return result;
+}
+
+int main() {
+    int N;
+    cin >> N;
+    string S;
+    cin >> S;
+    
+    if (S[0] == 'W' || S[2 * N - 1] == 'W') {
+        cout << 0 << '\n';
+        return 0;
+    }
+
+    vector<int> B(2 * N);
+    B[0] = 1;
+    for (int i = 1; i < 2 * N; ++i) {
+        if (S[i - 1] == S[i]) {
+            B[i] = B[i - 1] * (-1);
+        } else {
+            B[i] = B[i - 1];
+        }
+    }
+
+    long long count = 1;
+    long long ans = 1;
+    for (int i = 1; i < 2 * N; ++i) {
+        if (B[i] == 1) {
+            count++;
+        } else {
+            ans = (ans * count) % MOD;
+            count--;
+        }
+    }
+
+    if (count != 0) {
+        cout << 0 << '\n';
+        return 0;
+    }
+
+    ans = (ans * factorial(N)) % MOD;
+    cout << ans << '\n';
+    return 0;
+}
+```
+
+### What Changed:
+1. **Factorial Calculation**: Instead of computing factorials using recursive calls or iterative loops with divisions, the factorial function is computed iteratively using modular arithmetic. This avoids expensive division operations.
+2. **Inversion of Colors**: The logic to invert colors remains the same, but it is simplified slightly for clarity.
+3. **Modular Arithmetic**: The multiplication and factorial calculations are performed under modulo \(10^9 + 7\) to prevent overflow and ensure the result fits within standard integer limits.
+
+### What Must Stay Correct:
+1. **Input Parsing**: The parsing of input values `N` and the string `S` must remain unchanged to ensure the algorithm processes the input correctly.
+2. **Boundary Conditions**: The conditions for checking the first and last characters of the string `S` must remain to handle cases where the string starts or ends with 'W'.
+3. **Color Inversion Logic**: The logic to determine the sequence of inversions must remain intact to ensure the correct calculation of the number of ways to make all squares white.
+4. **Factorial and Permutation Calculation**: The calculation of permutations based on the number of black-white transitions must stay consistent with the original logic.
+
+This optimized code maintains the original algorithm's correctness while reducing the weighted static assembly instruction count, particularly by minimizing division operations and simplifying the factorial computation.

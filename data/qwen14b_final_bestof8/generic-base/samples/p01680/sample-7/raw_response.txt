@@ -1,0 +1,69 @@
+To solve this problem efficiently, we need to determine the number of connected components in an undirected graph where each node represents an attribute and each edge represents a special pair. Each connected component corresponds to a set of attributes that can be transformed into each other using job changes. The number of essentially different characters is then \(2^{\text{number of connected components}}\).
+
+Here is a compact C++17 implementation that reads from standard input and writes to standard output. The implementation uses union-find (disjoint-set) data structure to find connected components efficiently.
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+const int MOD = 1'000'000'007;
+
+struct UnionFind {
+    vector<int> parent, rank;
+    UnionFind(int n) : parent(n), rank(n, 0) {
+        for (int i = 0; i < n; ++i) parent[i] = i;
+    }
+    int find(int x) {
+        return parent[x] == x ? x : parent[x] = find(parent[x]);
+    }
+    void unite(int x, int y) {
+        x = find(x);
+        y = find(y);
+        if (x != y) {
+            if (rank[x] < rank[y]) swap(x, y);
+            parent[y] = x;
+            if (rank[x] == rank[y]) ++rank[x];
+        }
+    }
+};
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    while (true) {
+        int N, M;
+        cin >> N >> M;
+        if (N == 0 && M == 0) break;
+
+        UnionFind uf(N);
+        for (int i = 0; i < M; ++i) {
+            int a, b;
+            cin >> a >> b;
+            uf.unite(a - 1, b - 1);
+        }
+
+        unordered_set<int> components;
+        for (int i = 0; i < N; ++i) {
+            components.insert(uf.find(i));
+        }
+
+        int num_components = components.size();
+        long long result = 1;
+        for (int i = 0; i < num_components; ++i) {
+            result = (result * 2) % MOD;
+        }
+
+        cout << result << '\n';
+    }
+
+    return 0;
+}
+```
+
+### Explanation:
+1. **Union-Find Data Structure**: This is used to efficiently manage and merge disjoint sets. Each attribute is initially its own set. When a special pair is encountered, the sets containing these attributes are merged.
+2. **Finding Connected Components**: After processing all special pairs, each unique root in the union-find structure represents a connected component.
+3. **Calculating the Result**: The number of essentially different characters is \(2^{\text{number of connected components}}\). Since the result can be very large, we compute it modulo \(1{,}000{,}000{,}007\).
+
+This implementation is efficient and compact, making use of modern C++ features and techniques to ensure optimal performance.

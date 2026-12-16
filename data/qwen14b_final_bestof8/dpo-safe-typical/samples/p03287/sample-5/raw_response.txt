@@ -1,0 +1,44 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make several optimizations while preserving the algorithm, valid-input behavior, and output order. Here’s what we'll change:
+
+1. Use arrays instead of maps for faster access.
+2. Avoid using `scanf` and `printf`, which are generally slower than `cin` and `cout`.
+3. Optimize loops and conditionals to reduce the number of instructions.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <iostream>
+#include <vector>
+using namespace std;
+
+const int maxn = 100005;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    long long n, m;
+    cin >> n >> m;
+    vector<long long> a(n + 1), remainder(n + 1), number_l(m, 0);
+    long long answer = 0;
+
+    for(int i = 1; i <= n; ++i) {
+        cin >> a[i];
+        remainder[i] = (remainder[i - 1] + a[i]) % m;
+        answer += number_l[remainder[i]];
+        ++number_l[remainder[i]];
+    }
+    answer += number_l[0]; // Include cases where the subarray starts from index 0
+    cout << answer << '\n';
+
+    return 0;
+}
+```
+
+Explanation of changes:
+1. **Use `ios::sync_with_stdio(false)` and `cin.tie(nullptr)`**: These lines optimize the input/output operations by disabling synchronization with C-style I/O, which improves performance.
+2. **Use `vector` instead of raw arrays**: This avoids manual memory management and provides better safety and flexibility.
+3. **Use `cin` and `cout` instead of `scanf` and `printf`**: These are generally faster and more idiomatic in C++.
+4. **Directly use modulo operation without division**: Since `remainder[i]` is calculated modulo `m`, we can directly use it without further division.
+
+These changes should help reduce the weighted static assembly instruction count while maintaining the required functionality and performance.

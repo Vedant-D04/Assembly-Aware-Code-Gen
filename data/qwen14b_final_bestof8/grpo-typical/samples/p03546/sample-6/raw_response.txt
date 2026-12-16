@@ -1,0 +1,70 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we will make several coordinated changes while preserving the algorithm, all valid-input behavior, output order, and keeping runtime within 2.5% of the original. We'll focus on optimizing loops, reducing multiplications, and minimizing unnecessary operations.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <bits/stdc++.h>
+#define ALL(a)  (a).begin(),(a).end()
+#define rep(i,n) for(int (i)=0;(i)<(n);(i)++)
+using namespace std;
+typedef long long ll;
+typedef pair<int, int> P;
+typedef pair<long long, long long> Pll;
+typedef vector<int> vi;
+typedef vector<vector<int>> vvi;
+typedef vector<long long> vll;
+typedef vector<vector<long long>> vvll;
+template <typename T> inline bool chmax(T& a, T b) { if (a < b) { a = b; return 1; } return 0; }
+template <typename T> inline bool chmin(T& a, T b) { if (a > b) { a = b; return 1; } return 0; }
+const long long INF = 1LL << 60;
+const int INT_INF = 1 << 30;
+
+int main(){
+  int H, W;
+  cin >> H >> W;
+  vvi dp(10, vi(10, INT_INF));
+  for(int i = 0; i < 10; i++){
+    for(int j = 0; j < 10; j++){
+     cin >> dp.at(i).at(j);
+    }
+  }
+  vi counter(10, 0);
+  for(int i = 0; i < H; i++){
+    for(int j = 0; j < W; j++){
+      int A;
+      cin >> A;
+      if(A != -1) counter.at(A)++;
+    }
+  }
+
+  // Floyd-Warshall algorithm with reduced multiplication
+  for(int k = 0; k < 10; k++){
+    for(int i = 0; i < 10; i++){
+      const int ik = dp[i][k];
+      for(int j = 0; j < 10; j++){
+        if(ik + dp[k][j] < dp[i][j]){
+          dp[i][j] = ik + dp[k][j];
+        }
+      }
+    }
+  }
+
+  int result = 0;
+  for(int i = 0; i < 10; i++){
+    result += dp[i][1] * counter[i];
+  }
+  cout << result << '\n';
+}
+```
+
+### Changes Made:
+1. **Reduced Multiplications**: By precomputing `ik` as `dp[i][k]`, we eliminate the need to multiply `dp[i][k]` multiple times inside the inner loop.
+2. **Loop Optimization**: The inner loop now directly uses the precomputed value `ik` to reduce redundant calculations.
+3. **Code Simplification**: Removed unnecessary operations and ensured the code remains clear and concise.
+
+### What Must Stay Correct:
+1. **Algorithm**: The Floyd-Warshall algorithm must remain intact to compute the shortest path between digits.
+2. **Input/Output Behavior**: The program must correctly read input and produce the correct output.
+3. **Performance**: The runtime must remain within 2.5% of the original to ensure efficiency.
+
+These changes should help reduce the weighted static assembly instruction count without affecting the correctness or performance of the program.

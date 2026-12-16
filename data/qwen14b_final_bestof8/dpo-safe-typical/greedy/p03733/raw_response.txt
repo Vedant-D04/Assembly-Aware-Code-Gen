@@ -1,0 +1,43 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can optimize the loop where the minimum of `t[i + 1] - t[i]` and `T` is calculated. The original code uses a combination of shifts and vectorized operations, which can be simplified to reduce the instruction count.
+
+Here's the optimized C++17 program:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+typedef long long LL;
+
+int main() {
+    LL n, T;
+    cin >> n >> T;
+    
+    vector<LL> t(n);
+    for(LL i = 0; i < n; ++i) {
+        cin >> t[i];
+    }
+    
+    t.push_back(1000000000000LL);
+    
+    LL ans = 0;
+    for(LL i = 0; i < n; ++i) {
+        ans += min(t[i + 1] - t[i], T);
+    }
+    
+    cout << ans << '\n';
+    
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Removed Macros and Templates**: The original code used macros and templates for loops and utility functions. These were replaced with standard C++ constructs to reduce complexity and improve readability.
+2. **Simplified Loop**: The loop that calculates the total time the shower emits water was simplified by directly using the `min` function without unnecessary vectorized operations.
+3. **Vector Usage**: Instead of using an array, a `vector` is used to store the input times. This simplifies memory management and avoids manual array indexing.
+
+### What Must Stay Correct:
+- **Algorithm**: The core logic of calculating the total time the shower emits water must remain unchanged.
+- **Input/Output Behavior**: The program must still read input correctly and produce the expected output.
+- **Runtime**: The runtime should remain within 2.5% of the original, ensuring that performance is not significantly impacted.
+
+This optimized version should have a reduced instruction count while maintaining the required functionality and performance characteristics.

@@ -1,0 +1,183 @@
+{
+  "problem_id": "p02635",
+  "seed_count": 619.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 193,
+      "input_tokens": 446,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 177,
+      "weighted_instruction_count": 208.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "1\n",
+          "expected_excerpt": "4\n"
+        },
+        {
+          "number": 2,
+          "status": "runtime_error",
+          "exit_code": -11,
+          "error": ""
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "0\n",
+          "expected_excerpt": "113434815\n"
+        }
+      ],
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 157,
+      "input_tokens": 446,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p02635/sample-1/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p02635/sample-1/solution.cpp:7:11: error: \u2018strlen\u2019 was not declared in this scope\n    7 |         n=strlen(s+1);\n      |           ^~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p02635/sample-1/solution.cpp:2:1: note: \u2018strlen\u2019 is defined in header \u2018<cstring>\u2019; did you forget to \u2018#include <cstring>\u2019?\n    1 | #include<cstdio>\n  +++ |+#include <cstring>\n    2 | using namespace std;\n",
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 183,
+      "input_tokens": 446,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 104,
+      "weighted_instruction_count": 116.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "1\n",
+          "expected_excerpt": "4\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "1\n",
+          "expected_excerpt": "14\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "1\n",
+          "expected_excerpt": "113434815\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 210,
+      "input_tokens": 446,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p02635/sample-3/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p02635/sample-3/solution.cpp:8:11: error: \u2018strlen\u2019 was not declared in this scope\n    8 |         n=strlen(s+1);\n      |           ^~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p02635/sample-3/solution.cpp:3:1: note: \u2018strlen\u2019 is defined in header \u2018<cstring>\u2019; did you forget to \u2018#include <cstring>\u2019?\n    2 | #include<algorithm>\n  +++ |+#include <cstring>\n    3 | using namespace std;\n",
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 224,
+      "input_tokens": 446,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p02635/sample-4/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p02635/sample-4/solution.cpp:10:36: error: \u2018exit\u2019 was not declared in this scope\n   10 |                 if(x>y)printf(\"0\"),exit(0);\n      |                                    ^~~~\n",
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 549,
+      "input_tokens": 446,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p02635/sample-5/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p02635/sample-5/solution.cpp:9:11: error: \u2018strlen\u2019 was not declared in this scope\n    9 |         n=strlen(s+1);\n      |           ^~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p02635/sample-5/solution.cpp:2:1: note: \u2018strlen\u2019 is defined in header \u2018<cstring>\u2019; did you forget to \u2018#include <cstring>\u2019?\n    1 | #include<cstdio>\n  +++ |+#include <cstring>\n    2 | #define LL long long\n",
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 258,
+      "input_tokens": 446,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 217,
+      "weighted_instruction_count": 241.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "816176518\n",
+          "expected_excerpt": "4\n"
+        },
+        {
+          "number": 2,
+          "status": "runtime_error",
+          "exit_code": -11,
+          "error": ""
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "0\n",
+          "expected_excerpt": "113434815\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 317,
+      "input_tokens": 446,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p02635/sample-7/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p02635/sample-7/solution.cpp:15:46: error: \u2018Ninv\u2019 was not declared in this scope\n   15 |         for(int i=1;i<=n;i++)b[i]=(b[i]*i%N)*Ninv[i]%N;\n      |                                              ^~~~\n",
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 112,
+      "input_tokens": 446,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 66,
+      "weighted_instruction_count": 76.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "2\n",
+          "expected_excerpt": "4\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "4\n",
+          "expected_excerpt": "14\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "1048576\n",
+          "expected_excerpt": "113434815\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

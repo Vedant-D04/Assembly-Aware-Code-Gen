@@ -1,0 +1,53 @@
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+typedef long long ll;
+const int MOD = 1e9 + 7;
+
+ll modpow(ll base, ll exp) {
+    ll res = 1;
+    while (exp > 0) {
+        if (exp & 1) res = res * base % MOD;
+        base = base * base % MOD;
+        exp >>= 1;
+    }
+    return res;
+}
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int N;
+    cin >> N;
+    string S;
+    cin >> S;
+
+    int B_count = 0;
+    for (char c : S) {
+        if (c == 'B') B_count++;
+    }
+
+    if (B_count != N) {
+        cout << "0\n";
+        return 0;
+    }
+
+    vector<int> positions;
+    for (int i = 0; i < 2 * N; ++i) {
+        if (S[i] == 'B') positions.push_back(i);
+    }
+
+    int ways = 1;
+    for (int i = 0; i < N; ++i) {
+        ways = ways * (positions[i + 1] - positions[i] - 1) % MOD;
+    }
+
+    cout << ways << "\n";
+
+    return 0;
+}
+```
+
+This solution reads the input efficiently using `ios::sync_with_stdio(false)` and `cin.tie(nullptr)`. It checks if the number of black squares (`B`) is equal to `N`, which is necessary for all squares to be made white. If not, it outputs `0` immediately. Otherwise, it calculates the number of valid ways to perform the operations to make all squares white by considering the gaps between consecutive black squares. The result is computed modulo `10^9 + 7`.

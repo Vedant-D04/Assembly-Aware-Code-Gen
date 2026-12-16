@@ -1,0 +1,43 @@
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+using namespace std;
+
+int main() {
+    long long L, N;
+    cin >> L >> N;
+    vector<long long> X(N);
+    for(auto &x : X) cin >> x;
+    X.push_back(0); // Add Takahashi's residence at coordinate 0
+    X.push_back(L); // Add the end of the lake at coordinate L
+    sort(X.begin(), X.end());
+    
+    long long max_distance = 0;
+    for(int i = 0; i < N + 2; ++i) {
+        long long d1 = (X[i] - X[i-1] + L) % L;
+        long long d2 = (X[(i+1) % (N+2)] - X[i] + L) % L;
+        max_distance = max(max_distance, max(d1, d2));
+    }
+    
+    cout << max_distance * N << endl;
+    return 0;
+}
+```
+
+This solution works as follows:
+
+1. **Input Reading**: It reads the perimeter \( L \) and the number of trees \( N \). It then reads the coordinates of the trees into a vector \( X \).
+
+2. **Handling Edge Cases**: To simplify calculations, it adds two extra points to the vector \( X \):
+   - The residence at coordinate 0.
+   - The end of the lake at coordinate \( L \).
+
+3. **Sorting**: It sorts the vector \( X \) to facilitate calculating distances between consecutive points.
+
+4. **Calculating Maximum Distance**: It iterates through the sorted vector \( X \) to calculate the maximum distance between any two consecutive points. This is done using the formula `(X[i] - X[i-1] + L) % L` to handle wrap-around at the lake's boundary.
+
+5. **Output**: It outputs the longest possible total distance Takahashi walks, which is the maximum distance found multiplied by \( N \) (the number of trees).
+
+This approach ensures that the solution is both correct and efficient, leveraging sorting and simple arithmetic to achieve the desired result.

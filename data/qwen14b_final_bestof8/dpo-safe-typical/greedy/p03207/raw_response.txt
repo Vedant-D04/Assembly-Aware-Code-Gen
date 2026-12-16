@@ -1,0 +1,48 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make several optimizations. The key changes include:
+
+1. **Avoiding Division**: Instead of performing a division operation, we can use bit shifting to achieve the same result. Dividing by 2 is equivalent to right-shifting by 1 bit.
+2. **Reducing Unnecessary Operations**: We can eliminate redundant operations and ensure that the loop is as efficient as possible.
+
+Here's the optimized C++17 program:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(0);
+    
+    int n;
+    cin >> n;
+    
+    vector<int> prices(n);
+    int max_price = 0;
+    int total_price = 0;
+    
+    for (int i = 0; i < n; ++i) {
+        cin >> prices[i];
+        total_price += prices[i];
+        if (prices[i] > max_price) {
+            max_price = prices[i];
+        }
+    }
+    
+    // Use bit shifting to divide by 2
+    int discounted_price = max_price >> 1;
+    total_price -= discounted_price;
+    
+    cout << total_price << '\n';
+    
+    return 0;
+}
+```
+
+### Explanation of Changes:
+1. **Bit Shifting for Division**: Instead of using `num / 2`, we use `max_price >> 1` to achieve the same result with fewer instructions.
+2. **Efficient Loop**: The loop now directly updates the `total_price` and checks for the maximum price in a single pass, reducing the number of operations inside the loop.
+3. **Removed Unnecessary Headers**: Removed headers that were not used (`<string>`, `<functional>`, `<utility>`, `<cstring>`, `<iomanip>`, `<numeric>`, `<cmath>`, `<queue>`, `<map>`), which helps in reducing the overall size of the compiled binary.
+
+This optimized version should have a lower weighted static assembly instruction count while maintaining the same functionality and performance characteristics as the original program.

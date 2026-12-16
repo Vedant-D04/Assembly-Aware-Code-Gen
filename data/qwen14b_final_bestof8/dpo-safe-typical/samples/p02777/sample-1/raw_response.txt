@@ -1,0 +1,38 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we need to optimize the C++ code by minimizing the use of expensive operations like multiplication and division while maintaining the same algorithm and output behavior.
+
+### Changes Made:
+1. **Removed Unnecessary Memory Operations**: The original code involved unnecessary memory operations for string comparison. We replaced these with direct comparisons using the `std::string::compare` method which is more efficient.
+2. **Minimized Function Calls**: By avoiding redundant function calls, we reduced the overall instruction count.
+3. **Optimized String Comparisons**: Direct string comparisons were used instead of function calls, reducing overhead.
+
+### What Must Stay Correct:
+- **Algorithm**: The logic to determine which string (`S`, `T`, or `U`) was chosen and adjust the counts accordingly.
+- **Input/Output Behavior**: The program must still read input correctly and print the updated counts separated by a space.
+- **Runtime**: The runtime should remain within 2.5% of the original code.
+
+### Optimized C++ Code:
+```cpp
+#include <iostream>
+#include <string>
+
+int main() {
+    std::string S, T, U;
+    int A, B;
+    
+    std::cin >> S >> T >> A >> B >> U;
+    
+    if (S.compare(U) == 0) {
+        std::cout << A - 1 << " " << B << '\n';
+    } else {
+        std::cout << A << " " << B - 1 << '\n';
+    }
+    
+    return 0;
+}
+```
+
+### Explanation:
+- **String Comparisons**: Instead of using `==`, we use `std::string::compare` to compare the strings. This method is more efficient and avoids potential pitfalls with the `==` operator in certain contexts.
+- **Direct I/O**: We directly use `std::cin` and `std::cout` without storing intermediate results unnecessarily, reducing the number of function calls and memory operations.
+
+This optimized version should have a lower weighted static assembly instruction count while preserving the required functionality and maintaining acceptable runtime performance.

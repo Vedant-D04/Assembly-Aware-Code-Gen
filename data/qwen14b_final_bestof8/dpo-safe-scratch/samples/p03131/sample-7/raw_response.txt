@@ -1,0 +1,59 @@
+To solve this problem, we need to maximize the number of biscuits Snuke can have after performing exactly \( K \) operations. The operations are:
+
+1. Hit his pocket, which increases the number of biscuits by one.
+2. Exchange \( A \) biscuits for 1 yen.
+3. Exchange 1 yen for \( B \) biscuits.
+
+The key insight is to determine when it is optimal to use each operation to maximize the number of biscuits. Here’s the approach to solve the problem:
+
+1. **Initialization**: Start with 0 biscuits and 0 yen.
+2. **Strategy**:
+   - If exchanging \( A \) biscuits for 1 yen results in more biscuits than hitting the pocket, then it's better to exchange.
+   - Otherwise, hit the pocket.
+3. **Implementation**:
+   - Use a loop to simulate the operations.
+   - Keep track of the current number of biscuits and yen.
+   - After each operation, update the counts accordingly.
+   - Continue until all \( K \) operations are performed.
+
+Here is the complete C++17 program to solve the problem:
+
+```cpp
+#include <iostream>
+#include <algorithm>
+
+int main() {
+    long long K, A, B;
+    std::cin >> K >> A >> B;
+
+    long long biscuits = 0;
+    long long yen = 0;
+
+    for (long long i = 0; i < K; ++i) {
+        if (biscuits >= A && B > A + 1) {
+            // Exchange biscuits for yen
+            biscuits -= A;
+            ++yen;
+        } else {
+            // Hit the pocket
+            ++biscuits;
+        }
+    }
+
+    // After performing all operations, exchange all yen for biscuits
+    biscuits += yen * B;
+
+    std::cout << biscuits << std::endl;
+
+    return 0;
+}
+```
+
+### Explanation:
+- **Initialization**: We start with `biscuits = 0` and `yen = 0`.
+- **Loop through \( K \) operations**:
+  - If the number of biscuits is at least \( A \) and exchanging \( A \) biscuits for 1 yen results in more biscuits than hitting the pocket (i.e., \( B > A + 1 \)), we exchange biscuits for yen.
+  - Otherwise, we simply hit the pocket to increase the number of biscuits by 1.
+- **Final Step**: After performing all operations, we exchange all remaining yen for biscuits using the rate \( B \).
+
+This strategy ensures that we maximize the number of biscuits by making optimal choices at each step.

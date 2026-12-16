@@ -1,0 +1,153 @@
+{
+  "problem_id": "p02936",
+  "seed_count": 657.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 384,
+      "input_tokens": 746,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 156,
+      "weighted_instruction_count": 156.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "timeout"
+        },
+        {
+          "number": 2,
+          "status": "timeout"
+        }
+      ],
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 162,
+      "input_tokens": 746,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 69,
+      "weighted_instruction_count": 69.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "110 11 1 0 ",
+          "expected_excerpt": "100 110 111 110\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "20 0 0 0 0 0 ",
+          "expected_excerpt": "20 20 20 20 20 20\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 745,
+      "input_tokens": 746,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p02936/sample-2/solution.cpp:16:9: error: reference to \u2018size\u2019 is ambiguous\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p02936/sample-2/solution.cpp:21:17: error: reference to \u2018size\u2019 is ambiguous\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p02936/sample-2/solution.cpp:21:26: error: reference to \u2018size\u2019 is ambiguous\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p02936/sample-2/solution.cpp:22:20: error: reference to \u2018size\u2019 is ambiguous\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p02936/sample-2/solution.cpp: In function \u2018void dfs1(int, int)\u2019:\n   16 |         size[x]=1;fa[x]=f;\n      |         ^~~~\n      |     ^~~~\n   21 |                 size[x]+=size[to];\n      |                 ^~~~\n      |     ^~~~\n   21 |                 size[x]+=size[to];\n      |                          ^~~~\n      |     ^~~~\n   22 |                 if(size[to]>size[son[x]])son[x]=to;\n      |                    ^~~~",
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 274,
+      "input_tokens": 746,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 185,
+      "weighted_instruction_count": 193.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "timeout"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "-3 -5 -5 -2 -2 0 ",
+          "expected_excerpt": "20 20 20 20 20 20\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 619,
+      "input_tokens": 746,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p02936/sample-4/solution.cpp: In function \u2018int LCA(int, int)\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p02936/sample-4/solution.cpp:31:37: error: \u2018swap\u2019 was not declared in this scope\n   31 |         if(dfn[top[u]]<dfn[top[v]]) swap(u,v);\n      |                                     ^~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p02936/sample-4/solution.cpp: In function \u2018void update(int, int, int)\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p02936/sample-4/solution.cpp:39:37: error: \u2018swap\u2019 was not declared in this scope\n   39 |         if(dfn[top[u]]<dfn[top[v]]) swap(u,v);\n      |                                     ^~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p02936/sample-4/solution.cpp:43:23: error: \u2018swap\u2019 was not declared in this scope\n   43 |     if(dfn[u]<dfn[v]) swap(u,v);\n      |                       ^~~~\n",
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 609,
+      "input_tokens": 746,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p02936/sample-5/solution.cpp:11:5: error: reference to \u2018next\u2019 is ambiguous\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p02936/sample-5/solution.cpp:25:9: error: lvalue required as increment operand\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p02936/sample-5/solution.cpp:26:27: error: reference to \u2018next\u2019 is ambiguous\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p02936/sample-5/solution.cpp:42:17: error: lvalue required as decrement operand\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p02936/sample-5/solution.cpp: In function \u2018void add(int, int)\u2019:\n   11 |     next[tot]=head[a];\n      |     ^~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p02936/sample-5/solution.cpp: In function \u2018void dfs(int)\u2019:\n   25 |     s[++top]=u;\n      |         ^~~\n   26 |     for(int i=head[u];i;i=next[i])\n      |                           ^~~~\n      |                              ^~~~\n   42 |             v=s[top--];\n      |                 ^~~",
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 495,
+      "input_tokens": 746,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p02936/sample-6/solution.cpp:6:7: error: \u2018maxn\u2019 was not declared in this scope\n    6 | int q[maxn],h,t;\n      |       ^~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p02936/sample-6/solution.cpp: In function \u2018void dfs2(int, int)\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p02936/sample-6/solution.cpp:39:24: error: \u2018min\u2019 was not declared in this scope\n   39 |                 low[u]=min(low[u],low[v]);\n      |                        ^~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p02936/sample-6/solution.cpp: In function \u2018void add_range(int, int, int)\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p02936/sample-6/solution.cpp:44:9: error: \u2018q\u2019 was not declared in this scope\n   44 |         q[++h]=l;val[h]=v;\n      |         ^\n",
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 174,
+      "input_tokens": 746,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 81,
+      "weighted_instruction_count": 81.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "100 10 1 10 ",
+          "expected_excerpt": "100 110 111 110\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "20 0 0 0 0 0 ",
+          "expected_excerpt": "20 20 20 20 20 20\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 302,
+      "input_tokens": 746,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p02936/sample-8/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p02936/sample-8/solution.cpp:27:5: error: \u2018memset\u2019 was not declared in this scope\n   27 |     memset(cnt,0,sizeof(cnt));\n      |     ^~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p02936/sample-8/solution.cpp:2:1: note: \u2018memset\u2019 is defined in header \u2018<cstring>\u2019; did you forget to \u2018#include <cstring>\u2019?\n    1 | #include<cstdio>\n  +++ |+#include <cstring>\n    2 | const int N=2e5+5;\n",
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

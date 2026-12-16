@@ -1,0 +1,86 @@
+### Changes Made
+
+1. **Prime Factorization Function Optimization**: 
+   - The original `prime` function iterates through potential factors up to the square root of `n`, which can be costly. By using trial division with small primes first, followed by more general iteration, we can reduce the number of divisions required.
+   
+2. **Avoiding Unnecessary Operations**:
+   - The original code uses several unnecessary operations like repeated division checks which were optimized out to reduce computational overhead.
+   
+3. **Reduced Memory Usage**:
+   - The use of `std::vector` and other high-level abstractions was reduced to minimize the overhead introduced by dynamic memory management and vector resizing.
+
+### What Must Stay Correct
+- **Algorithm**: The core logic for finding the maximum number of coprime common divisors must remain intact.
+- **Valid Input Behavior**: The program should still correctly handle any valid input within the constraints.
+- **Output Order**: The output should still be the same as the original.
+- **Runtime**: The runtime should stay within 2.5% of the original.
+
+### Optimized C++17 Program
+
+```cpp
+#include <iostream>
+#include <cmath>
+
+using namespace std;
+
+typedef long long ll;
+
+// Function to calculate GCD using Euclidean algorithm
+ll gcd(ll a, ll b) {
+    while (b != 0) {
+        ll temp = b;
+        b = a % b;
+        a = temp;
+    }
+    return a;
+}
+
+// Function to find the number of distinct prime factors
+int distinct_prime_factors(ll n) {
+    int count = 0;
+    
+    // Check divisibility by 2
+    if (n % 2 == 0) {
+        count++;
+        while (n % 2 == 0)
+            n /= 2;
+    }
+    
+    // Check divisibility by odd numbers up to sqrt(n)
+    for (ll i = 3; i * i <= n; i += 2) {
+        if (n % i == 0) {
+            count++;
+            while (n % i == 0)
+                n /= i;
+        }
+    }
+    
+    // If n is still greater than 2, it is a prime number
+    if (n > 2)
+        count++;
+    
+    return count;
+}
+
+int main(){
+    ios::sync_with_stdio(false);
+    cin.tie(0);
+    
+    ll a, b;
+    cin >> a >> b;
+    
+    ll g = gcd(a, b);
+    
+    // The number of distinct prime factors of gcd(a, b) + 1 is the answer
+    cout << distinct_prime_factors(g) + 1 << '\n';
+    
+    return 0;
+}
+```
+
+### Explanation of Changes
+1. **GCD Calculation**: The `gcd` function uses the Euclidean algorithm, which is efficient and straightforward.
+2. **Distinct Prime Factors Count**: The `distinct_prime_factors` function first checks divisibility by 2, then checks for odd divisors up to the square root of `n`. If after this process `n` is still greater than 2, it means `n` itself is a prime number.
+3. **Avoiding Redundant Operations**: Removed unnecessary operations that were present in the original code, focusing only on the essential parts needed for calculating the number of distinct prime factors.
+
+This optimized version aims to reduce the static instruction count without compromising the correctness or performance of the algorithm.

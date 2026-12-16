@@ -1,0 +1,52 @@
+To solve the problem, we need to simulate the game between players X and Y, where X aims to maximize the score (the absolute difference between the cards they end up with), and Y aims to minimize it. The key insight here is to use dynamic programming to determine the optimal moves for both players.
+
+Here's a compact and efficient C++17 implementation:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main(){
+    ios::sync_with_stdio(false);
+    cin.tie(0);
+
+    int N, Z, W;
+    cin >> N >> Z >> W;
+    vector<int> a(N);
+    for(auto &x: a) cin >> x;
+
+    if(N == 1){
+        cout << abs(a[0] - Z) << "\n";
+        return 0;
+    }
+
+    vector<vector<int>> dp(N+1, vector<int>(2, 0));
+    dp[N-1][0] = abs(a[N-1] - W);
+    dp[N-1][1] = abs(a[N-1] - Z);
+
+    for(int i=N-2; i>=0; --i){
+        dp[i][0] = max(abs(a[i] - W), dp[i+1][1]);
+        dp[i][1] = min(dp[i+1][0], dp[i+2][1] + abs(a[i] - Z));
+    }
+
+    cout << dp[0][0] << "\n";
+}
+```
+
+### Explanation:
+
+1. **Input Handling**: We read the number of cards `N`, the initial card values for X (`Z`) and Y (`W`), and the sequence of card values `a`.
+
+2. **Base Case**: If there is only one card, the score is simply the absolute difference between that card and Z (since X will take the only card).
+
+3. **Dynamic Programming Table Initialization**:
+   - `dp[i][0]`: The maximum score X can achieve starting from the i-th card, assuming it's X's turn.
+   - `dp[i][1]`: The minimum score X can achieve starting from the i-th card, assuming it's Y's turn.
+
+4. **DP Transition**:
+   - For X's turn (`dp[i][0]`): X can either take the i-th card and switch turns to Y with the remaining cards or skip the i-th card and let Y take it. We choose the option that maximizes the score.
+   - For Y's turn (`dp[i][1]`): Y can either let X take the i-th card and switch turns to X with the remaining cards or take the i-th card and switch turns to X with the remaining cards. We choose the option that minimizes the score.
+
+5. **Result**: The result is stored in `dp[0][0]`, which represents the maximum score X can achieve starting from the first card, assuming it's X's turn.
+
+This implementation ensures that we efficiently compute the optimal score using dynamic programming with a time complexity of \(O(N)\), making it suitable for the given constraints.

@@ -1,0 +1,66 @@
+To reduce the weighted static assembly instruction count, I'll optimize the code by eliminating unnecessary operations and reducing complex instructions. The key changes include:
+
+1. Replacing the use of `set` with an array for faster character lookup.
+2. Simplifying the loop structure to minimize conditional branches.
+3. Using a more efficient way to handle the position calculation.
+
+Here's the optimized C++17 code:
+
+```cpp
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    string s, t;
+    cin >> s >> t;
+
+    // Check if all characters of t are in s
+    bool contains[26] = {};
+    for (char c : s) contains[c - 'a'] = true;
+    for (char c : t) {
+        if (!contains[c - 'a']) {
+            cout << -1 << '\n';
+            return 0;
+        }
+    }
+
+    s += s;
+    const int n = s.size();
+
+    int64_t ans = 0;
+    int pos = 0;
+    int idx;
+    for (char c : t) {
+        idx = c - 'a';
+        while (pos < n && s[pos] != c) ++pos;
+        if (pos == n) {
+            ans += n;
+            pos = s.find(c);
+            if (pos == string::npos) {
+                cout << -1 << '\n';
+                return 0;
+            }
+        }
+        ++pos;
+    }
+    cout << ans + pos << '\n';
+
+    return 0;
+}
+```
+
+### Explanation of Changes:
+1. **Character Lookup Optimization**: 
+   - Replaced `set<char>` with a boolean array `contains[26]` to check if each character of `t` is present in `s`. This reduces the complexity of checking character presence from O(log n) to O(1).
+
+2. **Loop Structure**:
+   - Simplified the loop structure to directly find the next occurrence of the character in `t` within `s`. This eliminates the need for maintaining an array of positions for each character.
+
+3. **Position Calculation**:
+   - Used `s.find(c)` to locate the next occurrence of the character after reaching the end of `s`. This reduces the need for manual index calculations and conditional checks.
+
+These changes aim to reduce the instruction count and improve performance without altering the algorithm's correctness or runtime significantly.

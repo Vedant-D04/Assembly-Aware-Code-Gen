@@ -1,0 +1,174 @@
+{
+  "problem_id": "p00823",
+  "seed_count": 1305.0,
+  "difftest_ready": true,
+  "assembly": "excerpts_32",
+  "candidates": [
+    {
+      "status": "compile_error",
+      "generated_tokens": 870,
+      "input_tokens": 2464,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/greedy/p00823/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/greedy/p00823/solution.cpp:58:38: error: binding reference of type \u2018const char*&\u2019 to \u2018char*\u2019 discards qualifiers\n   58 |                     x = parse_number(p);\n      |                                      ^\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/greedy/p00823/solution.cpp:18:38: note:   initializing argument 1 of \u2018int parse_number(const char*&)\u2019\n   18 | inline int parse_number(const char*& p) {\n      |                         ~~~~~~~~~~~~~^\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/greedy/p00823/solution.cpp:71:38: error: binding reference of type \u2018const char*&\u2019 to \u2018char*\u2019 discards qualifiers\n   71 |                     x = parse_number(p);\n      |                                      ^\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/greedy/p00823/solution.cpp:18:38: note:   initializing argument 1 of \u2018int parse_number(const char*&)\u2019\n   18 | inline int parse_number(const char*& p) {\n      |                         ~~~~~~~~~~~~~^\n",
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 811,
+      "input_tokens": 2464,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 186,
+      "weighted_instruction_count": 190.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "",
+          "expected_excerpt": "14\nUNKNOWN\n98\n7426\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 779,
+      "input_tokens": 2464,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 773,
+      "weighted_instruction_count": 822.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "14\n41\n98\n7426\n",
+          "expected_excerpt": "14\nUNKNOWN\n98\n7426\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 959,
+      "input_tokens": 2464,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p00823/sample-3/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p00823/sample-3/solution.cpp:38:17: error: \u2018isupper\u2019 was not declared in this scope\n   38 |             if (isupper(c)) {\n      |                 ^~~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p00823/sample-3/solution.cpp:40:21: error: \u2018islower\u2019 was not declared in this scope\n   40 |                 if (islower(formula[i + 1])) {\n      |                     ^~~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p00823/sample-3/solution.cpp:48:29: error: \u2018isdigit\u2019 was not declared in this scope\n   48 |                         if (isdigit(formula[i + len])) {\n      |                             ^~~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p00823/sample-3/solution.cpp:72:21: error: \u2018isdigit\u2019 was not declared in this scope\n   72 |                 if (isdigit(formula[i])) {\n      |                     ^~~~~~~\n",
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 787,
+      "input_tokens": 2464,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p00823/sample-4/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p00823/sample-4/solution.cpp:58:36: error: cannot bind non-const lvalue reference of type \u2018char*&\u2019 to an rvalue of type \u2018char*\u2019\n   58 |         int weight = parse_formula(buffer);\n      |                                    ^~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p00823/sample-4/solution.cpp:24:26: note:   initializing argument 1 of \u2018int parse_formula(char*&)\u2019\n   24 | int parse_formula(char*& p) {\n      |                   ~~~~~~~^\n",
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 686,
+      "input_tokens": 2464,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 782,
+      "weighted_instruction_count": 831.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "14\n41\n98\n7426\n",
+          "expected_excerpt": "14\nUNKNOWN\n98\n7426\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 661,
+      "input_tokens": 2464,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 822,
+      "weighted_instruction_count": 889.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "UNKNOWN\nUNKNOWN\nUNKNOWN\nUNKNOWN\n",
+          "expected_excerpt": "14\nUNKNOWN\n98\n7426\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 737,
+      "input_tokens": 2464,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 905.0,
+      "count_reduction_percent": 30.65134099616858,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 0.9992358271043708,
+      "paired_interval_95": [
+        0.9966914267373902,
+        1.0012939312207185
+      ],
+      "arm": "sample",
+      "draw": 7,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 24,
+        "generated_total": 24,
+        "generated_excluded": 2,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 788,
+      "input_tokens": 2464,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 791.0,
+      "count_reduction_percent": 39.38697318007663,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 0.9995766554100783,
+      "paired_interval_95": [
+        0.9944578340196881,
+        1.0039200159588288
+      ],
+      "arm": "sample",
+      "draw": 8,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 24,
+        "generated_total": 24,
+        "generated_excluded": 2,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    }
+  ],
+  "seed_failed_generated_tests": [
+    "generated-032",
+    "generated-079"
+  ]
+}

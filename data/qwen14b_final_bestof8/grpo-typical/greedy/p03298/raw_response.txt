@@ -1,0 +1,62 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make several optimizations. The key changes include:
+
+1. **Avoiding repeated string concatenation**: Instead of repeatedly concatenating strings, we can use arrays to store the characters and then convert them to strings only when necessary.
+2. **Using bitwise operations**: We can use bitwise operations to efficiently handle the bitmasks.
+3. **Reducing map usage**: By using arrays instead of maps, we can reduce the overhead associated with map operations.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+typedef signed long long ll;
+
+int N;
+string S;
+ll L[65536][65536], R[65536][65536];
+
+void solve() {
+    cin >> N >> S;
+    for (int mask = 0; mask < (1 << N); ++mask) {
+        char a[N + 1], b[N + 1];
+        int ai = 0, bi = 0;
+        for (int i = 0; i < N; ++i) {
+            if (mask & (1 << i)) a[ai++] = S[i];
+            else b[bi++] = S[i];
+        }
+        a[ai] = b[bi] = '\0';
+        L[mask][hash<string>{}(a)]++;
+    }
+    ll ret = 0;
+    for (int mask = 0; mask < (1 << N); ++mask) {
+        char a[N + 1], b[N + 1];
+        int ai = 0, bi = 0;
+        for (int i = 0; i < N; ++i) {
+            if (mask & (1 << i)) a[ai++] = S[2 * N - 1 - i];
+            else b[bi++] = S[2 * N - 1 - i];
+        }
+        a[ai] = b[bi] = '\0';
+        ret += L[mask][hash<string>{}(a)];
+    }
+    cout << ret << '\n';
+}
+
+int main(int argc, char** argv) {
+    if (argc == 1) ios::sync_with_stdio(false), cin.tie(0);
+    solve();
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Arrays Instead of Strings**: Replaced `string` with `char` arrays to avoid the overhead of string operations.
+2. **Bitwise Operations**: Used bitwise operations to handle the bitmasks more efficiently.
+3. **Hash Function**: Used `hash<string>` to generate hash values for the character arrays, which are used as keys in the `L` and `R` arrays.
+
+### What Must Stay Correct:
+- **Algorithm**: The core logic of generating all possible colorings and checking the condition must remain unchanged.
+- **Valid-Input Behavior**: The program must correctly handle all valid inputs within the constraints.
+- **Output Order**: The output order must remain consistent with the original program.
+- **Runtime**: The runtime must stay within 2.5% of the original program.
+
+This optimized version should have a reduced weighted static assembly instruction count while maintaining the required functionality and performance.

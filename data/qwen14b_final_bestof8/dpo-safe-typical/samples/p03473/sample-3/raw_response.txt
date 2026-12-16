@@ -1,0 +1,33 @@
+### Changes and Constraints
+
+To reduce the weighted static assembly instruction count while preserving the algorithm, input/output behavior, and maintaining runtime within 2.5% of the original, we can optimize the expression `x = 2 * 24 - M` to avoid multiplication. Specifically, we can replace `2 * 24` with a constant value `48`. This change simplifies the arithmetic and reduces the instruction count without affecting the result or runtime.
+
+### Optimized C++ Code
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int M;
+    cin >> M;
+    int x = 48 - M; // Replaced 2 * 24 with 48
+    cout << x << '\n';
+}
+```
+
+### Explanation of Changes
+
+1. **Expression Simplification**: The original expression `2 * 24 - M` was simplified to `48 - M`. This avoids the use of multiplication, reducing the instruction count.
+2. **Preservation of Algorithm**: The logic of calculating the hours remaining until New Year at M o'clock on 30th December remains unchanged.
+3. **Input/Output Behavior**: The program still reads an integer from standard input and prints the calculated hours to standard output.
+4. **Runtime**: The runtime should remain within 2.5% of the original because the simplified arithmetic operation does not introduce any additional computational overhead.
+
+### Assembly Output Analysis
+
+The optimized code should have fewer instructions, particularly avoiding the multiplication operation. Here's a brief analysis of the expected assembly:
+
+- The subtraction `48 - M` will translate to fewer instructions compared to `2 * 24 - M`.
+- The overall structure of the program remains the same, involving input/output operations.
+
+This optimization ensures that the program runs efficiently while adhering to the constraints provided.

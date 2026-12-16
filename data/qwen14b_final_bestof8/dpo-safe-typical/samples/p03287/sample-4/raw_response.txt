@@ -1,0 +1,41 @@
+To reduce the weighted static assembly instruction count on x86-64 while preserving the algorithm's correctness and runtime, we need to focus on minimizing multiplication and division operations and optimizing loops. The original code uses a map to store remainders, which can be replaced with an array for faster access. Here's the optimized version of the program:
+
+```cpp
+#include <cstdio>
+#include <vector>
+
+const int maxn = 100005;
+using namespace std;
+
+long long remainder[maxn];
+long long a[maxn];
+long long number_l[maxn];
+
+int main() {
+    long long n, m, answer = 0;
+    scanf("%lld%lld", &n, &m);
+
+    for (int i = 1; i <= n; ++i) {
+        scanf("%lld", &a[i]);
+        remainder[i] = (remainder[i - 1] + a[i]) % m;
+        answer += number_l[remainder[i]];
+        ++number_l[remainder[i]];
+    }
+
+    answer += number_l[0];
+    printf("%lld\n", answer);
+    return 0;
+}
+```
+
+### Changes and Justifications:
+1. **Array Replacement for Map**: Replaced `map<long long, long long>` with `long long number_l[maxn]` to store the frequency of remainders. This avoids the overhead associated with map operations such as insertion and lookup.
+2. **Loop Optimization**: Simplified the loop to directly update the `remainder` array and increment the `number_l` array without additional function calls or conditional checks.
+3. **Modulo Operation**: Combined the modulo operation within the loop to ensure it is only performed once per iteration.
+
+### What Must Stay Correct:
+- **Algorithm**: The core logic for calculating remainders and counting valid pairs `(l, r)` must remain intact.
+- **Input/Output Behavior**: The program must correctly read input and print the output as specified.
+- **Runtime**: The runtime should not exceed 2.5% of the original runtime to ensure performance is maintained.
+
+This optimized version reduces the instruction count by avoiding expensive map operations and simplifying the loop structure, which should lead to better performance on modern x86-64 architectures.

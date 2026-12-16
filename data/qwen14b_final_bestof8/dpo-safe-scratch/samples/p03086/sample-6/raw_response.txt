@@ -1,0 +1,30 @@
+```cpp
+#include <iostream>
+#include <string>
+using namespace std;
+
+bool isValid(char c) {
+    return c == 'A' || c == 'C' || c == 'G' || c == 'T';
+}
+
+int main() {
+    string S;
+    cin >> S;
+    int maxLength = 0;
+    int currentLength = 0;
+
+    for (char c : S) {
+        if (isValid(c)) {
+            currentLength++;
+            maxLength = max(maxLength, currentLength);
+        } else {
+            currentLength = 0;
+        }
+    }
+
+    cout << maxLength << endl;
+    return 0;
+}
+```
+
+This C++17 program reads a string `S` from standard input, then iterates through each character in the string to check if it is an ACGT character. It keeps track of the current length of consecutive ACGT characters and updates the maximum length found. Finally, it outputs the length of the longest ACGT substring found.

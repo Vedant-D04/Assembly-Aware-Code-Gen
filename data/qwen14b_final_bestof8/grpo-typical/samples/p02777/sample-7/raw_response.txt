@@ -1,0 +1,45 @@
+To reduce the weighted static assembly instruction count while maintaining the algorithm, we can make several optimizations in the C++ code. The key changes involve minimizing the use of complex operations and reducing unnecessary memory allocations. Here’s a brief summary of the changes:
+
+1. **Eliminate Unnecessary Memory Allocations**: We will avoid dynamic memory allocation by using stack-allocated variables.
+2. **Reduce String Comparisons**: By directly comparing the input strings without using `std::string` methods that might introduce additional overhead.
+3. **Optimize Conditional Logic**: Simplify the conditional logic to reduce the number of instructions.
+
+Here is the optimized C++ program:
+
+```cpp
+#include <cstdio>
+#include <cstring>
+
+int main() {
+    char S[11], T[11], U[11];
+    int A, B;
+
+    scanf("%s %s", S, T);
+    scanf("%d %d", &A, &B);
+    scanf("%s", U);
+
+    if (strcmp(S, U) == 0) {
+        printf("%d %d\n", A - 1, B);
+    } else {
+        printf("%d %d\n", A, B - 1);
+    }
+
+    return 0;
+}
+```
+
+### Explanation of Changes:
+
+1. **Use `scanf` Instead of `std::cin`**: 
+   - `scanf` is generally more efficient than `std::cin` for simple input operations, especially when dealing with fixed-length strings.
+
+2. **Direct String Comparison**:
+   - Using `strcmp` directly compares the C-style strings without the overhead of `std::string` methods.
+
+3. **Avoid Dynamic Memory Allocation**:
+   - By using fixed-size arrays (`char S[11], T[11], U[11]`), we eliminate the need for dynamic memory management, which reduces the instruction count.
+
+4. **Simplified Conditional Logic**:
+   - The conditional logic remains straightforward, ensuring that the program retains its original functionality.
+
+This optimized version should result in a lower weighted static assembly instruction count while maintaining the same algorithmic complexity and performance characteristics.

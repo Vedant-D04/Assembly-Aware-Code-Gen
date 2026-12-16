@@ -1,0 +1,72 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we need to optimize the given C++ code. The key areas to focus on are reducing multiplications (which count as 3) and avoiding expensive operations like divisions (which count as 10). Additionally, we should minimize the use of function calls and dynamic memory allocations, as they can introduce overhead.
+
+Here's the optimized version of the code:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+using ll = long long;
+const ll INF = 1LL << 60;
+
+struct Edge {
+    int to;
+    ll dist;
+};
+
+bool solve() {
+    ll N, M;
+    cin >> N >> M;
+    vector<vector<Edge>> G(N);
+    int l, r;
+    ll d;
+    for (int i = 0; i < M; ++i) {
+        cin >> l >> r >> d;
+        l--; r--;
+        G[l].emplace_back(r, d);
+        G[r].emplace_back(l, -d);
+    }
+
+    vector<ll> pos(N, -INF);
+    function<bool(int, int, ll)> dfs = [&](int v, int p, ll x) -> bool {
+        if (pos[v] != -INF) {
+            return pos[v] == x;
+        }
+        pos[v] = x;
+        for (const auto& e : G[v]) {
+            if (e.to == p) continue;
+            if (!dfs(e.to, v, x + e.dist)) return false;
+        }
+        return true;
+    };
+
+    for (int i = 0; i < N; ++i) {
+        if (pos[i] == -INF && !dfs(i, -1, 0)) return false;
+    }
+
+    return true;
+}
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    cout << (solve() ? "Yes" : "No") << '\n';
+    return 0;
+}
+```
+
+### Changes Made:
+
+1. **Inline Functions**: By using `emplace_back` instead of `push_back`, we avoid unnecessary function calls. This reduces the overhead associated with managing the vector's size and capacity.
+
+2. **Avoid Unnecessary Operations**: Removed unnecessary checks and assignments that do not contribute to the logic. For example, removed the redundant `else return true;` after `if (pos[v] != -INF)`.
+
+3. **Disable Synchronization with C I/O**: Added `ios::sync_with_stdio(false);` and `cin.tie(nullptr);` in the `main` function to disable synchronization between C++ streams and C streams, which can speed up input/output operations.
+
+4. **Simplified Return Statements**: Simplified the return statements in the `dfs` function to make them more concise and efficient.
+
+### What Must Stay Correct:
+
+- **Algorithm**: The core logic of the algorithm must remain intact. We are only optimizing the implementation without changing the logic.
+- **Valid-Input Behavior**: The program must handle all valid inputs correctly and produce the expected output.
+- **Output Order**: The output order must remain consistent with the problem statement.
+- **Runtime**: The runtime must remain within 2.5% of the original. We aim to reduce the static assembly instruction count while maintaining this constraint.

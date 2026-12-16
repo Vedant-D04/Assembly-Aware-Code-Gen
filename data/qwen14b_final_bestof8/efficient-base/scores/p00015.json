@@ -1,0 +1,156 @@
+{
+  "problem_id": "p00015",
+  "seed_count": 399.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 368,
+      "input_tokens": 935,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 238.0,
+      "count_reduction_percent": 40.35087719298246,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 0.9959506483489838,
+      "paired_interval_95": [
+        0.9927618446419736,
+        1.003557285739783
+      ],
+      "arm": "greedy",
+      "draw": 0,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 118,
+        "generated_total": 118,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 412,
+      "input_tokens": 935,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 383.0,
+      "count_reduction_percent": 4.010025062656641,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 1.000866863581455,
+      "paired_interval_95": [
+        0.9897944331879134,
+        1.0059050974903396
+      ],
+      "arm": "sample",
+      "draw": 1,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 118,
+        "generated_total": 118,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 289,
+      "input_tokens": 935,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p00015/sample-2/solution.cpp: In function \u2018void addLargeNumbers(const string&, const string&)\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p00015/sample-2/solution.cpp:26:9: error: \u2018reverse\u2019 was not declared in this scope\n   26 |         reverse(result.begin(), result.end());\n      |         ^~~~~~~\n",
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 332,
+      "input_tokens": 935,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p00015/sample-3/solution.cpp: In function \u2018void addLargeNumbers(const string&, const string&)\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p00015/sample-3/solution.cpp:23:9: error: \u2018reverse\u2019 was not declared in this scope\n   23 |         reverse(result.begin(), result.end());\n      |         ^~~~~~~\n",
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 274,
+      "input_tokens": 935,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p00015/sample-4/solution.cpp: In function \u2018void addLargeNumbers(const string&, const string&)\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p00015/sample-4/solution.cpp:24:5: error: \u2018reverse\u2019 was not declared in this scope\n   24 |     reverse(result.begin(), result.end());\n      |     ^~~~~~~\n",
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 360,
+      "input_tokens": 935,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 250,
+      "weighted_instruction_count": 252.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "1800\n10000000000000000000000000000000000000000\n100000000000000000000000000000000000000000000000000000000000000000000000000000000\n99999999999999999999999999999999999999999999999999999999999999999999999999999999\n100000000000000000000000000000000000000000000000000000000000000000000000000000001\n200000000000000000000000000000000000000000000000000000000000000000000000000000000\n",
+          "expected_excerpt": "1800\n10000000000000000000000000000000000000000\noverflow\n99999999999999999999999999999999999999999999999999999999999999999999999999999999\noverflow\noverflow\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 320,
+      "input_tokens": 935,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p00015/sample-6/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p00015/sample-6/solution.cpp:38:13: error: \u2018reverse\u2019 was not declared in this scope\n   38 |             reverse(result.begin(), result.end());\n      |             ^~~~~~~\n",
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 289,
+      "input_tokens": 935,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p00015/sample-7/solution.cpp: In function \u2018void addLargeNumbers(const string&, const string&)\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p00015/sample-7/solution.cpp:24:9: error: \u2018reverse\u2019 was not declared in this scope\n   24 |         reverse(result.begin(), result.end());\n      |         ^~~~~~~\n",
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 531,
+      "input_tokens": 935,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 499.0,
+      "count_reduction_percent": -25.06265664160401,
+      "arm": "sample",
+      "draw": 8,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 118,
+        "generated_total": 118,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

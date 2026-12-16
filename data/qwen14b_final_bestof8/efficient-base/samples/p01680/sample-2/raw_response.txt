@@ -1,0 +1,76 @@
+To solve the problem efficiently, we need to determine the number of essentially different characters in the game based on the given attributes and special pairs. The key observation is that the problem can be reduced to finding connected components in an undirected graph where each attribute is a node and each special pair is an edge.
+
+Here's the step-by-step approach:
+
+1. **Graph Construction**: Construct an undirected graph where each attribute is a node, and each special pair `(a, b)` is an edge connecting nodes `a` and `b`.
+
+2. **Connected Components**: Use Depth-First Search (DFS) or Breadth-First Search (BFS) to find all connected components in the graph. Each connected component represents a set of attributes that can be transformed into each other.
+
+3. **Counting Essentially Different Characters**: For each connected component of size `k`, the number of essentially different characters is `2^k` because each attribute can be either light or dark independently. Sum these values for all components and take the result modulo `1,000,000,007`.
+
+4. **Efficient I/O**: Use `scanf` and `printf` for fast input and output, and ensure minimal operations to reduce the size of the generated assembly code.
+
+Here's the complete C++17 program implementing the above approach:
+
+```cpp
+#include <cstdio>
+#include <vector>
+
+const int MOD = 1000000007;
+
+void dfs(int u, const std::vector<std::vector<int>>& adj, std::vector<bool>& visited, int& component_size) {
+    visited[u] = true;
+    ++component_size;
+    for (int v : adj[u]) {
+        if (!visited[v]) {
+            dfs(v, adj, visited, component_size);
+        }
+    }
+}
+
+int main() {
+    int N, M;
+    while (true) {
+        scanf("%d %d", &N, &M);
+        if (N == 0 && M == 0) break;
+
+        std::vector<std::vector<int>> adj(N + 1);
+        for (int i = 0; i < M; ++i) {
+            int a, b;
+            scanf("%d %d", &a, &b);
+            adj[a].push_back(b);
+            adj[b].push_back(a);
+        }
+
+        std::vector<bool> visited(N + 1, false);
+        long long result = 1;
+        for (int i = 1; i <= N; ++i) {
+            if (!visited[i]) {
+                int component_size = 0;
+                dfs(i, adj, visited, component_size);
+                long long component_count = 1;
+                for (int j = 0; j < component_size; ++j) {
+                    component_count = (component_count * 2) % MOD;
+                }
+                result = (result + component_count) % MOD;
+            }
+        }
+
+        printf("%lld\n", result);
+    }
+
+    return 0;
+}
+```
+
+### Explanation:
+
+- **Graph Representation**: We use an adjacency list to represent the graph, where `adj[i]` contains all nodes directly connected to node `i`.
+  
+- **DFS Function**: The `dfs` function explores all nodes reachable from a given starting node `u`, marking them as visited and counting the size of the connected component.
+
+- **Main Loop**: For each dataset, we read the number of attributes `N` and special pairs `M`. If `N` and `M` are both zero, we terminate the program. Otherwise, we construct the graph and use DFS to find all connected components.
+
+- **Component Counting**: For each connected component, we calculate the number of essentially different characters as `2^k % MOD` and accumulate the result.
+
+- **Output**: Finally, we print the result for each dataset.

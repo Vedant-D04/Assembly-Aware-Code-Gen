@@ -1,0 +1,54 @@
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+int main() {
+    int N, X;
+    std::cin >> N >> X;
+
+    std::vector<int> m(N);
+    for (int i = 0; i < N; ++i) {
+        std::cin >> m[i];
+    }
+
+    // Sort the ingredients in ascending order
+    std::sort(m.begin(), m.end());
+
+    // Calculate the minimum Moto needed to make one of each type of doughnut
+    int min_needed = 0;
+    for (int i = 0; i < N; ++i) {
+        min_needed += m[i];
+    }
+
+    // Subtract the minimum needed from the total Moto available
+    X -= min_needed;
+
+    // Now, we need to distribute the remaining Moto to maximize the total number of doughnuts
+    int max_doughnuts = N; // Start with one of each type
+
+    // Try to add more doughnuts of the cheapest type
+    while (X >= m[0]) {
+        X -= m[0];
+        ++max_doughnuts;
+    }
+
+    std::cout << max_doughnuts << std::endl;
+
+    return 0;
+}
+```
+
+This solution works as follows:
+
+1. **Input Reading**: The program reads the number of doughnut types `N` and the total amount of Moto `X`. It then reads the amount of Moto required for each doughnut type into a vector `m`.
+
+2. **Sorting**: The vector `m` is sorted in ascending order to facilitate the greedy approach.
+
+3. **Minimum Moto Calculation**: The program calculates the minimum amount of Moto needed to make at least one of each type of doughnut. This is done by summing up the first `N` elements of the sorted vector `m`.
+
+4. **Remaining Moto Calculation**: The remaining Moto after making one of each type is calculated by subtracting the minimum Moto needed from the total Moto `X`.
+
+5. **Maximizing Doughnuts**: The program uses a greedy approach to maximize the number of doughnuts by repeatedly adding more doughnuts of the cheapest type (which is now the first element in the sorted vector `m`) until there is not enough Moto left.
+
+6. **Output**: Finally, the program outputs the maximum number of doughnuts that can be made.

@@ -1,0 +1,26 @@
+```cpp
+#include <iostream>
+#include <string>
+
+int main() {
+    std::string input;
+    while (std::getline(std::cin, input)) {
+        if (input == "#") break;
+        int n = input.size();
+        int violations = 0;
+        char prev = '0';
+        for (int i = 0; i < n; ++i) {
+            if (input[i] == prev) {
+                ++violations;
+                prev = '0'; // Reset previous to avoid consecutive violations
+            } else {
+                prev = input[i];
+            }
+        }
+        std::cout << violations << '\n';
+    }
+    return 0;
+}
+```
+
+This solution reads the input sequences until it encounters the termination character `#`. For each sequence, it counts the number of times the same foot is used consecutively by comparing each character with the previous one. If they are the same, it increments the violation counter and resets the previous character to avoid counting further consecutive violations. Finally, it outputs the number of violations for each sequence.

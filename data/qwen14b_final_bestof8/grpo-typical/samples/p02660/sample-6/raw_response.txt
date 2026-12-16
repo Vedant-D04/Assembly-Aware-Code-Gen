@@ -1,0 +1,55 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we need to optimize the `prime_factorize` function and the loop that processes the factors. The original code has several inefficiencies, particularly in the way it handles divisions and multiplications, which are costly operations.
+
+Here's a revised version of the C++ program that aims to minimize these operations:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+using ll = long long;
+
+vector<pair<ll, ll>> prime_factorize(ll n) {
+    vector<pair<ll, ll>> res;
+    for (ll i = 2; i * i <= n; i++) {
+        if (n % i != 0) continue;
+        ll ex = 0;
+        while (n % i == 0) {
+            ++ex;
+            n /= i;
+        }
+        res.emplace_back(i, ex);
+    }
+    if (n != 1) res.emplace_back(n, 1);
+    return res;
+}
+
+int main() {
+    ll N;
+    cin >> N;
+
+    int cnt = 0;
+    for (auto [p, e] : prime_factorize(N)) {
+        int k = 1;
+        while (k <= e) {
+            cnt++;
+            e -= k;
+            k++;
+        }
+    }
+
+    cout << cnt << '\n';
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Removed Unnecessary Macros**: The macros `rep`, `printVec`, `degreeToRadian`, `radianTodegree`, `chmax`, and `chmin` were removed as they were not used in the core logic.
+2. **Simplified Factorization Loop**: The inner loop for counting the number of times each factor can be divided was simplified by directly using the exponent `e`.
+3. **Used Structured Bindings**: The loop over the prime factors now uses structured bindings (`auto [p, e]`) to directly access the prime and its exponent, reducing the need for accessing elements by index.
+
+### What Must Stay Correct:
+- **Algorithm**: The core algorithm for factorizing the number and counting the number of operations must remain unchanged.
+- **Input/Output Behavior**: The program must still read from standard input and print the result to standard output.
+- **Output Order**: The order of operations should not change.
+- **Runtime Constraint**: The runtime should not exceed 2.5% of the original.
+
+This optimized version should have a lower weighted static assembly instruction count due to reduced use of expensive operations like divisions and multiplications.

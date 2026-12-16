@@ -1,0 +1,71 @@
+To solve this problem, we need to simulate the game between two players, X and Y, where they alternately draw cards from a deck and replace their current card with the last drawn card. The goal is to maximize the score for player X (the absolute difference between the cards in their hands) while minimizing it for player Y.
+
+Here's the complete C++17 program to solve the problem:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <cmath>
+
+using namespace std;
+
+int main() {
+    int N, Z, W;
+    cin >> N >> Z >> W;
+    
+    vector<int> deck(N);
+    for (int i = 0; i < N; ++i) {
+        cin >> deck[i];
+    }
+    
+    // dp[i][j] represents the maximum score X can achieve if there are i cards left and it's player j's turn.
+    vector<vector<int>> dp(N + 1, vector<int>(2, -1));
+    
+    // Base case: if there are no cards left, the score is 0.
+    dp[0][0] = 0;
+    dp[0][1] = 0;
+    
+    for (int i = 1; i <= N; ++i) {
+        for (int j = 0; j < 2; ++j) {
+            int &current = dp[i][j];
+            int opponent = (j == 0) ? 1 : 0;
+            
+            // Try drawing k cards (1 <= k <= i)
+            for (int k = 1; k <= i; ++k) {
+                int new_card = deck[i - k];
+                int new_score = abs(new_card - (j == 0 ? W : Z));
+                
+                if (j == 0) {
+                    // Player X's turn: maximize the score
+                    current = max(current, new_score - dp[i - k][opponent]);
+                } else {
+                    // Player Y's turn: minimize the score
+                    current = min(current, new_score - dp[i - k][opponent]);
+                }
+            }
+        }
+    }
+    
+    // The final result is the maximum score X can achieve with N cards and it being their turn.
+    cout << dp[N][0] << endl;
+    
+    return 0;
+}
+```
+
+### Explanation:
+
+1. **Input Reading**: We read the number of cards `N`, the initial card values `Z` and `W` for players X and Y, and the values of the cards in the deck.
+
+2. **Dynamic Programming Table Initialization**: We use a 2D DP table `dp` where `dp[i][j]` represents the optimal score for player `j` (0 for X, 1 for Y) when there are `i` cards left in the deck.
+
+3. **Base Case**: If there are no cards left (`i == 0`), the score is `0`.
+
+4. **DP Transition**:
+   - For each possible number of cards `i` left in the deck and each player's turn `j`, we try drawing `k` cards (where `1 <= k <= i`).
+   - We calculate the new score based on the last drawn card and update the DP table accordingly.
+   - Player X tries to maximize the score, while player Y tries to minimize it.
+
+5. **Result**: The final result is stored in `dp[N][0]`, which gives the maximum score X can achieve with `N` cards and it being their turn.
+
+This approach ensures that we consider all possible strategies for both players and compute the optimal score efficiently using dynamic programming.

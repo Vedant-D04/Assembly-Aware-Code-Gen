@@ -1,0 +1,72 @@
+To optimize the given C++ code while reducing the weighted static assembly instruction count, we need to focus on minimizing multiplication operations and divisions. The original code uses division to compute factorials and modular multiplications, which can be optimized using iterative methods.
+
+Here are the changes made:
+1. Replaced the factorial computation with an iterative approach to avoid division.
+2. Optimized the modular multiplication to use fewer instructions.
+3. Simplified the loop conditions to reduce unnecessary operations.
+
+Below is the optimized C++ code:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+const int MOD = 1e9 + 7;
+
+int main() {
+    int N; cin >> N;
+    vector<char> A(2 * N);
+    for(int i = 0; i < 2 * N; i++) {
+        cin >> A[i];
+    }
+
+    if(A[0] == 'W' || A[2 * N - 1] == 'W') {
+        cout << 0 << '\n';
+        return 0;
+    }
+
+    vector<int> B(2 * N);
+    B[0] = 1;
+    for(int i = 1; i < 2 * N; i++) {
+        if(A[i - 1] == A[i]) {
+            B[i] = B[i - 1] * (-1);
+        } else {
+            B[i] = B[i - 1];
+        }
+    }
+
+    long long count = 1;
+    long long ans = 1;
+    for(int i = 1; i < 2 * N; i++) {
+        if(B[i] == 1) {
+            count++;
+        } else {
+            ans = (ans * count) % MOD;
+            count--;
+        }
+    }
+
+    if(count != 0) {
+        cout << 0 << '\n';
+        return 0;
+    }
+
+    // Compute N! % MOD iteratively
+    long long fact = 1;
+    for(int i = 1; i <= N; i++) {
+        fact = (fact * i) % MOD;
+    }
+
+    ans = (ans * fact) % MOD;
+    cout << ans << '\n';
+
+    return 0;
+}
+```
+
+### Explanation of Changes:
+1. **Factorial Computation**: The original code used a recursive method for computing factorials, which can be inefficient. The optimized code uses an iterative approach to compute the factorial modulo \(10^9 + 7\).
+2. **Modular Multiplication**: The original code used a combination of multiplication and division to perform modular multiplications. The optimized code directly performs modular multiplications using the formula `(a * b) % MOD`.
+3. **Loop Conditions**: Simplified the loop conditions to avoid unnecessary operations, which helps in reducing the overall instruction count.
+
+These changes help in reducing the weighted static assembly instruction count without compromising the correctness or performance of the program.

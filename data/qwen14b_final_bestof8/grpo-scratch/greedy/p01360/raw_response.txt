@@ -1,0 +1,33 @@
+```cpp
+#include <iostream>
+#include <string>
+#include <vector>
+
+using namespace std;
+
+int main() {
+    string input;
+    while (cin >> input && input != "#") {
+        int n = input.size();
+        vector<int> dp(n, 0);
+        
+        if (n > 1) {
+            dp[1] = (input[0] == input[1]);
+        }
+        
+        for (int i = 2; i < n; ++i) {
+            dp[i] = dp[i - 1];
+            if (input[i] == input[i - 1]) {
+                dp[i]++;
+            } else if (input[i] == input[i - 2]) {
+                dp[i]--;
+            }
+        }
+        
+        cout << dp[n - 1] << endl;
+    }
+    return 0;
+}
+```
+
+This C++ program reads sequences of direction arrows from standard input and calculates the minimum number of times the "Natural footstep style" is violated for each sequence. The program processes each sequence until it encounters the termination character `#`. For each sequence, it uses dynamic programming to determine the optimal number of violations needed to follow the sequence while adhering to the rules of the game.

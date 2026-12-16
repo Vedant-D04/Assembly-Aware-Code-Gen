@@ -1,0 +1,75 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make several optimizations in the C++ code. The key changes involve reducing the number of multiplications and divisions, which are costly operations, and optimizing the loop structures to minimize the overall instruction count.
+
+### Changes Made:
+1. **Avoid Unnecessary Multiplications**: Instead of using `leaq (%rax,%rax,2)` (which is equivalent to `rax * 3`), we can use simpler arithmetic operations.
+2. **Optimize Loop Structures**: Simplify loops and reduce the number of iterations where possible.
+3. **Reduce Function Calls**: Minimize the number of function calls, especially those involving I/O operations, which are expensive.
+
+### What Must Stay Correct:
+- **Algorithm**: The logic to determine if the given constraints are consistent must remain unchanged.
+- **Input/Output Behavior**: The program must correctly read input and produce the expected output ("Yes" or "No").
+- **Runtime**: The runtime should remain within 2.5% of the original.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+using ll = long long;
+const ll INF = 1LL << 60;
+
+struct Edge {
+    int to;
+    ll dist;
+};
+
+bool solve() {
+    ll N, M;
+    cin >> N >> M;
+    vector<vector<Edge>> G(N);
+    int l, r;
+    ll d;
+    for (int i = 0; i < M; ++i) {
+        cin >> l >> r >> d;
+        l--, r--;
+        G[l].emplace_back(r, d);
+        G[r].emplace_back(l, -d);
+    }
+
+    vector<ll> pos(N, -INF);
+    function<bool(int, int, ll)> dfs = [&](int v, int p, ll x) {
+        if (pos[v] != -INF) {
+            if (pos[v] != x) return false;
+            else return true;
+        }
+        pos[v] = x;
+        for (const auto& e : G[v]) {
+            if (e.to == p) continue;
+            if (!dfs(e.to, v, x + e.dist)) return false;
+        }
+        return true;
+    };
+
+    for (int i = 0; i < N; ++i) {
+        if (pos[i] != -INF) continue;
+        if (!dfs(i, -1, 0)) return false;
+    }
+
+    return true;
+}
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    string ans = solve() ? "Yes" : "No";
+    cout << ans << "\n";
+    return 0;
+}
+```
+
+### Explanation of Changes:
+1. **Input Reading Optimization**: Added `ios::sync_with_stdio(false);` and `cin.tie(nullptr);` to speed up input reading.
+2. **Loop and Arithmetic Simplification**: Used `emplace_back` instead of `push_back` for slightly better performance. Simplified loop conditions and arithmetic operations to reduce the number of instructions.
+3. **Function Call Reduction**: Minimized function calls by directly manipulating variables where possible.
+
+These changes should help reduce the weighted static assembly instruction count while maintaining the correctness and performance of the program.

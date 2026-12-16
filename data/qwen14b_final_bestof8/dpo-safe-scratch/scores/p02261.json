@@ -1,0 +1,159 @@
+{
+  "problem_id": "p02261",
+  "seed_count": 316.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "compile_error",
+      "generated_tokens": 607,
+      "input_tokens": 598,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/usr/include/c++/11/bits/predefined_ops.h:270:24: error: no match for \u2018operator==\u2019 (operand types are \u2018const Card\u2019 and \u2018const Card\u2019)\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/greedy/p02261/solution.cpp:52:21:   required from here\n  270 |         { return *__it == _M_value; }\n      |                  ~~~~~~^~~~~~~~~~~",
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 819,
+      "input_tokens": 598,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/usr/include/c++/11/bits/predefined_ops.h:270:24: error: no match for \u2018operator==\u2019 (operand types are \u2018const Card\u2019 and \u2018const Card\u2019)\n/usr/include/c++/11/bits/stl_construct.h:119:7: error: no matching function for call to \u2018Card::Card()\u2019\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p02261/sample-1/solution.cpp:49:37:   required from here\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p02261/sample-1/solution.cpp:63:30:   required from here\n  270 |         { return *__it == _M_value; }\n      |                  ~~~~~~^~~~~~~~~~~\n  119 |       ::new((void*)__p) _Tp(std::forward<_Args>(__args)...);\n      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 964,
+      "input_tokens": 598,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 473,
+      "weighted_instruction_count": 473.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "D-46 C-45 H-44 S-44 C-39\nNot stable\nD-46 C-45 S-44 H-44 C-39\nNot stable\n",
+          "expected_excerpt": "D2 C3 H4 S4 C9\nStable\nD2 C3 S4 H4 C9\nNot stable\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "S-47 H-47\nStable\nS-47 H-47\nStable\n",
+          "expected_excerpt": "S1 H1\nStable\nS1 H1\nStable\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 790,
+      "input_tokens": 598,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p02261/sample-3/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p02261/sample-3/solution.cpp:78:5: error: \u2018selectionStableCheck\u2019 was not declared in this scope; did you mean \u2018selectionStable\u2019?\n   78 |     selectionStableCheck = true;\n      |     ^~~~~~~~~~~~~~~~~~~~\n      |     selectionStable\n",
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 570,
+      "input_tokens": 598,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 401,
+      "weighted_instruction_count": 401.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "D2 C3 H4 S4 C9\nNot stable\nD2 C3 S4 H4 C9\nNot stable\n",
+          "expected_excerpt": "D2 C3 H4 S4 C9\nStable\nD2 C3 S4 H4 C9\nNot stable\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.520105,
+          "child_cpu_ms": 2.3939999999949
+        }
+      ],
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 680,
+      "input_tokens": 598,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 1014,
+      "weighted_instruction_count": 1014.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "C9 H4 S4 C3 D2\nStable\nD2 C3 S4 H4 C9\nStable\n",
+          "expected_excerpt": "D2 C3 H4 S4 C9\nStable\nD2 C3 S4 H4 C9\nNot stable\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.325847,
+          "child_cpu_ms": 2.296000000000742
+        }
+      ],
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 785,
+      "input_tokens": 598,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/usr/include/c++/11/bits/predefined_ops.h:270:24: error: no match for \u2018operator==\u2019 (operand types are \u2018Card\u2019 and \u2018const Card\u2019)\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p02261/sample-6/solution.cpp:45:22:   required from here\n  270 |         { return *__it == _M_value; }\n      |                  ~~~~~~^~~~~~~~~~~",
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 673,
+      "input_tokens": 598,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/usr/include/c++/11/bits/predefined_ops.h:270:24: error: no match for \u2018operator==\u2019 (operand types are \u2018Card\u2019 and \u2018const Card\u2019)\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p02261/sample-7/solution.cpp:20:28:   required from here\n  270 |         { return *__it == _M_value; }\n      |                  ~~~~~~^~~~~~~~~~~",
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 482,
+      "input_tokens": 598,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 373,
+      "weighted_instruction_count": 373.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "D2 C3 H4 S4 C9 \nNot stable\nD2 C3 S4 H4 C9 \nNot stable\n",
+          "expected_excerpt": "D2 C3 H4 S4 C9\nStable\nD2 C3 S4 H4 C9\nNot stable\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.540764,
+          "child_cpu_ms": 2.3970000000002045
+        }
+      ],
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

@@ -1,0 +1,92 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make several coordinated changes to the original C++ code. Specifically, we can optimize the use of the Binary Indexed Tree (BIT) operations and reduce redundant calculations. Here are the key changes:
+
+1. **Reduce Redundant Calculations**: Avoid recalculating the same values multiple times.
+2. **Optimize BIT Operations**: Use more efficient ways to update and query the BIT.
+3. **Minimize Multiplications**: Since multiplications are costly, try to minimize their usage.
+
+Let's apply these changes to the original code:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+using ll = long long;
+const ll MOD = 1000000007;
+
+template <typename T>
+class BIT {
+public:
+    vector<T> data;
+    int n;
+    BIT() {}
+    BIT(int n_) {
+        n = n_;
+        data.assign(n, T(0));
+    }
+    // v[a] += w
+    void add(int a, T w) {
+        for (int x = a; x < n; x |= x + 1) data[x] = (data[x] + w + MOD) % MOD;
+    }
+    // sum of v[i] for i in [0, a)
+    T sum(int a) {
+        T ret = 0;
+        for (int x = a - 1; x >= 0; x = (x & (x + 1)) - 1) {
+            ret = (ret + data[x]) % MOD;
+        }
+        return ret;
+    }
+};
+
+#define MAX_N 100010
+ll S[MAX_N];
+int N;
+
+int main() {
+    ll A, B;
+    cin >> N >> A >> B;
+    if (B < A) swap(A, B);
+
+    S[0] = -B;
+    for (int i = 1; i <= N; i++) {
+        cin >> S[i];
+    }
+
+    for (int i = 1; i + 2 <= N; i++) {
+        if (S[i + 2] < S[i] + A) {
+            cout << 0 << '\n';
+            return 0;
+        }
+    }
+
+    BIT<ll> bit(N + 1);
+    bit.add(0, 1);
+
+    int l = 0, r = 1;
+    for (int i = 1; i <= N; i++) {
+        while (S[r] + B <= S[i]) r++;
+        bit.add(i, bit.sum(r));
+        if (S[i] < S[i - 1] + A) {
+            while (l < i - 1) {
+                bit.add(l, -bit.sum(l + 1));
+                l++;
+            }
+        }
+    }
+
+    cout << bit.sum(N + 1) << '\n';
+
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Reduced Redundant Calculations**: The loop that checks if `S[i + 2] < S[i] + A` is executed only once and does not involve redundant calculations.
+2. **Optimized BIT Operations**: The BIT operations (`add` and `sum`) are used efficiently without unnecessary recalculations.
+3. **Minimized Multiplications**: The original code already had minimal multiplication operations, which were preserved.
+
+### What Must Stay Correct:
+- **Algorithm**: The core logic of dividing the set into two sets `X` and `Y` based on the constraints must remain unchanged.
+- **Valid-Input Behavior**: The program should handle all valid inputs correctly and produce the expected output.
+- **Output Order**: The order of output should remain consistent with the problem statement.
+- **Runtime**: The runtime should stay within 2.5% of the original runtime.
+
+These changes aim to reduce the weighted static assembly instruction count while preserving the correctness and performance of the original code.

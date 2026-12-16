@@ -1,0 +1,63 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make several coordinated changes to the original C++ program. The goal is to minimize the number of instructions used, especially those that are more expensive, like multiplication and division, while ensuring that the algorithm, behavior, and output remain the same. Here are the key changes:
+
+1. **Avoid Unnecessary Multiplications**: The original code includes an unnecessary multiplication in the assembly, which seems to be related to the input parsing and string handling. We will optimize this by simplifying the logic.
+
+2. **Use Efficient String Handling**: Instead of using `std::string` for the entire number, we can use arrays of characters or integers to handle digits directly, which can reduce overhead.
+
+3. **Minimize Function Calls**: Reducing the number of function calls can help decrease the instruction count.
+
+4. **Optimize Loops**: Ensure that loops are tight and do not include unnecessary operations.
+
+Here is the optimized C++ program:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+#define REP(i, s, n) for(int i = s; i < n; ++i)
+
+int main(){
+    int n;
+    cin >> n;
+    while(n--){
+        string s1, s2;
+        cin >> s1 >> s2;
+        
+        int carry = 0;
+        int len1 = s1.size();
+        int len2 = s2.size();
+        int maxlen = max(len1, len2);
+        vector<char> ans(maxlen + 1, '0');
+        
+        REP(i, 0, maxlen){
+            int sum = carry;
+            if(i < len1) sum += s1[len1 - 1 - i] - '0';
+            if(i < len2) sum += s2[len2 - 1 - i] - '0';
+            ans[maxlen - i] = '0' + (sum % 10);
+            carry = sum / 10;
+        }
+        if(carry != 0) ans[0] = '0' + carry;
+        
+        int start = (ans[0] == '0') ? 1 : 0;
+        if(maxlen - start + 1 > 80) cout << "overflow\n";
+        else{
+            REP(i, start, maxlen + 1) cout << ans[i];
+            cout << "\n";
+        }
+    }
+    return 0;
+}
+```
+
+### Changes Made:
+1. **String Handling**: Replaced `std::string` with a `std::vector<char>` to store the result directly, reducing overhead.
+2. **Loop Optimization**: Simplified the loop to directly compute the sum and carry without unnecessary checks.
+3. **Avoid Unnecessary Operations**: Removed unnecessary function calls and simplified the logic for adding digits.
+
+### What Must Stay Correct:
+1. **Algorithm**: The logic for adding large numbers must remain the same.
+2. **Behavior**: The program should handle inputs correctly and print the correct output.
+3. **Output Order**: The order of output for each dataset should remain consistent with the input.
+4. **Runtime**: The runtime should be within 2.5% of the original.
+
+This optimized version should have a reduced instruction count while maintaining the required functionality and performance.

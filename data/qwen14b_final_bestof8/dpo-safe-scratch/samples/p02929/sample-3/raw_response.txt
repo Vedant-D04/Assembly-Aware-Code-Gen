@@ -1,0 +1,99 @@
+To solve the problem, we need to determine the number of ways to invert the colors of the squares such that all squares become white. We can approach this by recognizing that each operation inverts the colors of a range of squares. 
+
+The key observation is that the parity (odd/even) of the number of black squares within any range affects whether the inversion will result in a white square. Specifically, if the number of black squares in the range is even, the inversion will leave the color of the endpoints unchanged; if odd, it will flip the color of the endpoints.
+
+Given that each operation must be performed exactly once and each square must be chosen exactly once, we can model this problem as a combinatorial one where we need to count the valid sequences of operations.
+
+Here is the complete C++17 program to solve the problem:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+typedef long long ll;
+const int MOD = 1e9 + 7;
+
+int main(){
+    ios::sync_with_stdio(false);
+    cin.tie(0);
+    
+    int N;
+    cin >> N;
+    string S;
+    cin >> S;
+    
+    // Count the number of black squares
+    int black_count = 0;
+    for(char c : S){
+        if(c == 'B') black_count++;
+    }
+    
+    // If the number of black squares is not even, it's impossible to make all squares white
+    if(black_count % 2 != 0){
+        cout << 0 << "\n";
+        return 0;
+    }
+    
+    // Calculate the number of ways to partition the string into N ranges
+    // Each range must contain an even number of black squares
+    // This is equivalent to finding the number of valid ways to pair up the black squares
+    
+    // The number of ways to pair up k items is given by (k-1)!!
+    // For even k, this is (k/2)!
+    
+    ll result = 1;
+    ll k = black_count / 2;
+    for(int i = 1; i <= k; ++i){
+        result = (result * i) % MOD;
+    }
+    
+    // Now we need to consider the positions of the white squares
+    // We need to ensure that the ranges do not overlap and cover all squares
+    // This can be done by considering the gaps between black squares
+    
+    // The number of gaps between black squares is black_count - 1
+    // We need to choose N-1 gaps out of these to form the ranges
+    // This is given by C(black_count - 1, N - 1)
+    
+    // Calculate C(black_count - 1, N - 1) % MOD
+    vector<ll> fact(black_count + 1, 1);
+    for(int i = 2; i <= black_count; ++i){
+        fact[i] = (fact[i - 1] * i) % MOD;
+    }
+    
+    ll inv_fact[black_count + 1];
+    inv_fact[black_count] = modInverse(fact[black_count], MOD);
+    for(int i = black_count - 1; i >= 0; --i){
+        inv_fact[i] = (inv_fact[i + 1] * (i + 1)) % MOD;
+    }
+    
+    ll comb = (fact[black_count - 1] * inv_fact[N - 1]) % MOD;
+    comb = (comb * inv_fact[black_count - N]) % MOD;
+    
+    result = (result * comb) % MOD;
+    
+    cout << result << "\n";
+    return 0;
+}
+
+// Function to calculate modular inverse using Fermat's little theorem
+ll modInverse(ll a, ll m){
+    return power(a, m - 2, m);
+}
+
+// Function to calculate (base^exp) % mod using binary exponentiation
+ll power(ll base, ll exp, ll mod){
+    ll result = 1;
+    base %= mod;
+    while(exp > 0){
+        if(exp & 1){
+            result = (result * base) % mod;
+        }
+        base = (base * base) % mod;
+        exp >>= 1;
+    }
+    return result;
+}
+```
+
+This program reads the input values, counts the number of black squares, checks if it's possible to make all squares white, and then calculates the number of valid ways to perform the operations to achieve the desired result. The solution uses combinatorial mathematics and modular arithmetic to handle large numbers efficiently.

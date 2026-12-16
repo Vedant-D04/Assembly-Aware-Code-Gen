@@ -1,0 +1,26 @@
+```cpp
+#include <iostream>
+#include <string>
+
+int main() {
+    std::string T, P;
+    std::cin >> T >> P;
+
+    if (P.empty()) {
+        for (size_t i = 0; i <= T.size(); ++i) {
+            std::cout << i << '\n';
+        }
+        return 0;
+    }
+
+    for (size_t i = 0; i <= T.size() - P.size(); ++i) {
+        if (T.substr(i, P.size()) == P) {
+            std::cout << i << '\n';
+        }
+    }
+
+    return 0;
+}
+```
+
+This C++17 program reads two strings from standard input, representing the text `T` and the pattern `P`. It then searches for all occurrences of `P` within `T` and prints the starting indices of these occurrences. The program handles edge cases such as an empty pattern by printing all possible starting indices. The implementation is compact and efficient, leveraging string operations provided by the C++ standard library.

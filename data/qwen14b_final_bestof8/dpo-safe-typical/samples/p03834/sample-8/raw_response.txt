@@ -1,0 +1,34 @@
+To optimize the given C++ program for reducing the weighted static assembly instruction count on x86-64 under g++ -O3, we can make the following changes:
+
+1. **Avoid using `std::string::at()`**: This function performs bounds checking and can be costly. Instead, we can directly access the characters by their indices.
+2. **Minimize function calls**: Reducing the number of function calls can decrease the overhead.
+
+Here is the optimized C++ program:
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    char s[20];
+    cin >> s;
+    s[5] = ' ';
+    s[13] = ' ';
+    cout << s << '\n';
+}
+```
+
+### Changes Made:
+1. **Direct Character Access**: Instead of using `std::string::at()`, which involves bounds checking and function call overhead, we directly access the characters by their indices (`s[5]` and `s[13]`).
+2. **Character Array**: We use a character array `s` instead of `std::string`. This avoids the overhead associated with `std::string` operations.
+
+### What Must Stay Correct:
+- The program must correctly replace the commas at positions 5 and 13 with spaces.
+- The input and output formats must remain unchanged.
+- The program must handle any valid input string of length 19 with commas at positions 5 and 13.
+
+### Static Assembly Instruction Count:
+- The original code had 65 weighted static assembly instructions.
+- The optimized code should have a reduced count due to fewer function calls and direct character access.
+
+By making these changes, we aim to reduce the weighted static assembly instruction count while preserving the original functionality and performance characteristics of the program.

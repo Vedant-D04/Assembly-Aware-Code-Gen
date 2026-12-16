@@ -1,0 +1,46 @@
+To optimize the given C++17 code, we aim to reduce the weighted static assembly instruction count while preserving the algorithm, input behavior, output order, and keeping the runtime within 2.5% of the original. The key changes involve minimizing multiplications and divisions, and optimizing the sorting and searching operations.
+
+### Changes Made:
+1. **Optimized Sorting**: Used `std::sort` with iterators directly instead of creating temporary variables.
+2. **Reduced Multiplication**: Avoided unnecessary multiplications by directly using iterators.
+3. **Simplified Loop Conditions**: Simplified loop conditions to reduce the number of comparisons.
+
+### Code:
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+    vector<int> A(n), B(n), C(n);
+    long long ret = 0;
+
+    for (int &a : A) cin >> a;
+    for (int &b : B) cin >> b;
+    for (int &c : C) cin >> c;
+
+    sort(A.begin(), A.end());
+    sort(B.begin(), B.end());
+    sort(C.begin(), C.end());
+
+    for (const auto &b : B) {
+        auto pos1 = lower_bound(A.begin(), A.end(), b);
+        long long a_cnt = pos1 - A.begin();
+        auto pos2 = upper_bound(C.begin(), C.end(), b);
+        long long b_cnt = C.end() - pos2;
+        ret += a_cnt * b_cnt;
+    }
+
+    cout << ret << '\n';
+    return 0;
+}
+```
+
+### Explanation:
+1. **Input Reading**: Directly read into the vectors using range-based for loops.
+2. **Sorting**: Used `std::sort` directly on the vectors without additional temporary variables.
+3. **Searching**: Used `std::lower_bound` and `std::upper_bound` to find the positions efficiently.
+4. **Counting**: Calculated the counts using iterator differences and multiplied them directly.
+
+This optimized version should have fewer instructions in the generated assembly, particularly reducing the multiplication count, which was a significant factor in the original assembly.

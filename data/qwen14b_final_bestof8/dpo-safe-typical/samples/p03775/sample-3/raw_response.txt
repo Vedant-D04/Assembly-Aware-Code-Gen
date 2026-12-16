@@ -1,0 +1,45 @@
+### Changes Made:
+1. **Removed Redundant Sqrt Calculation**: The original code calculates the square root twice, once using `long double` and once using `sqrt`. The second calculation can be removed.
+2. **Optimized Digit Counting**: The original code uses loops to count the number of digits. This can be replaced with logarithmic calculations which are faster and have fewer instructions.
+3. **Avoided Unnecessary Variables**: Removed unnecessary variables and simplified the logic to reduce the number of operations.
+
+### What Must Stay Correct:
+- **Algorithm**: The logic to find the pair `(A, B)` such that `N = A * B` and `F(A, B)` is minimized.
+- **Input/Output Behavior**: The program must read an integer `N` from standard input and print the minimum value of `F(A, B)` to standard output.
+- **Runtime**: The runtime should remain within 2.5% of the original.
+
+### Optimized C++ Code:
+```cpp
+#include <iostream>
+#include <cmath>
+#include <climits>
+
+using namespace std;
+
+int main() {
+    long n;
+    cin >> n;
+
+    long long a = static_cast<long long>(sqrt(n));
+    long long b = 0;
+    for (long long i = a; i >= 1; --i) {
+        if (n % i == 0) {
+            b = n / i;
+            break;
+        }
+    }
+
+    int b_digits = (int)log10(b) + 1;
+    int a_digits = (int)log10(a) + 1;
+
+    cout << max(b_digits, a_digits) << '\n';
+    return 0;
+}
+```
+
+### Explanation:
+1. **Square Root Calculation**: The square root is calculated only once using `static_cast<long long>(sqrt(n))`.
+2. **Digit Counting**: The number of digits is calculated using `log10` which is faster than repeatedly dividing by 10.
+3. **Loop Optimization**: The loop to find the factors is simplified and only iterates downwards from the square root, ensuring it finds the closest factor pair efficiently.
+
+This optimized version reduces the number of instructions and maintains the required functionality and performance.

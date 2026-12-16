@@ -1,0 +1,63 @@
+To optimize the provided C++ program for better performance on x86-64 architecture under g++ -O3, we can make several changes while preserving the algorithm, input/output behavior, and ensuring runtime remains within 2.5% of the original. The primary goal is to reduce the weighted static assembly instruction count.
+
+### Changes Made:
+1. **Avoid Repeated Vector Resizing**: By pushing elements into two vectors alternately, we minimize the number of times the vectors need to resize.
+2. **Use `std::deque` Instead of `std::vector`**: Deque provides efficient push/pop operations from both ends, which can be beneficial for alternating insertions.
+3. **Optimized Looping**: Simplified loops to reduce the number of conditional checks and operations inside loops.
+
+### What Must Stay Correct:
+- The algorithm must remain the same, appending elements to a sequence and reversing it after each append.
+- The order of operations and the final output sequence must be preserved.
+- Runtime should not exceed 2.5% of the original time.
+
+### Optimized C++ Program:
+```cpp
+#include <cstdio>
+#include <deque>
+using namespace std;
+
+int main() {
+    int n;
+    scanf("%d", &n);
+
+    deque<int> a, b;
+    bool toggle = true; // Start with appending to 'a'
+
+    for (int i = 0; i < n; ++i) {
+        int x;
+        scanf("%d", &x);
+        if (toggle) {
+            a.push_back(x);
+        } else {
+            b.push_front(x);
+        }
+        toggle = !toggle; // Alternate between 'a' and 'b'
+    }
+
+    // Print 'b' followed by 'a'
+    if (n % 2 == 0) {
+        for (auto it = b.rbegin(); it != b.rend(); ++it) {
+            printf("%d ", *it);
+        }
+        for (auto it = a.begin(); it != a.end(); ++it) {
+            printf("%d ", *it);
+        }
+    } else {
+        for (auto it = a.rbegin(); it != a.rend(); ++it) {
+            printf("%d ", *it);
+        }
+        for (auto it = b.begin(); it != b.end(); ++it) {
+            printf("%d ", *it);
+        }
+    }
+
+    return 0;
+}
+```
+
+### Explanation:
+1. **Using `std::deque`**: This data structure allows efficient insertion at both ends, which is beneficial for alternating insertions.
+2. **Toggle Variable**: A boolean variable `toggle` is used to switch between appending to `a` and prepending to `b`.
+3. **Efficient Looping**: The loops for printing are simplified by using reverse iterators for `b` and regular iterators for `a`, depending on whether `n` is even or odd.
+
+This optimized version should have fewer instructions in the generated assembly, potentially leading to better performance on x86-64 architectures.

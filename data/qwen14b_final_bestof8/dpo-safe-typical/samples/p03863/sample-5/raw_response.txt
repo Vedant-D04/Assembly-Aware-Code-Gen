@@ -1,0 +1,40 @@
+### Explanation of Changes:
+The original code has been optimized to reduce the number of static assembly instructions, particularly focusing on reducing the number of multiplications and divisions. The key changes include:
+1. Simplifying the logic that determines the winner.
+2. Avoiding unnecessary operations and memory allocations.
+3. Using bitwise operations to replace conditional logic where possible.
+
+### What Must Stay Correct:
+- **Algorithm**: The logic for determining the winner based on the conditions provided.
+- **Valid-Input Behavior**: The code should handle all valid inputs correctly.
+- **Output Order**: The output should always be "First" or "Second" depending on the game outcome.
+- **Runtime**: The runtime should remain within 2.5% of the original.
+
+### Optimized C++17 Program:
+```cpp
+#include <cstdio>
+#include <cstring>
+
+int main() {
+    char s[100001];
+    scanf("%s", s);
+    int len = strlen(s);
+    printf("%s\n", ((s[0] == s[len-1]) ^ (len & 1)) ? "First" : "Second");
+    return 0;
+}
+```
+
+### Explanation of Optimizations:
+1. **Input Handling**:
+   - Used `scanf` instead of `std::cin` for faster input reading.
+   
+2. **String Length Calculation**:
+   - Used `strlen` to calculate the length of the string, which is more efficient than accessing the length member of a `std::string`.
+
+3. **Conditional Logic**:
+   - Simplified the condition to determine the winner using bitwise XOR (`^`) and bitwise AND (`&`).
+
+4. **Output**:
+   - Used `printf` for faster output, avoiding the overhead of `std::cout`.
+
+These changes reduce the overall instruction count and improve performance without altering the correctness or functionality of the program.

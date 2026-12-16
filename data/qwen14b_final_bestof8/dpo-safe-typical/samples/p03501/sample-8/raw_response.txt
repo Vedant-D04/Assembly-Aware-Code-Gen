@@ -1,0 +1,31 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we need to optimize the C++ code. The original code has a multiplication operation which counts as 3 instructions, and it has conditional branches which add overhead. By simplifying the logic and avoiding unnecessary branches, we can reduce the instruction count while maintaining the same functionality and performance.
+
+### Changes Made:
+1. **Removed Redundant Conditions**: The original code had redundant conditions (`if(price * hour == kotei)`). This can be simplified by directly comparing `price * hour` with `kotei`.
+2. **Inline Comparison and Output**: Instead of branching multiple times, we can directly compute and output the result based on the comparison.
+
+### Code:
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int price, hour, kotei;
+    cin >> price >> hour >> kotei;
+
+    int fee = price * hour;
+    if (fee > kotei) {
+        fee = kotei;
+    }
+    cout << fee << '\n';
+
+    return 0;
+}
+```
+
+### Explanation:
+- **Input Reading**: We read the three integers `price`, `hour`, and `kotei` from the standard input.
+- **Fee Calculation**: We calculate the fee for Plan 1 (`price * hour`) and compare it with Plan 2 (`kotei`). If the fee for Plan 1 is greater than Plan 2, we use Plan 2's fee.
+- **Output**: We output the minimum fee.
+
+This approach ensures that the logic remains the same but reduces the number of conditional branches and direct multiplication operations, leading to a more efficient assembly code.

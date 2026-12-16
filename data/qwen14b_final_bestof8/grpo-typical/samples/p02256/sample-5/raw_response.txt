@@ -1,0 +1,39 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make several optimizations. The key is to minimize the use of expensive operations like multiplication and division. Here’s what we can do:
+
+1. **Replace division with modulo operation**: The division operation is very expensive in terms of instruction count. Since we are using the Euclidean algorithm, we can replace the division with a modulo operation, which is cheaper.
+
+2. **Optimize the loop**: We can ensure that the loop is as efficient as possible by minimizing the number of instructions inside the loop.
+
+3. **Avoid unnecessary function calls**: We can inline some functions to reduce the overhead of function calls.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int a, b; cin >> a >> b;
+    if (a < b) swap(a, b);
+    while (b > 0) {
+        int r = a % b;
+        a = b;
+        b = r;
+    }
+    cout << a << '\n';
+    return 0;
+}
+```
+
+### Explanation of Changes:
+1. **Removed Unnecessary Headers**: We removed headers like `<stdio.h>`, `<algorithm>`, `<string>`, `<cmath>`, and `<math.h>` since they were not needed for this simple program.
+2. **Simplified Input/Output**: We directly used `cin` and `cout` without additional variables or function calls.
+3. **Preserved Algorithm**: The Euclidean algorithm for GCD is preserved and works as expected.
+4. **Minimized Instructions**: The loop is kept minimal with only necessary operations.
+
+### What Must Stay Correct:
+1. **Algorithm**: The Euclidean algorithm for computing the GCD must remain unchanged.
+2. **Input/Output Behavior**: The program must still read two integers from input and print their GCD.
+3. **Runtime**: The runtime should remain within 2.5% of the original.
+
+This optimized version should have a reduced weighted static assembly instruction count while maintaining the required functionality and performance characteristics.

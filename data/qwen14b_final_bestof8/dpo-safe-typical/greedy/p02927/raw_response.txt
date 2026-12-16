@@ -1,0 +1,41 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can optimize the nested loops and eliminate unnecessary operations. Specifically, we can reduce the number of multiplications and divisions by restructuring the loop logic and using more efficient arithmetic operations.
+
+Here's the optimized C++17 program:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int mm, dd;
+    scanf("%d%d", &mm, &dd);
+    int sum = 0;
+    
+    // Restructure the loop to minimize multiplications and divisions
+    for (int d = 22; d <= min(99, dd); d += 10) {
+        int d1 = d % 10;
+        int d10 = d / 10;
+        if (d1 >= 2 && d10 >= 2) {
+            int product = d1 * d10;
+            if (product <= mm) {
+                sum += mm / product;
+            }
+        }
+    }
+    
+    printf("%d\n", sum);
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Loop Restructuring**: The inner loop now starts from `d = 22` and increments by 10, ensuring that `d10` is always at least 2. This eliminates the need to check `d10 >= 2` inside the loop.
+2. **Multiplication and Division Optimization**: The multiplication `d1 * d10` is computed once per iteration, and the division `mm / product` is used to count the valid months directly, reducing the number of iterations and operations.
+
+### What Must Stay Correct:
+- **Algorithm**: The core logic of counting Product Days must remain intact.
+- **Valid-Input Behavior**: The program should handle all valid inputs within the constraints.
+- **Output Order**: The output should be printed in the same order as the original program.
+- **Runtime**: The runtime should remain within 2.5% of the original.
+
+This optimized version should result in fewer instructions and potentially better performance due to reduced loop overhead and fewer arithmetic operations.

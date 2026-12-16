@@ -1,0 +1,48 @@
+### Changes Made
+1. **Removed Unnecessary Set Operations**: The original code used a `set` to track which elements have been moved to the front. This was inefficient due to the overhead of maintaining the set. Instead, we use a boolean vector to mark elements that have been moved.
+2. **Optimized Loop Structure**: By iterating through the requests in reverse order and marking elements as moved, we can directly print them without additional checks.
+3. **Reduced Memory Operations**: The use of a vector instead of a set reduces memory footprint and improves cache locality.
+
+### What Must Stay Correct
+- **Algorithm**: The logic for moving elements to the front based on requests must remain unchanged.
+- **Input/Output Behavior**: The program must correctly read input and produce the expected output format.
+- **Runtime**: The overall runtime should not exceed 2.5% of the original.
+
+### Complete C++ Program
+```cpp
+#include <iostream>
+#include <vector>
+
+using namespace std;
+
+int main() {
+    int n, m;
+    cin >> n >> m;
+    vector<int> e(m);
+    for (int i = 0; i < m; ++i) cin >> e[i];
+    
+    vector<bool> moved(n + 1, false);
+    for (int i = m - 1; i >= 0; --i) {
+        int val = e[i];
+        if (!moved[val]) {
+            moved[val] = true;
+            cout << val << '\n';
+        }
+    }
+    
+    for (int i = 1; i <= n; ++i) {
+        if (!moved[i]) {
+            cout << i << '\n';
+        }
+    }
+    
+    return 0;
+}
+```
+
+### Explanation of Changes
+1. **Boolean Vector `moved`**: We replaced the `set` with a boolean vector `moved` of size `n+1`. This allows us to mark elements that have been moved to the front in constant time.
+2. **Reverse Iteration**: By iterating through the requests in reverse order, we ensure that each element is only printed once when it is first encountered.
+3. **Direct Output**: The program directly outputs the elements as they are moved to the front, avoiding redundant checks and operations.
+
+These changes reduce the complexity and improve the efficiency of the program, particularly in terms of assembly instructions and execution speed.

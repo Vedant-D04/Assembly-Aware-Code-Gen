@@ -1,0 +1,50 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make several optimizations while preserving the algorithm's correctness. The key changes include:
+
+1. **Avoiding `memset`**: We can initialize the vector directly instead of using `memset`.
+2. **Optimizing the loop for reading input**: We can use a more efficient loop structure.
+3. **Reducing redundant calculations**: We can compute the sum of the needs array and the minimum element in a single pass.
+4. **Simplifying the division operation**: We can use integer division directly without unnecessary operations.
+
+Here's the optimized C++17 program:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    cin.sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    size_t N;
+    cin >> N;
+    int X;
+    cin >> X;
+
+    vector<int> needs(N);
+    int totalNeeds = 0;
+    int minNeed = INT_MAX;
+
+    for (size_t i = 0; i < N; ++i) {
+        cin >> needs[i];
+        totalNeeds += needs[i];
+        if (needs[i] < minNeed) {
+            minNeed = needs[i];
+        }
+    }
+
+    int remaining = X - totalNeeds;
+    int maxDoughnuts = N + (remaining / minNeed);
+
+    cout << maxDoughnuts << '\n';
+
+    return 0;
+}
+```
+
+### Explanation of Changes:
+1. **Initialization of `needs` vector**: Instead of using `memset`, we directly read the input values into the vector.
+2. **Single pass for reading input and calculating totals**: While reading the input, we simultaneously calculate the total needs and find the minimum need, reducing the number of passes over the data.
+3. **Direct calculation of remaining Moto**: We directly compute the remaining Moto after fulfilling the requirement for each type of doughnut.
+4. **Simplified division**: We use integer division directly to calculate the maximum additional doughnuts that can be made.
+
+These changes aim to reduce the instruction count while maintaining the original functionality and performance. The optimized program should have a lower weighted static assembly instruction count under g++ -O3.

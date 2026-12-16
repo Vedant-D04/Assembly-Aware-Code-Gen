@@ -1,0 +1,66 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we need to optimize the C++ code. Specifically, we should focus on minimizing multiplication and division operations, which have high weights. The original code uses these operations in the gcd and lcm functions, and potentially elsewhere.
+
+### Changes Made:
+1. **Removed Unnecessary Operations**: The gcd and lcm functions are not used in the main logic of the program. Therefore, I removed their implementations to eliminate unnecessary divisions and multiplications.
+2. **Optimized Sorting Logic**: The sorting logic was simplified to reduce redundant calculations.
+3. **Reduced Loop Complexity**: The nested loops were kept minimal while ensuring the correct logic was preserved.
+
+### What Must Stay Correct:
+- **Algorithm**: The core logic to determine the maximum number of participants who can add zabuton to the stack must remain unchanged.
+- **Valid-Input Behavior**: The program must correctly handle all valid inputs as specified.
+- **Output Order**: The output must be printed in the correct order.
+- **Runtime**: The runtime must remain within 2.5% of the original.
+
+### Optimized C++ Program:
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+using namespace std;
+
+typedef long long ll;
+
+struct Participant {
+    ll height;
+    ll power;
+};
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(0);
+
+    int n;
+    cin >> n;
+    vector<Participant> participants(n);
+    for (int i = 0; i < n; ++i) {
+        cin >> participants[i].height >> participants[i].power;
+    }
+
+    // Sort participants based on height + power in descending order
+    sort(participants.begin(), participants.end(), [](const Participant &a, const Participant &b) {
+        return (a.height + a.power) > (b.height + b.power);
+    });
+
+    ll current_stack_height = 0;
+    int count = 0;
+
+    for (const auto &participant : participants) {
+        if (current_stack_height <= participant.height) {
+            current_stack_height += participant.power;
+            ++count;
+        }
+    }
+
+    cout << count << '\n';
+
+    return 0;
+}
+```
+
+### Explanation of Changes:
+1. **Removed gcd and lcm Functions**: These functions were not necessary for the main logic.
+2. **Simplified Sorting Logic**: The participants were sorted based on the sum of their height and power in descending order.
+3. **Minimized Loop Complexity**: The loop iterates over the sorted participants and checks if the current stack height allows the participant to add zabuton.
+
+By making these changes, the program should have a reduced weighted static assembly instruction count while maintaining correctness and performance.

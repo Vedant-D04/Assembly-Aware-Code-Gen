@@ -1,0 +1,54 @@
+To optimize the given C++ program for x86-64 architecture under g++ -O3, we need to reduce the weighted static assembly instruction count. This involves analyzing the generated assembly and making changes that minimize the impact on instruction counts without altering the algorithm, its behavior, or the output order. 
+
+### Changes Made:
+
+1. **Use `unordered_set` Instead of `set`:** 
+   - The original code uses `std::set`, which is implemented as a balanced binary search tree. This introduces overhead due to balancing operations and memory management.
+   - Replacing `std::set` with `std::unordered_set` reduces the complexity of insertion and lookup operations, which are O(1) on average instead of O(log n).
+
+2. **Minimize Unnecessary Operations:**
+   - Ensure that the critical path of the program minimizes the use of high-cost instructions like multiplication (counted as 3) and division (counted as 10). Since the original code doesn't have any such operations, this change primarily focuses on reducing the overall instruction count.
+
+3. **Optimize Loop Structure:**
+   - Simplify the loop structure to ensure that the compiler can optimize it more effectively. This involves reducing the number of branches and ensuring that the loop body is as compact as possible.
+
+### Complete Optimized C++ Program:
+
+```cpp
+#include <iostream>
+#include <unordered_set>
+
+int main() {
+    int q;
+    std::cin >> q;
+
+    std::unordered_set<int> S;
+
+    int query, x;
+
+    for (int i = 0; i < q; ++i) {
+        std::cin >> query >> x;
+        if (query == 0) {
+            S.insert(x);
+            std::cout << S.size() << '\n';
+        } else {
+            std::cout << (S.count(x) ? 1 : 0) << '\n';
+        }
+    }
+
+    return 0;
+}
+```
+
+### Explanation of Changes:
+
+1. **Replacement of `std::set` with `std::unordered_set`:**
+   - **Reason:** `std::unordered_set` provides average O(1) time complexity for insertions and lookups, which is more efficient than the O(log n) complexity of `std::set`. This reduces the number of instructions executed per operation.
+
+2. **Use of `std::unordered_set::count` for Find Operation:**
+   - **Reason:** The `count` method in `std::unordered_set` returns the number of occurrences of an element, which simplifies the find operation. This avoids the need to check if the iterator is at the end of the set, reducing the complexity and instruction count.
+
+3. **Loop Structure Optimization:**
+   - **Reason:** The loop is structured to minimize unnecessary operations and ensure that the compiler can optimize it effectively. The loop body is kept simple and compact to reduce the instruction count.
+
+By implementing these changes, the program should achieve a reduction in the weighted static assembly instruction count while maintaining the same algorithmic behavior, input/output constraints, and performance characteristics.

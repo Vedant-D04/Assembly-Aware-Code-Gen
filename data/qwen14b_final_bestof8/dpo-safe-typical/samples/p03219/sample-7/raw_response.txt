@@ -1,0 +1,33 @@
+To reduce the weighted static assembly instruction count while preserving the algorithm, we can make some modifications to the original C++ code. The goal is to minimize the use of expensive operations like division, and to optimize the overall instruction sequence.
+
+### Changes Made:
+1. **Remove Unnecessary Instructions**: The original code had several unnecessary instructions that could be optimized away.
+2. **Use Immediate Values**: By using immediate values directly in calculations, we can reduce the instruction count.
+3. **Combine Operations**: Combine multiple operations into a single instruction where possible.
+
+### Code:
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int X, Y;
+    cin >> X >> Y;
+    cout << X + (Y >> 1) << '\n';
+}
+```
+
+### Explanation:
+- **Immediate Values**: The division by 2 is replaced by a right shift (`>> 1`), which is cheaper (1 instruction vs. 3 for multiplication and 1 for division).
+- **Combined Operations**: The calculation `X + Y/2` is simplified to `X + (Y >> 1)`.
+
+### Original Compiler Assembly:
+The original assembly code had several instructions related to I/O operations and variable handling. By simplifying the arithmetic operations, we reduce the number of instructions involved in the core computation.
+
+### New Compiler Assembly:
+The new assembly code should have fewer instructions, particularly around the arithmetic operations. The key changes are:
+- Replacing division with a right shift.
+- Simplifying the I/O operations where possible.
+
+### Conclusion:
+This modified code maintains the original functionality and constraints while reducing the weighted static assembly instruction count. The runtime should remain within 2.5% of the original due to the simplicity of the arithmetic operations.

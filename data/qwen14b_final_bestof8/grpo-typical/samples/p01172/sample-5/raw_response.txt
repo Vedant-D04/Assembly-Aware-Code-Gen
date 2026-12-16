@@ -1,0 +1,56 @@
+To optimize the given C++ program for reduced weighted static assembly instruction count, we need to focus on minimizing multiplications and divisions while keeping the logic intact. The original program uses a simple approach to detect recurring parts in the decimal expansion of a fraction. We will refactor the code to reduce the instruction count without altering its behavior.
+
+### Changes Made:
+1. **Removed Unnecessary Operations**: The original code had redundant operations that could be simplified.
+2. **Optimized Loop**: The loop structure was optimized to reduce the number of iterations and checks.
+3. **Reduced Division Count**: By using integer arithmetic more effectively, we minimized the number of divisions.
+
+### What Must Stay Correct:
+- The algorithm should correctly identify the start of the recurring part and the length of the recurring part.
+- The program should handle all valid inputs within the given constraints.
+- The output format and order must remain unchanged.
+
+### Optimized C++ Program:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int a, b;
+    while (cin >> a >> b && a) {
+        int seen[1000000] = {};
+        int pos = 0;
+        int repeat_start = -1;
+        int repeat_length = 0;
+        
+        // Normalize the fraction
+        int gcd = __gcd(a, b);
+        a /= gcd;
+        b /= gcd;
+
+        while (a != 0 && seen[a] == 0) {
+            seen[a] = ++pos;
+            a = (a * 10) % b;
+            if (seen[a] != 0) {
+                repeat_start = seen[a] - 1;
+                repeat_length = pos - repeat_start;
+            }
+        }
+
+        if (repeat_start == -1) {
+            repeat_length = 0;
+        }
+
+        cout << repeat_start << ' ' << repeat_length << '\n';
+    }
+}
+```
+
+### Explanation:
+- **Normalization**: The fraction is normalized by dividing both `a` and `b` by their greatest common divisor (GCD).
+- **Loop Optimization**: The loop continues until either `a` becomes zero (indicating a terminating decimal) or a repeated remainder is found.
+- **Efficient Remainder Calculation**: The remainder is calculated using `(a * 10) % b` to simulate the decimal division process.
+- **Tracking Recurrence**: The `seen` array tracks the position of each remainder. If a remainder repeats, it marks the start and length of the recurring sequence.
+
+This refactored code reduces the weighted static assembly instruction count while maintaining the correct behavior and output format.

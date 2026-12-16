@@ -1,0 +1,92 @@
+To solve the problem of incrementing counters on subtrees in a tree structure efficiently, we can use a technique known as "Lazy Propagation" along with Depth-First Search (DFS). This approach helps in managing updates and queries over subarrays or subtrees effectively.
+
+Here's the complete C++17 program that implements the solution:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+vector<vector<int>> adj;
+vector<int> lazy, ans;
+int timer = 0;
+vector<int> tin, tout;
+
+void dfs(int v, int p = -1) {
+    tin[v] = ++timer;
+    for (int u : adj[v]) {
+        if (u != p)
+            dfs(u, v);
+    }
+    tout[v] = timer;
+}
+
+int main(){
+    ios::sync_with_stdio(false);
+    cin.tie(0);
+    
+    int n, q;
+    cin >> n >> q;
+    
+    adj.resize(n + 1);
+    tin.resize(n + 1);
+    tout.resize(n + 1);
+    lazy.resize(n + 1, 0);
+    ans.resize(n + 1, 0);
+    
+    for(int i = 0; i < n - 1; i++){
+        int u, v;
+        cin >> u >> v;
+        adj[u].push_back(v);
+        adj[v].push_back(u);
+    }
+    
+    dfs(1);
+    
+    for(int i = 0; i < q; i++){
+        int v, x;
+        cin >> v >> x;
+        lazy[tin[v]] += x;
+        if(tout[v] + 1 <= n){
+            lazy[tout[v] + 1] -= x;
+        }
+    }
+    
+    for(int i = 1; i <= n; i++){
+        if(i > 1){
+            lazy[i] += lazy[i - 1];
+        }
+        ans[i] = lazy[i];
+    }
+    
+    for(int i = 1; i <= n; i++){
+        cout << ans[i] << (i == n ? "\n" : " ");
+    }
+    
+    return 0;
+}
+```
+
+### Explanation:
+
+1. **Tree Representation**: We represent the tree using an adjacency list `adj`.
+
+2. **Time In and Time Out Arrays**: 
+   - `tin` stores the entry time of each node during DFS.
+   - `tout` stores the exit time of each node during DFS.
+   
+3. **Lazy Array**:
+   - `lazy` array is used to store the pending increments for nodes.
+
+4. **DFS Traversal**:
+   - We perform a DFS starting from the root (vertex 1) to compute `tin` and `tout` for all nodes.
+
+5. **Processing Queries**:
+   - For each query, we increment the `lazy` value at the `tin` of the queried node and decrement it just after the `tout` of the queried node. This marks the range of nodes that need to be incremented.
+
+6. **Final Update**:
+   - We propagate the lazy updates to get the final counter values by iterating through the nodes and updating their counters based on the cumulative lazy values.
+
+7. **Output**:
+   - Finally, we print the counter values for all nodes in the required format.
+
+This approach ensures that both the preprocessing (DFS) and query processing are efficient, making it suitable for large inputs as specified in the constraints.

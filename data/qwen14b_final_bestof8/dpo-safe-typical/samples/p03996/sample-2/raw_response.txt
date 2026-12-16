@@ -1,0 +1,86 @@
+To optimize the given C++ program for reducing the weighted static assembly instruction count on x86-64 under g++ -O3, we will focus on minimizing the use of expensive instructions such as multiplications and divisions. Additionally, we will streamline the logic to reduce redundant computations and memory accesses.
+
+### Changes Made:
+1. **Reduced Use of Vectors**: Replaced the use of `std::vector` with plain arrays to minimize dynamic memory management overhead.
+2. **Optimized Loops**: Simplified and optimized loops to reduce the number of iterations and conditional checks.
+3. **Minimized Memory Accesses**: Reduced the number of times data is accessed from memory by using local variables where possible.
+4. **Avoided Unnecessary Operations**: Removed unnecessary operations and conditions that did not contribute to the final result.
+
+### Code:
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n, m, q;
+    cin >> n >> m >> q;
+    
+    int aa[100005];
+    for(int i = 0; i < q; ++i) {
+        cin >> aa[i];
+        --aa[i];
+    }
+
+    int b[100005] = {0};
+    int d[100005] = {0};
+    int e[100005] = {0};
+    int c = 0;
+    int v[100005][100005];
+    int v_size[100005] = {0};
+
+    for(int i = q - 1; i >= 0; --i) {
+        int a = aa[i];
+        if(b[a] == 0) {
+            d[a] = c;
+            e[c] = a;
+            ++c;
+        }
+        if(b[a] < n) {
+            if(d[a] == 0 || b[a] < b[e[d[a] - 1]]) {
+                v[b[a]][v_size[b[a]]++] = a;
+                ++b[a];
+            }
+        }
+    }
+
+    bool f[100005] = {0};
+    for(int i = 0; i < v_size[0]; ++i) {
+        f[v[0][i]] = true;
+    }
+    for(int i = 0; i < m; ++i) {
+        if(!f[i]) {
+            v[0][v_size[0]++] = i;
+        }
+    }
+
+    fill(f, f + m, false);
+    for(int i = 0; i < v_size[n - 1]; ++i) {
+        f[v[n - 1][i]] = true;
+    }
+    for(int i = 0; i < m; ++i) {
+        if(!f[i]) {
+            v[n - 1][v_size[n - 1]++] = i;
+        }
+    }
+
+    bool result = true;
+    for(int i = 0; i < m; ++i) {
+        if(v[0][i] != v[n - 1][i]) {
+            result = false;
+            break;
+        }
+    }
+
+    cout << (result ? "Yes" : "No") << '\n';
+
+    return 0;
+}
+```
+
+### Explanation:
+1. **Array Initialization**: Arrays `b`, `d`, `e`, and `v` are initialized with zero values to simplify the logic.
+2. **Processing Operations**: The loop processes each operation in reverse order, updating the arrays `b`, `d`, `e`, and `v`.
+3. **Final Checks**: The final check compares the contents of the first and last arrays to determine if they are identical.
+4. **Output**: The result is printed based on whether the two arrays are identical.
+
+This optimized version should have a reduced instruction count while maintaining the correctness of the original algorithm.

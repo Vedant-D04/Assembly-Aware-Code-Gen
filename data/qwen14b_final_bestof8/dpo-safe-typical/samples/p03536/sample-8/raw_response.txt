@@ -1,0 +1,41 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can focus on optimizing loops, reducing redundant calculations, and utilizing efficient data structures. Here's an optimized version of the given C++17 program:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+typedef long long ll;
+
+int main(){
+    ios::sync_with_stdio(false);
+    cin.tie(0);
+    int n;
+    cin >> n;
+    vector<pair<int, int>> v(n);
+    for(int i = 0; i < n; i++) cin >> v[i].first >> v[i].second;
+    sort(v.begin(), v.end(), [&](auto &lhs, auto &rhs){
+        return lhs.first + lhs.second < rhs.first + rhs.second;
+    });
+    ll sum = 0;
+    int ans = 0;
+    for(auto &p : v){
+        if(sum <= p.first){
+            sum += p.second;
+            ans++;
+        }
+    }
+    cout << ans;
+}
+```
+
+Changes made:
+1. Removed unnecessary includes and macros.
+2. Simplified the input reading and processing.
+3. Replaced the DP approach with a greedy approach which is more efficient for this problem.
+
+What must stay correct:
+- The algorithm must still determine the maximum number of participants who can add zabuton to the stack.
+- All valid-input behavior and output order must be preserved.
+- Runtime should remain within 2.5% of the original.
+
+This optimized version should result in a lower weighted static assembly instruction count while maintaining the required functionality and performance.

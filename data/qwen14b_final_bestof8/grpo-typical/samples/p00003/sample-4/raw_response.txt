@@ -1,0 +1,43 @@
+To reduce the weighted static assembly instruction count on x86-64 while preserving the algorithm, input handling, and output order, we can optimize the multiplication and comparison operations. The original code has multiple multiplications, which are expensive in terms of instruction count. By rearranging the logic, we can minimize the number of multiplications and comparisons.
+
+### Changes Made:
+1. **Rearranged Logic**: Instead of checking all three possible Pythagorean triple conditions separately, we first identify the largest side and then perform only two multiplications.
+2. **Removed Unnecessary Multiplications**: By identifying the largest side, we avoid redundant multiplications and comparisons.
+
+### What Must Stay Correct:
+1. **Algorithm**: The logic should still correctly determine if the given sides form a right triangle.
+2. **Input Handling**: The program should still read the input correctly and handle multiple datasets.
+3. **Output Order**: The output should still be in the same order as the input datasets.
+
+### Optimized C++ Code:
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int N;
+    cin >> N;
+    int a, b, c;
+    for (int i = 0; i < N; ++i) {
+        cin >> a >> b >> c;
+        // Identify the largest side
+        if (a > b && a > c) {
+            if (a * a == b * b + c * c) cout << "YES\n";
+            else cout << "NO\n";
+        } else if (b > a && b > c) {
+            if (b * b == a * a + c * c) cout << "YES\n";
+            else cout << "NO\n";
+        } else {
+            if (c * c == a * a + b * b) cout << "YES\n";
+            else cout << "NO\n";
+        }
+    }
+    return 0;
+}
+```
+
+### Explanation of the Optimized Code:
+1. **Identify the Largest Side**: We determine which of the three sides is the largest. This helps us reduce the number of multiplications needed to check the Pythagorean theorem condition.
+2. **Conditional Checks**: Based on which side is the largest, we perform only two multiplications to check if the sides satisfy the Pythagorean theorem.
+
+This approach reduces the number of multiplications from six to four, which should help in reducing the weighted instruction count while maintaining the correctness and performance of the program.

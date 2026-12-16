@@ -1,0 +1,219 @@
+{
+  "problem_id": "p00966",
+  "seed_count": 793.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 376,
+      "input_tokens": 1282,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 716,
+      "weighted_instruction_count": 716.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "I?PC\n",
+          "expected_excerpt": "ICPC\n"
+        },
+        {
+          "number": 2,
+          "status": "runtime_error",
+          "exit_code": -6,
+          "error": "terminate called after throwing an instance of 'std::bad_alloc'\n  what():  std::bad_alloc\n"
+        }
+      ],
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 624,
+      "input_tokens": 1282,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 184,
+      "weighted_instruction_count": 184.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "I?PC\n",
+          "expected_excerpt": "ICPC\n"
+        },
+        {
+          "number": 2,
+          "status": "runtime_error",
+          "exit_code": -11,
+          "error": ""
+        }
+      ],
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 979,
+      "input_tokens": 1282,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p00966/sample-2/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p00966/sample-2/solution.cpp:98:17: error: no match for \u2018operator[]\u2019 (operand types are \u2018std::pair<int, int>\u2019 and \u2018int\u2019)\n   98 |             if(p[i]==y){\n      |                 ^\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p00966/sample-2/solution.cpp:104:27: error: no match for \u2018operator[]\u2019 (operand types are \u2018std::pair<int, int>\u2019 and \u2018int\u2019)\n  104 |                     if(s[p[j]]!=s[p[h+j-i]]){ok=false;break;}\n      |                           ^\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p00966/sample-2/solution.cpp:104:36: error: no match for \u2018operator[]\u2019 (operand types are \u2018std::pair<int, int>\u2019 and \u2018int\u2019)\n  104 |                     if(s[p[j]]!=s[p[h+j-i]]){ok=false;break;}\n      |                                    ^\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p00966/sample-2/solution.cpp:108:46: error: no match for \u2018operator[]\u2019 (operand types are \u2018std::pair<int, int>\u2019 and \u2018int\u2019)\n  108 |                     for(int k=0;k<len;++k)s[p[i+k]]=s[p[h+k]];\n      |                                              ^\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p00966/sample-2/solution.cpp:108:56: error: no match for \u2018operator[]\u2019 (operand types are \u2018std::pair<int, int>\u2019 and \u2018int\u2019)\n  108 |                     for(int k=0;k<len;++k)s[p[i+k]]=s[p[h+k]];\n      |                                                        ^\n",
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 383,
+      "input_tokens": 1282,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 332,
+      "weighted_instruction_count": 332.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "I?P?\n",
+          "expected_excerpt": "ICPC\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "??\n",
+          "expected_excerpt": "?A\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 334,
+      "input_tokens": 1282,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 442,
+      "weighted_instruction_count": 442.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "I?PI\n",
+          "expected_excerpt": "ICPC\n"
+        },
+        {
+          "number": 2,
+          "status": "runtime_error",
+          "exit_code": -6,
+          "error": "terminate called after throwing an instance of 'std::bad_alloc'\n  what():  std::bad_alloc\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 461,
+      "input_tokens": 1282,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 355,
+      "weighted_instruction_count": 355.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "??P?\n",
+          "expected_excerpt": "ICPC\n"
+        },
+        {
+          "number": 2,
+          "status": "runtime_error",
+          "exit_code": -6,
+          "error": "terminate called after throwing an instance of 'std::bad_alloc'\n  what():  std::bad_alloc\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 652,
+      "input_tokens": 1282,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 1576,
+      "weighted_instruction_count": 1578.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "??P?\n",
+          "expected_excerpt": "ICPC\n"
+        },
+        {
+          "number": 2,
+          "status": "runtime_error",
+          "exit_code": -6,
+          "error": "terminate called after throwing an instance of 'std::bad_alloc'\n  what():  std::bad_alloc\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 515,
+      "input_tokens": 1282,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 722,
+      "weighted_instruction_count": 735.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "runtime_error",
+          "exit_code": -11,
+          "error": ""
+        },
+        {
+          "number": 2,
+          "status": "runtime_error",
+          "exit_code": -6,
+          "error": "terminate called after throwing an instance of 'std::bad_alloc'\n  what():  std::bad_alloc\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 476,
+      "input_tokens": 1282,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 363,
+      "weighted_instruction_count": 363.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "I?PC\n",
+          "expected_excerpt": "ICPC\n"
+        },
+        {
+          "number": 2,
+          "status": "runtime_error",
+          "exit_code": -6,
+          "error": "terminate called after throwing an instance of 'std::bad_alloc'\n  what():  std::bad_alloc\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

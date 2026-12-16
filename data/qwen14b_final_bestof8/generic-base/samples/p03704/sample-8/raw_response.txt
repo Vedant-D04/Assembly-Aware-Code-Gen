@@ -1,0 +1,30 @@
+```cpp
+#include <iostream>
+#include <string>
+
+using namespace std;
+
+int rev(int n) {
+    int r = 0;
+    while (n > 0) {
+        r = r * 10 + n % 10;
+        n /= 10;
+    }
+    return r;
+}
+
+int main() {
+    int D;
+    cin >> D;
+    int count = 0;
+    for (int N = 1; N <= 1000000000; ++N) {
+        if (rev(N) == N + D) {
+            count++;
+        }
+    }
+    cout << count << endl;
+    return 0;
+}
+```
+
+This solution reads an integer \( D \) from standard input and counts how many positive integers \( N \) satisfy the condition \( \text{rev}(N) = N + D \). The function `rev` reverses the digits of \( N \), and the main loop iterates over all possible values of \( N \) from 1 to \( 10^9 \). For each \( N \), it checks if the reversed value equals \( N + D \) and increments the count accordingly. Finally, it outputs the count.

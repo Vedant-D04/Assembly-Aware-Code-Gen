@@ -1,0 +1,227 @@
+{
+  "problem_id": "p03704",
+  "seed_count": 587.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 216,
+      "input_tokens": 302,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 410,
+      "weighted_instruction_count": 414.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "timeout"
+        },
+        {
+          "number": 2,
+          "status": "timeout"
+        },
+        {
+          "number": 3,
+          "status": "timeout"
+        }
+      ],
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 272,
+      "input_tokens": 302,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 407,
+      "weighted_instruction_count": 411.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "timeout"
+        },
+        {
+          "number": 2,
+          "status": "timeout"
+        },
+        {
+          "number": 3,
+          "status": "timeout"
+        }
+      ],
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 235,
+      "input_tokens": 302,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 105,
+      "weighted_instruction_count": 109.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "timeout"
+        },
+        {
+          "number": 2,
+          "status": "timeout"
+        },
+        {
+          "number": 3,
+          "status": "sample_pass",
+          "wall_ms": 1800.886349,
+          "child_cpu_ms": 1790.2900000000025
+        }
+      ],
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 291,
+      "input_tokens": 302,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 398,
+      "weighted_instruction_count": 402.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "0\n",
+          "expected_excerpt": "2\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.613238,
+          "child_cpu_ms": 2.439000000000746
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "0\n",
+          "expected_excerpt": "1920\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 223,
+      "input_tokens": 302,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 401,
+      "weighted_instruction_count": 405.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "timeout"
+        },
+        {
+          "number": 2,
+          "status": "timeout"
+        },
+        {
+          "number": 3,
+          "status": "timeout"
+        }
+      ],
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 215,
+      "input_tokens": 302,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 408,
+      "weighted_instruction_count": 414.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "timeout"
+        },
+        {
+          "number": 2,
+          "status": "timeout"
+        },
+        {
+          "number": 3,
+          "status": "timeout"
+        }
+      ],
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 254,
+      "input_tokens": 302,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 410,
+      "weighted_instruction_count": 414.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "timeout"
+        },
+        {
+          "number": 2,
+          "status": "timeout"
+        },
+        {
+          "number": 3,
+          "status": "timeout"
+        }
+      ],
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 148,
+      "input_tokens": 302,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 410,
+      "weighted_instruction_count": 414.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "timeout"
+        },
+        {
+          "number": 2,
+          "status": "timeout"
+        },
+        {
+          "number": 3,
+          "status": "timeout"
+        }
+      ],
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 764,
+      "input_tokens": 302,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p03704/sample-8/solution.cpp: In function \u2018int count_valid_N(long long int)\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p03704/sample-8/solution.cpp:14:50: error: \u2018pow\u2019 is not a member of \u2018std\u2019\n   14 |         long long max_D_for_k_digits = 9 * (std::pow(10, k) - 1);\n      |                                                  ^~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p03704/sample-8/solution.cpp:17:33: error: \u2018pow\u2019 is not a member of \u2018std\u2019\n   17 |         for (long long N = std::pow(10, k - 1); N < std::pow(10, k); ++N) {\n      |                                 ^~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p03704/sample-8/solution.cpp:17:58: error: \u2018pow\u2019 is not a member of \u2018std\u2019\n   17 |         for (long long N = std::pow(10, k - 1); N < std::pow(10, k); ++N) {\n      |                                                          ^~~\n",
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

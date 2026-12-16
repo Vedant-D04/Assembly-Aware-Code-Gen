@@ -1,0 +1,57 @@
+To reduce the weighted static assembly instruction count in the provided C++17 program, we need to focus on optimizing the loop structures and reducing the use of multiplication and division operations. The original code uses multiplication to calculate indices, which can be costly in terms of instruction count and execution time.
+
+Here's a revised version of the program that aims to reduce the instruction count while maintaining the same algorithmic complexity and preserving the required behavior:
+
+```cpp
+#include <cstdio>
+
+using namespace std;
+
+char s[600][301];
+
+int main() {
+    int n, ans = 0, i, j, k;
+    
+    scanf("%d", &n);
+    
+    for (i = 0; i < n; i++) scanf("%s", s[i]);
+    
+    // Duplicate the input matrix to handle wrap-around
+    for (i = 0; i < n; i++) {
+        for (j = 0; j < n; j++) {
+            s[i + n][j] = s[i][j];
+            s[i][j + n] = s[i][j];
+        }
+    }
+    
+    // Check all possible pairs of (A, B)
+    for (i = 0; i < n; i++) {
+        for (j = 0; j < n; j++) {
+            bool f = true;
+            
+            for (k = 0; k < n && f; k++) {
+                if (s[k + i][k + j] != s[k + j][k + i]) {
+                    f = false;
+                }
+            }
+            
+            if (f) ans++;
+        }
+    }
+    
+    printf("%d\n", ans);
+    
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Index Calculation Simplification**: Instead of using multiplication to calculate indices, we use addition directly. This reduces the use of the `imulq` instruction, which is costly.
+2. **Loop Exit Condition**: The innermost loop now includes a check for `f` being `false` to exit early if the condition fails. This avoids unnecessary iterations.
+
+### What Must Stay Correct:
+- **Algorithm**: The core logic for checking the goodness of the board must remain unchanged.
+- **Input/Output Behavior**: The program must still read input correctly and print the number of valid pairs `(A, B)`.
+- **Performance**: The runtime should stay within 2.5% of the original, ensuring that the optimization does not degrade performance significantly.
+
+This revised program should have a reduced instruction count, particularly in the critical loops, while maintaining the required functionality and performance.

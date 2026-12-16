@@ -1,0 +1,81 @@
+To solve the problem of finding the number of essentially different characters in the game "Everlasting -One-", we need to understand the concept of connected components in graph theory. Each character can be represented as a node in a graph, and each special pair can be represented as an undirected edge between two nodes. Characters that can be transformed into each other via job changes are in the same connected component. The task is to find the number of unique connected components in the graph.
+
+Here is a compact and efficient implementation in C++17:
+
+```cpp
+#include <iostream>
+#include <vector>
+
+const int MOD = 1000000007;
+
+// Disjoint Set Union (DSU) with path compression
+struct DSU {
+    std::vector<int> parent, rank;
+    DSU(int n) : parent(n), rank(n, 0) {
+        for (int i = 0; i < n; ++i) parent[i] = i;
+    }
+    int find(int x) {
+        return parent[x] == x ? x : parent[x] = find(parent[x]);
+    }
+    void unite(int x, int y) {
+        x = find(x);
+        y = find(y);
+        if (x != y) {
+            if (rank[x] > rank[y]) parent[y] = x;
+            else if (rank[x] < rank[y]) parent[x] = y;
+            else {
+                parent[y] = x;
+                rank[x]++;
+            }
+        }
+    }
+};
+
+int main() {
+    std::ios::sync_with_stdio(false);
+    std::cin.tie(nullptr);
+
+    int N, M;
+    while (std::cin >> N >> M && (N || M)) {
+        DSU dsu(N);
+        for (int i = 0; i < M; ++i) {
+            int a, b;
+            std::cin >> a >> b;
+            dsu.unite(a - 1, b - 1);
+        }
+
+        std::vector<bool> seen(N, false);
+        int unique_components = 0;
+        for (int i = 0; i < N; ++i) {
+            int root = dsu.find(i);
+            if (!seen[root]) {
+                seen[root] = true;
+                unique_components++;
+            }
+        }
+
+        std::cout << unique_components % MOD << '\n';
+    }
+
+    return 0;
+}
+```
+
+### Explanation:
+
+1. **Disjoint Set Union (DSU)**: This data structure is used to efficiently manage and merge sets of elements. Here, it helps in finding and merging connected components.
+
+2. **Path Compression**: This optimization ensures that the `find` operation runs in nearly constant time.
+
+3. **Union by Rank**: This optimization helps in keeping the tree flat, which speeds up the union operation.
+
+4. **Reading Input**: The program reads multiple datasets until it encounters two zeros.
+
+5. **Processing Each Dataset**:
+   - Initialize the DSU with `N` elements.
+   - For each special pair `(a, b)`, unite the sets containing `a` and `b`.
+   - Count the number of unique roots (connected components) using a boolean array `seen`.
+
+6. **Output**: For each dataset, output the number of unique connected components modulo `1,000,000,007`.
+
+This solution efficiently handles the constraints and ensures minimal operations, making it suitable for large inputs within the given limits.

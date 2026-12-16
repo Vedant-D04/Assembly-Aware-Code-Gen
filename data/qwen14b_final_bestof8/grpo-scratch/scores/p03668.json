@@ -1,0 +1,315 @@
+{
+  "problem_id": "p03668",
+  "seed_count": 420.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 342,
+      "input_tokens": 468,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 399,
+      "weighted_instruction_count": 399.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_pass",
+          "wall_ms": 4.656059,
+          "child_cpu_ms": 2.4340000000009354
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "Alice\n",
+          "expected_excerpt": "Bob\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "Bob\n",
+          "expected_excerpt": "Alice\n"
+        },
+        {
+          "number": 4,
+          "status": "sample_fail",
+          "actual_excerpt": "Alice\n",
+          "expected_excerpt": "Bob\n"
+        }
+      ],
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 346,
+      "input_tokens": 468,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 650,
+      "weighted_instruction_count": 659.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_pass",
+          "wall_ms": 4.716213,
+          "child_cpu_ms": 2.477000000002505
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "Alice",
+          "expected_excerpt": "Bob\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "Bob",
+          "expected_excerpt": "Alice\n"
+        },
+        {
+          "number": 4,
+          "status": "sample_fail",
+          "actual_excerpt": "Alice",
+          "expected_excerpt": "Bob\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 695,
+      "input_tokens": 468,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 883,
+      "weighted_instruction_count": 964.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_pass",
+          "wall_ms": 4.655011,
+          "child_cpu_ms": 2.418999999999727
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "Alice\n",
+          "expected_excerpt": "Bob\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_pass",
+          "wall_ms": 4.247674,
+          "child_cpu_ms": 2.2590000000022314
+        },
+        {
+          "number": 4,
+          "status": "sample_fail",
+          "actual_excerpt": "Alice\n",
+          "expected_excerpt": "Bob\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 233,
+      "input_tokens": 468,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 154,
+      "weighted_instruction_count": 154.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "Bob\n",
+          "expected_excerpt": "Alice\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "Alice\n",
+          "expected_excerpt": "Bob\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "Bob\n",
+          "expected_excerpt": "Alice\n"
+        },
+        {
+          "number": 4,
+          "status": "sample_pass",
+          "wall_ms": 4.225058,
+          "child_cpu_ms": 2.230999999994765
+        }
+      ],
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 500,
+      "input_tokens": 468,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 76,
+      "weighted_instruction_count": 76.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "Bob\n",
+          "expected_excerpt": "Alice\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.386424,
+          "child_cpu_ms": 2.3189999999964073
+        },
+        {
+          "number": 3,
+          "status": "sample_pass",
+          "wall_ms": 4.215028,
+          "child_cpu_ms": 2.2370000000009327
+        },
+        {
+          "number": 4,
+          "status": "sample_pass",
+          "wall_ms": 4.168693,
+          "child_cpu_ms": 2.210000000008705
+        }
+      ],
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 270,
+      "input_tokens": 468,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p03668/sample-5/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p03668/sample-5/solution.cpp:20:5: error: \u2018function\u2019 was not declared in this scope\n   20 |     function<int(int, int)> dfs = [&](int node, int parent) {\n      |     ^~~~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p03668/sample-5/solution.cpp:4:1: note: \u2018std::function\u2019 is defined in header \u2018<functional>\u2019; did you forget to \u2018#include <functional>\u2019?\n    3 | #include <unordered_map>\n  +++ |+#include <functional>\n    4 | \n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p03668/sample-5/solution.cpp:20:26: error: expression list treated as compound expression in functional cast [-fpermissive]\n   20 |     function<int(int, int)> dfs = [&](int node, int parent) {\n      |                          ^\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p03668/sample-5/solution.cpp:20:14: error: expected primary-expression before \u2018int\u2019\n   20 |     function<int(int, int)> dfs = [&](int node, int parent) {\n      |              ^~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p03668/sample-5/solution.cpp:31:23: error: \u2018dfs\u2019 was not declared in this scope\n   31 |     int subtreeSize = dfs(1, -1);\n      |                       ^~~\n",
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 425,
+      "input_tokens": 468,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 510,
+      "weighted_instruction_count": 510.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_pass",
+          "wall_ms": 4.91308,
+          "child_cpu_ms": 2.616999999993652
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "Alice\n",
+          "expected_excerpt": "Bob\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "Bob\n",
+          "expected_excerpt": "Alice\n"
+        },
+        {
+          "number": 4,
+          "status": "sample_fail",
+          "actual_excerpt": "Alice\n",
+          "expected_excerpt": "Bob\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 266,
+      "input_tokens": 468,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 590,
+      "weighted_instruction_count": 599.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "Bob",
+          "expected_excerpt": "Alice\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.543648,
+          "child_cpu_ms": 2.4049999999995464
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "Bob",
+          "expected_excerpt": "Alice\n"
+        },
+        {
+          "number": 4,
+          "status": "sample_pass",
+          "wall_ms": 4.315513,
+          "child_cpu_ms": 2.2970000000057667
+        }
+      ],
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 570,
+      "input_tokens": 468,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 1473,
+      "weighted_instruction_count": 1501.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "Bob\n",
+          "expected_excerpt": "Alice\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.388138,
+          "child_cpu_ms": 2.3119999999998697
+        },
+        {
+          "number": 3,
+          "status": "sample_pass",
+          "wall_ms": 4.249342,
+          "child_cpu_ms": 2.251000000001113
+        },
+        {
+          "number": 4,
+          "status": "sample_pass",
+          "wall_ms": 4.278555,
+          "child_cpu_ms": 2.262999999995685
+        }
+      ],
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

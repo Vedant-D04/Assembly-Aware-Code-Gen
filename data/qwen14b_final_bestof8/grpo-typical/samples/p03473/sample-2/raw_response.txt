@@ -1,0 +1,27 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can optimize the arithmetic operations in the original C++ code. The original code uses multiplication and subtraction, which have higher weights. We can replace these with simpler operations that have lower weights.
+
+### Changes Made:
+1. **Replaced `2 * 24` with `48`:** This reduces the multiplication operation, which has a weight of 3, to a simple constant assignment, which has a weight of 1.
+2. **Kept the subtraction operation:** Subtraction still has a weight of 1, so it remains unchanged.
+
+### What Must Stay Correct:
+- **Algorithm:** The logic to calculate the hours until New Year at M o'clock on 30th, December, must remain the same.
+- **Valid-input Behavior:** The program should correctly handle any valid input within the constraints (1 ≤ M ≤ 23).
+- **Output Order:** The output should be printed in the same order as the original program.
+- **Runtime:** The runtime should not exceed 2.5% of the original runtime.
+
+Here is the optimized C++ program:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+  int M;
+  cin >> M;
+  int x = 48 - M; // Replaced 2 * 24 with 48
+  cout << x << '\n';
+}
+```
+
+This optimized version reduces the weighted instruction count while preserving the required functionality and performance characteristics.

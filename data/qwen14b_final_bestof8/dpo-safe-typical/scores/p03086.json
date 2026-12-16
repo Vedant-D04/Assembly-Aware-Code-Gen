@@ -1,0 +1,225 @@
+{
+  "problem_id": "p03086",
+  "seed_count": 78.0,
+  "difftest_ready": true,
+  "assembly": "excerpts_64",
+  "candidates": [
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 440,
+      "input_tokens": 2219,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 73.0,
+      "count_reduction_percent": 6.410256410256411,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 0.9959098554960222,
+      "paired_interval_95": [
+        0.9868177561970324,
+        1.0087738516901952
+      ],
+      "arm": "greedy",
+      "draw": 0,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 3,
+        "original_total": 3,
+        "generated_passed": 150,
+        "generated_total": 150,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "weighted_count_unchanged",
+      "generated_tokens": 473,
+      "input_tokens": 2219,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 78.0,
+      "count_reduction_percent": 0.0,
+      "arm": "sample",
+      "draw": 1,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 3,
+        "original_total": 3,
+        "generated_passed": 150,
+        "generated_total": 150,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "weighted_count_unchanged",
+      "generated_tokens": 460,
+      "input_tokens": 2219,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 78.0,
+      "count_reduction_percent": 0.0,
+      "arm": "sample",
+      "draw": 2,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 3,
+        "original_total": 3,
+        "generated_passed": 150,
+        "generated_total": 150,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 341,
+      "input_tokens": 2219,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 76.0,
+      "count_reduction_percent": 2.5641025641025643,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 1.0016538825358285,
+      "paired_interval_95": [
+        0.9890235358919278,
+        1.0113005973805935
+      ],
+      "arm": "sample",
+      "draw": 3,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 3,
+        "original_total": 3,
+        "generated_passed": 150,
+        "generated_total": 150,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 447,
+      "input_tokens": 2219,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p03086/sample-4/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p03086/sample-4/solution.cpp:7:5: error: \u2018ll\u2019 was not declared in this scope\n    7 |     ll ans =0;\n      |     ^~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p03086/sample-4/solution.cpp:8:7: error: expected \u2018;\u2019 before \u2018tmplength\u2019\n    8 |     ll tmplength=0;\n      |       ^~~~~~~~~~\n      |       ;\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p03086/sample-4/solution.cpp:9:12: error: expected \u2018;\u2019 before \u2018i\u2019\n    9 |     for (ll i = 0; i < s.size(); i++)\n      |            ^~\n      |            ;\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p03086/sample-4/solution.cpp:9:20: error: \u2018i\u2019 was not declared in this scope\n    9 |     for (ll i = 0; i < s.size(); i++)\n      |                    ^\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p03086/sample-4/solution.cpp:12:13: error: \u2018ans\u2019 was not declared in this scope; did you mean \u2018abs\u2019?\n   12 |             ans = max(ans, tmplength);\n      |             ^~~\n      |             abs\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p03086/sample-4/solution.cpp:12:28: error: \u2018tmplength\u2019 was not declared in this scope\n   12 |             ans = max(ans, tmplength);\n      |                            ^~~~~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p03086/sample-4/solution.cpp:15:13: error: \u2018tmplength\u2019 was not declared in this scope\n   15 |             tmplength++;\n      |             ^~~~~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p03086/sample-4/solution.cpp:18:5: error: \u2018ans\u2019 was not declared in this scope; did you mean \u2018abs\u2019?\n   18 |     ans = max(ans, tmplength);\n      |     ^~~\n      |     abs\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p03086/sample-4/solution.cpp:18:20: error: \u2018tmplength\u2019 was not declared in this scope\n   18 |     ans = max(ans, tmplength);\n      |                    ^~~~~~~~~\n",
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 420,
+      "input_tokens": 2219,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 79.0,
+      "count_reduction_percent": -1.2820512820512822,
+      "arm": "sample",
+      "draw": 5,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 3,
+        "original_total": 3,
+        "generated_passed": 150,
+        "generated_total": 150,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 423,
+      "input_tokens": 2219,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 73.0,
+      "count_reduction_percent": 6.410256410256411,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 0.9914819473484184,
+      "paired_interval_95": [
+        0.9825873870571642,
+        1.0061617911338965
+      ],
+      "arm": "sample",
+      "draw": 6,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 3,
+        "original_total": 3,
+        "generated_passed": 150,
+        "generated_total": 150,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 539,
+      "input_tokens": 2219,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 73.0,
+      "count_reduction_percent": 6.410256410256411,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 0.9979142125466228,
+      "paired_interval_95": [
+        0.9868184179517622,
+        1.008820091811565
+      ],
+      "arm": "sample",
+      "draw": 7,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 3,
+        "original_total": 3,
+        "generated_passed": 150,
+        "generated_total": 150,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 360,
+      "input_tokens": 2219,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 73.0,
+      "count_reduction_percent": 6.410256410256411,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 1.00610058171888,
+      "paired_interval_95": [
+        0.9940024576693101,
+        1.0184180801910612
+      ],
+      "arm": "sample",
+      "draw": 8,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 3,
+        "original_total": 3,
+        "generated_passed": 150,
+        "generated_total": 150,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

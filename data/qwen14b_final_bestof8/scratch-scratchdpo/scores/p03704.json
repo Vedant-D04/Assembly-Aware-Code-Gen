@@ -1,0 +1,238 @@
+{
+  "problem_id": "p03704",
+  "seed_count": 587.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 146,
+      "input_tokens": 302,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 53,
+      "weighted_instruction_count": 55.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "1\n",
+          "expected_excerpt": "2\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.518749,
+          "child_cpu_ms": 2.3360000000041126
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "0\n",
+          "expected_excerpt": "1920\n"
+        }
+      ],
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 698,
+      "input_tokens": 302,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 497,
+      "weighted_instruction_count": 503.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "14",
+          "expected_excerpt": "2\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "15",
+          "expected_excerpt": "0\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "9",
+          "expected_excerpt": "1920\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 111,
+      "input_tokens": 302,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 37,
+      "weighted_instruction_count": 39.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "timeout"
+        },
+        {
+          "number": 2,
+          "status": "timeout"
+        },
+        {
+          "number": 3,
+          "status": "timeout"
+        }
+      ],
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 94,
+      "input_tokens": 302,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 42,
+      "weighted_instruction_count": 53.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "1",
+          "expected_excerpt": "2\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "1",
+          "expected_excerpt": "0\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "1",
+          "expected_excerpt": "1920\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 106,
+      "input_tokens": 302,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 121,
+      "weighted_instruction_count": 141.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "0\n",
+          "expected_excerpt": "2\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.649057,
+          "child_cpu_ms": 2.471000000004331
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "0\n",
+          "expected_excerpt": "1920\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 1153,
+      "input_tokens": 302,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 495,
+      "weighted_instruction_count": 523.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_pass",
+          "wall_ms": 5.055717,
+          "child_cpu_ms": 2.6250000000000995
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "2",
+          "expected_excerpt": "0\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "7",
+          "expected_excerpt": "1920\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 99,
+      "input_tokens": 302,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03704/sample-6/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03704/sample-6/solution.cpp:7:48: error: \u2018rev\u2019 was not declared in this scope\n    7 |                         if(n>=m&&n%10!=0&&n==a+rev(n/m))\n      |                                                ^~~\n",
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 124,
+      "input_tokens": 302,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 55,
+      "weighted_instruction_count": 55.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "0\n",
+          "expected_excerpt": "2\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.548298,
+          "child_cpu_ms": 2.3430000000024265
+        },
+        {
+          "number": 3,
+          "status": "timeout"
+        }
+      ],
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 138,
+      "input_tokens": 302,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03704/sample-8/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03704/sample-8/solution.cpp:15:24: error: \u2018rev\u2019 was not declared in this scope\n   15 |         if(n-d>0&&n-d==rev(n))++i;\n      |                        ^~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03704/sample-8/solution.cpp:17:19: error: \u2018i\u2019 was not declared in this scope\n   17 |     printf(\"%d\\n\",i-1);\n      |                   ^\n",
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

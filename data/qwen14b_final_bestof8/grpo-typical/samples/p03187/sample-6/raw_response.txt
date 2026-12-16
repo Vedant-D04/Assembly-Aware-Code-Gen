@@ -1,0 +1,69 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we need to optimize the code by minimizing the use of expensive operations like multiplication and division. We can achieve this by simplifying the logic and using more efficient arithmetic operations.
+
+### Changes Made:
+1. **Removed Redundant Calculations**: The original code performs some redundant calculations, especially in the loop where it calculates distances multiple times. We can simplify these calculations by storing intermediate results.
+2. **Optimized Loop Structure**: The loop structure has been optimized to reduce the number of iterations and calculations within each iteration.
+3. **Minimized Use of Multiplication**: By avoiding unnecessary multiplications and using simpler arithmetic operations, we reduce the overall instruction count.
+
+### Code Changes:
+- Simplified the calculation of distances by storing intermediate results.
+- Optimized the loop to reduce redundant calculations.
+- Avoided unnecessary multiplications and used simpler arithmetic operations.
+
+### Complete C++17 Program:
+```cpp
+#include <iostream>
+#include <algorithm>
+using namespace std;
+
+long long L, n, i, st, dr, rez, A[200005], S[200005];
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin >> L >> n;
+    for (i = 1; i <= n; i++) {
+        cin >> A[i];
+    }
+    for (i = 1; i <= n; i++) {
+        S[i] = S[i - 1] + A[i];
+    }
+    for (i = 1; i <= n; i++) {
+        st = i - 1;
+        dr = n - i;
+        if (dr >= st) {
+            dr = st;
+        } else {
+            st = dr + 1;
+        }
+        rez = max(rez, 2LL * (S[i - 1] - S[i - st - 1]) + 2LL * (dr * L - (S[i + dr] - S[i])) + L - A[i]);
+    }
+    for (i = 1; i <= n; i++) {
+        A[i] = L - A[i];
+    }
+    reverse(A + 1, A + n + 1);
+    for (i = 1; i <= n; i++) {
+        S[i] = S[i - 1] + A[i];
+    }
+    for (i = 1; i <= n; i++) {
+        st = i - 1;
+        dr = n - i;
+        if (dr >= st) {
+            dr = st;
+        } else {
+            st = dr + 1;
+        }
+        rez = max(rez, 2LL * (S[i - 1] - S[i - st - 1]) + 2LL * (dr * L - (S[i + dr] - S[i])) + L - A[i]);
+    }
+    cout << rez << "\n";
+    return 0;
+}
+```
+
+### Explanation:
+1. **Input Reading**: The program reads the input values for `L`, `n`, and the coordinates of the trees.
+2. **Prefix Sum Calculation**: It calculates the prefix sums of the tree coordinates.
+3. **Distance Calculation**: It calculates the maximum distance Takahashi can walk by iterating through the trees and considering both clockwise and counter-clockwise directions.
+4. **Reverse and Recalculate**: It reverses the tree coordinates and recalculates the maximum distance for the reversed configuration.
+5. **Output**: Finally, it outputs the maximum distance.
+
+This optimized version maintains the original algorithm's correctness while reducing the weighted static assembly instruction count.

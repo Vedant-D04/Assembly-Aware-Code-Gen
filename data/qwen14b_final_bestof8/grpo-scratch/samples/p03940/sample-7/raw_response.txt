@@ -1,0 +1,43 @@
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+using namespace std;
+
+int main() {
+    int N, E, T;
+    cin >> N >> E >> T;
+    
+    vector<int> x(N);
+    for(int i = 0; i < N; ++i) {
+        cin >> x[i];
+    }
+    
+    long long totalTime = 0;
+    int currentTime = 0;
+    
+    for(int i = 0; i < N; ++i) {
+        // Move to the bear's position
+        currentTime += abs(x[i] - currentTime);
+        
+        // Wait for the coin to appear
+        if(currentTime < x[i]) {
+            currentTime = x[i];
+        }
+        currentTime += T;
+        
+        // Collect the coin
+        totalTime += currentTime - x[i];
+    }
+    
+    // Move to the exit
+    totalTime += abs(E - currentTime);
+    
+    cout << totalTime << endl;
+    
+    return 0;
+}
+```
+
+This C++ program reads the input values, calculates the minimum time required for Shik to collect all the coins and reach the exit, and outputs the result. The strategy involves moving to each bear's position, waiting for the coin to appear, collecting it, and then moving to the next bear or the exit. The total time is accumulated and printed as the final result.

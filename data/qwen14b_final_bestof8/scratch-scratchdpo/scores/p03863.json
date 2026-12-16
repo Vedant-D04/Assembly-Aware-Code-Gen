@@ -1,0 +1,225 @@
+{
+  "problem_id": "p03863",
+  "seed_count": 53.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 78,
+      "input_tokens": 372,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 27,
+      "weighted_instruction_count": 27.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_pass",
+          "wall_ms": 5.52059,
+          "child_cpu_ms": 2.9439999999993915
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "Second\n",
+          "expected_excerpt": "First\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "Second\n",
+          "expected_excerpt": "First\n"
+        }
+      ],
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 59,
+      "input_tokens": 372,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03863/sample-1/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03863/sample-1/solution.cpp:7:11: error: \u2018strlen\u2019 was not declared in this scope\n    7 |         n=strlen(a);\n      |           ^~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03863/sample-1/solution.cpp:2:1: note: \u2018strlen\u2019 is defined in header \u2018<cstring>\u2019; did you forget to \u2018#include <cstring>\u2019?\n    1 | #include<stdio.h>\n  +++ |+#include <cstring>\n    2 | int main()\n",
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 104,
+      "input_tokens": 372,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 59,
+      "weighted_instruction_count": 59.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_pass",
+          "wall_ms": 5.503813,
+          "child_cpu_ms": 2.909999999994639
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "Second\n",
+          "expected_excerpt": "First\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "Second\n",
+          "expected_excerpt": "First\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 58,
+      "input_tokens": 372,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03863/sample-3/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03863/sample-3/solution.cpp:5:11: error: \u2018strlen\u2019 was not declared in this scope\n    5 |         n=strlen(a);\n      |           ^~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03863/sample-3/solution.cpp:2:1: note: \u2018strlen\u2019 is defined in header \u2018<cstring>\u2019; did you forget to \u2018#include <cstring>\u2019?\n    1 | #include<stdio.h>\n  +++ |+#include <cstring>\n    2 | int main(){\n",
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 84,
+      "input_tokens": 372,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03863/sample-4/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03863/sample-4/solution.cpp:5:15: error: \u2018strlen\u2019 was not declared in this scope\n    5 |         int n=strlen(s+1),k=1;\n      |               ^~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03863/sample-4/solution.cpp:2:1: note: \u2018strlen\u2019 is defined in header \u2018<cstring>\u2019; did you forget to \u2018#include <cstring>\u2019?\n    1 | #include<cstdio>\n  +++ |+#include <cstring>\n    2 | char s[100005];\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03863/sample-4/solution.cpp:7:34: error: \u2018k\u2019 was not declared in this scope\n    7 |                 if(s[i]!=s[i-1]) k^=1;\n      |                                  ^\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03863/sample-4/solution.cpp:8:23: error: \u2018k\u2019 was not declared in this scope\n    8 |         printf(\"%s\\n\",k?\"First\":\"Second\");\n      |                       ^\n",
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 63,
+      "input_tokens": 372,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 30,
+      "weighted_instruction_count": 30.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_pass",
+          "wall_ms": 5.599912,
+          "child_cpu_ms": 3.0020000000003932
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "Second\n",
+          "expected_excerpt": "First\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "Second\n",
+          "expected_excerpt": "First\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 39,
+      "input_tokens": 372,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 17,
+      "weighted_instruction_count": 17.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_pass",
+          "wall_ms": 5.447504,
+          "child_cpu_ms": 2.8690000000004545
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "Second",
+          "expected_excerpt": "First\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "Second",
+          "expected_excerpt": "First\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 65,
+      "input_tokens": 372,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 24,
+      "weighted_instruction_count": 24.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "First",
+          "expected_excerpt": "Second\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.800238,
+          "child_cpu_ms": 2.5580000000005043
+        },
+        {
+          "number": 3,
+          "status": "sample_pass",
+          "wall_ms": 4.568575,
+          "child_cpu_ms": 2.435000000000187
+        }
+      ],
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 103,
+      "input_tokens": 372,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 55,
+      "weighted_instruction_count": 55.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_pass",
+          "wall_ms": 5.597152,
+          "child_cpu_ms": 3.0370000000061737
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "Second\n",
+          "expected_excerpt": "First\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "Second\n",
+          "expected_excerpt": "First\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

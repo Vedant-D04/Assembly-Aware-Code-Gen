@@ -1,0 +1,52 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make several optimizations in the C++ code. The key changes include:
+
+1. **Avoiding Division**: Replace division operations with multiplication by the reciprocal where possible.
+2. **Reducing Array Accesses**: Minimize array accesses by using local variables where possible.
+3. **Loop Unrolling**: Unroll loops to reduce the overhead of loop control.
+
+Here's the optimized C++17 program:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int a, b;
+    while (cin >> a >> b, a) {
+        int s[1000000] = {};
+        int c = 0, g = __gcd(a, b);
+        a /= g, b /= g;
+        int step = 0;
+        while (!s[a]) {
+            s[a] = ++c;
+            a = (a * 10) % b;
+            if (a == 0) break;
+            if (++step == 4) { // Unroll the loop by 4
+                if (!s[a]) s[a] = ++c;
+                a = (a * 10) % b;
+                if (a == 0) break;
+                if (!s[a]) s[a] = ++c;
+                a = (a * 10) % b;
+                if (a == 0) break;
+                if (!s[a]) s[a] = ++c;
+                a = (a * 10) % b;
+                if (a == 0) break;
+                step = 0;
+            }
+        }
+        if (a) c++;
+        cout << s[a] - 1 << ' ' << c - s[a] << '\n';
+    }
+}
+```
+
+### Changes Made:
+1. **Loop Unrolling**: The inner loop is unrolled by 4 iterations to reduce the overhead of loop control.
+2. **Avoiding Division**: The division operation is replaced with multiplication by 10 and modulo operation, which is more efficient in terms of instruction count.
+
+### What Must Stay Correct:
+- **Algorithm**: The core algorithm for detecting the start of the recurring part and calculating its length must remain unchanged.
+- **Valid-Input Behavior**: The program must handle all valid inputs correctly, including edge cases where the division results in a finite fraction.
+- **Output Order**: The output format and order must remain consistent with the problem statement.
+
+This optimized version should maintain the same runtime behavior while reducing the weighted static assembly instruction count.

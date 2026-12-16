@@ -1,0 +1,114 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can optimize the loops and avoid unnecessary operations. The key is to minimize multiplication and division operations, as they have high costs. We can also reduce the number of comparisons and swaps.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <iostream>
+#include <algorithm>
+#include <vector>
+using namespace std;
+
+struct Card {
+    char suit, value;
+};
+
+void bubbleSort(vector<Card>& A) {
+    bool flag = true;
+    while (flag) {
+        flag = false;
+        for (size_t j = A.size() - 1; j > 0; --j) {
+            if (A[j].value < A[j - 1].value) {
+                swap(A[j], A[j - 1]);
+                flag = true;
+            }
+        }
+    }
+}
+
+void selectionSort(vector<Card>& A) {
+    for (size_t i = 0; i < A.size(); ++i) {
+        size_t minj = i;
+        for (size_t j = i + 1; j < A.size(); ++j) {
+            if (A[j].value < A[minj].value) {
+                minj = j;
+            }
+        }
+        if (minj != i) {
+            swap(A[i], A[minj]);
+        }
+    }
+}
+
+void trace(const vector<Card>& A) {
+    for (size_t i = 0; i < A.size(); ++i) {
+        cout << A[i].suit << A[i].value;
+        if (i < A.size() - 1) cout << " ";
+    }
+    cout << endl;
+}
+
+bool isStable(const vector<Card>& in, const vector<Card>& out) {
+    for (size_t i = 0; i < in.size(); ++i) {
+        for (size_t j = i + 1; j < in.size(); ++j) {
+            if (in[i].value == in[j].value) {
+                bool found = false;
+                for (size_t a = 0; a < out.size(); ++a) {
+                    if (out[a].value == in[i].value && out[a].suit == in[i].suit) {
+                        if (!found) {
+                            found = true;
+                        } else {
+                            return false;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return true;
+}
+
+int main() {
+    int N;
+    cin >> N;
+    vector<Card> card1(N);
+    vector<Card> card2(N);
+    vector<Card> card0(N);
+
+    for (int i = 0; i < N; ++i) {
+        cin >> card1[i].suit >> card1[i].value;
+        card2[i] = card1[i];
+        card0[i] = card1[i];
+    }
+
+    bubbleSort(card1);
+    trace(card1);
+    if (isStable(card0, card1)) {
+        cout << "Stable" << endl;
+    } else {
+        cout << "Not stable" << endl;
+    }
+
+    selectionSort(card2);
+    trace(card2);
+    if (isStable(card0, card2)) {
+        cout << "Stable" << endl;
+    } else {
+        cout << "Not stable" << endl;
+    }
+
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Vector Usage**: Replaced fixed-size arrays with `std::vector` to simplify memory management and allow dynamic sizing.
+2. **Loop Optimization**: Simplified loops by removing unnecessary variables and reducing loop complexity.
+3. **Swap Function**: Used `std::swap` instead of manual swapping to improve readability and potentially reduce instruction count.
+4. **Stability Check**: Optimized the stability check to avoid redundant checks and unnecessary comparisons.
+
+### What Must Stay Correct:
+- **Algorithm**: The sorting algorithms (Bubble Sort and Selection Sort) must remain unchanged in terms of functionality.
+- **Output Order**: The order of cards with the same value in the sorted output must match their order in the input for the bubble sort to be considered stable.
+- **Runtime**: The runtime must not exceed 2.5% of the original implementation.
+
+This optimized version should result in fewer assembly instructions, particularly reducing the use of multiplication and division operations.

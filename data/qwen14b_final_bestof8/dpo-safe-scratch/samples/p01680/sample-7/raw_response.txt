@@ -1,0 +1,77 @@
+To solve this problem, we need to determine the number of essentially different characters in the game "Everlasting -One-". Characters are defined by their attributes, which can be either light or dark. Job changes allow us to transition between characters based on certain rules involving special pairs of attributes. Essentially different characters are those that cannot be transformed into each other through job changes.
+
+The key to solving this problem lies in understanding the connectivity of the attributes through the special pairs. If two attributes are connected through a series of special pairs, then any character with a certain combination of these attributes can be transformed into any other character with the same combination. Therefore, the number of essentially different characters corresponds to the number of connected components in the graph formed by the attributes and their special pairs.
+
+Here's the step-by-step approach to implement the solution:
+
+1. **Graph Representation**: Represent the attributes as nodes in a graph, and each special pair as an undirected edge between two nodes.
+2. **Connected Components**: Use Depth-First Search (DFS) or Breadth-First Search (BFS) to find all connected components in the graph.
+3. **Counting Essentially Different Characters**: For each connected component, the number of essentially different characters is \(2^k \mod 1,000,000,007\), where \(k\) is the number of attributes in the component. Sum these values for all components to get the final result.
+
+Here's the complete C++17 implementation:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+const int MOD = 1000000007;
+
+// Function to perform DFS and mark visited nodes
+void dfs(int u, const vector<vector<int>>& adj, vector<bool>& visited) {
+    visited[u] = true;
+    for (int v : adj[u]) {
+        if (!visited[v]) {
+            dfs(v, adj, visited);
+        }
+    }
+}
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(0);
+
+    while (true) {
+        int N, M;
+        cin >> N >> M;
+        if (N == 0 && M == 0) break;
+
+        vector<vector<int>> adj(N + 1);
+        for (int i = 0; i < M; ++i) {
+            int a, b;
+            cin >> a >> b;
+            adj[a].push_back(b);
+            adj[b].push_back(a);
+        }
+
+        vector<bool> visited(N + 1, false);
+        int components = 0;
+
+        // Find all connected components
+        for (int i = 1; i <= N; ++i) {
+            if (!visited[i]) {
+                dfs(i, adj, visited);
+                ++components;
+            }
+        }
+
+        // Calculate the number of essentially different characters
+        long long result = 1;
+        for (int i = 0; i < components; ++i) {
+            result = (result * 2) % MOD;
+        }
+
+        cout << result << "\n";
+    }
+
+    return 0;
+}
+```
+
+### Explanation:
+
+1. **Graph Construction**: We read the input and construct an adjacency list representation of the graph where each attribute is a node, and each special pair is an edge.
+2. **DFS for Connected Components**: We use DFS to explore the graph and mark all nodes connected to each unvisited node. Each time we start a new DFS, we increment the count of connected components.
+3. **Result Calculation**: For each connected component, the number of essentially different characters is \(2^k \mod 1,000,000,007\), where \(k\) is the number of attributes in the component. Since each component can independently be in one of two states (light or dark) for each of its attributes, the total number of essentially different characters is the product of \(2\) raised to the power of the number of components.
+4. **Output**: Finally, we print the result modulo \(1,000,000,007\).
+
+This solution efficiently handles the constraints and ensures that the output is computed correctly for each dataset.

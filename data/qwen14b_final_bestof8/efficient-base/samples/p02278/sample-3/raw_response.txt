@@ -1,0 +1,44 @@
+To solve this problem efficiently, we can use a greedy approach based on the observation that sorting the array in ascending order minimizes the total cost. Specifically, the cost of swapping two elements is the sum of those two elements. By sorting the array, we ensure that the smallest elements are swapped first, which minimizes the total cost.
+
+Here's the complete C++17 program to achieve this:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+int main() {
+    std::ios::sync_with_stdio(false);
+    std::cin.tie(nullptr);
+
+    int n;
+    std::cin >> n;
+    std::vector<int> w(n);
+    for (int i = 0; i < n; ++i) {
+        std::cin >> w[i];
+    }
+
+    // Sort the array
+    std::sort(w.begin(), w.end());
+
+    // Calculate the minimum cost
+    long long min_cost = 0;
+    for (int i = 1; i < n; ++i) {
+        min_cost += w[i] + w[i - 1];
+    }
+
+    // Output the result
+    std::cout << min_cost << '\n';
+
+    return 0;
+}
+```
+
+### Explanation:
+1. **Fast I/O**: We use `std::ios::sync_with_stdio(false)` and `std::cin.tie(nullptr)` to disable synchronization between C and C++ streams and untie `cin` from `cout`, respectively, which speeds up input and output operations.
+2. **Reading Input**: We read the integer `n` and then read the `n` integers into a vector `w`.
+3. **Sorting**: We sort the vector `w` using `std::sort`. Sorting ensures that the smallest elements are adjacent, minimizing the cost of swaps.
+4. **Calculating Minimum Cost**: We iterate through the sorted array and calculate the total cost by summing the pairs of adjacent elements.
+5. **Output**: Finally, we print the calculated minimum cost.
+
+This approach ensures that the program runs efficiently and correctly within the given constraints.

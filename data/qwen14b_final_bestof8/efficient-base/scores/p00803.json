@@ -1,0 +1,183 @@
+{
+  "problem_id": "p00803",
+  "seed_count": 91.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 341,
+      "input_tokens": 959,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 73.0,
+      "count_reduction_percent": 19.78021978021978,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 1.004863105842999,
+      "paired_interval_95": [
+        0.9978544475847941,
+        1.0233843545514292
+      ],
+      "arm": "greedy",
+      "draw": 0,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 105,
+        "generated_total": 105,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 226,
+      "input_tokens": 959,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 89,
+      "weighted_instruction_count": 108.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "120\n64\n43\n12\n5359735\n",
+          "expected_excerpt": "99\n64\n47\n20\n151200\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 304,
+      "input_tokens": 959,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 115.0,
+      "count_reduction_percent": -26.373626373626372,
+      "arm": "sample",
+      "draw": 2,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 105,
+        "generated_total": 105,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 235,
+      "input_tokens": 959,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 112,
+      "weighted_instruction_count": 140.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "99\n64\n47\n18\n151177\n",
+          "expected_excerpt": "99\n64\n47\n20\n151200\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 230,
+      "input_tokens": 959,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 88,
+      "weighted_instruction_count": 104.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "99\n64\n47\n18\n151177\n",
+          "expected_excerpt": "99\n64\n47\n20\n151200\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "inconclusive_deadline_fallback",
+      "generated_tokens": 214,
+      "input_tokens": 959,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 73.0,
+      "count_reduction_percent": 19.78021978021978,
+      "runtime_gate": "inconclusive_deadline_fallback",
+      "wall_time_ratio": 1.0063261169568458,
+      "paired_interval_95": [
+        0.9639141339594961,
+        1.0395678842894087
+      ],
+      "arm": "sample",
+      "draw": 5,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 105,
+        "generated_total": 105,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 361,
+      "input_tokens": 959,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p00803/sample-6/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p00803/sample-6/solution.cpp:30:23: error: \u2018upper_bound\u2019 was not declared in this scope\n   30 |             auto it = upper_bound(tetras, tetras + max_tetra_root + 1, remaining);\n      |                       ^~~~~~~~~~~\n",
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 310,
+      "input_tokens": 959,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p00803/sample-7/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p00803/sample-7/solution.cpp:29:27: error: no matching function for call to \u2018max(long long int&, int)\u2019\n   29 |                 best = max(best, cubics[i] + tetras[j]);\n      |                        ~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nIn file included from /usr/include/c++/11/bits/char_traits.h:39,\n                 from /usr/include/c++/11/ios:40,\n                 from /usr/include/c++/11/ostream:38,\n                 from /usr/include/c++/11/iostream:39,\n                 from /scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p00803/sample-7/solution.cpp:1:\n/usr/include/c++/11/bits/stl_algobase.h:254:5: note: candidate: \u2018template<class _Tp> constexpr const _Tp& std::max(const _Tp&, const _Tp&)\u2019\n  254 |     max(const _Tp& __a, const _Tp& __b)\n      |     ^~~\n/usr/include/c++/11/bits/stl_algobase.h:254:5: note:   template argument deduction/substitution failed:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p00803/sample-7/solution.cpp:29:27: note:   deduced conflicting types for parameter \u2018const _Tp\u2019 (\u2018long long int\u2019 and \u2018int\u2019)\n   29 |                 best = max(best, cubics[i] + tetras[j]);\n      |                        ~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nIn file included from /usr/include/c++/11/bits/char_traits.h:39,\n                 from /usr/include/c++/11/ios:40,\n                 from /usr/include/c++/11/ostream:38,\n                 from /usr/include/c++/11/iostream:39,\n                 from /scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p00803/sample-7/solution.cpp:1:\n/usr/include/c++/11/bits/stl_algobase.h:300:5: note: candidate: \u2018template<class _Tp, class _Compare> constexpr const _Tp& std::max(const _Tp&, const _Tp&, _Compare)\u2019\n  300 |     max(const _Tp& __a, const _Tp& __b, _Compare __comp)\n      |     ^~~\n/usr/include/c++/11/bits/stl_algobase.h:300:5: note:   template argument deduction/substitution failed:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p00803/sample-7/solution.cpp:29:27: note:   deduced conflicting types for parameter \u2018const _Tp\u2019 (\u2018long long int\u2019 and \u2018int\u2019)\n   29 |                 best = max(best, cubics[i] + tetras[j]);\n      |                        ~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n",
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 558,
+      "input_tokens": 959,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 115,
+      "weighted_instruction_count": 135.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "-300873\n-300909\n-300923\n-300953\n-149773\n",
+          "expected_excerpt": "99\n64\n47\n20\n151200\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

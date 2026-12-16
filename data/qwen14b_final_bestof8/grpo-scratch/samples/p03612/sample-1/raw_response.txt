@@ -1,0 +1,48 @@
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+int main() {
+    int N;
+    std::cin >> N;
+    std::vector<int> p(N);
+    for (int i = 0; i < N; ++i) {
+        std::cin >> p[i];
+        p[i]--; // Convert to 0-based index
+    }
+
+    int operations = 0;
+    std::vector<bool> visited(N, false);
+
+    for (int i = 0; i < N; ++i) {
+        if (!visited[i] && p[i] != i) {
+            int cycle_size = 0;
+            int j = i;
+            while (!visited[j]) {
+                visited[j] = true;
+                j = p[j];
+                ++cycle_size;
+            }
+            if (cycle_size > 1) {
+                operations += (cycle_size - 1);
+            }
+        }
+    }
+
+    std::cout << operations << std::endl;
+    return 0;
+}
+```
+
+This solution works as follows:
+
+1. **Input Reading**: The program reads the integer `N` and the permutation `p` from standard input. The permutation is adjusted to be 0-based for easier indexing.
+
+2. **Cycle Detection**: The program uses a visited array to keep track of which elements have been processed. For each unvisited element, it traces the cycle in the permutation. A cycle is a sequence of elements where each element points to the next element in the sequence, and the last element points back to the first.
+
+3. **Counting Operations**: For each cycle detected, if the cycle size is greater than 1, it means that elements within this cycle need to be swapped to get out of their correct positions. The number of swaps required to move each element to its correct position in a cycle of size `cycle_size` is `cycle_size - 1`.
+
+4. **Output**: Finally, the program outputs the total number of operations required to ensure that no element is in its original position.
+
+This approach ensures that the solution is efficient, with a time complexity of O(N), which is suitable given the constraint \(2 \leq N \leq 10^5\).

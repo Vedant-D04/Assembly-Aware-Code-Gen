@@ -1,0 +1,63 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make several optimizations in the C++ code. Specifically, we can focus on reducing the number of memory accesses, loop overhead, and unnecessary computations. Here's the optimized C++ program:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+struct Node {
+    int val = 0;
+    vector<Node*> children;
+};
+
+void update(Node* node, int increment) {
+    node->val += increment;
+    for (auto child : node->children) {
+        update(child, increment);
+    }
+}
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int n, q;
+    cin >> n >> q;
+    vector<Node> nodes(n);
+
+    int a, b;
+    for(int i = 0; i < n-1; ++i) {
+        cin >> a >> b;
+        --a; --b;
+        nodes[a].children.push_back(&nodes[b]);
+        nodes[b].children.push_back(&nodes[a]);
+    }
+
+    int p, x;
+    for(int i = 0; i < q; ++i) {
+        cin >> p >> x;
+        --p;
+        update(&nodes[p], x);
+    }
+
+    for(int i = 0; i < n; ++i) {
+        cout << nodes[i].val << ' ';
+    }
+    cout << '\n';
+
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Node Structure**: Introduced a `Node` structure to represent each vertex with its value and children. This reduces the need for separate vectors and allows for more efficient tree traversal.
+2. **Update Function**: Implemented a recursive `update` function to increment the counter for each vertex in the subtree rooted at a given vertex. This avoids repeated traversals and simplifies the logic.
+3. **Efficient I/O**: Added `ios::sync_with_stdio(false);` and `cin.tie(nullptr);` to speed up input and output operations.
+4. **Reduced Memory Access**: By using the `Node` structure, we reduced the need for multiple vectors and thus minimized memory accesses.
+
+### What Must Stay Correct:
+- **Algorithm**: The algorithm must correctly propagate the increments to all vertices in the subtree rooted at the specified vertex.
+- **Valid-Input Behavior**: The program should handle all valid inputs as specified in the problem statement.
+- **Output Order**: The output must be in the order of vertex numbers from 1 to N.
+- **Runtime**: The runtime must remain within 2.5% of the original, ensuring that performance is not significantly impacted.
+
+This optimized version should result in a lower weighted static assembly instruction count while maintaining the required functionality and performance characteristics.

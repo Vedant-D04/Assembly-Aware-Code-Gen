@@ -1,0 +1,153 @@
+{
+  "problem_id": "p01274",
+  "seed_count": 507.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 553,
+      "input_tokens": 605,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 396,
+      "weighted_instruction_count": 400.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "-2147483604\n",
+          "expected_excerpt": "232\n"
+        }
+      ],
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 606,
+      "input_tokens": 605,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 453,
+      "weighted_instruction_count": 457.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "2147483647\n",
+          "expected_excerpt": "232\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 771,
+      "input_tokens": 605,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p01274/sample-2/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p01274/sample-2/solution.cpp:72:17: error: \u2018all_of\u2019 was not declared in this scope\n   72 |             if (all_of(current.hp.begin(), current.hp.end(), [](int x) { return x <= 0; })) {\n      |                 ^~~~~~\n",
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 552,
+      "input_tokens": 605,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 521,
+      "weighted_instruction_count": 521.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "2147483647\n",
+          "expected_excerpt": "232\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 599,
+      "input_tokens": 605,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 439,
+      "weighted_instruction_count": 443.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "-1\n",
+          "expected_excerpt": "232\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 770,
+      "input_tokens": 605,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 714,
+      "weighted_instruction_count": 716.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "-2147483604\n",
+          "expected_excerpt": "232\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 471,
+      "input_tokens": 605,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 419,
+      "weighted_instruction_count": 423.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "135\n",
+          "expected_excerpt": "232\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 499,
+      "input_tokens": 605,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p01274/sample-7/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p01274/sample-7/solution.cpp:71:22: error: \u2018accumulate\u2019 was not declared in this scope\n   71 |         int sum_hp = accumulate(hp.begin(), hp.end(), 0);\n      |                      ^~~~~~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p01274/sample-7/solution.cpp:72:9: error: \u2018memset\u2019 was not declared in this scope\n   72 |         memset(dp, -1, sizeof(dp));\n      |         ^~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p01274/sample-7/solution.cpp:6:1: note: \u2018memset\u2019 is defined in header \u2018<cstring>\u2019; did you forget to \u2018#include <cstring>\u2019?\n    5 | #include <climits>\n  +++ |+#include <cstring>\n    6 | \n",
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 652,
+      "input_tokens": 605,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p01274/sample-8/solution.cpp:38:38: error: no match for \u2018operator>>\u2019 (operand types are \u2018std::basic_istream<char>::__istream_type\u2019 {aka \u2018std::basic_istream<char>\u2019} and \u2018std::vector<bool>::reference\u2019)\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p01274/sample-8/solution.cpp:38:49: error: cannot bind non-const lvalue reference of type \u2018bool&\u2019 to an rvalue of type \u2018bool\u2019\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p01274/sample-8/solution.cpp:38:49: error: cannot bind non-const lvalue reference of type \u2018short int&\u2019 to a value of type \u2018bool\u2019\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p01274/sample-8/solution.cpp:38:49: error: cannot bind non-const lvalue reference of type \u2018short unsigned int&\u2019 to a value of type \u2018bool\u2019\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p01274/sample-8/solution.cpp:38:49:   required from here\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p01274/sample-8/solution.cpp:44:19:   required from here\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p01274/sample-8/solution.cpp: In function \u2018int main()\u2019:\n   38 |             cin >> names[i] >> mp[i] >> target[i] >> damage[i];\n      |                                      ^~ ~~~~~~~~~\n/usr/include/c++/11/istream:168:7: note:   conversion of argument 1 would be ill-formed:\n   38 |             cin >> names[i] >> mp[i] >> target[i] >> damage[i];\n      |                                         ~~~~~~~~^\n/usr/include/c++/11/istream:172:7: note:   conversion of argument 1 would be ill-formed:\n   38 |             cin >> names[i] >> mp[i] >> target[i] >> damage[i];\n      |                                         ~~~~~~~~^\n/usr/include/c++/11/istream:175:7: note:   conversion of argument 1 would be ill-formed:\n   38 |             cin >> names[i] >> mp[i] >> target[i] >> damage[i];\n      |                                         ~~~~~~~~^",
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

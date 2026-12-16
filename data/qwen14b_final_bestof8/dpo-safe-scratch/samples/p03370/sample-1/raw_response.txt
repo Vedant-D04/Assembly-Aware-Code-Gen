@@ -1,0 +1,45 @@
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+using namespace std;
+
+int main() {
+    int N, X;
+    cin >> N >> X;
+    
+    vector<int> m(N);
+    for(int i = 0; i < N; i++) {
+        cin >> m[i];
+    }
+    
+    sort(m.begin(), m.end());
+    
+    int total = 0;
+    for(int i = 0; i < N; i++) {
+        total += m[i];
+    }
+    
+    if(total > X) {
+        cout << -1 << endl;
+        return 0;
+    }
+    
+    int remaining = X - total;
+    int maxDoughnuts = N;
+    
+    for(int i = 0; i < N; i++) {
+        int additional = remaining / m[0];
+        maxDoughnuts += additional;
+        remaining -= additional * m[0];
+    }
+    
+    cout << maxDoughnuts << endl;
+    
+    return 0;
+}
+```
+This C++ program reads the input values for `N` (number of doughnut types) and `X` (total grams of Moto available). It then reads the array `m` containing the Moto requirements for each doughnut type. The program sorts the array `m` to ensure the smallest requirement is considered first for maximizing the number of doughnuts made.
+
+The program calculates the total Moto required to make at least one of each type of doughnut. If this total exceeds `X`, it prints `-1` indicating it's not possible to make any doughnuts. Otherwise, it calculates the remaining Moto after making one of each type and determines how many additional doughnuts of the type with the lowest Moto requirement can be made with the remaining Moto. Finally, it outputs the total number of doughnuts that can be made under the given constraints.

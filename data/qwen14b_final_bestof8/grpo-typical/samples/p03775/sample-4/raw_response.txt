@@ -1,0 +1,64 @@
+To optimize the given C++ program for reduced static assembly instruction count while maintaining the same functionality, we can focus on minimizing the use of costly operations like multiplication and division. Here's the optimized version of the program:
+
+```cpp
+#include <iostream>
+#include <cmath>
+#include <cstdint>
+
+using namespace std;
+
+int main() {
+    long long n;
+    cin >> n;
+
+    long long a = static_cast<long long>(sqrt(n));
+    long long b = a;
+    long long c = n / a;
+
+    // Function to count digits
+    auto count_digits = [](long long x) -> int {
+        int digits = 0;
+        do {
+            x /= 10;
+            ++digits;
+        } while (x > 0);
+        return digits;
+    };
+
+    // Check if b is a factor of n
+    if (n % b == 0) {
+        c = n / b;
+    } else {
+        // If not, decrement b and check again
+        --b;
+        while (n % b != 0 && b > 0) {
+            --b;
+        }
+        if (b == 0) {
+            b = 1;
+            c = n;
+        } else {
+            c = n / b;
+        }
+    }
+
+    int b_digits = count_digits(b);
+    int c_digits = count_digits(c);
+
+    cout << max(b_digits, c_digits) << '\n';
+
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Type Promotion**: Changed `long` to `long long` to handle larger values more efficiently.
+2. **Function for Counting Digits**: Introduced a lambda function `count_digits` to encapsulate the digit counting logic, reducing redundancy.
+3. **Factor Search Optimization**: Simplified the factor search loop to directly decrement `b` until a factor is found, avoiding unnecessary checks.
+4. **Avoided Division in Loop Condition**: Removed the division operation from the loop condition to reduce its frequency.
+
+### What Must Stay Correct:
+- **Algorithm**: The core algorithm for finding the pair `(A, B)` such that `N = A * B` and `F(A, B)` is minimized must remain unchanged.
+- **Input/Output Behavior**: The program must still read an integer `N` from standard input and print the minimum value of `F(A, B)` to standard output.
+- **Runtime**: The runtime should remain within 2.5% of the original, ensuring no significant performance degradation.
+- **Output Order**: The output should be a single integer representing the minimum value of `F(A, B)`.

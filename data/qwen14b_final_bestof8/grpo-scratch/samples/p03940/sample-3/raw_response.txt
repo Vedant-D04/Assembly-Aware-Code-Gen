@@ -1,0 +1,59 @@
+To solve this problem, we need to determine the minimum time required for Shik to give candies to all bears, collect all the coins, and reach the exit. The key steps involve calculating the time taken to move to each bear, give a candy, wait for the coin, and then move to the next bear or the exit.
+
+Here's the complete C++17 program to solve the problem:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+int main() {
+    int N;
+    long long E, T;
+    std::cin >> N >> E >> T;
+    
+    std::vector<long long> bears(N);
+    for (int i = 0; i < N; ++i) {
+        std::cin >> bears[i];
+    }
+    
+    long long total_time = 0;
+    long long current_position = 0;
+    
+    for (int i = 0; i < N; ++i) {
+        // Move to the bear
+        total_time += std::max(0LL, bears[i] - current_position);
+        current_position = bears[i];
+        
+        // Wait for the coin
+        total_time += T;
+        
+        // Collect the coin
+        current_position = bears[i];
+    }
+    
+    // Move to the exit
+    total_time += std::max(0LL, E - current_position);
+    
+    std::cout << total_time << std::endl;
+    
+    return 0;
+}
+```
+
+### Explanation:
+
+1. **Reading Input**: We read the number of bears `N`, the position of the exit `E`, the time delay `T`, and the positions of the bears.
+
+2. **Initialization**: We initialize `total_time` to 0 and `current_position` to 0 (the starting position of the player).
+
+3. **Processing Each Bear**:
+   - **Move to the Bear**: Calculate the time needed to move from the current position to the bear's position. If the bear is already reached or passed, no additional time is needed.
+   - **Wait for the Coin**: Add `T` to the total time as the player waits for the coin.
+   - **Collect the Coin**: The player remains at the bear's position after collecting the coin.
+
+4. **Move to the Exit**: After giving candies to all bears and collecting all coins, calculate the time needed to move from the last bear's position to the exit.
+
+5. **Output**: Print the total time required.
+
+This solution efficiently calculates the minimum time by considering the movement and waiting times for each bear and the final move to the exit. The use of `std::max` ensures that we do not add negative time if the player is already at or beyond the target position.

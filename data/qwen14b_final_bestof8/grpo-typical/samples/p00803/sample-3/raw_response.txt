@@ -1,0 +1,63 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make several optimizations while preserving the algorithm, valid-input behavior, and output order. The key changes include:
+
+1. **Precompute Cubic Numbers**: Instead of recalculating cubic numbers inside the loop, we precompute them once and store them in an array.
+2. **Optimize Tetrahedral Number Calculation**: Use a more efficient way to find the upper bound for the tetrahedral numbers.
+3. **Reduce Loop Iterations**: By using the precomputed cubic numbers, we can reduce the number of iterations in the main loop.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <cstdio>
+#include <algorithm>
+#include <vector>
+
+using namespace std;
+
+int main() {
+    // Precompute cubic numbers up to the maximum value 151200
+    vector<int> cubes;
+    int i = 0;
+    while (i * i * i <= 151200) {
+        cubes.push_back(i * i * i);
+        ++i;
+    }
+
+    // Precompute tetrahedral numbers up to the maximum value 151200
+    vector<int> tetrahedrals;
+    i = 0;
+    while (true) {
+        int t = i * (i + 1) * (i + 2) / 6;
+        if (t > 151200) break;
+        tetrahedrals.push_back(t);
+        ++i;
+    }
+
+    int a;
+    while (scanf("%d", &a) && a) {
+        int ret = 0;
+        for (int c : cubes) {
+            if (c > a) break;
+            auto it = upper_bound(tetrahedrals.begin(), tetrahedrals.end(), a - c);
+            if (it != tetrahedrals.begin()) {
+                ret = max(ret, c + *(--it));
+            }
+        }
+        printf("%d\n", ret);
+    }
+
+    return 0;
+}
+```
+
+### Explanation of Changes:
+1. **Precomputation**:
+   - We precompute all cubic numbers up to 151200 and store them in the `cubes` vector.
+   - We also precompute all tetrahedral numbers up to 151200 and store them in the `tetrahedrals` vector.
+
+2. **Efficient Upper Bound Calculation**:
+   - Using `upper_bound` from the standard library to find the appropriate tetrahedral number efficiently.
+
+3. **Loop Optimization**:
+   - The main loop iterates over the precomputed cubic numbers, reducing redundant calculations.
+
+These changes aim to reduce the instruction count while maintaining the correct functionality and performance of the program. The precomputation step ensures that we avoid recalculating values repeatedly, which helps in reducing the overall instruction count and improving performance.

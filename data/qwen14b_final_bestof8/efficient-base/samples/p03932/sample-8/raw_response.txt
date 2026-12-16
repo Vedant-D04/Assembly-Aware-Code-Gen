@@ -1,0 +1,47 @@
+To solve this problem efficiently, we need to consider the constraints and the nature of the grid traversal. Given that Sigma and Sugim can only make \(H + W - 2\) moves, they must visit every cell in the grid exactly once. This means they will follow a path that starts at the top-left corner, ends at the bottom-right corner, and visits all intermediate cells.
+
+Given the constraints \(1 \leq H, W \leq 200\), a brute-force approach would be computationally expensive. Instead, we can leverage the fact that they must visit every cell to derive an optimal solution.
+
+Here's the step-by-step plan:
+
+1. **Read the Input**: We need to read the dimensions \(H\) and \(W\) of the grid, followed by the grid itself.
+2. **Calculate the Total Souvenirs**: Since they must visit every cell exactly once, the total number of souvenirs they can collect is simply the sum of all elements in the grid.
+
+This approach is optimal because it leverages the fact that they must visit every cell, thus the total number of souvenirs is the sum of all cells.
+
+Here's the complete C++17 program implementing this logic:
+
+```cpp
+#include <iostream>
+#include <vector>
+
+int main() {
+    std::ios::sync_with_stdio(false);
+    std::cin.tie(nullptr);
+
+    int H, W;
+    std::cin >> H >> W;
+
+    std::vector<std::vector<int>> grid(H, std::vector<int>(W));
+    long long total_souvenirs = 0;
+
+    for (int i = 0; i < H; ++i) {
+        for (int j = 0; j < W; ++j) {
+            std::cin >> grid[i][j];
+            total_souvenirs += grid[i][j];
+        }
+    }
+
+    std::cout << total_souvenirs << '\n';
+
+    return 0;
+}
+```
+
+### Explanation:
+1. **Fast I/O**: We use `std::ios::sync_with_stdio(false);` and `std::cin.tie(nullptr);` to speed up input and output operations.
+2. **Reading Dimensions**: We read the dimensions \(H\) and \(W\) of the grid.
+3. **Reading Grid and Calculating Total Souvenirs**: We initialize a 2D vector `grid` to store the grid values. As we read each value, we add it to `total_souvenirs`.
+4. **Output**: Finally, we print the total number of souvenirs.
+
+This solution is efficient and works within the given constraints, ensuring that it runs quickly even for the largest possible input sizes.

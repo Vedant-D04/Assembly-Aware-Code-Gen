@@ -1,0 +1,204 @@
+{
+  "problem_id": "p03231",
+  "seed_count": 285.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "compile_error",
+      "generated_tokens": 241,
+      "input_tokens": 470,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/greedy/p03231/solution.cpp:3:16: error: conflicting declaration \u2018char t [100005]\u2019\n    3 | char s[100005],t[100005];\n      |                ^\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/greedy/p03231/solution.cpp:2:17: note: previous declaration as \u2018int t\u2019\n    2 | int n,m,i,j,k,l,t,a[100005],b[100005];\n      |                 ^\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/greedy/p03231/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/greedy/p03231/solution.cpp:7:40: error: invalid types \u2018int[int]\u2019 for array subscript\n    7 |         for(i=1;i<=m;++i)b[i]=b[i-1]+(t[i]==t[i-m]);\n      |                                        ^\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/greedy/p03231/solution.cpp:7:46: error: invalid types \u2018int[int]\u2019 for array subscript\n    7 |         for(i=1;i<=m;++i)b[i]=b[i-1]+(t[i]==t[i-m]);\n      |                                              ^\n",
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 169,
+      "input_tokens": 470,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 130,
+      "weighted_instruction_count": 204.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "-1\n",
+          "expected_excerpt": "6\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.879679,
+          "child_cpu_ms": 2.5679999999983494
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "-1\n",
+          "expected_excerpt": "45\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 122,
+      "input_tokens": 470,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03231/sample-2/solution.cpp:4:16: error: conflicting declaration \u2018char t [100005]\u2019\n    4 | char s[100005],t[100005];\n      |                ^\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03231/sample-2/solution.cpp:3:17: note: previous declaration as \u2018int t\u2019\n    3 | int n,m,i,j,k,l,t;\n      |                 ^\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03231/sample-2/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03231/sample-2/solution.cpp:7:15: error: \u2018__gcd\u2019 was not declared in this scope; did you mean \u2018__gid_t\u2019?\n    7 |         l=n*m/__gcd(n,m);\n      |               ^~~~~\n      |               __gid_t\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03231/sample-2/solution.cpp:10:35: error: invalid types \u2018int[int]\u2019 for array subscript\n   10 |                         if(s[i]!=t[j%m])goto llll;\n      |                                   ^\n",
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 139,
+      "input_tokens": 470,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03231/sample-3/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03231/sample-3/solution.cpp:10:23: error: conflicting declaration \u2018char* x\u2019\n   10 |                 char *x = s;\n      |                       ^\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03231/sample-3/solution.cpp:7:21: note: previous declaration as \u2018int x\u2019\n    7 |                 int x = M;\n      |                     ^\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03231/sample-3/solution.cpp:11:19: error: invalid array assignment\n   11 |                 s = t;\n      |                 ~~^~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03231/sample-3/solution.cpp:12:19: error: incompatible types in assignment of \u2018int\u2019 to \u2018char [100010]\u2019\n   12 |                 t = x;\n      |                 ~~^~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03231/sample-3/solution.cpp:17:35: error: \u2018__gcd\u2019 was not declared in this scope; did you mean \u2018__gid_t\u2019?\n   17 |         return printf(\"%d\\n\", N*M/__gcd(N, M));\n      |                                   ^~~~~\n      |                                   __gid_t\n",
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 151,
+      "input_tokens": 470,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03231/sample-4/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03231/sample-4/solution.cpp:12:9: error: \u2018__gcd\u2019 was not declared in this scope; did you mean \u2018__gid_t\u2019?\n   12 |   l=n*m/__gcd(n,m);\n      |         ^~~~~\n      |         __gid_t\n",
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 179,
+      "input_tokens": 470,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 111,
+      "weighted_instruction_count": 147.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "-1\n",
+          "expected_excerpt": "6\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 5.46823,
+          "child_cpu_ms": 3.099000000000629
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "-1\n",
+          "expected_excerpt": "45\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 156,
+      "input_tokens": 470,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 63,
+      "weighted_instruction_count": 81.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "-1",
+          "expected_excerpt": "6\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 5.35226,
+          "child_cpu_ms": 2.9690000000002215
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "-1",
+          "expected_excerpt": "45\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 265,
+      "input_tokens": 470,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 90,
+      "weighted_instruction_count": 108.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "runtime_error",
+          "exit_code": -11,
+          "error": ""
+        },
+        {
+          "number": 2,
+          "status": "runtime_error",
+          "exit_code": -11,
+          "error": ""
+        },
+        {
+          "number": 3,
+          "status": "runtime_error",
+          "exit_code": -11,
+          "error": ""
+        }
+      ],
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 217,
+      "input_tokens": 470,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 71,
+      "weighted_instruction_count": 89.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "-1\n",
+          "expected_excerpt": "6\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 5.259778,
+          "child_cpu_ms": 2.908999999997164
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "-1\n",
+          "expected_excerpt": "45\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

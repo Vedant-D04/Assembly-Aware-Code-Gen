@@ -1,0 +1,22 @@
+```cpp
+#include <iostream>
+
+int main() {
+    int M, D;
+    std::cin >> M >> D;
+
+    int count = 0;
+    for (int m = 1; m <= M; ++m) {
+        for (int d = 10; d <= D; ++d) {
+            int d10 = d / 10;
+            int d1 = d % 10;
+            if (d1 >= 2 && d10 >= 2 && d1 * d10 == m) {
+                ++count;
+            }
+        }
+    }
+
+    std::cout << count << std::endl;
+    return 0;
+}
+```

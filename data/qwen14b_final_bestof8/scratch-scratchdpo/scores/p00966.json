@@ -1,0 +1,189 @@
+{
+  "problem_id": "p00966",
+  "seed_count": 793.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "compile_error",
+      "generated_tokens": 272,
+      "input_tokens": 1282,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/tmp/ccVg6NSF.o: in function `main':\nsolution.cpp:(.text.startup+0x3a): relocation truncated to fit: R_X86_64_PC32 against symbol `a' defined in .bss section in /tmp/ccVg6NSF.o\nsolution.cpp:(.text.startup+0x68): relocation truncated to fit: R_X86_64_PC32 against symbol `a' defined in .bss section in /tmp/ccVg6NSF.o\nsolution.cpp:(.text.startup+0x70): relocation truncated to fit: R_X86_64_PC32 against symbol `b' defined in .bss section in /tmp/ccVg6NSF.o\nsolution.cpp:(.text.startup+0x8b): relocation truncated to fit: R_X86_64_32S against symbol `h' defined in .bss section in /tmp/ccVg6NSF.o\nsolution.cpp:(.text.startup+0x9c): relocation truncated to fit: R_X86_64_32S against symbol `y' defined in .bss section in /tmp/ccVg6NSF.o\nsolution.cpp:(.text.startup+0xab): relocation truncated to fit: R_X86_64_PC32 against symbol `b' defined in .bss section in /tmp/ccVg6NSF.o\nsolution.cpp:(.text.startup+0xb4): relocation truncated to fit: R_X86_64_PC32 against symbol `q' defined in .bss section in /tmp/ccVg6NSF.o\nsolution.cpp:(.text.startup+0xe5): relocation truncated to fit: R_X86_64_PC32 against symbol `q' defined in .bss section in /tmp/ccVg6NSF.o\nsolution.cpp:(.text.startup+0xf4): relocation truncated to fit: R_X86_64_PC32 against symbol `a' defined in .bss section in /tmp/ccVg6NSF.o\nsolution.cpp:(.text.startup+0x113): relocation truncated to fit: R_X86_64_32S against symbol `x' defined in .bss section in /tmp/ccVg6NSF.o\nsolution.cpp:(.text.startup+0x12d): additional relocation overflows omitted from the output\ncollect2: error: ld returned 1 exit status\n",
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 169,
+      "input_tokens": 1282,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 90,
+      "weighted_instruction_count": 90.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "runtime_error",
+          "exit_code": -11,
+          "error": ""
+        },
+        {
+          "number": 2,
+          "status": "runtime_error",
+          "exit_code": -11,
+          "error": ""
+        }
+      ],
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 215,
+      "input_tokens": 1282,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 345,
+      "weighted_instruction_count": 345.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "runtime_error",
+          "exit_code": -11,
+          "error": ""
+        },
+        {
+          "number": 2,
+          "status": "runtime_error",
+          "exit_code": -11,
+          "error": ""
+        }
+      ],
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 314,
+      "input_tokens": 1282,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 113,
+      "weighted_instruction_count": 113.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "??P?",
+          "expected_excerpt": "ICPC\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "??",
+          "expected_excerpt": "?A\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 295,
+      "input_tokens": 1282,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00966/sample-4/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00966/sample-4/solution.cpp:9:51: error: \u2018h\u2019 was not declared in this scope\n    9 |         for(int i=1;i<=b;i++)scanf(\"%d %d\",&y[i],&h[i]);\n      |                                                   ^\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00966/sample-4/solution.cpp:13:21: error: \u2018h\u2019 was not declared in this scope\n   13 |                 if(!h[i])continue;\n      |                     ^\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00966/sample-4/solution.cpp:14:30: error: \u2018h\u2019 was not declared in this scope\n   14 |                 int len=y[i]-h[i];\n      |                              ^\n",
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 186,
+      "input_tokens": 1282,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 186,
+      "weighted_instruction_count": 186.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "??P?",
+          "expected_excerpt": "ICPC\n"
+        },
+        {
+          "number": 2,
+          "status": "runtime_error",
+          "exit_code": -11,
+          "error": ""
+        }
+      ],
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 169,
+      "input_tokens": 1282,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 87,
+      "weighted_instruction_count": 87.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "runtime_error",
+          "exit_code": -11,
+          "error": ""
+        },
+        {
+          "number": 2,
+          "status": "runtime_error",
+          "exit_code": -11,
+          "error": ""
+        }
+      ],
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 896,
+      "input_tokens": 1282,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00966/sample-7/solution.cpp: In function \u2018void pushdown(int)\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00966/sample-7/solution.cpp:26:53: error: \u2018mid\u2019 was not declared in this scope\n   26 |                 tr[tr[o].ch[0]].r=tr[tr[o].ch[1]].l=mid;\n      |                                                     ^~~\n",
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 241,
+      "input_tokens": 1282,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 133,
+      "weighted_instruction_count": 133.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "????\n",
+          "expected_excerpt": "ICPC\n"
+        },
+        {
+          "number": 2,
+          "status": "runtime_error",
+          "exit_code": -11,
+          "error": ""
+        }
+      ],
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

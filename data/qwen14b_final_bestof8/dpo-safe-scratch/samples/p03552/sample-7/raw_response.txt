@@ -1,0 +1,70 @@
+To solve this problem, we need to simulate the game between two players, X and Y, where they alternately draw cards from a deck and replace their current card with the last drawn card. The goal is to maximize the score for player X (the absolute difference between the cards in their hands) while minimizing it for player Y.
+
+Here's a step-by-step approach to implement the solution in C++:
+
+1. **Read Input**: We need to read the number of cards `N`, the initial values `Z` and `W` for players X and Y, and the sequence of card values `a_i`.
+
+2. **Simulate the Game**: Players X and Y will take turns drawing cards from the deck. To maximize the score for X and minimize it for Y, we can use dynamic programming to determine the optimal strategy.
+
+3. **Dynamic Programming Table**: We'll use a DP table `dp[i][j]` where `i` is the current player (0 for X, 1 for Y) and `j` is the index of the current position in the deck. The value `dp[i][j]` will store the maximum score that can be achieved from position `j` onwards when it is player `i`'s turn.
+
+4. **Base Case**: When there are no more cards left in the deck (`j == N`), the score is simply the absolute difference between the cards in the hands of X and Y.
+
+5. **Transition**: For each position `j`, we need to consider all possible numbers of cards that can be drawn by the current player and update the DP table accordingly.
+
+6. **Output the Result**: The result will be stored in `dp[0][0]`, which represents the optimal score when it's player X's turn and the deck starts from the first card.
+
+Here's the complete C++17 program implementing the above logic:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <cmath>
+#include <algorithm>
+
+using namespace std;
+
+typedef long long ll;
+
+const int MAXN = 2001;
+const ll INF = 1e18;
+
+int main(){
+    ios::sync_with_stdio(false);
+    cin.tie(0);
+
+    int N;
+    ll Z, W;
+    cin >> N >> Z >> W;
+    vector<ll> a(N);
+    for(int i=0;i<N;++i){
+        cin >> a[i];
+    }
+
+    vector<vector<ll>> dp(2, vector<ll>(N+1, -INF));
+    dp[0][N] = abs(Z - W);
+    dp[1][N] = abs(Z - W);
+
+    for(int j=N-1;j>=0;--j){
+        for(int i=0;i<2;++i){
+            ll &cur = dp[i][j];
+            cur = -INF;
+            ll sum = 0;
+            for(int k=1;k<=N-j;++k){
+                sum += a[j+k-1];
+                if(i==0){ // X's turn: maximize
+                    cur = max(cur, abs(sum - W));
+                } else { // Y's turn: minimize
+                    cur = min(cur, abs(sum - Z));
+                }
+            }
+        }
+    }
+
+    cout << dp[0][0] << '\n';
+
+    return 0;
+}
+```
+
+This program reads the input, initializes the DP table, fills it according to the rules, and finally outputs the optimal score for player X when it's their turn to start the game.

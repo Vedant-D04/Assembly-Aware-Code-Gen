@@ -1,0 +1,36 @@
+To reduce the weighted static assembly instruction count while preserving the algorithm, valid-input behavior, output order, and keeping the runtime within 2.5% of the original, we can optimize the loop structure and eliminate unnecessary operations.
+
+Here's the optimized C++17 program:
+
+```cpp
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    string s;
+    cin >> s;
+    int max_length = 0;
+    int current_length = 0;
+
+    for (char c : s) {
+        if (c == 'A' || c == 'C' || c == 'G' || c == 'T') {
+            current_length++;
+        } else {
+            max_length = max(max_length, current_length);
+            current_length = 0;
+        }
+    }
+    max_length = max(max_length, current_length);
+    cout << max_length << '\n';
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Loop Structure**: Replaced the `for` loop with a range-based for loop (`for (char c : s)`), which reduces the number of instructions needed for indexing and incrementing the loop variable.
+2. **Max Calculation**: Used the `max` function directly instead of defining custom `CHMAX` macro to simplify and potentially optimize the calculation of the maximum length.
+3. **Removed Unnecessary Headers**: Removed unused headers to reduce the compilation overhead and the number of instructions related to including and processing these headers.
+4. **Simplified Logic**: Simplified the logic by directly using `max` instead of conditionally assigning values, which reduces the number of conditional jumps and assignments.
+
+These changes should help reduce the weighted static assembly instruction count without affecting the correctness or performance of the program.

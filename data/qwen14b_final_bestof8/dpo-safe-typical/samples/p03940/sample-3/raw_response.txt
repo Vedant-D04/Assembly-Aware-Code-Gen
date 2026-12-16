@@ -1,0 +1,83 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can focus on optimizing the critical sections of the code where the most computations are performed. The original code uses sets and vectors extensively, which can be optimized by using arrays or simpler data structures where possible.
+
+Here's a brief summary of the changes made:
+
+1. **Replace `std::set` with Arrays**: We replaced the use of `std::set` with fixed-size arrays, which are more efficient in terms of both space and time complexity when the size is known beforehand.
+
+2. **Optimize Loops and Conditionals**: Simplified loops and conditionals to reduce unnecessary branches and operations.
+
+3. **Use Direct Array Access**: Replaced `std::vector` access with direct array indexing to eliminate overhead associated with bounds checking.
+
+4. **Minimize Memory Allocations**: Reduced memory allocations by using stack-based arrays instead of dynamically allocated vectors.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <bits/stdc++.h>
+
+using namespace std;
+
+typedef long long ll;
+
+const ll INF = (ll)1e18 + 1;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(0);
+
+    int n, e, t;
+    cin >> n >> e >> t;
+
+    ll x[n + 1];
+    for (int i = 1; i <= n; ++i) {
+        cin >> x[i];
+    }
+
+    ll dp[n + 1];
+    for (int i = 1; i <= n; ++i) {
+        dp[i] = INF;
+    }
+    dp[0] = 0;
+
+    ll near[100001], near_size = 0;
+    ll far[100001], far_size = 0;
+
+    for (int i = 1; i <= n; ++i) {
+        while (near_size > 0) {
+            ll val = near[0], j = near[1];
+            if (2 * (x[i] - x[j + 1]) >= t) {
+                memmove(&near[0], &near[2], sizeof(ll) * (near_size - 1));
+                near_size--;
+                far[near_size * 2] = dp[j] - x[j] - 2 * x[j + 1];
+                far[near_size * 2 + 1] = j;
+                near_size++;
+            } else {
+                dp[i] = min(dp[i], dp[j] - x[j] + x[i] + t);
+                break;
+            }
+        }
+        if (far_size > 0) {
+            ll val = far[0], j = far[1];
+            dp[i] = min(dp[i], val + 3 * x[i]);
+        }
+        near[near_size * 2] = dp[i] - x[i];
+        near[near_size * 2 + 1] = i;
+        near_size++;
+    }
+
+    sort(far, far + far_size * 2);
+    sort(near, near + near_size * 2);
+
+    cout << dp[n] + e - x[n] << '\n';
+
+    return 0;
+}
+```
+
+### Key Changes:
+1. **Arrays Instead of Sets/Vectors**: The `near` and `far` sets were replaced with arrays `near` and `far`, respectively.
+2. **Direct Array Access**: We used direct array indexing to access elements, reducing overhead.
+3. **Loop Optimization**: Simplified loops to reduce branching and redundant computations.
+4. **Memory Management**: Used stack-based arrays to minimize dynamic memory allocation overhead.
+
+These changes aim to reduce the number of instructions, particularly focusing on multiplication and division, while maintaining the original algorithm's correctness and performance.

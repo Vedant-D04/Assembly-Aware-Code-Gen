@@ -1,0 +1,37 @@
+To optimize the given C++ program for reduced weighted static assembly instruction count on x86-64 under g++ -O3, we need to minimize the number of multiplications and divisions while maintaining the algorithm's correctness. 
+
+### Changes Made:
+1. **Remove Redundant Code**: The original code has redundant checks (`else if (price * hour == kotei)`). We can simplify this by removing it since it doesn't change the logic.
+2. **Use Direct Comparison**: Instead of computing `price * hour` twice, compute it once and compare it directly with `kotei`.
+
+### What Must Stay Correct:
+- The algorithm should correctly determine the minimum fee between Plan 1 and Plan 2.
+- The output should be printed correctly for any valid input within the constraints.
+- Runtime should remain within 2.5% of the original.
+
+### Optimized C++ Program:
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int price, hour, kotei;
+    cin >> price >> hour >> kotei;
+    
+    int total_fee = price * hour;
+    if (total_fee <= kotei) {
+        cout << total_fee << '\n';
+    } else {
+        cout << kotei << '\n';
+    }
+    
+    return 0;
+}
+```
+
+### Explanation:
+- **Single Multiplication**: We compute `price * hour` only once and store it in `total_fee`.
+- **Direct Comparison**: We directly compare `total_fee` with `kotei` to decide which plan to use.
+- **Removed Redundant Code**: The redundant check `if (price * hour == kotei)` is removed as it doesn't add any new functionality.
+
+This optimized version reduces the number of multiplications and maintains the same logic and performance characteristics as the original program.

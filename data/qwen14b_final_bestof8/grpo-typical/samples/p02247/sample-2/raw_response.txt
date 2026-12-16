@@ -1,0 +1,48 @@
+To reduce the weighted static assembly instruction count while preserving the algorithm, all valid-input behavior, and output order, we can make several optimizations. The key changes include:
+
+1. **Avoid using `std::string::at`**: This function is safer but introduces overhead. Instead, we can use array indexing directly, which is more efficient.
+2. **Use `const char*` for iteration**: This avoids the overhead of calling methods on `std::string` objects.
+3. **Inline small functions**: By inlining small loops or conditionals, we can reduce the overhead of function calls.
+
+Here's the optimized C++17 program:
+
+```cpp
+#include <iostream>
+#include <cstring>
+
+int main() {
+    char text[1001], pattern[1001];
+    std::cin >> text >> pattern;
+
+    int textLen = std::strlen(text);
+    int patternLen = std::strlen(pattern);
+
+    if (textLen < patternLen) return 0;
+
+    for (int i = 0; i <= textLen - patternLen; ++i) {
+        bool isMatch = true;
+        for (int j = 0; j < patternLen; ++j) {
+            if (text[i + j] != pattern[j]) {
+                isMatch = false;
+                break;
+            }
+        }
+        if (isMatch) {
+            std::cout << i << '\n';
+        }
+    }
+}
+```
+
+### Changes Made:
+1. **Replaced `std::string` with `char` arrays**: This avoids the overhead of method calls and uses simpler array indexing.
+2. **Used `std::strlen` instead of `size()`**: This is more efficient when dealing with C-style strings.
+3. **Inlined the inner loop**: This reduces the overhead of function calls and improves performance.
+
+### What Must Stay Correct:
+- **Algorithm**: The logic for finding substrings must remain the same.
+- **Output Order**: The indices of matches must be printed in ascending order.
+- **Runtime**: The runtime should not exceed 2.5% of the original.
+- **Valid-input Behavior**: The program should handle all valid inputs correctly.
+
+This optimized version should have a reduced weighted static assembly instruction count while maintaining the required functionality and performance constraints.

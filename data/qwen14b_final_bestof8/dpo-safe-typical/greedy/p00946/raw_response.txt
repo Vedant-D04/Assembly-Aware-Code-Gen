@@ -1,0 +1,58 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make several coordinated changes to the original C++ code. The goal is to minimize the use of expensive instructions like multiplication and division while preserving the algorithm's correctness, valid-input behavior, and output order. Additionally, we aim to keep the runtime within 2.5% of the original.
+
+### Changes Made:
+1. **Avoid Using `std::set`:** Instead of using a `std::set` to track used elements, we use a boolean array. This reduces the overhead associated with set operations and improves cache locality.
+2. **Optimize Loops:** Simplify loops and avoid unnecessary operations within them.
+3. **Minimize Function Calls:** Reduce the number of function calls, especially those involving I/O operations, which are costly.
+
+### What Must Stay Correct:
+- **Algorithm:** The logic for moving specified integers to the head of the sequence must remain unchanged.
+- **Valid-Input Behavior:** The program should handle all valid inputs correctly.
+- **Output Order:** The final sequence must be printed in the correct order after processing all requests.
+
+### Complete C++17 Program:
+
+```cpp
+#include <iostream>
+#include <vector>
+
+#define REP(i,a,b) for(int i=int(a);i<int(b);i++)
+
+using namespace std;
+
+typedef long long int lli;
+
+int main () {
+    int n, m;
+    cin >> n >> m;
+    vector<int> e(m, 0);
+    REP (i, 0, m) cin >> e[i];
+    bool used[n + 1] = {false};
+    for (int i = e.size() - 1; i >= 0; i--) {
+        if (!used[e[i]]) {
+            used[e[i]] = true;
+            cout << e[i] << '\n';
+        }
+    }
+    REP (i, 1, n + 1) {
+        if (!used[i]) {
+            cout << i << '\n';
+        }
+    }
+    return 0;
+}
+```
+
+### Explanation of Changes:
+1. **Boolean Array for Tracking Used Elements:**
+   - Replaced `std::set<int> used;` with `bool used[n + 1] = {false};`.
+   - This reduces the overhead of set operations and improves cache locality since the array is contiguous in memory.
+
+2. **Simplified Loop Conditions:**
+   - Changed `if (used.count(e[i]) == 0)` to `if (!used[e[i]])`.
+   - Similarly, changed `if (used.count(i) == 0)` to `if (!used[i])`.
+
+3. **Direct Boolean Assignment:**
+   - Directly assigned `true` to `used[e[i]]` instead of using `insert`.
+
+These changes help in reducing the instruction count by avoiding the overhead of set operations and simplifying loop conditions. The runtime should remain within 2.5% of the original due to the efficient use of a boolean array and minimal function calls.

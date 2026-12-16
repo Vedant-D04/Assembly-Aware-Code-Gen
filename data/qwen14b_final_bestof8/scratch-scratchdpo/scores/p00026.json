@@ -1,0 +1,162 @@
+{
+  "problem_id": "p00026",
+  "seed_count": 386.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 365,
+      "input_tokens": 521,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 549,
+      "weighted_instruction_count": 549.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "45\n10",
+          "expected_excerpt": "77\n5\n"
+        }
+      ],
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 267,
+      "input_tokens": 521,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 213,
+      "weighted_instruction_count": 213.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "timeout"
+        }
+      ],
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 529,
+      "input_tokens": 521,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 331,
+      "weighted_instruction_count": 335.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "82\n5\n",
+          "expected_excerpt": "77\n5\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 128,
+      "input_tokens": 521,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 48,
+      "weighted_instruction_count": 48.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "42\n34603008",
+          "expected_excerpt": "77\n5\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 271,
+      "input_tokens": 521,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00026/sample-4/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00026/sample-4/solution.cpp:11:29: error: \u2018c\u2019 was not declared in this scope\n   11 |     scanf(\"%d,%d,%d\",&n,&m,&c);\n      |                             ^\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00026/sample-4/solution.cpp:19:18: error: \u2018max\u2019 was not declared in this scope; did you mean \u2018maxd\u2019?\n   19 |             maxd=max(maxd,g[i][j]);\n      |                  ^~~\n      |                  maxd\n",
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 316,
+      "input_tokens": 521,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 166,
+      "weighted_instruction_count": 174.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "83\n4",
+          "expected_excerpt": "77\n5\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 532,
+      "input_tokens": 521,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 160,
+      "weighted_instruction_count": 160.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "runtime_error",
+          "exit_code": -11,
+          "error": ""
+        }
+      ],
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 208,
+      "input_tokens": 521,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00026/sample-7/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00026/sample-7/solution.cpp:7:29: error: \u2018max\u2019 was not declared in this scope\n    7 |                 f[x][y]++;m=max(m,f[x][y]);\n      |                             ^~~\n",
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 190,
+      "input_tokens": 521,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00026/sample-8/solution.cpp:4:1: warning: ISO C++ forbids declaration of \u2018main\u2019 with no type [-Wreturn-type]\n    4 | main()\n      | ^~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00026/sample-8/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00026/sample-8/solution.cpp:11:52: error: \u2018abs\u2019 was not declared in this scope\n   11 |                                                 if(abs(a-i)+abs(b-j)<c+1)f[i][j]++;\n      |                                                    ^~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00026/sample-8/solution.cpp:15:30: error: \u2018max\u2019 was not declared in this scope; did you mean \u2018maxx\u2019?\n   15 |                         maxx=max(maxx,f[i][j]);\n      |                              ^~~\n      |                              maxx\n",
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": [
+    "generated-019",
+    "generated-033",
+    "generated-039",
+    "generated-041",
+    "generated-065",
+    "generated-066",
+    "generated-080",
+    "generated-100",
+    "generated-136",
+    "generated-141"
+  ]
+}

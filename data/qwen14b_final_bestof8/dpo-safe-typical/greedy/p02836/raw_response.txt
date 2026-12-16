@@ -1,0 +1,48 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make several optimizations to the original C++ code. The goal is to minimize the use of expensive instructions like multiplication and division while preserving the algorithm's correctness and runtime performance.
+
+### Changes Made:
+1. **Loop Unrolling**: By unrolling the loop, we can reduce the overhead of loop control instructions.
+2. **Avoiding Division**: Instead of using division to calculate the middle index, we can use bitwise operations which are cheaper.
+3. **Reducing Instruction Count**: Simplify the logic inside the loop to reduce the number of instructions executed per iteration.
+
+### What Must Stay Correct:
+- The algorithm must correctly determine the minimum number of character changes required to make the string a palindrome.
+- The input and output behavior must remain unchanged.
+- The runtime should not exceed 2.5% of the original runtime.
+
+### Optimized C++ Code:
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    string S;
+    cin >> S;
+    
+    int hug = 0;
+    int ssize = S.size();
+    int half_size = ssize >> 1; // Equivalent to ssize / 2 using bitwise shift
+    
+    for (int i = 0; i < half_size; i += 2) {
+        if (S[i] != S[ssize - 1 - i]) {
+            hug++;
+        }
+        if (i + 1 < half_size && S[i + 1] != S[ssize - 2 - i]) {
+            hug++;
+        }
+    }
+    
+    if (ssize & 1 && S[half_size] != S[half_size]) {
+        hug++;
+    }
+    
+    cout << hug << '\n';
+}
+```
+
+### Explanation:
+1. **Bitwise Shift for Division**: `ssize >> 1` is used instead of `ssize / 2` to halve the size of the string.
+2. **Loop Unrolling**: The loop increments by 2 (`i += 2`) and checks two characters per iteration, reducing the number of iterations and thus the number of instructions.
+3. **Odd Length Check**: If the string length is odd, the middle character is checked separately to ensure it matches itself.
+
+This optimized version should have a lower weighted static assembly instruction count while maintaining the same functionality and performance as the original code.

@@ -1,0 +1,197 @@
+{
+  "problem_id": "p01172",
+  "seed_count": 127.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 234,
+      "input_tokens": 646,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 426,
+      "weighted_instruction_count": 525.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "runtime_error",
+          "exit_code": -6,
+          "error": "terminate called after throwing an instance of 'std::bad_alloc'\n  what():  std::bad_alloc\n"
+        }
+      ],
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 319,
+      "input_tokens": 646,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 446,
+      "weighted_instruction_count": 563.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "runtime_error",
+          "exit_code": -6,
+          "error": "terminate called after throwing an instance of 'std::bad_alloc'\n  what():  std::bad_alloc\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 205,
+      "input_tokens": 646,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 377,
+      "weighted_instruction_count": 467.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "0 0\n0 1\n0 1\n0 2\n0 0\n",
+          "expected_excerpt": "0 1\n1 1\n1 0\n2 0\n0 2\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 216,
+      "input_tokens": 646,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 444.0,
+      "count_reduction_percent": -249.60629921259843,
+      "arm": "sample",
+      "draw": 3,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 104,
+        "generated_total": 104,
+        "generated_excluded": 7,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 340,
+      "input_tokens": 646,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 492,
+      "weighted_instruction_count": 584.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "-1 1\n-1 1\n-1 0\n0 0\n-1 2\n",
+          "expected_excerpt": "0 1\n1 1\n1 0\n2 0\n0 2\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 247,
+      "input_tokens": 646,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 359,
+      "weighted_instruction_count": 449.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "0 1\n1 1\n0 0\n0 0\n0 2\n",
+          "expected_excerpt": "0 1\n1 1\n1 0\n2 0\n0 2\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 243,
+      "input_tokens": 646,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 503.0,
+      "count_reduction_percent": -296.06299212598424,
+      "arm": "sample",
+      "draw": 6,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 104,
+        "generated_total": 104,
+        "generated_excluded": 7,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 233,
+      "input_tokens": 646,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 448.0,
+      "count_reduction_percent": -252.75590551181102,
+      "arm": "sample",
+      "draw": 7,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 104,
+        "generated_total": 104,
+        "generated_excluded": 7,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 276,
+      "input_tokens": 646,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 357,
+      "weighted_instruction_count": 438.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "0 0\n1 0\n0 0\n1 0\n1 -1\n",
+          "expected_excerpt": "0 1\n1 1\n1 0\n2 0\n0 2\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": [
+    "generated-019",
+    "generated-020",
+    "generated-021",
+    "generated-063",
+    "generated-068",
+    "generated-104",
+    "generated-111"
+  ]
+}

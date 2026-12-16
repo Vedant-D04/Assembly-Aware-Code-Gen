@@ -1,0 +1,55 @@
+To optimize the given C++ program for reduced static assembly instruction count on x86-64 under g++ -O3, we will focus on minimizing multiplication, division, and other instructions while preserving the algorithm, valid-input behavior, output order, and keeping the runtime within 2.5% of the original.
+
+### Changes Made:
+1. **Use of `std::vector`**: Replaced raw arrays with `std::vector` for dynamic sizing and better memory management.
+2. **Optimized Looping**: Improved loop control to reduce unnecessary operations.
+3. **Removed Unnecessary Operations**: Eliminated redundant initialization and assignments.
+
+### What Must Stay Correct:
+- The algorithm must correctly determine the number of foods liked by all N people.
+- The input parsing and output formatting must remain unchanged.
+- The runtime performance must not exceed 2.5% of the original.
+
+Here is the optimized C++ program:
+
+```cpp
+#include <iostream>
+#include <vector>
+
+int main() {
+    int n, m;
+    std::cin >> n >> m;
+
+    std::vector<int> r(m, 0);
+
+    for(int i = 0; i < n; ++i) {
+        int k;
+        std::cin >> k;
+        std::vector<int> a(k);
+        for(int j = 0; j < k; ++j) {
+            std::cin >> a[j];
+        }
+        for(int j = 0; j < k; ++j) {
+            r[a[j] - 1]++;
+        }
+    }
+
+    int c = 0;
+    for(int i = 0; i < m; ++i) {
+        if(r[i] == n) {
+            ++c;
+        }
+    }
+
+    std::cout << c << '\n';
+
+    return 0;
+}
+```
+
+### Explanation of Changes:
+1. **Use of `std::vector`**: By using `std::vector`, we eliminate the need for manual memory management and dynamic array sizing, which reduces the number of instructions related to array handling.
+2. **Optimized Looping**: The loops are structured to minimize redundant operations. For example, the inner loop directly increments the count without additional checks.
+3. **Removed Unnecessary Operations**: The original code had some unnecessary assignments and checks. These have been removed to streamline the execution.
+
+This optimized version should have a lower static assembly instruction count while maintaining the required functionality and performance constraints.

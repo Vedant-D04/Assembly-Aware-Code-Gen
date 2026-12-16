@@ -1,0 +1,48 @@
+To solve this problem, we need to maximize the number of biscuits Snuke can have after performing exactly \( K \) operations. The operations available are:
+
+1. Hit his pocket, which increases the number of biscuits by one.
+2. Exchange \( A \) biscuits for 1 yen.
+3. Exchange 1 yen for \( B \) biscuits.
+
+Given the constraints, a direct simulation of all possible sequences of operations would be computationally expensive. Instead, we can use a mathematical approach to determine the optimal strategy.
+
+### Key Observations:
+1. **Initial Strategy**: Start by hitting the pocket \( K \) times to get \( K \) biscuits.
+2. **Exchange Strategy**: Use exchanges to maximize the number of biscuits. The key is to decide when to exchange biscuits for yen and when to exchange yen back for biscuits.
+
+### Steps:
+1. **Calculate Maximum Biscuits Directly**: If we exchange \( x \) biscuits for yen and then exchange them back, we gain \( B - A \) biscuits per exchange. We need to find the optimal \( x \) such that the net gain is maximized.
+2. **Formulate the Equation**: The number of biscuits after \( K \) operations can be expressed as:
+   \[
+   \text{Biscuits} = K + (B - A) \times \left\lfloor \frac{K}{A} \right\rfloor
+   \]
+   This equation considers the initial \( K \) biscuits plus the additional biscuits gained from optimal exchanges.
+
+### Implementation:
+Below is the C++17 implementation of the above logic:
+
+```cpp
+#include <iostream>
+#include <cmath>
+
+using namespace std;
+
+int main() {
+    long long K, A, B;
+    cin >> K >> A >> B;
+
+    // Calculate the maximum number of biscuits
+    long long max_biscuits = K + (B - A) * (K / A);
+
+    cout << max_biscuits << endl;
+
+    return 0;
+}
+```
+
+### Explanation:
+- **Input Reading**: The program reads three integers \( K \), \( A \), and \( B \) from standard input.
+- **Calculation**: It calculates the maximum number of biscuits using the formula derived from the observations.
+- **Output**: The result is printed to standard output.
+
+This approach ensures that the solution is efficient even for large values of \( K \), \( A \), and \( B \) up to \( 10^9 \).

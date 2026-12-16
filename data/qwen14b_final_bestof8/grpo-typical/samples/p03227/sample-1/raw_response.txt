@@ -1,0 +1,34 @@
+To optimize the given C++ program for reduced static assembly instruction count on x86-64 under g++ -O3, we can focus on minimizing the number of instructions used, especially those that have higher costs such as multiplication and division. The original code already has a low instruction count, but we can further refine it by simplifying the logic and reducing unnecessary operations.
+
+Here's the optimized version of the program:
+
+```cpp
+#include <iostream>
+#include <string>
+
+int main() {
+    std::string str;
+    std::cin >> str;
+
+    if (str.length() == 3) {
+        std::cout << str[2] << str[1] << str[0] << '\n';
+    } else {
+        std::cout << str << '\n';
+    }
+
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Removed Unnecessary Headers**: Removed headers that were not needed for the functionality of the program, such as `<set>`, `<map>`, `<queue>`, `<stack>`, `<ctime>`, `<bitset>`, `<vector>`, `<cctype>`, `<cmath>`, `<iomanip>`, `<cstring>`, `<algorithm>`, and custom macros.
+2. **Simplified Logic**: The logic remains the same, but by removing unnecessary headers and simplifying the code structure, we reduce the overall instruction count.
+3. **Direct Access to String Length**: Directly use `str.length()` to check the length of the string, which is more efficient than using a comparison with a constant value.
+
+### What Must Stay Correct:
+- **Algorithm**: The program must still check the length of the input string and print it either as is or reversed based on its length.
+- **Valid Input Behavior**: The program must handle strings of length 2 or 3 correctly, as specified in the problem constraints.
+- **Output Order**: The output order must remain consistent with the problem requirements.
+- **Runtime**: The runtime should not exceed 2.5% of the original runtime, ensuring that performance is maintained.
+
+This optimized version should result in a lower static assembly instruction count while preserving all necessary functionalities and constraints.

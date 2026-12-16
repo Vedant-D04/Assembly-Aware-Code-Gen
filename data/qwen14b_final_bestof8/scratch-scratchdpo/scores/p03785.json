@@ -1,0 +1,185 @@
+{
+  "problem_id": "p03785",
+  "seed_count": 452.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 76,
+      "input_tokens": 495,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 43,
+      "weighted_instruction_count": 63.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "14\n",
+          "expected_excerpt": "3\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "23\n",
+          "expected_excerpt": "3\n"
+        }
+      ],
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 140,
+      "input_tokens": 495,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 377,
+      "weighted_instruction_count": 395.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_pass",
+          "wall_ms": 5.05266,
+          "child_cpu_ms": 2.660000000000551
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "4\n",
+          "expected_excerpt": "3\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 106,
+      "input_tokens": 495,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03785/sample-2/solution.cpp:3:1: warning: ISO C++ forbids declaration of \u2018main\u2019 with no type [-Wreturn-type]\n    3 | main(){\n      | ^~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03785/sample-2/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03785/sample-2/solution.cpp:6:9: error: \u2018sort\u2019 was not declared in this scope; did you mean \u2018short\u2019?\n    6 |         sort(t,t+n);\n      |         ^~~~\n      |         short\n",
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 130,
+      "input_tokens": 495,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 362,
+      "weighted_instruction_count": 362.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "2",
+          "expected_excerpt": "3\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.56224,
+          "child_cpu_ms": 2.4020000000000152
+        }
+      ],
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 227,
+      "input_tokens": 495,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03785/sample-4/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03785/sample-4/solution.cpp:10:9: error: \u2018sort\u2019 was not declared in this scope; did you mean \u2018short\u2019?\n   10 |         sort(t+1,t+n+1);\n      |         ^~~~\n      |         short\n",
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 181,
+      "input_tokens": 495,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03785/sample-5/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03785/sample-5/solution.cpp:6:9: error: \u2018sort\u2019 was not declared in this scope; did you mean \u2018short\u2019?\n    6 |         sort(t+1,t+n+1);\n      |         ^~~~\n      |         short\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03785/sample-5/solution.cpp:14:33: error: \u2018upper_bound\u2019 was not declared in this scope\n   14 |                         int pos=upper_bound(t+i+1,t+n+1,last)-t-1;\n      |                                 ^~~~~~~~~~~\n",
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 145,
+      "input_tokens": 495,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 387,
+      "weighted_instruction_count": 389.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "1\n",
+          "expected_excerpt": "3\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "2\n",
+          "expected_excerpt": "3\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 162,
+      "input_tokens": 495,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 368,
+      "weighted_instruction_count": 368.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "timeout"
+        },
+        {
+          "number": 2,
+          "status": "timeout"
+        }
+      ],
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 81,
+      "input_tokens": 495,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 49,
+      "weighted_instruction_count": 69.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "8",
+          "expected_excerpt": "3\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "12",
+          "expected_excerpt": "3\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

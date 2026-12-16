@@ -1,0 +1,34 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can optimize the arithmetic operations in the code. Specifically, we can reduce the multiplication count and simplify the conditional logic to minimize the overall instruction count.
+
+### Changes Made:
+1. **Removed Unnecessary Type Definition**: The `typedef` for `long long` was removed since it wasn't used.
+2. **Simplified Conditional Logic**: The conditional logic was simplified to directly calculate the result without branching.
+3. **Reduced Register Usage**: By minimizing register usage, we can reduce the number of instructions needed to load and store values.
+
+### What Must Stay Correct:
+- **Algorithm**: The core logic to calculate the Inner Rating must remain the same.
+- **Input/Output Behavior**: The program must correctly read input and print the output.
+- **Runtime**: The runtime must remain within 2.5% of the original.
+
+### Optimized C++ Code:
+```cpp
+#include <iostream>
+
+int main() {
+    int N, R;
+    std::cin >> N >> R;
+
+    int adjustment = 100 * std::max(0, 10 - N);
+    int innerRating = R + adjustment;
+
+    std::cout << innerRating << '\n';
+
+    return 0;
+}
+```
+
+### Explanation:
+- **`std::max(0, 10 - N)`**: This function call ensures that the adjustment is zero if `N >= 10`, and calculates `100 * (10 - N)` otherwise.
+- **Direct Calculation**: The Inner Rating is calculated directly without an explicit branch, reducing the instruction count.
+
+This optimized version should have fewer instructions in the generated assembly, particularly reducing the multiplication count.

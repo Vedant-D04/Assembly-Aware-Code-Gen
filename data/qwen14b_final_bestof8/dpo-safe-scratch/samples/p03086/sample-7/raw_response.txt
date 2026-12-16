@@ -1,0 +1,31 @@
+```cpp
+#include <iostream>
+#include <string>
+#include <algorithm>
+
+int main() {
+    std::string S;
+    std::cin >> S;
+
+    int maxLength = 0;
+    for (size_t i = 0; i < S.size(); ++i) {
+        for (size_t j = i; j <= S.size(); ++j) {
+            std::string subStr = S.substr(i, j - i);
+            bool isValid = true;
+            for (char c : subStr) {
+                if (c != 'A' && c != 'C' && c != 'G' && c != 'T') {
+                    isValid = false;
+                    break;
+                }
+            }
+            if (isValid) {
+                maxLength = std::max(maxLength, static_cast<int>(subStr.size()));
+            }
+        }
+    }
+
+    std::cout << maxLength << std::endl;
+    return 0;
+}
+```
+This C++17 program reads a string `S` from standard input and calculates the length of the longest substring that consists only of the characters 'A', 'C', 'G', and 'T'. It uses nested loops to generate all possible substrings of `S`, checks if each substring is valid (contains only 'A', 'C', 'G', and 'T'), and keeps track of the maximum length found. Finally, it outputs this maximum length.

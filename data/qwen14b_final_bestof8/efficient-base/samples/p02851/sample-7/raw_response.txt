@@ -1,0 +1,60 @@
+To solve this problem efficiently, we can use a prefix sum approach combined with a hash map to keep track of the remainders of the prefix sums modulo `K`. This allows us to determine the number of valid contiguous subsequences in linear time.
+
+Here's the complete C++ program:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <unordered_map>
+
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int N, K;
+    cin >> N >> K;
+
+    vector<long long> A(N);
+    for (int i = 0; i < N; ++i) {
+        cin >> A[i];
+    }
+
+    unordered_map<int, int> remainder_count;
+    remainder_count[0] = 1;
+
+    long long current_sum = 0;
+    int result = 0;
+
+    for (int i = 0; i < N; ++i) {
+        current_sum += A[i];
+        int remainder = (current_sum % K + K) % K;
+        int target_remainder = (remainder - (i + 1) + K) % K;
+        if (remainder_count.find(target_remainder) != remainder_count.end()) {
+            result += remainder_count[target_remainder];
+        }
+        remainder_count[remainder]++;
+    }
+
+    cout << result << '\n';
+
+    return 0;
+}
+```
+
+### Explanation:
+
+1. **Fast I/O**: We use `ios::sync_with_stdio(false)` and `cin.tie(nullptr)` to speed up input and output operations.
+
+2. **Prefix Sum and Remainders**: We maintain a running sum (`current_sum`) of the elements as we iterate through the array. For each element, we compute the remainder of this sum modulo `K`.
+
+3. **Hash Map for Remainders**: We use an unordered map (`remainder_count`) to store the frequency of each remainder encountered so far. This helps us quickly find how many times a particular remainder has been seen.
+
+4. **Target Remainder Calculation**: For each element at index `i`, we calculate the `target_remainder` which is `(remainder - (i + 1) + K) % K`. This represents the remainder we need to have seen previously to form a valid subsequence ending at index `i`.
+
+5. **Count Valid Subsequences**: If the `target_remainder` exists in the map, we add its frequency to the result, as it indicates the number of valid subsequences ending at the current index.
+
+6. **Update Remainder Count**: Finally, we update the map with the current remainder.
+
+This approach ensures that we process each element in constant time on average, leading to an overall time complexity of O(N), which is efficient given the constraints.

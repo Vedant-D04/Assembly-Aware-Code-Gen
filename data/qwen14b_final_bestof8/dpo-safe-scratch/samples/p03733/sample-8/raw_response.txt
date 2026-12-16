@@ -1,0 +1,31 @@
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(0);
+
+    int N;
+    long long T;
+    cin >> N >> T;
+
+    vector<long long> t(N);
+    for (int i = 0; i < N; ++i) {
+        cin >> t[i];
+    }
+
+    long long total_time = 0;
+    for (int i = 0; i < N; ++i) {
+        if (i == 0 || t[i] >= t[i - 1] + T) {
+            total_time += T;
+        } else {
+            total_time += t[i] - t[i - 1];
+        }
+    }
+
+    cout << total_time;
+}
+```
+
+This program reads the number of people \( N \) and the duration \( T \) for which the shower emits water. It then reads the sequence of times at which each person pushes the switch. The program calculates the total time the shower will emit water by iterating through the sequence of times and adding \( T \) seconds to the total time whenever the current person's push starts after the previous person's push ends or is the first push. If the current push occurs before the previous push ends, it adds the difference between the current and previous push times to the total time. Finally, it outputs the total time.

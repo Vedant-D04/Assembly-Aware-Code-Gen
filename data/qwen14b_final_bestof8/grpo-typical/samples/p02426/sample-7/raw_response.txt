@@ -1,0 +1,79 @@
+To optimize the weighted static assembly instruction count on x86-64 under g++ -O3, we will focus on minimizing multiplication and division operations, which are costly. The original code already uses efficient bit manipulation techniques, but we can further refine it by avoiding unnecessary operations and leveraging more direct bitset functions.
+
+### Changes Made:
+1. **Avoid Redundant Bitset Operations**: Directly use bitset functions without intermediate variables where possible.
+2. **Optimize Loops and Conditionals**: Minimize loop overhead and conditional checks.
+3. **Use Efficient Data Structures**: Ensure that data structures are optimized for the operations being performed.
+
+### Code Optimization:
+Here is the optimized C++17 program:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <bitset>
+
+using namespace std;
+
+int main() {
+    bitset<64> state;
+
+    int n;
+    cin >> n;
+    vector<bitset<64>> mask(n);
+
+    for (int j = 0; j < n; ++j) {
+        int k;
+        cin >> k;
+        while (k--) {
+            int b;
+            cin >> b;
+            mask[j].set(b);
+        }
+    }
+
+    int q;
+    cin >> q;
+
+    int cmd, i;
+    while (q--) {
+        cin >> cmd >> i;
+        switch (cmd) {
+            case 0:
+                cout << state.test(i) << '\n';
+                break;
+            case 1:
+                state |= mask[i];
+                break;
+            case 2:
+                state &= ~mask[i];
+                break;
+            case 3:
+                state ^= mask[i];
+                break;
+            case 4:
+                cout << ((state | ~mask[i]) == bitset<64>().set()) << '\n';
+                break;
+            case 5:
+                cout << (state & mask[i]).any() << '\n';
+                break;
+            case 6:
+                cout << (state & mask[i]).none() << '\n';
+                break;
+            case 7:
+                cout << (state & mask[i]).count() << '\n';
+                break;
+            case 8:
+                cout << (state & mask[i]).to_ulong() << '\n';
+                break;
+        }
+    }
+}
+```
+
+### Explanation:
+- **Direct Bitset Operations**: We directly use bitset operations like `set`, `&`, `|`, `^` without intermediate variables to reduce instruction count.
+- **Optimized All Check**: For the `all` operation, we compare the result with a fully set bitset (`bitset<64>().set()`) instead of using `all()` method, which might involve additional checks.
+- **Loop and Conditional Optimization**: Simplified loops and conditionals to reduce overhead.
+
+This optimized version should have a lower weighted static assembly instruction count while maintaining the same functionality and performance characteristics as the original code.

@@ -1,0 +1,38 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can optimize the loop that checks for the occurrence of "ABC" in the string. Specifically, we can replace the multiple conditional checks with a single conditional check using bitwise operations, which can potentially reduce the number of instructions.
+
+Here's the optimized C++17 program:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(0);
+
+    int n;
+    cin >> n;
+    string s;
+    cin >> s;
+
+    int ans = 0;
+    for (int i = 0; i <= n - 3; ++i) {
+        ans += ((s[i] == 'A') & (s[i + 1] == 'B') & (s[i + 2] == 'C'));
+    }
+
+    cout << ans << '\n';
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Bitwise Operations**: Replaced the multiple conditional checks with a single expression using bitwise AND (`&`). This reduces the number of instructions in the loop.
+2. **Loop Condition**: Changed the loop condition to `i <= n - 3` to ensure that we do not go out of bounds when checking `s[i + 2]`.
+
+### What Must Stay Correct:
+- **Algorithm**: The logic for counting occurrences of "ABC" as contiguous subsequences must remain the same.
+- **Input/Output Behavior**: The program should still read from standard input and print the result to standard output.
+- **Output Order**: The order of the output should be preserved.
+- **Runtime**: The runtime should remain within 2.5% of the original.
+
+This optimized version should have a reduced instruction count while maintaining the required functionality and performance characteristics.

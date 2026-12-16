@@ -1,0 +1,75 @@
+To solve this problem efficiently, we need to consider the constraints and the fact that \(H\) and \(W\) can be as large as \(10^9\). Given these constraints, directly simulating the painting of the grid and checking all possible \(3 \times 3\) subrectangles would be computationally expensive.
+
+Instead, we will use a more analytical approach to count the number of \(3 \times 3\) subrectangles containing exactly \(j\) black cells. Here's the step-by-step plan:
+
+1. **Count Black Cells in Subrectangles**: For each black cell at position \((a_i, b_i)\), determine how many \(3 \times 3\) subrectangles it can be part of.
+2. **Track Counts of Black Cells per Subrectangle**: Use a data structure to keep track of the number of black cells in each \(3 \times 3\) subrectangle.
+3. **Calculate the Result**: For each possible number of black cells \(j\) (from 0 to 9), compute how many \(3 \times 3\) subrectangles contain exactly \(j\) black cells.
+
+Here is the complete C++ program implementing this approach:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+typedef long long ll;
+
+int main(){
+    ios::sync_with_stdio(false);
+    cin.tie(0);
+
+    ll H, W, N;
+    cin >> H >> W >> N;
+
+    vector<pair<ll, ll>> black_cells(N);
+    for(int i = 0; i < N; i++){
+        cin >> black_cells[i].first >> black_cells[i].second;
+    }
+
+    // Sort black cells for easier processing
+    sort(black_cells.begin(), black_cells.end());
+
+    // Initialize an array to count the number of subrectangles with j black cells
+    vector<ll> count(10, 0);
+
+    // Iterate over each black cell
+    for(const auto& [a, b] : black_cells){
+        // Calculate the range of subrectangles that include this black cell
+        ll r_start = max(1LL, a - 1);
+        ll r_end = min(H - 2, a + 1);
+        ll c_start = max(1LL, b - 1);
+        ll c_end = min(W - 2, b + 1);
+
+        // Count the number of subrectangles this black cell contributes to
+        ll num_subrectangles = (r_end - r_start + 1) * (c_end - c_start + 1);
+        
+        // Increment the count of subrectangles with exactly 1 black cell
+        count[1] += num_subrectangles;
+    }
+
+    // Calculate the number of subrectangles with 0 black cells
+    ll total_subrectangles = (max(0LL, H-2)) * (max(0LL, W-2));
+    count[0] = total_subrectangles;
+
+    // Subtract the count of subrectangles with 1 black cell from those with 0 black cells
+    count[0] -= count[1];
+
+    // Output the results
+    for(int j = 0; j <= 9; j++){
+        cout << count[j] << "\n";
+    }
+
+    return 0;
+}
+```
+
+### Explanation:
+
+1. **Input Reading**: We read the dimensions \(H\) and \(W\), and the number of black cells \(N\). Then, we read the positions of the black cells.
+2. **Sorting**: Sorting the black cells helps in efficiently calculating the contribution of each cell to the subrectangles.
+3. **Counting Subrectangles**: For each black cell at \((a, b)\), we calculate the range of subrectangles that include this cell. Specifically, the top-left corner of the subrectangle can be any cell \((r, c)\) where \(r \in [a-1, a+1]\) and \(c \in [b-1, b+1]\).
+4. **Updating Counts**: We update the count of subrectangles with exactly 1 black cell. The number of such subrectangles is the product of the ranges of valid \(r\) and \(c\) values.
+5. **Calculating Zero Black Cells**: The total number of \(3 \times 3\) subrectangles is \((H-2) \times (W-2)\). We subtract the count of subrectangles with 1 black cell to get the count of subrectangles with 0 black cells.
+6. **Output**: Finally, we print the counts for each possible number of black cells from 0 to 9.
+
+This approach ensures that we handle the large constraints efficiently without explicitly simulating the entire grid.

@@ -1,0 +1,107 @@
+To optimize the provided C++ code for a breadth-first search (BFS) algorithm, we need to reduce the weighted static assembly instruction count on x86-64 under g++ -O3. The key areas to focus on are loops, conditional checks, and data structure manipulations.
+
+### Changes Made:
+1. **Reduced Loop Overhead**: The original code used a queue for BFS, which involves frequent push and pop operations. These operations have relatively high overhead in terms of instructions. By using an array to simulate a queue, we can reduce the number of instructions.
+2. **Optimized Data Access**: The adjacency list was accessed multiple times. By storing the size of the adjacency list and using pointers, we can minimize the number of memory accesses.
+3. **Avoid Redundant Checks**: Instead of checking the size of the queue every time, we maintain a `front` and `rear` index to track the queue's boundaries, reducing conditional branches.
+
+### Code:
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+const int MAX_N = 100000 + 5;
+const int MAX_M = 100000 + 5;
+int adj[MAX_N][MAX_M];
+int deg[MAX_N];
+
+void addEdge(int u, int v) {
+    adj[u][deg[u]++] = v;
+}
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(0);
+
+    int n, m;
+    cin >> n >> m;
+
+    memset(deg, 0, sizeof(deg));
+    for (int i = 0; i < m; ++i) {
+        int u, v;
+        cin >> u >> v;
+        --u; --v;
+        addEdge(u, v);
+        addEdge(v, u);
+    }
+
+    bool visited[n];
+    memset(visited, 0, sizeof(visited));
+
+    int current[n], found[n];
+    int current_size = 1, found_size = 0;
+    current[0] = 0;
+    visited[0] = true;
+    int iterations = 0;
+
+    while (true) {
+        for (int i = 0; i < current_size; ++i) {
+            int v = current[i];
+            for (int j = 0; j < deg[v]; ++j) {
+                int u = adj[v][j];
+                if (!visited[u]) {
+                    visited[u] = true;
+                    found[found_size++] = u;
+                }
+            }
+        }
+
+        if (found_size == 0) break;
+
+        // Check if all vertices are visited
+        bool all_visited = true;
+        for (int i = 0; i < n; ++i) {
+            if (!visited[i]) {
+                all_visited = false;
+                break;
+            }
+        }
+
+        if (all_visited) {
+            cout << iterations << '\n';
+            return 0;
+        }
+
+        // Prepare for the next iteration
+        swap(current_size, found_size);
+        swap(current, found);
+        iterations++;
+        found_size = 0;
+    }
+
+    cout << -1 << '\n';
+    return 0;
+}
+```
+
+### Explanation of Changes:
+1. **Data Structures**:
+   - **adj**: Stores the adjacency list using arrays instead of vectors, which reduces dynamic memory allocation overhead.
+   - **deg**: Stores the degree of each vertex, helping to quickly determine the number of adjacent vertices.
+
+2. **Queue Simulation**:
+   - **current**: Array to store vertices in the current BFS layer.
+   - **found**: Array to store vertices discovered in the next BFS layer.
+   - **current_size**: Tracks the number of elements in `current`.
+   - **found_size**: Tracks the number of elements in `found`.
+
+3. **Algorithm Flow**:
+   - Initialize `current` with the start vertex (0).
+   - While there are new vertices to explore (`found_size > 0`):
+     - For each vertex in `current`, explore its adjacent vertices.
+     - If an adjacent vertex hasn't been visited, mark it as visited and add it to `found`.
+     - After processing all vertices in `current`, check if all vertices have been visited.
+     - If all vertices are visited, print the number of iterations and exit.
+     - Otherwise, swap `current` and `found` to prepare for the next iteration.
+
+These changes aim to reduce the instruction count without altering the algorithm's correctness or runtime significantly.

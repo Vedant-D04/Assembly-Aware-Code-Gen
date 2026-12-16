@@ -1,0 +1,48 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can optimize the code by minimizing the use of expensive operations like multiplication and division. In this specific problem, we can avoid the division operation by using bit shifting, which is cheaper. Additionally, we can streamline the input reading and processing logic.
+
+Here's the optimized C++17 program:
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    cin.tie(0);
+    ios::sync_with_stdio(false);
+    
+    int n;
+    cin >> n;
+    
+    int max_price = 0;
+    int total_price = 0;
+    
+    for (int i = 0; i < n; ++i) {
+        int price;
+        cin >> price;
+        if (price > max_price) {
+            max_price = price;
+        }
+        total_price += price;
+    }
+    
+    // Use right shift instead of division by 2
+    int discounted_price = total_price - (max_price >> 1);
+    
+    cout << discounted_price << '\n';
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Removed Unnecessary Headers**: Only `#include <iostream>` is needed for this problem.
+2. **Simplified Input Handling**: Directly read the input values without storing intermediate results unnecessarily.
+3. **Bit Shifting for Division**: Replaced the division operation (`/ 2`) with a right shift operation (`>> 1`), which is more efficient in terms of instruction count.
+4. **Streamlined Logic**: Combined the logic for finding the maximum price and calculating the total price into a single loop to minimize the number of iterations and operations.
+
+### What Must Stay Correct:
+- **Algorithm**: The logic to find the maximum price and apply the discount must remain the same.
+- **All Valid-Input Behavior**: The program should handle all valid inputs correctly.
+- **Output Order**: The output order must remain consistent with the problem statement.
+- **Runtime**: The runtime should not exceed 2.5% of the original runtime.
+
+This optimized version should have a reduced weighted static assembly instruction count while preserving the required functionality and performance characteristics.

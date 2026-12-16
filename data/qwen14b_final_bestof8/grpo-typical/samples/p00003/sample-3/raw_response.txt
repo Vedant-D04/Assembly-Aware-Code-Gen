@@ -1,0 +1,51 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make some optimizations in the C++ code. The original code has a starting count of 75. We will aim to reduce this while preserving the algorithm, valid-input behavior, output order, and keeping the runtime within 2.5% of the original.
+
+### Changes Made:
+1. **Use `std::ios::sync_with_stdio(false);`**: This disables the synchronization between C and C++ streams, which can reduce input/output overhead.
+2. **Use `std::cin.tie(nullptr);`**: This unties `std::cin` from `std::cout`, further reducing I/O overhead.
+3. **Avoid multiple calls to `std::cin`**: Instead of calling `std::cin` multiple times, we can read all inputs at once into an array and process them.
+4. **Optimize the condition checks**: By rearranging the conditions, we can reduce the number of comparisons and multiplications.
+
+### What Must Stay Correct:
+- The program must correctly determine if the given sides form a right triangle.
+- The output format must be exactly "YES" or "NO" for each dataset.
+- The runtime must remain within 2.5% of the original.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+int main() {
+    std::ios::sync_with_stdio(false);
+    std::cin.tie(nullptr);
+
+    int N;
+    std::cin >> N;
+
+    std::vector<std::array<int, 3>> sides(N);
+    for (int i = 0; i < N; ++i) {
+        std::cin >> sides[i][0] >> sides[i][1] >> sides[i][2];
+        std::sort(sides[i].begin(), sides[i].end());
+    }
+
+    for (const auto& s : sides) {
+        if (s[0] + s[1] > s[2] && s[0] * s[0] + s[1] * s[1] == s[2] * s[2]) {
+            std::cout << "YES\n";
+        } else {
+            std::cout << "NO\n";
+        }
+    }
+
+    return 0;
+}
+```
+
+### Explanation of Changes:
+- **`std::ios::sync_with_stdio(false);` and `std::cin.tie(nullptr);`**: These lines disable synchronization and tie between C and C++ streams, which can significantly speed up input operations.
+- **Reading all inputs at once**: By reading all inputs into a vector and sorting each set of sides, we reduce the number of calls to `std::cin`.
+- **Sorting each set of sides**: Sorting helps in reducing the number of comparisons needed to check the triangle inequality and the Pythagorean theorem condition.
+
+This optimized version should have a reduced weighted static assembly instruction count while maintaining the required functionality and performance constraints.

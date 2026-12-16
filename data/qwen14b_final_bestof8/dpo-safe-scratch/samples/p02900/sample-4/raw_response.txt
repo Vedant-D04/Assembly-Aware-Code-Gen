@@ -1,0 +1,79 @@
+To solve this problem, we need to find the maximum number of coprime common divisors of two given integers \( A \) and \( B \). The key insight here is that the prime factorization of the greatest common divisor (GCD) of \( A \) and \( B \) will help us determine the number of such divisors.
+
+Here's the step-by-step approach:
+
+1. **Calculate the GCD**: Compute the greatest common divisor of \( A \) and \( B \).
+2. **Prime Factorization**: Determine the distinct prime factors of the GCD.
+3. **Count the Divisors**: The number of distinct prime factors of the GCD corresponds to the maximum number of coprime common divisors.
+
+This is because each distinct prime factor can be chosen independently to form a coprime divisor.
+
+Below is the C++ implementation of this approach:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <cmath>
+
+using namespace std;
+
+// Function to compute the GCD of two numbers
+long long gcd(long long a, long long b) {
+    while (b != 0) {
+        long long temp = b;
+        b = a % b;
+        a = temp;
+    }
+    return a;
+}
+
+// Function to get distinct prime factors of a number
+vector<long long> distinct_prime_factors(long long n) {
+    vector<long long> primes;
+    // Check for number of 2s that divide n
+    if (n % 2 == 0) {
+        primes.push_back(2);
+        while (n % 2 == 0) {
+            n /= 2;
+        }
+    }
+    // n must be odd at this point, so a skip of 2 (i.e., i = i + 2) can be used
+    for (long long i = 3; i <= sqrt(n); i += 2) {
+        // While i divides n, add i and divide n
+        if (n % i == 0) {
+            primes.push_back(i);
+            while (n % i == 0) {
+                n /= i;
+            }
+        }
+    }
+    // This condition is to check if n is a prime number greater than 2
+    if (n > 2) {
+        primes.push_back(n);
+    }
+    return primes;
+}
+
+int main() {
+    long long A, B;
+    cin >> A >> B;
+
+    // Compute the GCD of A and B
+    long long g = gcd(A, B);
+
+    // Get the distinct prime factors of the GCD
+    vector<long long> primes = distinct_prime_factors(g);
+
+    // Output the number of distinct prime factors
+    cout << primes.size() << endl;
+
+    return 0;
+}
+```
+
+### Explanation:
+1. **GCD Calculation**: We use the Euclidean algorithm to compute the GCD of \( A \) and \( B \).
+2. **Distinct Prime Factors**: We factorize the GCD to find all distinct prime factors.
+3. **Result**: The size of the list of distinct prime factors gives the maximum number of coprime common divisors.
+
+This solution efficiently handles the constraints with a time complexity of \( O(\sqrt{\min(A, B)}) \) due to the prime factorization step.

@@ -1,0 +1,45 @@
+To reduce the weighted static assembly instruction count for the given C++ program, we can utilize a more efficient data structure and optimize the loop logic. Instead of using a `std::set`, which has a relatively high overhead, we can use a `std::unordered_set` for faster insertions and lookups.
+
+Here's the optimized C++ program:
+
+```cpp
+#include <iostream>
+#include <unordered_set>
+
+int main() {
+    int q;
+    std::cin >> q;
+
+    std::unordered_set<int> S;
+
+    int query, x;
+
+    for (int i = 0; i < q; i++) {
+        std::cin >> query >> x;
+        if (query == 0) {
+            S.insert(x);
+            std::cout << S.size() << '\n';
+        } else {
+            std::cout << (S.find(x) != S.end()) << '\n';
+        }
+    }
+
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Data Structure**: Replaced `std::set` with `std::unordered_set`. This change reduces the complexity of insertion and lookup operations from O(log n) to O(1) on average.
+2. **Simplified Output**: Directly used the result of the `find` operation to output `1` or `0` instead of an if-else statement.
+
+### What Must Stay Correct:
+- **Algorithm**: The core algorithm remains the same, where we either insert an element into the set or check if an element exists.
+- **Valid-Input Behavior**: The program should handle all valid inputs correctly, including the constraints provided.
+- **Output Order**: The output order for both insert and find operations must remain consistent with the input queries.
+- **Runtime**: The runtime should remain within 2.5% of the original. Given the nature of `std::unordered_set`, this should be achievable while reducing the instruction count.
+
+### Assembly Considerations:
+- The use of `std::unordered_set` typically results in fewer instructions in the generated assembly code because it avoids the overhead of maintaining a balanced tree structure.
+- The simplified output logic directly translates to fewer conditional branches and operations in the assembly, further reducing the instruction count.
+
+This optimized version should provide a significant reduction in the weighted static assembly instruction count while maintaining the required functionality and performance characteristics.

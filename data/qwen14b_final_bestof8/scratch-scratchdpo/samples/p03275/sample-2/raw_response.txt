@@ -1,0 +1,50 @@
+```cpp
+#include<cstdio>
+#define F(x,y) ((x)+((y)-(x))/2)
+using namespace std;
+typedef long long ll;
+const int maxn=1e5+7;
+int n,m,a[maxn],b[maxn];
+void merge(int l,int r){
+	if(l>=r)return;
+	int mid=F(l,r);
+	merge(l,mid);merge(mid+1,r);
+	for(int i=l,j=mid+1,k=l;k<=r;k++){
+		if(i>mid)b[k]=a[j++];
+		else if(j>r)b[k]=a[i++];
+		else if(a[i]<a[j])b[k]=a[i++];
+		else b[k]=a[j++];
+	}
+	for(int i=l;i<=r;i++)a[i]=b[i];
+}
+int main(){
+	scanf("%d",&n);
+	for(int i=1;i<=n;i++)scanf("%d",&a[i]);
+	for(int i=1;i<=n;i++)
+		for(int j=i;j<=n;j++){
+			int l=j-i+1;
+			for(int k=i;k<=j;k++)b[k-i+1]=a[k];
+			merge(1,l);
+			m++;
+			a[m]=b[l/2+1];
+		}
+	merge(1,m);
+	printf("%d\n",a[m/2+1]);
+	return 0;
+}
+```
+
+**Explanation**:
+This solution reads a sequence of integers from standard input and calculates the median of all possible contiguous subsequences. It then finds the median of these medians and prints it.
+
+1. **Input Reading**: The program first reads the number of elements `n` and then the sequence of integers `a`.
+
+2. **Median Calculation for Subsequences**: For each possible subsequence `(l, r)` where `1 ≤ l ≤ r ≤ N`, it sorts the subsequence and finds its median. This is done by copying the subsequence into a temporary array `b`, sorting `b` using a merge sort function, and then selecting the median element.
+
+3. **Collecting Medians**: All the medians of the subsequences are collected into a new array `a`.
+
+4. **Finding the Median of Medians**: After collecting all the medians, the program sorts the array `a` again and finds the median of this array.
+
+5. **Output**: Finally, the program prints the median of the medians.
+
+The use of merge sort ensures that the program can handle large inputs efficiently within the constraints.

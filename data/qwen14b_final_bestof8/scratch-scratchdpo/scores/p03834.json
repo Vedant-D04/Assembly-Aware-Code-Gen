@@ -1,0 +1,228 @@
+{
+  "problem_id": "p03834",
+  "seed_count": 65.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 58,
+      "input_tokens": 293,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 28.0,
+      "count_reduction_percent": 56.92307692307692,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 1.0009937715566495,
+      "paired_interval_95": [
+        0.9871413128097188,
+        1.0083029760975464
+      ],
+      "arm": "greedy",
+      "draw": 0,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 3,
+        "original_total": 3,
+        "generated_passed": 150,
+        "generated_total": 150,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 57,
+      "input_tokens": 293,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 18.0,
+      "count_reduction_percent": 72.3076923076923,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 0.9800203760052518,
+      "paired_interval_95": [
+        0.9714258336265241,
+        0.9967634669028517
+      ],
+      "arm": "sample",
+      "draw": 1,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 3,
+        "original_total": 3,
+        "generated_passed": 150,
+        "generated_total": 150,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 51,
+      "input_tokens": 293,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 12,
+      "weighted_instruction_count": 12.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "happy newyear, njoy\n",
+          "expected_excerpt": "happy newyear enjoy\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "haiku atcoder, asks\n",
+          "expected_excerpt": "haiku atcoder tasks\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "abcde fghihgf, dcba\n",
+          "expected_excerpt": "abcde fghihgf edcba\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 62,
+      "input_tokens": 293,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 27.0,
+      "count_reduction_percent": 58.46153846153846,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 0.9908373799092756,
+      "paired_interval_95": [
+        0.9813529157481478,
+        0.9982596500330454
+      ],
+      "arm": "sample",
+      "draw": 3,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 3,
+        "original_total": 3,
+        "generated_passed": 150,
+        "generated_total": 150,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 60,
+      "input_tokens": 293,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 18.0,
+      "count_reduction_percent": 72.3076923076923,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 0.9938498693138257,
+      "paired_interval_95": [
+        0.9781446600189827,
+        1.0002356956698546
+      ],
+      "arm": "sample",
+      "draw": 4,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 3,
+        "original_total": 3,
+        "generated_passed": 150,
+        "generated_total": 150,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 86,
+      "input_tokens": 293,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03834/sample-5/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03834/sample-5/solution.cpp:6:15: error: \u2018strlen\u2019 was not declared in this scope\n    6 |     int len = strlen(s);\n      |               ^~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03834/sample-5/solution.cpp:2:1: note: \u2018strlen\u2019 is defined in header \u2018<cstring>\u2019; did you forget to \u2018#include <cstring>\u2019?\n    1 | #include <stdio.h>\n  +++ |+#include <cstring>\n    2 | int main()\n",
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 57,
+      "input_tokens": 293,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 23.0,
+      "count_reduction_percent": 64.61538461538461,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 0.9890664033124552,
+      "paired_interval_95": [
+        0.9807791216805188,
+        1.000544820733879
+      ],
+      "arm": "sample",
+      "draw": 6,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 3,
+        "original_total": 3,
+        "generated_passed": 150,
+        "generated_total": 150,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 55,
+      "input_tokens": 293,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 23.0,
+      "count_reduction_percent": 64.61538461538461,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 0.9808588929919062,
+      "paired_interval_95": [
+        0.9695536134968812,
+        0.9968352041951019
+      ],
+      "arm": "sample",
+      "draw": 7,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 3,
+        "original_total": 3,
+        "generated_passed": 150,
+        "generated_total": 150,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 68,
+      "input_tokens": 293,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03834/sample-8/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03834/sample-8/solution.cpp:5:15: error: \u2018strlen\u2019 was not declared in this scope\n    5 |     int len = strlen(str);\n      |               ^~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03834/sample-8/solution.cpp:2:1: note: \u2018strlen\u2019 is defined in header \u2018<cstring>\u2019; did you forget to \u2018#include <cstring>\u2019?\n    1 | #include<stdio.h>\n  +++ |+#include <cstring>\n    2 | int main(){\n",
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

@@ -1,0 +1,61 @@
+To solve this problem efficiently, we need to find the maximum number of coprime common divisors of two numbers \( A \) and \( B \). The key insight here is that the prime factorization of the greatest common divisor (GCD) of \( A \) and \( B \) will help us determine the number of such divisors.
+
+Here's the step-by-step approach:
+
+1. **Compute the GCD**: First, compute the GCD of \( A \) and \( B \).
+2. **Prime Factorization**: Factorize the GCD into its prime factors.
+3. **Count Distinct Primes**: The number of distinct prime factors of the GCD is the answer because each distinct prime factor can form a coprime set with others.
+
+The implementation of this approach in C++17 involves using fast I/O operations and efficient library functions for computing the GCD and prime factorization.
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+typedef long long ll;
+
+ll gcd(ll a, ll b) {
+    while (b != 0) {
+        ll t = b;
+        b = a % b;
+        a = t;
+    }
+    return a;
+}
+
+int main(){
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    ll A, B;
+    cin >> A >> B;
+
+    ll g = gcd(A, B);
+
+    int prime_count = 0;
+    for (ll i = 2; i * i <= g; ++i) {
+        if (g % i == 0) {
+            prime_count++;
+            while (g % i == 0) {
+                g /= i;
+            }
+        }
+    }
+    if (g > 1) {
+        prime_count++;
+    }
+
+    cout << prime_count << '\n';
+
+    return 0;
+}
+```
+
+### Explanation:
+
+1. **Fast I/O**: We use `ios::sync_with_stdio(false);` and `cin.tie(nullptr);` to speed up input and output operations.
+2. **GCD Calculation**: The `gcd` function uses the Euclidean algorithm to compute the greatest common divisor of \( A \) and \( B \).
+3. **Prime Factorization**: We iterate over possible divisors starting from 2 up to the square root of the GCD. For each divisor, if it divides the GCD, we increment the `prime_count` and divide the GCD by this divisor until it no longer divides evenly. If after processing all potential divisors, the remaining GCD is greater than 1, it means there is one more prime factor.
+4. **Output**: Finally, we print the count of distinct prime factors, which gives the maximum number of coprime common divisors.
+
+This solution is efficient and directly addresses the problem constraints.

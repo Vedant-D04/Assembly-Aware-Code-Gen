@@ -1,0 +1,168 @@
+{
+  "problem_id": "p00803",
+  "seed_count": 91.0,
+  "difftest_ready": true,
+  "assembly": "full",
+  "candidates": [
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 632,
+      "input_tokens": 2791,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 254.0,
+      "count_reduction_percent": -179.12087912087912,
+      "arm": "greedy",
+      "draw": 0,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 105,
+        "generated_total": 105,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 824,
+      "input_tokens": 2791,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 109,
+      "weighted_instruction_count": 117.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "runtime_error",
+          "exit_code": -11,
+          "error": ""
+        }
+      ],
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 554,
+      "input_tokens": 2791,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p00803/sample-2/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p00803/sample-2/solution.cpp:15:29: error: \u2018cbrt\u2019 was not declared in this scope\n   15 |         int max_cubic = int(cbrt(a));\n      |                             ^~~~\n",
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 682,
+      "input_tokens": 2791,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 99.0,
+      "count_reduction_percent": -8.791208791208792,
+      "arm": "sample",
+      "draw": 3,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 105,
+        "generated_total": 105,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 739,
+      "input_tokens": 2791,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 115,
+      "weighted_instruction_count": 123.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "runtime_error",
+          "exit_code": -11,
+          "error": ""
+        }
+      ],
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 570,
+      "input_tokens": 2791,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p00803/sample-5/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p00803/sample-5/solution.cpp:14:29: error: \u2018cbrt\u2019 was not declared in this scope\n   14 |         int max_cube_root = cbrt(a);\n      |                             ^~~~\n",
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 639,
+      "input_tokens": 2791,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 247,
+      "weighted_instruction_count": 257.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "128\n85\n64\n28\n155440\n",
+          "expected_excerpt": "99\n64\n47\n20\n151200\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 544,
+      "input_tokens": 2791,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 148,
+      "weighted_instruction_count": 172.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "0\n0\n0\n0\n0\n",
+          "expected_excerpt": "99\n64\n47\n20\n151200\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 559,
+      "input_tokens": 2791,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 638,
+      "weighted_instruction_count": 648.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "111\n64\n56\n20\n151200\n",
+          "expected_excerpt": "99\n64\n47\n20\n151200\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

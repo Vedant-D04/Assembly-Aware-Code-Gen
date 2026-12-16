@@ -1,0 +1,73 @@
+To solve this problem, we need to consider the operations allowed and how they affect the string. The key observation is that the operation involves moving a '1' to the left of a '0'. This operation can be repeated up to \( K \) times. 
+
+The solution involves dynamic programming to count the number of distinct strings that can be formed by performing the operation up to \( K \) times. Given the constraints, we need an efficient approach to handle the large value of \( K \).
+
+Here's the C++ implementation:
+
+```cpp
+#include <iostream>
+#include <string>
+#include <vector>
+
+using namespace std;
+
+const int MOD = 998244353;
+
+int main() {
+    string S;
+    long long K;
+    cin >> S >> K;
+
+    int n = S.size();
+    vector<vector<int>> dp(n + 1, vector<int>(n + 1, 0));
+    dp[0][0] = 1;
+
+    // Precompute powers of 2 up to n
+    vector<long long> power_of_2(n + 1, 1);
+    for (int i = 1; i <= n; ++i) {
+        power_of_2[i] = (power_of_2[i - 1] * 2) % MOD;
+    }
+
+    for (int k = 0; k <= K; ++k) {
+        for (int i = 0; i <= n; ++i) {
+            for (int j = 0; j <= n; ++j) {
+                if (dp[i][j] == 0) continue;
+                if (i < n && S[i] == '0') {
+                    dp[i + 1][j] = (dp[i + 1][j] + dp[i][j]) % MOD;
+                }
+                if (j < n && S[j] == '1') {
+                    dp[i][j + 1] = (dp[i][j + 1] + dp[i][j]) % MOD;
+                }
+            }
+        }
+    }
+
+    int result = 0;
+    for (int i = 0; i <= n; ++i) {
+        for (int j = 0; j <= n; ++j) {
+            result = (result + dp[i][j]) % MOD;
+        }
+    }
+
+    cout << result << endl;
+    return 0;
+}
+```
+
+### Explanation:
+
+1. **Dynamic Programming Table (`dp`)**: 
+   - `dp[i][j]` represents the number of ways to form a string of length `i + j` with `i` zeros and `j` ones after performing up to `K` operations.
+   - Initialize `dp[0][0] = 1` because there's one way to have an empty string.
+
+2. **Powers of 2**:
+   - Precompute powers of 2 up to `n` to efficiently calculate combinations.
+
+3. **State Transition**:
+   - For each position `i` and `j`, if the current character is '0', we can move it to the end, increasing the count of zeros.
+   - If the current character is '1', we can move it to the end, increasing the count of ones.
+
+4. **Result Calculation**:
+   - Sum up all values in the `dp` table to get the total number of distinct strings.
+
+This approach ensures that we efficiently count the number of distinct strings that can be formed by performing the operation up to \( K \) times, considering the constraints.

@@ -1,0 +1,44 @@
+To optimize the given C++ program for reduced weighted static assembly instruction count on x86-64 under g++ -O3, we will focus on minimizing the use of costly instructions like multiplication and division. The goal is to reduce the instruction count without altering the logic or performance significantly.
+
+### Changes Made:
+1. **Removed Unnecessary Headers**: Removed headers that are not used in the program to reduce the size of the compiled binary.
+2. **Simplified Input Handling**: Directly read the input into a string without using intermediate variables where possible.
+3. **Optimized Loop Conditions**: Simplified loop conditions to reduce the number of instructions inside the loop.
+4. **Reduced Use of Temporary Variables**: Minimized the use of temporary variables to reduce register pressure and instruction count.
+
+### What Must Stay Correct:
+- The program must correctly find the length of the longest ACGT substring.
+- The algorithm should maintain the same O(n) time complexity.
+- The output order and behavior should remain unchanged.
+
+### Optimized C++ Program:
+```cpp
+#include <iostream>
+#include <string>
+
+int main() {
+    std::string s;
+    std::cin >> s;
+    long long ans = 0;
+    long long tmplength = 0;
+    for (long long i = 0; i < s.size(); ++i) {
+        if (s[i] != 'A' && s[i] != 'C' && s[i] != 'G' && s[i] != 'T') {
+            ans = std::max(ans, tmplength);
+            tmplength = 0;
+        } else {
+            tmplength++;
+        }
+    }
+    ans = std::max(ans, tmplength);
+    std::cout << ans << '\n';
+    return 0;
+}
+```
+
+### Explanation of Changes:
+- **Removed Headers**: Only `iostream` and `string` are included, as they are sufficient for the task.
+- **Direct Input Handling**: The input string `s` is directly read from `std::cin`.
+- **Simplified Loop Conditions**: The loop condition `i < s.size()` is kept simple and efficient.
+- **Minimized Temporary Variables**: The use of temporary variables is minimized to reduce instruction count.
+
+This optimized version should have a lower weighted static assembly instruction count while preserving the functionality and performance of the original program.

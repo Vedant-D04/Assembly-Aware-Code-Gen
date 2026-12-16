@@ -1,0 +1,63 @@
+To solve this problem efficiently, we need to determine the winner of the game based on the structure of the tree and the optimal moves of both players. The key observation here is that the game can be reduced to a problem of determining the parity of the number of vertices in the largest connected component that excludes vertex 1.
+
+Here's the step-by-step approach:
+
+1. **Tree Traversal**: We will traverse the tree using Depth-First Search (DFS) to compute the size of the largest subtree that excludes vertex 1.
+2. **Game Analysis**: If the size of the largest subtree excluding vertex 1 is even, then Bob wins because he can always mirror Alice's moves. If the size is odd, Alice wins because she can force Bob into a position where he cannot make a move.
+
+Let's implement this in C++17:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+vector<vector<int>> adj;
+int N;
+
+void dfs(int u, int p, int &maxSize) {
+    int size = 1; // Start with the current node
+    for (int v : adj[u]) {
+        if (v != p && v != 1) { // Avoid parent and vertex 1
+            int subtreeSize = 0;
+            dfs(v, u, subtreeSize);
+            size += subtreeSize;
+        }
+    }
+    maxSize = max(maxSize, size);
+}
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    cin >> N;
+    adj.resize(N + 1);
+    for (int i = 0; i < N - 1; ++i) {
+        int x, y;
+        cin >> x >> y;
+        adj[x].push_back(y);
+        adj[y].push_back(x);
+    }
+
+    int maxSize = 0;
+    dfs(1, -1, maxSize);
+
+    if (maxSize % 2 == 0) {
+        cout << "Bob\n";
+    } else {
+        cout << "Alice\n";
+    }
+
+    return 0;
+}
+```
+
+### Explanation:
+
+1. **Input Reading**: We read the number of vertices `N` and the edges of the tree. We store the adjacency list representation of the tree.
+2. **DFS Traversal**: We perform a DFS starting from vertex 1 to compute the size of the largest subtree that excludes vertex 1. We keep track of the maximum size encountered during the traversal.
+3. **Determine Winner**: Based on the size of the largest subtree:
+   - If the size is even, Bob wins.
+   - If the size is odd, Alice wins.
+
+This solution is efficient with a time complexity of \(O(N)\) due to the single DFS traversal and uses \(O(N)\) space for storing the adjacency list. The use of `ios::sync_with_stdio(false)` and `cin.tie(nullptr)` ensures fast I/O operations.

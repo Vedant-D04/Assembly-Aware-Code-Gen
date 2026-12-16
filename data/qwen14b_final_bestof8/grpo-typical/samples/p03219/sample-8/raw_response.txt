@@ -1,0 +1,31 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make several optimizations while preserving the algorithm's correctness and maintaining runtime within 2.5% of the original.
+
+### Changes Made:
+1. **Removed Unnecessary Instructions**: The original code had some unnecessary instructions like `shrl $31, %esi` and `sarl %esi`, which were not needed.
+2. **Optimized Division**: Since `Y` is guaranteed to be even, we can use a right shift operation instead of division by 2, which is cheaper in terms of instruction count.
+3. **Reduced Register Usage**: By directly using the input variables without storing them in additional registers, we reduce the register usage and instruction count.
+
+### What Must Stay Correct:
+1. **Algorithm**: The logic to calculate the total cost must remain the same: train fare + half the bus fare.
+2. **Input Behavior**: The program must still read the input values correctly.
+3. **Output Order**: The output must still be printed in the correct order.
+4. **Runtime**: The runtime must remain within 2.5% of the original.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int X, Y;
+    cin >> X >> Y;
+    cout << X + (Y >> 1) << '\n';
+}
+```
+
+### Explanation:
+- **Division by 2**: We replaced `Y / 2` with `(Y >> 1)`, which is a bitwise right shift operation. This is more efficient than division by 2.
+- **Direct Calculation**: We directly calculate the result in the `cout` statement, avoiding unnecessary intermediate variables or instructions.
+
+This optimized version should have a lower weighted static assembly instruction count while maintaining the required functionality.

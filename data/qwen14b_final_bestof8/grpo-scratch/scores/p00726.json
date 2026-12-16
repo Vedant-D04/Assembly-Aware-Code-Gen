@@ -1,0 +1,171 @@
+{
+  "problem_id": "p00726",
+  "seed_count": 416.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 408,
+      "input_tokens": 785,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 495,
+      "weighted_instruction_count": 495.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "runtime_error",
+          "exit_code": -6,
+          "error": "terminate called after throwing an instance of 'std::bad_alloc'\n  what():  std::bad_alloc\n"
+        }
+      ],
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 308,
+      "input_tokens": 785,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 994,
+      "weighted_instruction_count": 998.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "runtime_error",
+          "exit_code": -6,
+          "error": "terminate called after throwing an instance of 'std::bad_alloc'\n  what():  std::bad_alloc\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 300,
+      "input_tokens": 785,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 982,
+      "weighted_instruction_count": 986.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "runtime_error",
+          "exit_code": -6,
+          "error": "terminate called after throwing an instance of 'std::bad_alloc'\n  what():  std::bad_alloc\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 299,
+      "input_tokens": 785,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 943,
+      "weighted_instruction_count": 947.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "runtime_error",
+          "exit_code": -6,
+          "error": "terminate called after throwing an instance of 'std::bad_alloc'\n  what():  std::bad_alloc\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 407,
+      "input_tokens": 785,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 956,
+      "weighted_instruction_count": 960.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "A\nA\nX\nN\n",
+          "expected_excerpt": "0\nA\nC\nM\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 417,
+      "input_tokens": 785,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 978,
+      "weighted_instruction_count": 993.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "0\nC\n)\n0\n",
+          "expected_excerpt": "0\nA\nC\nM\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 763,
+      "input_tokens": 785,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p00726/sample-6/solution.cpp:22:95: error: no matching function for call to \u2018std::__cxx11::basic_string<char>::basic_string(int&, std::string&)\u2019\n/usr/include/c++/11/type_traits:2579:11: error: no type named \u2018type\u2019 in \u2018struct std::enable_if<false, void>\u2019\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p00726/sample-6/solution.cpp:52:95: error: no matching function for call to \u2018std::__cxx11::basic_string<char>::basic_string(int&, std::string&)\u2019\n/usr/include/c++/11/bits/basic_string.h:662:30:   required from here\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p00726/sample-6/solution.cpp: In function \u2018std::string expand(const string&)\u2019:\n   22 |             std::string repeated = sequences.top() + std::string(currentCount, currentSequence);\n      |                                                                                               ^\n 2579 |     using enable_if_t = typename enable_if<_Cond, _Tp>::type;\n      |           ^~~~~~~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p00726/sample-6/solution.cpp: In function \u2018char getIthCharacter(const string&, int)\u2019:\n   52 |             std::string repeated = sequences.top() + std::string(currentCount, currentSequence);\n      |                                                                                               ^",
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 543,
+      "input_tokens": 785,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 612,
+      "weighted_instruction_count": 612.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "runtime_error",
+          "exit_code": -6,
+          "error": "terminate called after throwing an instance of 'std::bad_alloc'\n  what():  std::bad_alloc\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 352,
+      "input_tokens": 785,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 1016,
+      "weighted_instruction_count": 1020.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "runtime_error",
+          "exit_code": -6,
+          "error": "terminate called after throwing an instance of 'std::bad_alloc'\n  what():  std::bad_alloc\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

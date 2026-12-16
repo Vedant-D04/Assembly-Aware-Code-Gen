@@ -1,0 +1,162 @@
+{
+  "problem_id": "p01192",
+  "seed_count": 296.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 271,
+      "input_tokens": 679,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 162,
+      "weighted_instruction_count": 171.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "Case #1: OK\nCase #2: Cannot pay some amount\nCase #3: OK\n",
+          "expected_excerpt": "Case #1: OK\nCase #2: Cannot pay some amount\nCase #3: Cannot use greedy algorithm\n"
+        }
+      ],
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 299,
+      "input_tokens": 679,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 329,
+      "weighted_instruction_count": 329.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "Case #1: Cannot use greedy algorithm\nCase #2: Cannot use greedy algorithm\nCase #3: Cannot use greedy algorithm\n",
+          "expected_excerpt": "Case #1: OK\nCase #2: Cannot pay some amount\nCase #3: Cannot use greedy algorithm\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 251,
+      "input_tokens": 679,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 101,
+      "weighted_instruction_count": 101.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "Case #1: OK\nCase #2: Cannot pay some amount\nCase #3: OK\n",
+          "expected_excerpt": "Case #1: OK\nCase #2: Cannot pay some amount\nCase #3: Cannot use greedy algorithm\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 342,
+      "input_tokens": 679,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 62,
+      "weighted_instruction_count": 62.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "Case #1: Cannot pay some amount\nCase #2: Cannot pay some amount\nCase #3: Cannot pay some amount\n",
+          "expected_excerpt": "Case #1: OK\nCase #2: Cannot pay some amount\nCase #3: Cannot use greedy algorithm\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 322,
+      "input_tokens": 679,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p01192/sample-4/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p01192/sample-4/solution.cpp:13:23: error: \u2018min\u2019 was not declared in this scope; did you mean \u2018main\u2019?\n   13 |                 tmp = min(tmp, ans[j] + ans[i-ans[j]]);\n      |                       ^~~\n      |                       main\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p01192/sample-4/solution.cpp:25:27: error: \u2018min\u2019 was not declared in this scope; did you mean \u2018main\u2019?\n   25 |                     tmp = min(tmp, ans[j] + ans[i-ans[j]]);\n      |                           ^~~\n      |                           main\n",
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 279,
+      "input_tokens": 679,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p01192/sample-5/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p01192/sample-5/solution.cpp:11:38: error: \u2018min\u2019 was not declared in this scope; did you mean \u2018main\u2019?\n   11 |                                 f[j]=min(f[j],f[j-c[i]]+1);\n      |                                      ^~~\n      |                                      main\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p01192/sample-5/solution.cpp:19:50: error: \u2018min\u2019 was not declared in this scope; did you mean \u2018main\u2019?\n   19 |                                 if(i-c[j]>=0)tmp=min(tmp,f[i-c[j]]+1);\n      |                                                  ^~~\n      |                                                  main\n",
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 243,
+      "input_tokens": 679,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 93,
+      "weighted_instruction_count": 102.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "Case #1: Cannot pay some amount\nCase #2: Cannot pay some amount\nCase #3: Cannot pay some amount\n",
+          "expected_excerpt": "Case #1: OK\nCase #2: Cannot pay some amount\nCase #3: Cannot use greedy algorithm\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 314,
+      "input_tokens": 679,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 215,
+      "weighted_instruction_count": 233.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "Case #1: Cannot use greedy algorithm\nCase #2: Cannot pay some amount\nCase #3: Cannot use greedy algorithm\n",
+          "expected_excerpt": "Case #1: OK\nCase #2: Cannot pay some amount\nCase #3: Cannot use greedy algorithm\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 323,
+      "input_tokens": 679,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 154,
+      "weighted_instruction_count": 163.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "Case #1: OK\nCase #2: Cannot pay some amount\nCase #3: OK\n",
+          "expected_excerpt": "Case #1: OK\nCase #2: Cannot pay some amount\nCase #3: Cannot use greedy algorithm\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

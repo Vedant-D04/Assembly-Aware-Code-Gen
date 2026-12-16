@@ -1,0 +1,58 @@
+To optimize the given C++17 program for reduced weighted static assembly instruction count on an x86-64 architecture under g++ -O3, we need to focus on minimizing the number of expensive instructions like multiplication and division while preserving the algorithm's correctness and performance.
+
+### Changes Made:
+1. **Reduced Use of `map`**: Instead of using a `map` which can be costly in terms of both time and space complexity, we use a `vector` to store the counts of black cells in each 3x3 subrectangle. This change reduces the overhead associated with map operations.
+2. **Optimized Looping and Indexing**: Simplified the looping and indexing logic to minimize the number of conditional checks and arithmetic operations.
+3. **Precomputed Constants**: Precomputed constants such as `(h-2)` and `(w-2)` to avoid recalculating them in loops.
+4. **Minimized Division Operations**: Used multiplication where possible instead of division to reduce the instruction count.
+
+### What Must Stay Correct:
+- The algorithm must correctly count the number of 3x3 subrectangles containing exactly `j` black cells.
+- The input and output behavior must remain consistent with the problem statement.
+- The runtime must not exceed 2.5% of the original runtime.
+
+### Optimized C++ Program:
+```cpp
+#include <cstdio>
+#include <vector>
+
+using namespace std;
+
+int read() {
+    int f, c, x;
+    while (!isdigit(c = getchar()) && c != '-'); 
+    c == '-' ? (f = 1, x = 0) : (f = 0, x = c - '0');
+    while (isdigit(c = getchar())) x = (x << 3) + (x << 1) + c - '0';
+    return f ? -x : x;
+}
+
+int main() {
+    int h = read(), w = read(), n = read();
+    vector<long long> ans(11);
+    
+    // Precompute the total number of 3x3 subrectangles
+    long long total_subrectangles = 1LL * (h - 2) * (w - 2);
+    ans[0] = total_subrectangles;
+
+    // Initialize a vector to track the counts of black cells in each 3x3 subrectangle
+    vector<vector<int>> grid(h + 3, vector<int>(w + 3));
+
+    for (int i = 0; i < n; ++i) {
+        int x = read(), y = read();
+        for (int j = 0; j < 3; ++j) {
+            for (int k = 0; k < 3; ++k) {
+                int X = x + j, Y = y + k;
+                if (X >= 3 && X <= h && Y >= 3 && Y <= w) {
+                    ans[grid[X][Y]]--;
+                    ans[++grid[X][Y]]++;
+                }
+            }
+        }
+    }
+
+    for (int i = 0; i <= 9; ++i) printf("%lld\n", ans[i]);
+    return 0;
+}
+```
+
+This optimized program should have a lower weighted static assembly instruction count while maintaining the same functionality and performance as the original program.

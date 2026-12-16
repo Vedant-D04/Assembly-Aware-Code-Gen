@@ -1,0 +1,47 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3 while preserving the algorithm, valid-input behavior, output order, and keeping the runtime within 2.5% of the original, we can make several coordinated changes. Specifically, we can optimize the memory allocation and input/output operations.
+
+### Changes Made:
+1. **Inline Memory Allocation**: Instead of using `new` and `delete` which involve function calls and additional instructions, we can use stack-based arrays directly since \(N \leq 20\).
+2. **Optimized Input/Output**: Use faster methods for reading and writing, such as using `scanf` and `printf` instead of `cin` and `cout`.
+
+### What Must Stay Correct:
+1. **Algorithm**: The logic to compute the maximum possible value of \(X - Y\) must remain unchanged.
+2. **Valid-Input Behavior**: The program should handle inputs correctly and produce valid outputs.
+3. **Output Order**: The output should be printed in the same order as required.
+4. **Runtime**: The runtime should not exceed 2.5% more than the original.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <cstdio>
+
+int main() {
+    int n;
+    scanf("%d", &n);
+    
+    int v[20], c[20];
+    for (int i = 0; i < n; ++i) {
+        scanf("%d", &v[i]);
+    }
+    for (int i = 0; i < n; ++i) {
+        scanf("%d", &c[i]);
+    }
+    
+    int ans = 0;
+    for (int i = 0; i < n; ++i) {
+        if (v[i] > c[i]) {
+            ans += v[i] - c[i];
+        }
+    }
+    
+    printf("%d\n", ans);
+    
+    return 0;
+}
+```
+
+### Explanation of Optimizations:
+1. **Stack-Based Arrays**: By using stack-based arrays (`int v[20], c[20];`), we avoid dynamic memory allocation overhead.
+2. **Faster I/O**: Using `scanf` and `printf` instead of `cin` and `cout` reduces the number of function calls and associated instructions.
+
+These changes should help in reducing the static assembly instruction count without affecting the functionality or performance of the program.

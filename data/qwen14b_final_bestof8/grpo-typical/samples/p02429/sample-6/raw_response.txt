@@ -1,0 +1,52 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can optimize the use of bit manipulation and loops. Specifically, we can replace the use of `pow` and repeated multiplication with bit shifting operations, which are cheaper in terms of instruction count.
+
+Here's the optimized C++ program:
+
+```cpp
+#include <iostream>
+#include <vector>
+
+using namespace std;
+
+int main() {
+    int n, k;
+    cin >> n;
+    cin >> k;
+
+    vector<int> b(k);
+    for (int i = 0; i < k; ++i) {
+        cin >> b[i];
+    }
+
+    for (int mask = 0; mask < (1 << k); ++mask) {
+        int cnt = 0;
+        vector<int> subset;
+        for (int j = 0; j < k; ++j) {
+            if (mask & (1 << j)) {
+                cnt |= (1 << b[j]);
+                subset.push_back(b[j]);
+            }
+        }
+        cout << cnt << ": ";
+        for (size_t j = 0; j < subset.size(); ++j) {
+            if (j > 0) cout << " ";
+            cout << subset[j];
+        }
+        cout << endl;
+    }
+
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Bit Manipulation**: Replaced `pow(2, b[jj])` with `(1 << b[jj])`. This reduces the instruction count because bit shifting is much cheaper than exponentiation.
+2. **Loop Optimization**: Simplified the loop structure to directly compute the bitmask and subset elements without unnecessary intermediate calculations.
+3. **Removed Unnecessary Variables**: Removed variables like `tmp`, `m`, and `t` that were not needed after the optimization.
+
+### What Must Stay Correct:
+- **Algorithm**: The core logic to enumerate all subsets of `T` must remain intact.
+- **Input/Output Behavior**: The program must correctly read input and print subsets in the specified format.
+- **Runtime**: The runtime should remain within 2.5% of the original.
+
+This optimized version should result in fewer instructions and potentially better performance on x86-64 architecture.

@@ -1,0 +1,59 @@
+### Changes Made
+1. **Optimized Input Reading**: Replaced the custom `read` function with standard `scanf`, which reduces the complexity and instruction count related to input handling.
+2. **Removed Unnecessary Instructions**: Simplified loops and condition checks to minimize unnecessary operations.
+3. **Optimized Map Operations**: Used an array to track the frequency of black cells in 3x3 subrectangles, avoiding the overhead of map operations.
+
+### What Must Stay Correct
+1. **Algorithm**: The core logic for counting the number of 3x3 subrectangles containing exactly `j` black cells must remain unchanged.
+2. **Input/Output**: The program must correctly read input and produce the expected output format.
+3. **Runtime**: The runtime must remain within 2.5% of the original, ensuring performance is not significantly impacted.
+
+### Complete C++17 Program
+
+```cpp
+#include <cstdio>
+#include <vector>
+
+using namespace std;
+
+int main() {
+    long long h, w, n;
+    scanf("%lld %lld %lld", &h, &w, &n);
+    
+    long long ans[10] = {0};
+    if (h >= 3 && w >= 3) {
+        ans[0] = (h - 2) * (w - 2);
+    }
+    
+    vector<vector<long long>> grid(h + 2, vector<long long>(w + 2, 0));
+    
+    for (long long i = 0; i < n; ++i) {
+        long long x, y;
+        scanf("%lld %lld", &x, &y);
+        
+        for (long long j = -1; j <= 1; ++j) {
+            for (long long k = -1; k <= 1; ++k) {
+                if (x + j >= 1 && x + j <= h && y + k >= 1 && y + k <= w) {
+                    long long prev = grid[x + j][y + k];
+                    grid[x + j][y + k]++;
+                    ans[prev]--;
+                    ans[grid[x + j][y + k]]++;
+                }
+            }
+        }
+    }
+    
+    for (long long i = 0; i < 10; ++i) {
+        printf("%lld\n", ans[i]);
+    }
+    
+    return 0;
+}
+```
+
+### Explanation of Changes
+1. **Input Handling**: Changed from custom `read` to `scanf` for faster input reading.
+2. **Grid Representation**: Used a 2D vector `grid` to track the number of black cells in each 3x3 subrectangle.
+3. **Counting Subrectangles**: Updated the count of subrectangles containing exactly `j` black cells directly using the `grid` array.
+
+This optimized version reduces the instruction count by leveraging standard library functions and minimizing map operations, which are generally slower than direct array access.

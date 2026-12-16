@@ -1,0 +1,79 @@
+To solve this problem, we need to determine if it's possible to fill the remaining cells in the grid such that the sum of the top-left and bottom-right cells equals the sum of the top-right and bottom-left cells for every 2x2 subgrid. 
+
+Here is a step-by-step approach to solve the problem:
+
+1. **Understand the Condition**: The condition implies that for any 2x2 subgrid defined by cells (r, c), (r, c+1), (r+1, c), and (r+1, c+1), the following equation must hold:
+   \[
+   a_{r,c} + a_{r+1,c+1} = a_{r,c+1} + a_{r+1,c}
+   \]
+   This can be simplified to:
+   \[
+   a_{r,c} - a_{r,c+1} = a_{r+1,c} - a_{r+1,c+1}
+   \]
+
+2. **Grouping Cells**: We can group cells based on their parity (even or odd) of row and column indices. Specifically, cells (r, c) where both r and c are even, both are odd, r is even and c is odd, and r is odd and c is odd should form consistent groups.
+
+3. **Check Consistency**: For each group, check if the values provided are consistent with the condition. If they are not, it's impossible to fill the grid according to the condition.
+
+4. **Implementation**: Implement the logic in C++17 to read the input, group the cells, and check the consistency.
+
+Here is the complete C++ program:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <unordered_map>
+#include <algorithm>
+
+using namespace std;
+
+int main() {
+    long long R, C, N;
+    cin >> R >> C >> N;
+    
+    // Arrays to store the values of the filled cells
+    vector<vector<long long>> grid(R + 1, vector<long long>(C + 1, -1));
+    
+    // Map to store the values of the filled cells grouped by their parity
+    unordered_map<int, unordered_map<int, long long>> groups[2][2];
+    
+    for (long long i = 0; i < N; ++i) {
+        long long r, c, a;
+        cin >> r >> c >> a;
+        grid[r][c] = a;
+        
+        // Determine the parity group
+        int rParity = (r % 2);
+        int cParity = (c % 2);
+        
+        if (groups[rParity][cParity].find(r) == groups[rParity][cParity].end()) {
+            groups[rParity][cParity][r] = a;
+        } else {
+            if (groups[rParity][cParity][r] != a) {
+                cout << "No";
+                return 0;
+            }
+        }
+    }
+    
+    // Check consistency within each group
+    for (int rParity = 0; rParity < 2; ++rParity) {
+        for (int cParity = 0; cParity < 2; ++cParity) {
+            auto& group = groups[rParity][cParity];
+            for (auto& [r, value] : group) {
+                if (r + 1 <= R && group.find(r + 1) != group.end()) {
+                    if (group[r + 1] != value) {
+                        cout << "No";
+                        return 0;
+                    }
+                }
+            }
+        }
+    }
+    
+    cout << "Yes";
+    return 0;
+}
+```
+
+This program reads the input, groups the filled cells based on their parity, checks for consistency within each group, and outputs "Yes" if it's possible to fill the grid according to the condition, otherwise "No".

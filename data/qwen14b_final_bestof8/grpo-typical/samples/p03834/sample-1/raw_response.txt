@@ -1,0 +1,31 @@
+To reduce the weighted static assembly instruction count, we can eliminate unnecessary checks and directly manipulate the string without using `at()` method, which introduces additional overhead. Here’s the optimized version of the program:
+
+### Changes Made:
+1. **Removed `at()` Method**: Directly access and modify the string characters using array indexing, which avoids the overhead of bounds checking introduced by `at()`.
+2. **Simplified Code**: The code is now more straightforward, reducing the number of instructions and improving readability.
+
+### What Must Stay Correct:
+1. **Algorithm**: The program must still replace the commas at positions 5 and 13 with spaces.
+2. **Valid-Input Behavior**: The program must handle valid inputs correctly, as specified.
+3. **Output Order**: The output should remain consistent with the input order.
+4. **Runtime**: The runtime should be within 2.5% of the original, ensuring that performance is not significantly impacted.
+
+### Optimized C++17 Program:
+```cpp
+#include <iostream>
+#include <string>
+
+int main() {
+    std::string s;
+    std::cin >> s;
+    s[5] = ' ';
+    s[13] = ' ';
+    std::cout << s << '\n';
+}
+```
+
+### Explanation:
+- **Direct Indexing**: By using `s[5]` and `s[13]`, we directly access and modify the string characters without any additional function calls or checks.
+- **Simplified Assembly**: This change results in fewer instructions in the generated assembly, specifically avoiding the `at()` function calls and their associated overhead.
+
+This optimized version maintains all the required functionalities while reducing the instruction count, aligning with the problem's constraints.

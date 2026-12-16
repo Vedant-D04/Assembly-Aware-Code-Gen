@@ -1,0 +1,13 @@
+#include <iostream>
+
+int main(){
+    int n;
+    std::cin >> n;
+    int hundreds = n / 100;
+    int ones = n % 10;
+    if(hundreds == ones){
+        std::cout << "Yes\n";
+    } else {
+        std::cout << "No\n";
+    }
+}

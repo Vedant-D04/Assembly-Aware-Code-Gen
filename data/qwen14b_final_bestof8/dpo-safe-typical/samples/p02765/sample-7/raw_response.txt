@@ -1,0 +1,34 @@
+To reduce the weighted static assembly instruction count while preserving the algorithm, valid-input behavior, output order, and keeping runtime within 2.5% of the original, we can make the following changes:
+
+1. **Inline the conditional logic**: Instead of using an `if` statement, we can use a single arithmetic operation to compute the result directly.
+2. **Minimize function calls**: By avoiding unnecessary function calls, we can reduce the overhead.
+
+Here's the revised C++17 program:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+typedef long long ll;
+
+int main() {
+  ll N, R;
+  cin >> N >> R;
+
+  ll adjustment = max(0LL, (10 - N) * 100);
+  ll inner_rating = R + adjustment;
+
+  cout << inner_rating << '\n';
+}
+```
+
+### Changes Made:
+1. **Inline Conditional Logic**: Instead of using an `if` statement, we compute the `adjustment` directly using the `max` function. This avoids branching and reduces the number of instructions.
+2. **Single Arithmetic Operation**: The calculation of `inner_rating` is done in a single line, minimizing the number of operations.
+
+### What Must Stay Correct:
+- **Algorithm**: The logic to compute the `inner_rating` based on the number of contests `N` and the `displayed_rating` `R` must remain unchanged.
+- **Valid-input Behavior**: The program should handle all valid inputs within the given constraints.
+- **Output Order**: The output should still be printed to standard output.
+- **Runtime**: The runtime should not exceed 2.5% of the original runtime.
+
+By making these changes, we reduce the weighted static assembly instruction count while maintaining the required functionality and performance characteristics.

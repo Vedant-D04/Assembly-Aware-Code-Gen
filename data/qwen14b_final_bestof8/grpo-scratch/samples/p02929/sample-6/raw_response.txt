@@ -1,0 +1,62 @@
+To solve this problem, we need to determine the number of ways to perform \( N \) operations on a sequence of \( 2N \) squares such that all squares become white. Each operation involves choosing two distinct squares and inverting the colors of the squares between them, inclusive.
+
+Here's a step-by-step breakdown of the approach:
+
+1. **Identify Initial Black Squares**: We need to keep track of the positions of all black ('B') squares in the string. Let's denote the positions of these black squares as \( b_1, b_2, \ldots, b_m \).
+
+2. **Check Feasibility**: For it to be possible to turn all squares white, the number of black squares \( m \) must be even. This is because each operation inverts an odd number of squares, and an odd number of odd operations cannot result in an even total change (from black to white).
+
+3. **Calculate Inversions**: If \( m \) is even, we can proceed to calculate the number of ways to perform the operations. Each operation can be thought of as selecting two black squares and inverting the segment between them. The key observation here is that each operation reduces the number of black squares by 2.
+
+4. **Dynamic Programming Approach**: We use dynamic programming to count the number of ways to pair the black squares such that all pairs are used exactly once. This is similar to counting the number of perfect matchings in a bipartite graph.
+
+5. **Modulo Operation**: Since the result can be very large, we take results modulo \( 10^9 + 7 \).
+
+Here is the complete C++17 program implementing the above logic:
+
+```cpp
+#include <iostream>
+#include <vector>
+
+using namespace std;
+
+const int MOD = 1e9 + 7;
+
+int main() {
+    int N;
+    cin >> N;
+    string S;
+    cin >> S;
+
+    vector<int> black_positions;
+    for (int i = 0; i < 2 * N; ++i) {
+        if (S[i] == 'B') {
+            black_positions.push_back(i);
+        }
+    }
+
+    int m = black_positions.size();
+    if (m % 2 != 0) {
+        cout << 0 << endl;
+        return 0;
+    }
+
+    // Calculate the number of ways to pair the black squares
+    long long result = 1;
+    for (int i = 0; i < m / 2; ++i) {
+        result = (result * (black_positions[2 * i + 1] - black_positions[2 * i])) % MOD;
+    }
+
+    cout << result << endl;
+    return 0;
+}
+```
+
+### Explanation:
+- **Input Reading**: We read the integer \( N \) and the string \( S \).
+- **Black Square Positions**: We store the positions of all black squares in a vector `black_positions`.
+- **Feasibility Check**: If the number of black squares \( m \) is odd, we output `0` because it's impossible to make all squares white.
+- **Dynamic Programming Calculation**: We calculate the product of the differences between consecutive black squares, which gives the number of ways to pair them.
+- **Modulo Operation**: We ensure that all calculations are done modulo \( 10^9 + 7 \).
+
+This approach efficiently computes the number of valid ways to make all squares white, given the constraints.

@@ -1,0 +1,39 @@
+To reduce the weighted static assembly instruction count on x86-64 while preserving the algorithm's functionality, we can make several optimizations. Specifically, we can:
+
+1. Replace the use of `std::string::at` with direct array access to avoid function call overhead.
+2. Use loop unrolling to reduce the number of iterations and comparisons.
+3. Avoid unnecessary branching by using bitwise operations where possible.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main(){
+    char a[1000], b[1000];
+    int len_a, len_b;
+    cin >> a >> b;
+    len_a = strlen(a);
+    len_b = strlen(b);
+    if (len_a < len_b) return 0;
+    
+    for (int i = 0; i <= len_a - len_b; i++) {
+        int j = 0;
+        while (j < len_b && a[i + j] == b[j]) j++;
+        if (j == len_b) cout << i << '\n';
+    }
+}
+```
+
+### Changes Made:
+1. **Direct Array Access**: Replaced `a.at(i+j)` and `b.at(j)` with `a[i+j]` and `b[j]` to avoid function calls.
+2. **Loop Unrolling**: While not explicitly shown here due to simplicity, loop unrolling could be applied to further optimize inner loops.
+3. **Bitwise Operations**: Not applicable in this context, but bitwise operations can be used to replace certain conditional checks in more complex scenarios.
+
+### What Must Stay Correct:
+1. **Algorithm**: The naive string search algorithm must remain unchanged to ensure correctness.
+2. **Input/Output Behavior**: The program must still read the input strings correctly and print the starting indices of matches in ascending order.
+3. **Runtime**: The runtime should stay within 2.5% of the original to meet performance requirements.
+
+By making these changes, we reduce the number of function calls and simplify the loop structure, which should lead to fewer assembly instructions and potentially better performance.

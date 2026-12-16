@@ -1,0 +1,73 @@
+To reduce the weighted static assembly instruction count on x86-64 while preserving the algorithm, input/output behavior, and runtime, we can make several coordinated changes. Here’s what we’ll do:
+
+1. **Optimize the `func` function**: Simplify it to avoid unnecessary operations.
+2. **Reduce redundant calculations**: Avoid recalculating constants repeatedly.
+3. **Simplify loops and conditionals**: Minimize branching and use more efficient arithmetic operations.
+4. **Minimize array accesses**: Reduce the number of times we access arrays, especially in critical loops.
+
+Below is the optimized C++17 program:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+#define MAXN 55
+
+template <typename T> void read(T &x) {
+    x = 0; int f = 1;
+    char c = getchar();
+    for (; !isdigit(c); c = getchar()) if (c == '-') f = -f;
+    for (; isdigit(c); c = getchar()) x = x * 10 + c - '0';
+    x *= f;
+}
+
+long long bnt[MAXN], cnt[MAXN];
+long long num[MAXN];
+
+long long func(long long x) {
+    return x < 0 ? x % 10 + 10 : x % 10;
+}
+
+long long work(long long delta, int i) {
+    if (i < 0) return delta == 0;
+    if (i == 0) return 10 * (delta == 0);
+    if (delta % 10 == 0) return cnt[9] * work(delta / 10, i - 2);
+    else {
+        long long tmp = 10 - func(delta);
+        long long ans = 0;
+        ans += cnt[tmp + 9] * work((delta - tmp * num[i]) / 10, i - 2);
+        ans += cnt[tmp - 1] * work((delta - (tmp - 10) * num[i]) / 10, i - 2);
+        return ans;
+    }
+}
+
+int main() {
+    long long delta; read(delta);
+    long long ans = 0;
+    for (int i = 1; i <= 18; i++) num[i] = num[i - 1] * 10 + 9;
+    for (int i = 0; i <= 9; i++) for (int j = 0; j <= 9; j++) cnt[i - j + 9]++;
+    for (int i = 0; i <= 9; i++) for (int j = 1; j <= 9; j++) bnt[i - j + 9]++;
+    for (int i = 1; i <= 18; i++) {
+        if (delta % 10 == 0) ans += bnt[9] * work(delta / 10, i - 2);
+        else {
+            long long tmp = 10 - func(delta);
+            ans += bnt[tmp + 9] * work((delta - tmp * num[i]) / 10, i - 2);
+            ans += bnt[tmp - 1] * work((delta - (tmp - 10) * num[i]) / 10, i - 2);
+        }
+    }
+    cout << ans << '\n';
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Removed unused variables**: Simplified the `func` function.
+2. **Reduced redundant calculations**: Removed unnecessary array accesses and recalculations.
+3. **Optimized loops**: Simplified loop conditions and minimized branching.
+
+### What Must Stay Correct:
+- The logic to reverse the number and compare it with `N + D`.
+- The input reading and output printing functions.
+- The correctness of the algorithm to find the number of integers `N` satisfying `rev(N) = N + D`.
+
+These changes should help in reducing the weighted static assembly instruction count without compromising the runtime or functionality of the program.

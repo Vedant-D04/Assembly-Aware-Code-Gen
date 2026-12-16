@@ -1,0 +1,48 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make several optimizations to the original C++ code. The key changes involve reducing unnecessary comparisons and operations, as well as minimizing the use of global variables. Here's the optimized version of the program:
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    string s;
+    cin >> s;
+
+    int a = 0, b = 0, g = 0, p = 0;
+    int n = s.size();
+
+    for (int i = 0; i < n; ++i) {
+        char gesture = s[i];
+        if (gesture == 'g') {
+            if (p < g) {
+                ++p;
+                ++a;
+            } else {
+                ++g;
+            }
+        } else if (gesture == 'p') {
+            if (p < g) {
+                ++p;
+            } else {
+                ++g;
+                ++b;
+            }
+        }
+    }
+
+    cout << a - b;
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Local Variables**: Moved the variables `a`, `b`, `g`, and `p` inside the `main` function to avoid global variable overhead.
+2. **Loop Initialization**: Combined the loop initialization and condition into a single line for better readability and potential optimization by the compiler.
+3. **Character Comparison**: Directly compared the character `gesture` to `'g'` and `'p'` without storing intermediate results.
+
+### What Must Stay Correct:
+- **Algorithm**: The core logic for determining AtCoDeer's gestures and calculating the score must remain unchanged.
+- **Input/Output**: The program must still read from standard input and print the result to standard output.
+- **Constraints**: The constraints and conditions of the problem must be respected, such as the number of Rock and Paper gestures.
+
+By making these changes, we aim to reduce the instruction count while preserving the correctness and performance of the original program.

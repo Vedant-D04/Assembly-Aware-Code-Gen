@@ -1,0 +1,49 @@
+To solve this problem, we need to determine the optimal way to adjust the elements of the sequence such that the maximum number of elements can be equal to some integer \( X \). The key observation here is that for each element \( a_i \), we can either increase it by 1, decrease it by 1, or leave it unchanged. We aim to maximize the frequency of any integer \( X \) in the adjusted sequence.
+
+### Strategy:
+1. **Calculate Frequencies**: First, calculate the frequency of each number in the original sequence.
+2. **Adjust Frequencies**: For each number \( x \), consider the effect of adjusting all occurrences of \( x-1 \), \( x \), and \( x+1 \) to \( x \). This involves adding the frequencies of \( x-1 \) and \( x+1 \) to the frequency of \( x \).
+3. **Find Maximum Frequency**: Track the maximum frequency obtained from the above step.
+
+Here's the C++ implementation of the above strategy:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main(){
+    ios::sync_with_stdio(false);
+    cin.tie(0);
+    
+    int n;
+    cin >> n;
+    vector<int> a(n);
+    for(int &x : a) cin >> x;
+    
+    const int MAX_VAL = 100000;
+    vector<int> freq(MAX_VAL + 2, 0);
+    
+    // Calculate the frequency of each number in the original sequence
+    for(int x : a) freq[x]++;
+    
+    int max_count = 0;
+    
+    // Calculate the maximum possible frequency by considering the effect of adjustments
+    for(int x = 0; x <= MAX_VAL; ++x){
+        int current_count = freq[x] + freq[x-1] + freq[x+1];
+        max_count = max(max_count, current_count);
+    }
+    
+    cout << max_count << "\n";
+    
+    return 0;
+}
+```
+
+### Explanation:
+1. **Input Reading**: The program reads the integer \( N \) and the sequence of integers \( a_1, a_2, \ldots, a_N \).
+2. **Frequency Calculation**: We use a frequency array `freq` to count how many times each number appears in the sequence.
+3. **Optimal Adjustment**: For each possible value \( x \) from 0 to 100,000, we calculate the potential count if all numbers \( x-1 \), \( x \), and \( x+1 \) were adjusted to \( x \). This is done by summing the frequencies of these three numbers.
+4. **Result**: The maximum value obtained from these sums is the answer, representing the maximum possible number of elements that can be equal to some integer \( X \).
+
+This approach ensures that we efficiently find the optimal adjustment strategy within the constraints provided.

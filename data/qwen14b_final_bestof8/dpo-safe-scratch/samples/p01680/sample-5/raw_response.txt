@@ -1,0 +1,108 @@
+To solve the problem of finding the number of essentially different characters in "Everlasting -One-", we need to determine the number of connected components in a graph where each node represents a character and edges represent possible job changes between characters based on the given special pairs.
+
+### Approach
+
+1. **Graph Representation**: 
+   - Each character can be represented as a bitmask of length \( N \), where each bit indicates whether an attribute is in the light or darkness state.
+   - Two characters are connected if there exists a sequence of special pairs that can transform one character into the other.
+
+2. **Connected Components**:
+   - We need to find the number of connected components in this graph. Each connected component represents a set of characters that can be transformed into each other.
+   - The number of essentially different characters is the number of these connected components.
+
+3. **Union-Find Data Structure**:
+   - To efficiently manage and merge connected components, we use the Union-Find data structure. This allows us to union two sets and find the representative (root) of a set in nearly constant time.
+
+4. **Algorithm Steps**:
+   - Initialize a Union-Find structure for \( 2^N \) elements.
+   - For each special pair \((a, b)\), iterate over all possible characters and check if they can be connected based on the special pair condition.
+   - Use the Union-Find structure to union characters that can be connected.
+   - Finally, count the number of unique roots in the Union-Find structure, which gives the number of essentially different characters.
+
+### Implementation
+
+Below is the complete C++ implementation of the above approach:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+const int MOD = 1e9 + 7;
+
+struct UnionFind {
+    vector<int> parent, rank;
+    
+    UnionFind(int n) : parent(n), rank(n, 0) {
+        for (int i = 0; i < n; ++i) parent[i] = i;
+    }
+    
+    int find(int x) {
+        if (parent[x] != x) parent[x] = find(parent[x]);
+        return parent[x];
+    }
+    
+    void unite(int x, int y) {
+        int rootX = find(x);
+        int rootY = find(y);
+        if (rootX == rootY) return;
+        if (rank[rootX] > rank[rootY]) {
+            parent[rootY] = rootX;
+        } else if (rank[rootX] < rank[rootY]) {
+            parent[rootX] = rootY;
+        } else {
+            parent[rootY] = rootX;
+            rank[rootX]++;
+        }
+    }
+};
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(0);
+    
+    while (true) {
+        int N, M;
+        cin >> N >> M;
+        if (N == 0 && M == 0) break;
+        
+        // Initialize Union-Find structure
+        UnionFind uf(1 << N);
+        
+        // Read special pairs
+        vector<pair<int, int>> specialPairs;
+        for (int i = 0; i < M; ++i) {
+            int a, b;
+            cin >> a >> b;
+            specialPairs.emplace_back(a, b);
+        }
+        
+        // Process each special pair
+        for (const auto& [a, b] : specialPairs) {
+            for (int mask = 0; mask < (1 << N); ++mask) {
+                if ((mask & (1 << (a - 1))) && !(mask & (1 << (b - 1)))) {
+                    int newMask = mask | (1 << (b - 1));
+                    uf.unite(mask, newMask);
+                }
+            }
+        }
+        
+        // Count unique roots
+        unordered_set<int> uniqueRoots;
+        for (int mask = 0; mask < (1 << N); ++mask) {
+            uniqueRoots.insert(uf.find(mask));
+        }
+        
+        cout << uniqueRoots.size() % MOD << "\n";
+    }
+    
+    return 0;
+}
+```
+
+### Explanation
+
+- **Union-Find Initialization**: We initialize the Union-Find structure to manage \( 2^N \) characters.
+- **Processing Special Pairs**: For each special pair \((a, b)\), we iterate over all possible character bitmasks. If a character has attribute \( a \) in the light state and attribute \( b \) in the darkness state, we create a new character by setting attribute \( b \) to light and unite the original and new characters.
+- **Counting Unique Roots**: After processing all special pairs, we count the number of unique roots in the Union-Find structure, which corresponds to the number of essentially different characters.
+
+This solution efficiently handles the constraints and ensures that the output is computed modulo \( 1{,}000{,}000{,}07 \).

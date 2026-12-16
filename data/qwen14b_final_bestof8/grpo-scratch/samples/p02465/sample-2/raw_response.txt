@@ -1,0 +1,40 @@
+```cpp
+#include <iostream>
+#include <vector>
+
+int main() {
+    int n, m;
+    std::cin >> n;
+    std::vector<int> A(n);
+    for (int i = 0; i < n; ++i) {
+        std::cin >> A[i];
+    }
+    std::cin >> m;
+    std::vector<int> B(m);
+    for (int i = 0; i < m; ++i) {
+        std::cin >> B[i];
+    }
+
+    int i = 0, j = 0;
+    while (i < n && j < m) {
+        if (A[i] < B[j]) {
+            std::cout << A[i] << std::endl;
+            ++i;
+        } else if (A[i] > B[j]) {
+            ++j;
+        } else {
+            ++i;
+            ++j;
+        }
+    }
+
+    while (i < n) {
+        std::cout << A[i] << std::endl;
+        ++i;
+    }
+
+    return 0;
+}
+```
+
+This C++ program reads two sets \( A \) and \( B \) from standard input, where the elements are already sorted in ascending order. It then computes the set difference \( A - B \) and prints the resulting elements, each on a new line. The solution efficiently uses two pointers to traverse the sets and compare their elements.

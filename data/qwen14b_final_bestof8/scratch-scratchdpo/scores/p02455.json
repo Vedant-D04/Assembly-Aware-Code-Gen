@@ -1,0 +1,180 @@
+{
+  "problem_id": "p02455",
+  "seed_count": 267.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 289,
+      "input_tokens": 342,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 115,
+      "weighted_instruction_count": 115.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "1\n1\n2\n2\n3\n1\n0\n",
+          "expected_excerpt": "1\n2\n3\n3\n4\n1\n0\n"
+        }
+      ],
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 84,
+      "input_tokens": 342,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 38,
+      "weighted_instruction_count": 38.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "1\n1\n1\n1\n1\n1\n0\n",
+          "expected_excerpt": "1\n2\n3\n3\n4\n1\n0\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 103,
+      "input_tokens": 342,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 261,
+      "weighted_instruction_count": 261.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "1\n2\n3\n4\n5\n1\n0\n",
+          "expected_excerpt": "1\n2\n3\n3\n4\n1\n0\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 304,
+      "input_tokens": 342,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p02455/sample-3/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p02455/sample-3/solution.cpp:26:31: error: \u2018t\u2019 was not declared in this scope; did you mean \u2018rt\u2019?\n   26 |                 scanf(\"%d%d\",&t,&a[0]);\n      |                               ^\n      |                               rt\n",
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "inconclusive_deadline_fallback",
+      "generated_tokens": 211,
+      "input_tokens": 342,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 61.0,
+      "count_reduction_percent": 77.15355805243446,
+      "runtime_gate": "inconclusive_deadline_fallback",
+      "wall_time_ratio": 1.0285560390630386,
+      "paired_interval_95": [
+        1.0249502205359706,
+        1.0345896721170558
+      ],
+      "arm": "sample",
+      "draw": 4,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 42,
+        "generated_total": 42,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 126,
+      "input_tokens": 342,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/tmp/cccgbaF8.o: in function `main':\nsolution.cpp:(.text.startup+0x2): relocation truncated to fit: R_X86_64_32 against symbol `n' defined in .bss section in /tmp/cccgbaF8.o\nsolution.cpp:(.text.startup+0x19): relocation truncated to fit: R_X86_64_PC32 against symbol `n' defined in .bss section in /tmp/cccgbaF8.o\nsolution.cpp:(.text.startup+0x3b): relocation truncated to fit: R_X86_64_PC32 against symbol `m' defined in .bss section in /tmp/cccgbaF8.o\nsolution.cpp:(.text.startup+0x5e): relocation truncated to fit: R_X86_64_PC32 against symbol `m' defined in .bss section in /tmp/cccgbaF8.o\nsolution.cpp:(.text.startup+0x70): relocation truncated to fit: R_X86_64_PC32 against symbol `n' defined in .bss section in /tmp/cccgbaF8.o\nsolution.cpp:(.text.startup+0x77): relocation truncated to fit: R_X86_64_32 against symbol `m' defined in .bss section in /tmp/cccgbaF8.o\nsolution.cpp:(.text.startup+0x98): relocation truncated to fit: R_X86_64_PC32 against symbol `m' defined in .bss section in /tmp/cccgbaF8.o\nsolution.cpp:(.text.startup+0xb8): relocation truncated to fit: R_X86_64_PC32 against symbol `n' defined in .bss section in /tmp/cccgbaF8.o\ncollect2: error: ld returned 1 exit status\n",
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 99,
+      "input_tokens": 342,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 37.0,
+      "count_reduction_percent": 86.14232209737828,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 0.9903781206309404,
+      "paired_interval_95": [
+        0.9874959277094248,
+        0.99978005830351
+      ],
+      "arm": "sample",
+      "draw": 6,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 42,
+        "generated_total": 42,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 105,
+      "input_tokens": 342,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 41,
+      "weighted_instruction_count": 41.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "1\n1\n1\n2\n1\n1\n0\n",
+          "expected_excerpt": "1\n2\n3\n3\n4\n1\n0\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 78,
+      "input_tokens": 342,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 33,
+      "weighted_instruction_count": 33.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "1\n1\n1\n2\n1\n1\n0\n0\n0\n0\n0\n0\n1\n1\n2\n1\n0\n",
+          "expected_excerpt": "1\n2\n3\n3\n4\n1\n0\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

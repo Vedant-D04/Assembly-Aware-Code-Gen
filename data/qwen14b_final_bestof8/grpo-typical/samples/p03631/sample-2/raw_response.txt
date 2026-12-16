@@ -1,0 +1,42 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can optimize the C++ code by avoiding unnecessary string operations and directly comparing the digits of the number. This approach will minimize the use of expensive instructions like multiplication and division.
+
+### Changes Made:
+1. **Direct Integer Comparison**: Instead of reading the input as a string and comparing characters, we read the input as an integer and perform direct comparisons on its digits.
+2. **Avoid Unnecessary String Operations**: By using integers, we eliminate the need for string initialization, assignment, and comparison operations, which are costly in terms of assembly instructions.
+
+### What Must Stay Correct:
+- The algorithm must correctly determine if the input number is a palindromic number.
+- The input constraints (100 ≤ N ≤ 999) must be preserved.
+- The output order and correctness must remain unchanged.
+
+### Optimized C++ Program:
+```cpp
+#include <iostream>
+
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    // Extract digits
+    int hundreds = n / 100;
+    int units = n % 10;
+
+    // Check if the number is a palindrome
+    if (hundreds == units) {
+        cout << "Yes\n";
+    } else {
+        cout << "No\n";
+    }
+
+    return 0;
+}
+```
+
+### Explanation:
+- **Input Reading**: The input is read as an integer `n` using `cin`.
+- **Digit Extraction**: We extract the hundreds digit by performing integer division (`n / 100`) and the units digit by taking the remainder when divided by 10 (`n % 10`).
+- **Comparison**: We compare the hundreds and units digits. If they are equal, the number is a palindrome, and we print "Yes". Otherwise, we print "No".
+
+This optimized version reduces the number of assembly instructions by avoiding string operations and directly manipulating integer values.

@@ -1,0 +1,66 @@
+To solve the problem efficiently, we need to consider the properties of the operations and the constraints. The key observation is that each operation inverts the colors of a contiguous subarray. Given that we need to make all squares white, we need to carefully choose pairs of squares to ensure that the final configuration is all white.
+
+Here's a step-by-step approach to solve the problem:
+
+1. **Count Black Squares**: First, count the number of black squares in the given string. If there are an odd number of black squares, it's impossible to make all squares white because each operation inverts an even number of squares. Thus, return 0 in such cases.
+
+2. **Dynamic Programming Approach**: Use dynamic programming to count the number of ways to invert the colors of the squares such that all squares become white. We'll maintain a DP table where `dp[i][j]` represents the number of ways to process the first `i` squares with `j` black squares remaining.
+
+3. **Modulo Operation**: Since the result needs to be modulo \(10^9 + 7\), ensure all operations respect this modulo.
+
+Here's the complete C++17 program implementing the above logic:
+
+```cpp
+#include <iostream>
+#include <vector>
+using namespace std;
+
+const int MOD = 1e9 + 7;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int N;
+    string S;
+    cin >> N >> S;
+
+    int black_count = 0;
+    for (char c : S) {
+        if (c == 'B') {
+            black_count++;
+        }
+    }
+
+    // If the number of black squares is odd, it's impossible to make all squares white
+    if (black_count % 2 != 0) {
+        cout << 0 << '\n';
+        return 0;
+    }
+
+    // dp[i][j] will store the number of ways to process the first i squares with j black squares remaining
+    vector<vector<int>> dp(2 * N + 1, vector<int>(black_count / 2 + 1, 0));
+    dp[0][0] = 1;
+
+    for (int i = 1; i <= 2 * N; ++i) {
+        for (int j = 0; j <= black_count / 2; ++j) {
+            dp[i][j] = dp[i - 1][j];
+            if (i > 1 && j > 0) {
+                dp[i][j] = (dp[i][j] + dp[i - 2][j - 1]) % MOD;
+            }
+        }
+    }
+
+    cout << dp[2 * N][0] << '\n';
+    return 0;
+}
+```
+
+### Explanation:
+- **Input Handling**: We read the input values `N` and `S`.
+- **Black Count Check**: We count the number of black squares. If it's odd, we immediately return 0.
+- **DP Table Initialization**: We initialize a DP table `dp` where `dp[i][j]` represents the number of ways to process the first `i` squares with `j` black squares remaining.
+- **DP Table Update**: We iterate through each square and update the DP table based on whether the current square is black or white and how many black squares remain.
+- **Result Output**: Finally, we output the value of `dp[2 * N][0]`, which represents the number of ways to make all squares white.
+
+This approach ensures that we efficiently compute the result using dynamic programming while respecting the constraints and modulo requirements.

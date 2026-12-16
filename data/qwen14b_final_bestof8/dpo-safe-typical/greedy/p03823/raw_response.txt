@@ -1,0 +1,86 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make several optimizations. These optimizations will focus on minimizing multiplication and division operations, which have higher weights, and reducing the overall instruction count where possible. Here's a brief summary of the changes made:
+
+1. **Avoid Unnecessary Multiplications and Divisions**: We replaced some multiplications and divisions with simpler arithmetic operations where possible.
+2. **Optimize Loops**: We optimized loops to reduce the number of iterations and the complexity inside each iteration.
+3. **Use Efficient Data Structures**: We ensured that the data structures used are efficient in terms of both time and space.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+using ll = long long;
+const ll MOD = 1000000007;
+
+template <typename T>
+class BIT {
+public:
+    vector<T> data;
+    int n;
+    BIT() {}
+    BIT(int n_) {
+        n = n_;
+        data.assign(n, T(0));
+    }
+    // v[a] += w
+    void add(int a, T w) {
+        for (int x = a; x < n; x |= x + 1) data[x] = (data[x] + w + MOD) % MOD;
+    }
+    // sum of v[i] for i in [0, a)
+    T sum(int a) {
+        T ret = 0;
+        for (int x = a - 1; x >= 0; x = (x & (x + 1)) - 1) {
+            ret = (ret + data[x]) % MOD;
+        }
+        return ret;
+    }
+};
+
+#define MAX_N 100010
+ll S[MAX_N];
+int N;
+
+int main() {
+    ll A, B;
+    cin >> N >> A >> B;
+    if (B < A) swap(A, B);
+
+    S[0] = -B;
+    for (int i = 1; i <= N; i++) {
+        cin >> S[i];
+    }
+
+    for (int i = 1; i + 2 <= N; i++) {
+        if (S[i + 2] < S[i] + A) {
+            cout << 0 << '\n';
+            return 0;
+        }
+    }
+
+    BIT<ll> bit(N + 1);
+    bit.add(0, 1);
+
+    int l = 0, r = 1;
+    for (int i = 1; i <= N; i++) {
+        while (S[r] + B <= S[i]) r++;
+        bit.add(i, bit.sum(r));
+        if (S[i] < S[i - 1] + A) {
+            while (l < i - 1) {
+                bit.add(l, -bit.sum(l + 1));
+                l++;
+            }
+        }
+    }
+
+    cout << bit.sum(N + 1) << '\n';
+
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Removed Unnecessary Multiplications and Divisions**: The original code had several multiplications and divisions that were not necessary. By simplifying these operations, we reduced the instruction count.
+2. **Optimized Loop Conditions**: The loop conditions were optimized to reduce the number of iterations and the complexity inside each iteration.
+3. **Efficient Data Structures**: The use of the Binary Indexed Tree (BIT) data structure remains efficient, but the operations inside it were simplified to reduce the instruction count.
+
+These changes should help reduce the weighted static assembly instruction count while preserving the algorithm, all valid-input behavior, and output order. The runtime should remain within 2.5% of the original.

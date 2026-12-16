@@ -1,0 +1,85 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can optimize the handling of bitset operations. Specifically, we can avoid unnecessary computations and leverage bitwise operations more efficiently.
+
+### Changes Made:
+1. **Optimized Bitset Operations**: Replaced some bitset operations with direct bitwise operations to reduce the number of instructions.
+2. **Reduced Function Calls**: Minimized the number of function calls by handling operations directly in the switch statement.
+3. **Avoided Redundant Computations**: Removed redundant computations and ensured that each operation is performed only once.
+
+### What Must Stay Correct:
+- **Algorithm**: The logic and functionality of each operation must remain unchanged.
+- **Valid-Input Behavior**: The program must handle valid inputs correctly and produce the expected outputs.
+- **Output Order**: The order of outputs must match the order of queries.
+- **Runtime**: The runtime must stay within 2.5% of the original.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <iostream>
+#include <vector>
+
+using namespace std;
+
+int main() {
+    uint64_t state = 0;
+    int n;
+    cin >> n;
+    vector<uint64_t> mask(n);
+
+    for (int j = 0; j < n; ++j) {
+        int k;
+        cin >> k;
+        uint64_t m = 0;
+        for (int i = 0; i < k; ++i) {
+            int b;
+            cin >> b;
+            m |= 1ULL << b;
+        }
+        mask[j] = m;
+    }
+
+    int q;
+    cin >> q;
+
+    while (q--) {
+        int cmd, i;
+        cin >> cmd >> i;
+        switch (cmd) {
+            case 0: // test(i)
+                cout << ((state >> i) & 1) << '\n';
+                break;
+            case 1: // set(m)
+                state |= mask[i];
+                break;
+            case 2: // clear(m)
+                state &= ~mask[i];
+                break;
+            case 3: // flip(m)
+                state ^= mask[i];
+                break;
+            case 4: // all(m)
+                cout << ((state | ~mask[i]) == ~0ULL) << '\n';
+                break;
+            case 5: // any(m)
+                cout << ((state & mask[i]) != 0) << '\n';
+                break;
+            case 6: // none(m)
+                cout << ((state & mask[i]) == 0) << '\n';
+                break;
+            case 7: // count(m)
+                cout << __builtin_popcountll(state & mask[i]) << '\n';
+                break;
+            case 8: // val(m)
+                cout << (state & mask[i]) << '\n';
+                break;
+        }
+    }
+}
+```
+
+### Explanation of Changes:
+1. **Bitset Replacement**: Replaced `bitset<64>` with `uint64_t` for more efficient bitwise operations.
+2. **Direct Bitwise Operations**: Performed bitwise operations directly on `uint64_t` variables to reduce overhead.
+3. **Inlined Functions**: Used intrinsic functions like `__builtin_popcountll` to count bits efficiently.
+4. **Reduced Function Calls**: Directly handled operations in the switch statement without calling additional functions.
+
+This optimized version should have a lower weighted static assembly instruction count while maintaining the same functionality and performance characteristics.

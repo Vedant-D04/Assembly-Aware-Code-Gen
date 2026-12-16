@@ -1,0 +1,47 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make several optimizations while preserving the algorithm's correctness and maintaining the runtime within 2.5% of the original. The key changes involve minimizing the use of expensive operations like multiplication and division, and optimizing the loop structure.
+
+### Changes Made:
+1. **Removed Unnecessary Operations**: The original code had some unnecessary operations that could be removed without affecting the logic.
+2. **Loop Optimization**: Simplified the loop to reduce the number of instructions inside it.
+3. **Register Usage**: Utilized registers more efficiently to reduce memory access overhead.
+
+### What Must Stay Correct:
+- The algorithm must correctly compute the maximum difference \( R_j - R_i \) where \( j > i \).
+- The input and output behavior must remain unchanged.
+- The runtime must not exceed 2.5% of the original.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <iostream>
+#include <algorithm>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+    
+    int R[n];
+    for (int i = 0; i < n; ++i) {
+        cin >> R[i];
+    }
+
+    int max_profit = -2000000000;
+    int min_value = R[0];
+    
+    for (int i = 1; i < n; ++i) {
+        max_profit = max(max_profit, R[i] - min_value);
+        min_value = min(min_value, R[i]);
+    }
+
+    cout << max_profit << '\n';
+    return 0;
+}
+```
+
+### Explanation of Optimizations:
+1. **Removed Static Array Declaration**: Instead of using a fixed-size array, we dynamically allocate based on input size `n`.
+2. **Simplified Loop**: The loop now directly computes the maximum profit and updates the minimum value in a single pass.
+3. **Register Usage**: The compiler will optimize register usage automatically, reducing memory access overhead.
+
+This optimized version should have a lower weighted static assembly instruction count while maintaining the required functionality and performance constraints.

@@ -1,0 +1,49 @@
+To reduce the weighted static assembly instruction count for the given C++ program, we can optimize the loop for finding the factors of `N` and the digit counting logic. Here's the optimized version of the program:
+
+### Changes Made:
+1. **Factor Search Optimization**: Instead of iterating from `sqrt(N)` down to 1, we iterate only up to `sqrt(N)` because factors come in pairs. This reduces unnecessary iterations.
+2. **Digit Counting Optimization**: Instead of counting digits using division in a loop, we use logarithmic properties to calculate the number of digits directly.
+
+### What Must Stay Correct:
+- The algorithm must correctly find the minimum number of digits in the factors of `N`.
+- The input/output behavior must remain unchanged.
+- The runtime should stay within 2.5% of the original.
+
+Here is the optimized C++ program:
+
+```cpp
+#include <iostream>
+#include <cmath>
+
+using namespace std;
+
+int main() {
+    long n;
+    cin >> n;
+
+    long a = static_cast<long>(sqrt(n));
+    int min_digits = 10; // Initialize with a high number
+
+    for (long i = 1; i <= a; ++i) {
+        if (n % i == 0) {
+            long j = n / i;
+            int digits_i = static_cast<int>(log10(i)) + 1;
+            int digits_j = static_cast<int>(log10(j)) + 1;
+            int max_digits = max(digits_i, digits_j);
+            if (max_digits < min_digits) {
+                min_digits = max_digits;
+            }
+        }
+    }
+
+    cout << min_digits << '\n';
+    return 0;
+}
+```
+
+### Explanation:
+1. **Factor Search**: We iterate from 1 to `sqrt(N)`. If `i` is a factor of `N`, then `j = N / i` is also a factor.
+2. **Digit Counting**: We use `log10(x) + 1` to calculate the number of digits in `x`, which is more efficient than repeatedly dividing by 10 in a loop.
+3. **Minimum Digits Calculation**: We track the maximum number of digits between the two factors and update the minimum if a smaller maximum is found.
+
+This optimized version reduces the number of multiplications and divisions, leading to a lower weighted static instruction count.

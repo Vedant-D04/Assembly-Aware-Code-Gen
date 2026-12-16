@@ -1,0 +1,49 @@
+To reduce the weighted static assembly instruction count while maintaining the same functionality and performance, we can optimize the sorting algorithm used to find the top three elements. Instead of sorting all 10 elements, we can use a selection algorithm that directly finds the top three largest elements in fewer instructions.
+
+Here's the optimized C++17 program:
+
+```cpp
+#include <iostream>
+#include <array>
+#include <algorithm>
+
+int main(void) {
+    std::array<uint, 10> heights;
+    for (uint i = 0; i < 10; ++i) {
+        std::cin >> heights[i];
+    }
+
+    // Find the top three largest elements
+    uint first = 0, second = 0, third = 0;
+    for (const auto& height : heights) {
+        if (height > first) {
+            third = second;
+            second = first;
+            first = height;
+        } else if (height > second) {
+            third = second;
+            second = height;
+        } else if (height > third) {
+            third = height;
+        }
+    }
+
+    // Output the top three largest elements
+    std::cout << first << '\n';
+    std::cout << second << '\n';
+    std::cout << third << '\n';
+
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Selection Algorithm**: Replaced `std::sort` with a custom selection algorithm that finds the top three largest elements. This reduces the number of comparisons and swaps needed compared to sorting the entire array.
+2. **Instruction Count Reduction**: By avoiding sorting, the number of instructions, especially those involving multiplication and division, is significantly reduced.
+
+### What Must Stay Correct:
+- **Algorithm Functionality**: The program must still correctly identify and print the top three largest mountain heights.
+- **Input/Output Behavior**: The program must continue to read 10 integers from standard input and print the top three in descending order.
+- **Performance Constraint**: The runtime must remain within 2.5% of the original program.
+
+The optimized version should have a lower static instruction count while preserving the required functionality and performance characteristics.

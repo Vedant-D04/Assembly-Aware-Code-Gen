@@ -1,0 +1,69 @@
+To solve this problem efficiently, we need to count the number of non-empty contiguous subsequences where the sum of the subsequence modulo `K` equals the length of the subsequence. Given the constraints, a direct approach would be computationally expensive, so we need to use a more efficient method.
+
+We can use prefix sums and modular arithmetic to achieve this. The idea is to maintain a prefix sum array and use a hash map to keep track of the remainders of these prefix sums modulo `K`. By iterating through the array, we can efficiently count the valid subsequences.
+
+Here's the complete C++17 program:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+typedef long long ll;
+
+int main(){
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int N;
+    ll K;
+    cin >> N >> K;
+
+    vector<ll> A(N);
+    for(int i = 0; i < N; ++i){
+        cin >> A[i];
+    }
+
+    // Prefix sum array
+    vector<ll> prefix_sum(N + 1, 0);
+    for(int i = 0; i < N; ++i){
+        prefix_sum[i + 1] = prefix_sum[i] + A[i];
+    }
+
+    // Map to store the frequency of remainders
+    map<ll, int> remainder_count;
+    remainder_count[0] = 1;
+
+    ll result = 0;
+    for(int i = 1; i <= N; ++i){
+        ll current_remainder = (prefix_sum[i] % K + K) % K;
+        ll target_remainder = (current_remainder - i + K) % K;
+
+        if(remainder_count.find(target_remainder) != remainder_count.end()){
+            result += remainder_count[target_remainder];
+        }
+
+        remainder_count[current_remainder]++;
+    }
+
+    cout << result << '\n';
+
+    return 0;
+}
+```
+
+### Explanation:
+
+1. **Input Reading**: We read the input values `N`, `K`, and the array `A`.
+
+2. **Prefix Sum Calculation**: We compute the prefix sums of the array `A`. This helps in quickly calculating the sum of any subarray.
+
+3. **Remainder Counting**: We use a hash map (`map<ll, int>`) to store the frequency of remainders of the prefix sums modulo `K`. This allows us to efficiently check how many times a particular remainder has occurred.
+
+4. **Counting Valid Subsequences**:
+   - For each position `i` in the prefix sum array, we calculate the current remainder of the prefix sum up to `i`.
+   - We then determine the target remainder that we need to find in the hash map to satisfy the condition `(sum of subsequence % K) == (length of subsequence)`.
+   - If the target remainder exists in the hash map, we add its frequency to the result.
+
+5. **Output**: Finally, we print the result.
+
+This approach ensures that we efficiently count the valid subsequences while maintaining a time complexity of \(O(N)\) and space complexity of \(O(K)\).

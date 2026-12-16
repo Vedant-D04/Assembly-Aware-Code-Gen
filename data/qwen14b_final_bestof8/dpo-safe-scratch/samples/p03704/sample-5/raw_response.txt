@@ -1,0 +1,51 @@
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+typedef long long ll;
+
+ll rev(ll n) {
+    ll res = 0;
+    while (n > 0) {
+        res = res * 10 + n % 10;
+        n /= 10;
+    }
+    return res;
+}
+
+int main(){
+    ios::sync_with_stdio(false);
+    cin.tie(0);
+
+    ll D;
+    cin >> D;
+    ll ans = 0;
+
+    // We limit the search space for N to be between 1 and 1e18.
+    // If N has more than 18 digits, then rev(N) will have less digits,
+    // which means rev(N) cannot be equal to N + D where D < 1e9.
+    for (ll N = 1; N <= 1e18; ++N) {
+        if (rev(N) == N + D) {
+            ans++;
+        }
+    }
+
+    cout << ans << '\n';
+
+    return 0;
+}
+```
+
+**Explanation:**
+
+1. **Reverse Function (`rev`)**:
+   - The function `rev` takes a long long integer `n` and returns its reverse. This is done by repeatedly taking the last digit of `n` (using `n % 10`), appending it to the result (`res = res * 10 + n % 10`), and removing the last digit from `n` (using `n /= 10`).
+
+2. **Main Function**:
+   - The `main` function starts by reading the input value `D`.
+   - It initializes a counter `ans` to zero to keep track of how many numbers `N` satisfy the condition `rev(N) == N + D`.
+   - It iterates over possible values of `N` starting from 1 up to \(10^{18}\). This upper bound is chosen because any number with more than 18 digits would have fewer digits after reversing, making it impossible for `rev(N)` to equal `N + D` when `D` is less than \(10^9\).
+   - For each `N`, it checks if the condition `rev(N) == N + D` holds. If it does, it increments the counter `ans`.
+   - Finally, it prints the value of `ans`.
+
+This approach ensures that all possible values of `N` are checked efficiently within the given constraints.

@@ -1,0 +1,157 @@
+{
+  "problem_id": "p00823",
+  "seed_count": 1305.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 550,
+      "input_tokens": 854,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 854,
+      "weighted_instruction_count": 930.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "runtime_error",
+          "exit_code": -11,
+          "error": ""
+        }
+      ],
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 703,
+      "input_tokens": 854,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 1054,
+      "weighted_instruction_count": 1148.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "timeout"
+        }
+      ],
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 810,
+      "input_tokens": 854,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 1377,
+      "weighted_instruction_count": 1502.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "14\nUNKNOWN\n162\nUNKNOWN\n",
+          "expected_excerpt": "14\nUNKNOWN\n98\n7426\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 621,
+      "input_tokens": 854,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 2320,
+      "weighted_instruction_count": 2404.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "timeout"
+        }
+      ],
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 761,
+      "input_tokens": 854,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p00823/sample-4/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p00823/sample-4/solution.cpp:86:38: error: \u2018parseFormula\u2019 was not declared in this scope\n   86 |                         subWeight += parseFormula(subSubFormula, atomicWeights) * subRepeat;\n      |                                      ^~~~~~~~~~~~\n",
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 510,
+      "input_tokens": 854,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 1060,
+      "weighted_instruction_count": 1140.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "UNKNOWN\nUNKNOWN\n192\n100\n",
+          "expected_excerpt": "14\nUNKNOWN\n98\n7426\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 656,
+      "input_tokens": 854,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 783,
+      "weighted_instruction_count": 888.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "timeout"
+        }
+      ],
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 811,
+      "input_tokens": 854,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 1105,
+      "weighted_instruction_count": 1201.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "timeout"
+        }
+      ],
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 1299,
+      "input_tokens": 854,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p00823/sample-8/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p00823/sample-8/solution.cpp:65:46: error: variable \u2018std::istringstream temp\u2019 has initializer but incomplete type\n   65 |                 istringstream temp(tempStream);\n      |                                              ^\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p00823/sample-8/solution.cpp:108:64: error: variable \u2018std::istringstream subTemp\u2019 has initializer but incomplete type\n  108 |                             istringstream subTemp(subTempStream);\n      |                                                                ^\n",
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": [
+    "generated-032",
+    "generated-079"
+  ]
+}

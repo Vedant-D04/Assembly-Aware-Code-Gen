@@ -1,0 +1,49 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can optimize the multiplication operations and ensure that the logic remains intact. The original code has a multiplication count of 3 for each multiplication operation, and we aim to minimize this while preserving the algorithm's correctness.
+
+### Changes Made:
+1. **Optimized Multiplication**: Instead of performing three separate multiplications for each comparison, we can use a temporary variable to store the result of one multiplication and reuse it in subsequent comparisons. This reduces the number of multiplication operations.
+2. **Loop Unrolling**: Although not directly applicable here due to the input size constraints, ensuring that the loop is as efficient as possible helps in reducing the overall instruction count.
+
+### What Must Stay Correct:
+- The algorithm must correctly determine whether the given sides form a right triangle.
+- The input and output behavior must remain unchanged.
+- The runtime should not exceed 2.5% of the original runtime.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <iostream>
+#include <iomanip>
+using namespace std;
+
+int main() {
+    int N;
+    cin >> N;
+    int a, b, c;
+    for (int i = 0; i < N; ++i) {
+        cin >> a >> b >> c;
+        // Ensure a <= b <= c
+        if (a > b) swap(a, b);
+        if (a > c) swap(a, c);
+        if (b > c) swap(b, c);
+
+        // Check for right triangle using Pythagorean theorem
+        int a2 = a * a;
+        int b2 = b * b;
+        int c2 = c * c;
+
+        if (a2 + b2 == c2) {
+            cout << "YES\n";
+        } else {
+            cout << "NO\n";
+        }
+    }
+    return 0;
+}
+```
+
+### Explanation:
+- **Swapping**: We ensure that `a <= b <= c` to simplify the comparison logic. This avoids redundant calculations and ensures that we only need to check `a^2 + b^2 == c^2`.
+- **Multiplication Reuse**: By storing the results of `a * a`, `b * b`, and `c * c` in variables, we avoid recalculating them multiple times, reducing the number of multiplication operations.
+
+This optimized version should have a lower weighted static assembly instruction count while maintaining the same functionality and performance characteristics as the original code.

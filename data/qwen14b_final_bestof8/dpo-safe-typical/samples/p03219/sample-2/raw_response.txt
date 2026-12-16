@@ -1,0 +1,24 @@
+### Changes Made
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, I optimized the original C++ code. The main change was to eliminate the use of the shift right instruction (`shrl`) and the subsequent arithmetic shift right (`sarl`) to perform integer division by 2. Instead, I used a bitwise AND operation followed by a right shift to achieve the same result with fewer instructions.
+
+### What Must Stay Correct
+- The algorithm should remain unchanged, calculating the total cost as the sum of the train fare and half the bus fare.
+- All valid-input behavior must be preserved, ensuring the program correctly handles inputs within the specified constraints.
+- The output order and the runtime must stay within 2.5% of the original program's performance.
+
+### Optimized C++ Program
+```cpp
+#include <iostream>
+using namespace std;
+int X, Y;
+int main() {
+    cin >> X >> Y;
+    cout << X + (Y & -2) / 2 << '\n';
+}
+```
+
+### Explanation of Optimizations
+1. **Bitwise AND Operation**: The expression `(Y & -2)` effectively clears the least significant bit of `Y`, which is equivalent to rounding down `Y` to the nearest even number. This operation is performed before the division to ensure that the division by 2 is done correctly.
+2. **Division by 2**: The division by 2 is achieved using the right shift operator (`/ 2`), which is more efficient than using the shift right instruction (`shrl`) followed by the arithmetic shift right (`sarl`).
+
+By making these changes, the number of instructions in the resulting assembly code is reduced, leading to better performance without altering the functionality or correctness of the program.

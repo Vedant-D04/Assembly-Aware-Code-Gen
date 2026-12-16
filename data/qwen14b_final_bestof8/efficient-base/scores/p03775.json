@@ -1,0 +1,183 @@
+{
+  "problem_id": "p03775",
+  "seed_count": 125.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 163,
+      "input_tokens": 493,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 88.0,
+      "count_reduction_percent": 29.6,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 1.0124539869195064,
+      "paired_interval_95": [
+        1.0033261403320246,
+        1.018911558661921
+      ],
+      "arm": "greedy",
+      "draw": 0,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 3,
+        "original_total": 3,
+        "generated_passed": 150,
+        "generated_total": 150,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 185,
+      "input_tokens": 493,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p03775/sample-1/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p03775/sample-1/solution.cpp:20:29: error: no matching function for call to \u2018min(long long int&, const int&)\u2019\n   20 |             min_digits = min(min_digits, max(digits_A, digits_B));\n      |                          ~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nIn file included from /usr/include/c++/11/bits/char_traits.h:39,\n                 from /usr/include/c++/11/ios:40,\n                 from /usr/include/c++/11/ostream:38,\n                 from /usr/include/c++/11/iostream:39,\n                 from /scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p03775/sample-1/solution.cpp:1:\n/usr/include/c++/11/bits/stl_algobase.h:230:5: note: candidate: \u2018template<class _Tp> constexpr const _Tp& std::min(const _Tp&, const _Tp&)\u2019\n  230 |     min(const _Tp& __a, const _Tp& __b)\n      |     ^~~\n/usr/include/c++/11/bits/stl_algobase.h:230:5: note:   template argument deduction/substitution failed:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p03775/sample-1/solution.cpp:20:29: note:   deduced conflicting types for parameter \u2018const _Tp\u2019 (\u2018long long int\u2019 and \u2018int\u2019)\n   20 |             min_digits = min(min_digits, max(digits_A, digits_B));\n      |                          ~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nIn file included from /usr/include/c++/11/bits/char_traits.h:39,\n                 from /usr/include/c++/11/ios:40,\n                 from /usr/include/c++/11/ostream:38,\n                 from /usr/include/c++/11/iostream:39,\n                 from /scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p03775/sample-1/solution.cpp:1:\n/usr/include/c++/11/bits/stl_algobase.h:278:5: note: candidate: \u2018template<class _Tp, class _Compare> constexpr const _Tp& std::min(const _Tp&, const _Tp&, _Compare)\u2019\n  278 |     min(const _Tp& __a, const _Tp& __b, _Compare __comp)\n      |     ^~~\n/usr/include/c++/11/bits/stl_algobase.h:278:5: note:   template argument deduction/substitution failed:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p03775/sample-1/solution.cpp:20:29: note:   deduced conflicting types for parameter \u2018const _Tp\u2019 (\u2018long long int\u2019 and \u2018int\u2019)\n   20 |             min_digits = min(min_digits, max(digits_A, digits_B));\n      |                          ~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n",
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 171,
+      "input_tokens": 493,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 316.0,
+      "count_reduction_percent": -152.8,
+      "arm": "sample",
+      "draw": 2,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 3,
+        "original_total": 3,
+        "generated_passed": 150,
+        "generated_total": 150,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 164,
+      "input_tokens": 493,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p03775/sample-3/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p03775/sample-3/solution.cpp:21:29: error: no matching function for call to \u2018min(long long int&, const int&)\u2019\n   21 |             min_digits = min(min_digits, max(digits_i, digits_j));\n      |                          ~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nIn file included from /usr/include/c++/11/bits/char_traits.h:39,\n                 from /usr/include/c++/11/ios:40,\n                 from /usr/include/c++/11/ostream:38,\n                 from /usr/include/c++/11/iostream:39,\n                 from /scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p03775/sample-3/solution.cpp:1:\n/usr/include/c++/11/bits/stl_algobase.h:230:5: note: candidate: \u2018template<class _Tp> constexpr const _Tp& std::min(const _Tp&, const _Tp&)\u2019\n  230 |     min(const _Tp& __a, const _Tp& __b)\n      |     ^~~\n/usr/include/c++/11/bits/stl_algobase.h:230:5: note:   template argument deduction/substitution failed:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p03775/sample-3/solution.cpp:21:29: note:   deduced conflicting types for parameter \u2018const _Tp\u2019 (\u2018long long int\u2019 and \u2018int\u2019)\n   21 |             min_digits = min(min_digits, max(digits_i, digits_j));\n      |                          ~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nIn file included from /usr/include/c++/11/bits/char_traits.h:39,\n                 from /usr/include/c++/11/ios:40,\n                 from /usr/include/c++/11/ostream:38,\n                 from /usr/include/c++/11/iostream:39,\n                 from /scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p03775/sample-3/solution.cpp:1:\n/usr/include/c++/11/bits/stl_algobase.h:278:5: note: candidate: \u2018template<class _Tp, class _Compare> constexpr const _Tp& std::min(const _Tp&, const _Tp&, _Compare)\u2019\n  278 |     min(const _Tp& __a, const _Tp& __b, _Compare __comp)\n      |     ^~~\n/usr/include/c++/11/bits/stl_algobase.h:278:5: note:   template argument deduction/substitution failed:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p03775/sample-3/solution.cpp:21:29: note:   deduced conflicting types for parameter \u2018const _Tp\u2019 (\u2018long long int\u2019 and \u2018int\u2019)\n   21 |             min_digits = min(min_digits, max(digits_i, digits_j));\n      |                          ~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n",
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 176,
+      "input_tokens": 493,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p03775/sample-4/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p03775/sample-4/solution.cpp:20:29: error: no matching function for call to \u2018min(long long int&, const int&)\u2019\n   20 |             min_digits = min(min_digits, max(digits_i, digits_j));\n      |                          ~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nIn file included from /usr/include/c++/11/bits/char_traits.h:39,\n                 from /usr/include/c++/11/ios:40,\n                 from /usr/include/c++/11/ostream:38,\n                 from /usr/include/c++/11/iostream:39,\n                 from /scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p03775/sample-4/solution.cpp:1:\n/usr/include/c++/11/bits/stl_algobase.h:230:5: note: candidate: \u2018template<class _Tp> constexpr const _Tp& std::min(const _Tp&, const _Tp&)\u2019\n  230 |     min(const _Tp& __a, const _Tp& __b)\n      |     ^~~\n/usr/include/c++/11/bits/stl_algobase.h:230:5: note:   template argument deduction/substitution failed:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p03775/sample-4/solution.cpp:20:29: note:   deduced conflicting types for parameter \u2018const _Tp\u2019 (\u2018long long int\u2019 and \u2018int\u2019)\n   20 |             min_digits = min(min_digits, max(digits_i, digits_j));\n      |                          ~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nIn file included from /usr/include/c++/11/bits/char_traits.h:39,\n                 from /usr/include/c++/11/ios:40,\n                 from /usr/include/c++/11/ostream:38,\n                 from /usr/include/c++/11/iostream:39,\n                 from /scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p03775/sample-4/solution.cpp:1:\n/usr/include/c++/11/bits/stl_algobase.h:278:5: note: candidate: \u2018template<class _Tp, class _Compare> constexpr const _Tp& std::min(const _Tp&, const _Tp&, _Compare)\u2019\n  278 |     min(const _Tp& __a, const _Tp& __b, _Compare __comp)\n      |     ^~~\n/usr/include/c++/11/bits/stl_algobase.h:278:5: note:   template argument deduction/substitution failed:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p03775/sample-4/solution.cpp:20:29: note:   deduced conflicting types for parameter \u2018const _Tp\u2019 (\u2018long long int\u2019 and \u2018int\u2019)\n   20 |             min_digits = min(min_digits, max(digits_i, digits_j));\n      |                          ~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n",
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 176,
+      "input_tokens": 493,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p03775/sample-5/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p03775/sample-5/solution.cpp:19:29: error: no matching function for call to \u2018min(long long int&, const int&)\u2019\n   19 |             min_digits = min(min_digits, max(digits_A, digits_B));\n      |                          ~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nIn file included from /usr/include/c++/11/bits/char_traits.h:39,\n                 from /usr/include/c++/11/ios:40,\n                 from /usr/include/c++/11/ostream:38,\n                 from /usr/include/c++/11/iostream:39,\n                 from /scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p03775/sample-5/solution.cpp:1:\n/usr/include/c++/11/bits/stl_algobase.h:230:5: note: candidate: \u2018template<class _Tp> constexpr const _Tp& std::min(const _Tp&, const _Tp&)\u2019\n  230 |     min(const _Tp& __a, const _Tp& __b)\n      |     ^~~\n/usr/include/c++/11/bits/stl_algobase.h:230:5: note:   template argument deduction/substitution failed:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p03775/sample-5/solution.cpp:19:29: note:   deduced conflicting types for parameter \u2018const _Tp\u2019 (\u2018long long int\u2019 and \u2018int\u2019)\n   19 |             min_digits = min(min_digits, max(digits_A, digits_B));\n      |                          ~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nIn file included from /usr/include/c++/11/bits/char_traits.h:39,\n                 from /usr/include/c++/11/ios:40,\n                 from /usr/include/c++/11/ostream:38,\n                 from /usr/include/c++/11/iostream:39,\n                 from /scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p03775/sample-5/solution.cpp:1:\n/usr/include/c++/11/bits/stl_algobase.h:278:5: note: candidate: \u2018template<class _Tp, class _Compare> constexpr const _Tp& std::min(const _Tp&, const _Tp&, _Compare)\u2019\n  278 |     min(const _Tp& __a, const _Tp& __b, _Compare __comp)\n      |     ^~~\n/usr/include/c++/11/bits/stl_algobase.h:278:5: note:   template argument deduction/substitution failed:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p03775/sample-5/solution.cpp:19:29: note:   deduced conflicting types for parameter \u2018const _Tp\u2019 (\u2018long long int\u2019 and \u2018int\u2019)\n   19 |             min_digits = min(min_digits, max(digits_A, digits_B));\n      |                          ~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n",
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 160,
+      "input_tokens": 493,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 86.0,
+      "count_reduction_percent": 31.2,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 1.0066073629124714,
+      "paired_interval_95": [
+        1.0000318759364497,
+        1.0160564293021137
+      ],
+      "arm": "sample",
+      "draw": 6,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 3,
+        "original_total": 3,
+        "generated_passed": 150,
+        "generated_total": 150,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 242,
+      "input_tokens": 493,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 85.0,
+      "count_reduction_percent": 32.0,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 1.011302013466925,
+      "paired_interval_95": [
+        1.0001440808475073,
+        1.0191816305359187
+      ],
+      "arm": "sample",
+      "draw": 7,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 3,
+        "original_total": 3,
+        "generated_passed": 150,
+        "generated_total": 150,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 321,
+      "input_tokens": 493,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 89.0,
+      "count_reduction_percent": 28.8,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 1.0104512427268872,
+      "paired_interval_95": [
+        1.0044511860000023,
+        1.01634299032776
+      ],
+      "arm": "sample",
+      "draw": 8,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 3,
+        "original_total": 3,
+        "generated_passed": 150,
+        "generated_total": 150,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

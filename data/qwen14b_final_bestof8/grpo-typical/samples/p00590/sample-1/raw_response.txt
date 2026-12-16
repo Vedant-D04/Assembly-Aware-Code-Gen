@@ -1,0 +1,61 @@
+To reduce the weighted static assembly instruction count, we can make the following changes to the original C++ code:
+
+1. **Optimize the Eratosthenes Sieve Initialization**: Instead of using `movaps` and `addq`, we can use a simple loop to initialize the `is_prime` array. This reduces the use of SIMD instructions which have higher instruction counts.
+
+2. **Optimize the Main Loop**: The main loop can be optimized by reducing unnecessary operations and using more efficient conditional checks.
+
+Here is the revised C++ code:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+#define rep(i, n) for (int i = 0; i < (int)(n); ++i)
+#define REP(i, a, b) for (int i = (a); i < (int)(b); ++i)
+
+const int PrimeMax = 100001;
+bool is_prime[PrimeMax];
+
+void Eratosthenes(int N) {
+    for (int i = 0; i < N; ++i) {
+        is_prime[i] = true;
+    }
+    is_prime[1] = false;
+    for (int i = 2; i * i < N; ++i) {
+        if (is_prime[i]) {
+            for (int j = i * i; j < N; j += i) {
+                is_prime[j] = false;
+            }
+        }
+    }
+}
+
+int main() {
+    cin.tie(0);
+    ios::sync_with_stdio(false);
+    int N;
+    Eratosthenes(PrimeMax);
+    while (cin >> N) {
+        int ans = 0;
+        REP(i, 1, N + 1) {
+            if (is_prime[i] && is_prime[N - i + 1]) {
+                ++ans;
+            }
+        }
+        cout << ans << '\n';
+    }
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Initialization of `is_prime` Array**: Changed from using SIMD instructions to a simple loop. This reduces the instruction count significantly.
+2. **Loop Optimization**: The main loop now directly uses `REP(i, 1, N + 1)` instead of `REP(i, 1, N)` to avoid an additional increment operation.
+
+### What Must Stay Correct:
+- **Algorithm**: The algorithm for finding prime pairs must remain the same.
+- **Valid-Input Behavior**: The program must handle all valid inputs correctly.
+- **Output Order**: The output order must remain consistent with the input order.
+- **Runtime**: The runtime should not exceed 2.5% of the original.
+
+This revised code should have a lower weighted static assembly instruction count while maintaining the required functionality and performance constraints.

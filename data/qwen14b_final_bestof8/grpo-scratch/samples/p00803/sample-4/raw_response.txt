@@ -1,0 +1,39 @@
+```cpp
+#include <iostream>
+#include <vector>
+#include <cmath>
+
+int main() {
+    std::vector<int> cubes;
+    std::vector<int> tetrahedrals;
+
+    // Precompute all possible cubic numbers up to 151200
+    for (int n = 0; n * n * n <= 151200; ++n) {
+        cubes.push_back(n * n * n);
+    }
+
+    // Precompute all possible tetrahedral numbers up to 151200
+    for (int n = 0; n * (n + 1) * (n + 2) / 6 <= 151200; ++n) {
+        tetrahedrals.push_back(n * (n + 1) * (n + 2) / 6);
+    }
+
+    int input;
+    while (std::cin >> input && input != 0) {
+        int maxFuel = 0;
+        for (int cube : cubes) {
+            if (cube > input) break;
+            int remaining = input - cube;
+            auto it = std::upper_bound(tetrahedrals.begin(), tetrahedrals.end(), remaining);
+            if (it != tetrahedrals.begin()) {
+                int tetrahedral = *(--it);
+                maxFuel = std::max(maxFuel, cube + tetrahedral);
+            }
+        }
+        std::cout << maxFuel << std::endl;
+    }
+
+    return 0;
+}
+```
+
+This C++17 program reads integers from standard input until a zero is encountered. For each integer, it calculates the maximum number of fuel balls that can be stored in the two fuel containers, where one container holds cubic numbers and the other holds tetrahedral numbers. The program precomputes all possible cubic and tetrahedral numbers up to 151200 and then uses binary search to find the best combination for each input value. The result is printed to standard output.

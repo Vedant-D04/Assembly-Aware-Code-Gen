@@ -1,0 +1,38 @@
+```cpp
+#include <iostream>
+#include <vector>
+
+using namespace std;
+
+typedef long long ll;
+
+ll rev(ll n) {
+    ll res = 0;
+    while (n > 0) {
+        res = res * 10 + n % 10;
+        n /= 10;
+    }
+    return res;
+}
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    ll D;
+    cin >> D;
+
+    ll count = 0;
+    for (ll N = 1; N <= 1e9 - D; ++N) {
+        if (rev(N) == N + D) {
+            ++count;
+        }
+    }
+
+    cout << count << '\n';
+
+    return 0;
+}
+```
+
+This solution reads the input `D` from standard input, then iterates through all possible values of `N` from 1 to \(10^9 - D\). For each `N`, it checks if `rev(N)` equals `N + D`. If it does, it increments the count. Finally, it outputs the count of such numbers. This approach ensures that the program is both correct and efficient, adhering to the constraints provided.

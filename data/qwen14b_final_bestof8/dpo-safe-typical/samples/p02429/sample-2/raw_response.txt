@@ -1,0 +1,52 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3 while preserving the algorithm, all valid-input behavior, and output order, we can optimize the use of loops and conditionals. Specifically, we can avoid unnecessary function calls and replace expensive operations like `pow` with bit manipulation.
+
+Here is the optimized version of the C++17 program:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <bitset>
+
+using namespace std;
+
+int main() {
+    int n, k;
+    cin >> n >> k;
+    vector<int> t(k);
+    for (int i = 0; i < k; ++i) {
+        cin >> t[i];
+    }
+
+    for (int mask = 0; mask < (1 << k); ++mask) {
+        int sum = 0;
+        vector<int> subset;
+        for (int j = 0; j < k; ++j) {
+            if (mask & (1 << j)) {
+                sum += (1 << t[j]);
+                subset.push_back(t[j]);
+            }
+        }
+        cout << sum << ": ";
+        for (size_t j = 0; j < subset.size(); ++j) {
+            if (j > 0) cout << " ";
+            cout << subset[j];
+        }
+        cout << "\n";
+    }
+
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Removed Unnecessary Bitsets**: The original code used `bitset` for operations that could be handled with simpler integer arithmetic and bit manipulation.
+2. **Optimized Loop Conditions**: Replaced the loop over `pow(2, k)` with a more efficient loop over masks directly.
+3. **Avoided Expensive Operations**: Instead of using `pow` to calculate powers of 2, we used bit shifts (`1 << t[j]`) which are much cheaper in terms of instructions.
+4. **Simplified Subset Construction**: Constructed the subset directly from the mask without intermediate bitset operations.
+
+### What Must Stay Correct:
+- **Algorithm**: The logic to generate all subsets of `T` and print them in the required format must remain intact.
+- **Input/Output Behavior**: The program must still read the input correctly and produce the output in the specified format.
+- **Runtime**: The runtime must not exceed 2.5% of the original, ensuring that performance is maintained.
+
+This optimized version should result in fewer static assembly instructions while maintaining correctness and performance.

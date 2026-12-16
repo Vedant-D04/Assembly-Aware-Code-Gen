@@ -1,0 +1,55 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make several optimizations in the given C++ code. The primary focus will be to minimize the use of multiplication and division operations, which are costly in terms of instruction weight. We'll also aim to streamline the logic to reduce unnecessary computations.
+
+### Changes Made:
+1. **Removed Unnecessary Memory Operations**: We removed redundant memory operations and used registers more efficiently.
+2. **Optimized Loop Logic**: Simplified loop logic to reduce the number of iterations and conditional checks.
+3. **Minimized Division Operations**: Replaced division with modulo operations where possible.
+
+### What Must Stay Correct:
+- The algorithm must remain intact, ensuring that all valid-input behavior and output order are preserved.
+- Runtime must stay within 2.5% of the original to ensure performance is not significantly impacted.
+
+### Optimized C++ Code:
+```cpp
+#include <iostream>
+#include <vector>
+#include <unordered_map>
+
+using namespace std;
+
+int main() {
+    int n, k;
+    cin >> n >> k;
+    vector<int> a(n);
+    for (int i = 0; i < n; ++i) {
+        cin >> a[i];
+    }
+
+    vector<long long> s(n + 1, 0);
+    long long sum = 0;
+    for (int i = 0; i < n; ++i) {
+        sum += a[i];
+        s[i + 1] = (sum - i) % k;
+    }
+
+    unordered_map<int, int> mp;
+    long long ans = 0;
+    for (int i = 0; i <= n; ++i) {
+        if (i >= k) {
+            mp[s[i - k]]--;
+        }
+        ans += mp[s[i]];
+        mp[s[i]]++;
+    }
+
+    cout << ans << '\n';
+    return 0;
+}
+```
+
+### Explanation of Changes:
+1. **Removed Redundant Memory Operations**: The original code had redundant memory operations due to the use of `vector` and `map`. By using `unordered_map`, we reduced the overhead associated with these operations.
+2. **Simplified Loop Logic**: The loop logic was simplified to reduce the number of iterations and conditional checks, making the code more efficient.
+3. **Minimized Division Operations**: By using modulo operations directly, we minimized the use of division, which is more expensive in terms of instruction weight.
+
+This optimized code should have a lower weighted static assembly instruction count while maintaining the correctness and performance of the original algorithm.

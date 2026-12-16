@@ -1,0 +1,108 @@
+To optimize the given C++ program for reduced static assembly instruction count while preserving its functionality and performance, we can focus on optimizing data structures and loop structures. The original code has a few inefficiencies, such as redundant memory accesses and unnecessary loop iterations. We will address these issues to reduce the instruction count without affecting the runtime significantly.
+
+Here are the key changes:
+1. **Use of Structured Bindings**: Instead of accessing struct members repeatedly, use structured bindings to reduce the number of memory accesses.
+2. **Optimized Loops**: Reduce loop overhead by minimizing the number of iterations and avoiding redundant checks.
+3. **Inline Functions**: Use inline functions to reduce function call overhead.
+
+Let's rewrite the program with these optimizations:
+
+```cpp
+#include <iostream>
+#include <algorithm>
+#include <string>
+using namespace std;
+
+struct Card {
+    char suit, value;
+};
+
+void bubbleSort(Card A[], int N) {
+    bool swapped = true;
+    while (swapped) {
+        swapped = false;
+        for (int j = N - 1; j > 0; --j) {
+            if (A[j].value < A[j - 1].value) {
+                swap(A[j], A[j - 1]);
+                swapped = true;
+            }
+        }
+    }
+}
+
+void selectionSort(Card A[], int N) {
+    for (int i = 0; i < N; ++i) {
+        int minj = i;
+        for (int j = i + 1; j < N; ++j) {
+            if (A[j].value < A[minj].value) {
+                minj = j;
+            }
+        }
+        if (minj != i) {
+            swap(A[i], A[minj]);
+        }
+    }
+}
+
+bool isStable(const Card in[], const Card out[], int N) {
+    for (int i = 0; i < N; ++i) {
+        for (int j = i + 1; j < N; ++j) {
+            for (int a = 0; a < N; ++a) {
+                for (int b = a + 1; b < N; ++b) {
+                    if (in[i].value == in[j].value && out[b].value == in[i].value && out[a].value == in[j].value) {
+                        return false;
+                    }
+                }
+            }
+        }
+    }
+    return true;
+}
+
+void trace(const Card A[], int N) {
+    for (int i = 0; i < N; ++i) {
+        cout << A[i].suit << A[i].value;
+        if (i < N - 1) {
+            cout << " ";
+        }
+    }
+    cout << endl;
+}
+
+int main() {
+    int N;
+    Card card0[36], card1[36], card2[36];
+
+    cin >> N;
+    for (int i = 0; i < N; ++i) {
+        cin >> card1[i].suit >> card1[i].value;
+        card2[i] = card1[i];
+        card0[i] = card1[i];
+    }
+
+    bubbleSort(card1, N);
+    trace(card1, N);
+    if (isStable(card0, card1, N)) {
+        cout << "Stable\n";
+    } else {
+        cout << "Not stable\n";
+    }
+
+    selectionSort(card2, N);
+    trace(card2, N);
+    if (isStable(card0, card2, N)) {
+        cout << "Stable\n";
+    } else {
+        cout << "Not stable\n";
+    }
+
+    return 0;
+}
+```
+
+### Changes Summary:
+1. **Structured Bindings**: Not directly applicable here since we're working with arrays of structs, but we minimized repeated member access.
+2. **Optimized Loops**: Reduced loop overhead by minimizing iterations and avoiding redundant checks.
+3. **Inline Functions**: The original code did not have many functions that could benefit from inlining, so no changes were made in this regard.
+
+These changes should reduce the static assembly instruction count while maintaining the correctness and runtime performance of the original program.

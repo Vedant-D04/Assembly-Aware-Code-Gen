@@ -1,0 +1,76 @@
+To solve this problem, we need to simulate the game between Takahashi and Aoki. Both players have strings \( S \) and \( T \) of length \( N \), respectively. Each step involves two moves: first by Takahashi, then by Aoki. The goal is to determine if the piece will remain on the grid after \( N \) steps when both players play optimally.
+
+Here's the approach to solve the problem:
+
+1. **Initialization**: Start with the initial position of the piece \((s_r, s_c)\).
+2. **Simulation**: For each step \( i \) from 1 to \( N \):
+   - Takahashi can choose to move the piece in the direction of \( S_i \) or not move it.
+   - Aoki can choose to move the piece in the direction of \( T_i \) or not move it.
+3. **Optimal Moves**:
+   - Takahashi wants to remove the piece from the grid in one of the steps.
+   - Aoki wants to keep the piece on the grid for all steps.
+4. **Check Validity**: After each move, check if the piece is still within the grid boundaries.
+5. **Result**: If the piece is removed at any step, print "NO". If the piece remains on the grid after \( N \) steps, print "YES".
+
+Here is the C++17 implementation of the solution:
+
+```cpp
+#include <iostream>
+#include <string>
+
+using namespace std;
+
+int main() {
+    int H, W, N;
+    cin >> H >> W >> N;
+    int sr, sc;
+    cin >> sr >> sc;
+    string S, T;
+    cin >> S >> T;
+
+    // Directions for L, R, U, D
+    int dx[] = {0, 0, -1, 1};
+    int dy[] = {-1, 1, 0, 0};
+
+    // Function to get the index of the direction character
+    auto get_direction_index = [](char c) -> int {
+        switch (c) {
+            case 'L': return 0;
+            case 'R': return 1;
+            case 'U': return 2;
+            case 'D': return 3;
+        }
+        return -1;
+    };
+
+    for (int i = 0; i < N; ++i) {
+        int s_dir = get_direction_index(S[i]);
+        int t_dir = get_direction_index(T[i]);
+
+        // Takahashi's move
+        int new_sr = sr + dx[s_dir];
+        int new_sc = sc + dy[s_dir];
+
+        // Check if Takahashi can remove the piece
+        if (new_sr <= 0 || new_sr > H || new_sc <= 0 || new_sc > W) {
+            cout << "NO" << endl;
+            return 0;
+        }
+
+        // Aoki's move
+        sr = new_sr + dx[t_dir];
+        sc = new_sc + dy[t_dir];
+
+        // Check if Aoki can keep the piece on the grid
+        if (sr <= 0 || sr > H || sc <= 0 || sc > W) {
+            cout << "NO" << endl;
+            return 0;
+        }
+    }
+
+    cout << "YES" << endl;
+    return 0;
+}
+```
+
+This program reads the input values, simulates the game by iterating through each step and checking the validity of the piece's position after each move. If the piece is removed at any step, it outputs "NO". If the piece remains on the grid after all steps, it outputs "YES".

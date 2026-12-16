@@ -1,0 +1,56 @@
+To solve the given problem, we need to determine the minimum number of adjacent swaps required to ensure that no element \( p_i \) is equal to its index \( i \). Here's a step-by-step approach to achieve this:
+
+1. **Identify Misplaced Elements**: First, identify all elements that are not in their correct positions, i.e., \( p_i \neq i \).
+
+2. **Count Cycles**: The key observation here is that each cycle in the permutation (a set of elements that can be permuted among themselves without affecting others) can be fixed with a certain number of swaps. Specifically, a cycle of length \( k \) requires \( k-1 \) swaps to place all elements in their correct positions.
+
+3. **Calculate Minimum Swaps**: Sum the number of swaps needed for all cycles to get the total minimum number of swaps required.
+
+Here is the C++17 implementation of the above approach:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+using namespace std;
+
+int main() {
+    int N;
+    cin >> N;
+    vector<int> p(N);
+    for (int i = 0; i < N; ++i) {
+        cin >> p[i];
+        --p[i]; // Convert to 0-based index for easier manipulation
+    }
+
+    vector<bool> visited(N, false);
+    int total_swaps = 0;
+
+    for (int i = 0; i < N; ++i) {
+        if (!visited[i]) {
+            int cycle_length = 0;
+            int x = i;
+            while (!visited[x]) {
+                visited[x] = true;
+                x = p[x];
+                ++cycle_length;
+            }
+            if (cycle_length > 1) {
+                total_swaps += (cycle_length - 1);
+            }
+        }
+    }
+
+    cout << total_swaps << endl;
+    return 0;
+}
+```
+
+### Explanation:
+1. **Input Reading**: We read the permutation \( p \) and convert it to 0-based indexing for easier manipulation.
+2. **Cycle Detection**: We use a `visited` array to keep track of which elements have been processed. For each unvisited element, we trace the cycle it belongs to.
+3. **Cycle Length Calculation**: For each cycle detected, if its length is greater than 1, we add \( \text{cycle\_length} - 1 \) to the total number of swaps.
+4. **Output**: Finally, we print the total number of swaps required.
+
+This solution efficiently handles the constraints and ensures that the minimum number of adjacent swaps is calculated correctly.

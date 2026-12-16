@@ -1,0 +1,30 @@
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+int main() {
+    int N;
+    long long E, T;
+    std::cin >> N >> E >> T;
+    
+    std::vector<long long> bears(N);
+    for (int i = 0; i < N; ++i) {
+        std::cin >> bears[i];
+    }
+    
+    long long max_time = 0;
+    for (int i = 0; i < N; ++i) {
+        long long current_time = std::max(max_time, bears[i]) + T;
+        max_time = std::max(max_time, current_time);
+    }
+    
+    max_time += E;
+    
+    std::cout << max_time << std::endl;
+    
+    return 0;
+}
+```
+
+This solution reads the input values, calculates the minimum time required for Shik to collect all the coins and reach the exit, and prints the result. The approach ensures that we account for the time taken to give candies to each bear and wait for the corresponding coins, as well as the travel time to the exit. The use of `std::max` helps in determining the latest time to start moving to the next bear or the exit, ensuring the minimum total time.

@@ -1,0 +1,238 @@
+{
+  "problem_id": "p04002",
+  "seed_count": 564.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 399,
+      "input_tokens": 769,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 580,
+      "weighted_instruction_count": 580.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_pass",
+          "wall_ms": 5.134723,
+          "child_cpu_ms": 2.7770000000000294
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.563372,
+          "child_cpu_ms": 2.462999999995219
+        },
+        {
+          "number": 3,
+          "status": "timeout"
+        }
+      ],
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 642,
+      "input_tokens": 769,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 250,
+      "weighted_instruction_count": 252.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "5\n-2\n-3\n4\n6\n6\n6\n6\n6\n6\n",
+          "expected_excerpt": "0\n0\n0\n2\n4\n0\n0\n0\n0\n0\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "63\n44\n54\n63\n64\n64\n64\n64\n64\n64\n",
+          "expected_excerpt": "4\n26\n22\n10\n2\n0\n0\n0\n0\n0\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "-1191651325\n-1191651324\n-1191651324\n-1191651324\n-1191651324\n-1191651324\n-1191651324\n-1191651324\n-1191651324\n-1191651324\n",
+          "expected_excerpt": "999999996000000004\n0\n0\n0\n0\n0\n0\n0\n0\n0\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 407,
+      "input_tokens": 769,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p04002/sample-2/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p04002/sample-2/solution.cpp:22:5: error: \u2018sort\u2019 was not declared in this scope; did you mean \u2018short\u2019?\n   22 |     sort(painted.begin(), painted.end());\n      |     ^~~~\n      |     short\n",
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 414,
+      "input_tokens": 769,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 732,
+      "weighted_instruction_count": 734.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "0\n0\n0\n4\n2\n0\n0\n0\n0\n0\n",
+          "expected_excerpt": "0\n0\n0\n2\n4\n0\n0\n0\n0\n0\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "4\n16\n40\n0\n0\n0\n0\n0\n0\n0\n",
+          "expected_excerpt": "4\n26\n22\n10\n2\n0\n0\n0\n0\n0\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_pass",
+          "wall_ms": 4.627798,
+          "child_cpu_ms": 2.47799999999998
+        }
+      ],
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 791,
+      "input_tokens": 769,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 219,
+      "weighted_instruction_count": 219.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "0\n6\n2\n8\n2\n2\n0\n0\n0\n0\n",
+          "expected_excerpt": "0\n0\n0\n2\n4\n0\n0\n0\n0\n0\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "0\n8\n16\n30\n20\n16\n0\n0\n0\n0\n",
+          "expected_excerpt": "4\n26\n22\n10\n2\n0\n0\n0\n0\n0\n"
+        },
+        {
+          "number": 3,
+          "status": "runtime_error",
+          "exit_code": -6,
+          "error": "terminate called after throwing an instance of 'std::bad_alloc'\n  what():  std::bad_alloc\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 499,
+      "input_tokens": 769,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 714,
+      "weighted_instruction_count": 716.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "-2\n0\n0\n0\n1\n0\n3\n0\n0\n0\n",
+          "expected_excerpt": "0\n0\n0\n2\n4\n0\n0\n0\n0\n0\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "44\n0\n0\n0\n3\n0\n26\n0\n0\n1\n",
+          "expected_excerpt": "4\n26\n22\n10\n2\n0\n0\n0\n0\n0\n"
+        },
+        {
+          "number": 3,
+          "status": "timeout"
+        }
+      ],
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 739,
+      "input_tokens": 769,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 548,
+      "weighted_instruction_count": 548.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_pass",
+          "wall_ms": 5.420507,
+          "child_cpu_ms": 2.962000000000131
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.86211,
+          "child_cpu_ms": 2.6540000000121466
+        },
+        {
+          "number": 3,
+          "status": "timeout"
+        }
+      ],
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 989,
+      "input_tokens": 769,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p04002/sample-7/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p04002/sample-7/solution.cpp:10:5: error: \u2018ios\u2019 has not been declared\n   10 |     ios::sync_with_stdio(false);\n      |     ^~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p04002/sample-7/solution.cpp:11:5: error: \u2018cin\u2019 was not declared in this scope\n   11 |     cin.tie(nullptr);\n      |     ^~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p04002/sample-7/solution.cpp:4:1: note: \u2018std::cin\u2019 is defined in header \u2018<iostream>\u2019; did you forget to \u2018#include <iostream>\u2019?\n    3 | #include <algorithm>\n  +++ |+#include <iostream>\n    4 | \n",
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 375,
+      "input_tokens": 769,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 552,
+      "weighted_instruction_count": 552.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_pass",
+          "wall_ms": 5.221653,
+          "child_cpu_ms": 2.7989999999977755
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.583165,
+          "child_cpu_ms": 2.4639999999944706
+        },
+        {
+          "number": 3,
+          "status": "timeout"
+        }
+      ],
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

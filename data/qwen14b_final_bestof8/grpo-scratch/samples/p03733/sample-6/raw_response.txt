@@ -1,0 +1,32 @@
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+int main() {
+    int N;
+    long long T;
+    std::cin >> N >> T;
+
+    std::vector<long long> times(N);
+    for (int i = 0; i < N; ++i) {
+        std::cin >> times[i];
+    }
+
+    long long total_time = 0;
+    for (int i = 0; i < N; ++i) {
+        if (i == 0) {
+            total_time += T;
+        } else {
+            if (times[i] - times[i - 1] < T) {
+                total_time += T - (times[i] - times[i - 1]);
+            }
+        }
+    }
+
+    std::cout << total_time << std::endl;
+    return 0;
+}
+```
+
+This C++17 program reads the number of people `N` and the duration `T` the shower emits water from the standard input. It then reads the times at which each person pushes the switch. The program calculates the total time the shower will emit water by iterating through the list of times and adding the appropriate duration `T` based on whether the next push occurs before or after the current emission period ends. Finally, it outputs the total emission time.

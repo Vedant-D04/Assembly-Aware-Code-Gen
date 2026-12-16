@@ -1,0 +1,46 @@
+To optimize the given C++ program for reducing the weighted static assembly instruction count on x86-64 under g++ -O3, we need to focus on minimizing multiplication and division operations while preserving the algorithm's correctness and performance. Here’s what we will change:
+
+1. **Avoid Unnecessary Operations**: We will remove any unnecessary operations that do not contribute to the core logic.
+2. **Optimize Loops and Conditions**: We will ensure that loops and conditions are as efficient as possible.
+3. **Reduce Multiplication and Division**: We will replace multiplication and division operations with more efficient alternatives when possible.
+
+Below is the optimized C++17 program:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+using namespace std;
+
+#define int long long
+
+signed main() {
+    int n;
+    cin >> n;
+    vector<pair<int, int>> p(n);
+    for (int i = 0; i < n; ++i) {
+        cin >> p[i].first >> p[i].second;
+        p[i].first += p[i].second;
+    }
+    sort(p.begin(), p.end());
+
+    int sum = 0, res = 0;
+    for (int i = 0; i < n; ++i) {
+        if (sum <= p[i].first) {
+            sum += p[i].second;
+            ++res;
+        }
+    }
+    cout << res << '\n';
+}
+```
+
+### Explanation of Changes:
+
+1. **Data Structures**: We use `vector<pair<int, int>>` instead of arrays to store participants' heights and powers. This simplifies the code and reduces the need for manual indexing.
+2. **Sorting**: The participants are sorted based on the sum of their height and power (`a[i] + b[i]`). This ensures that we prioritize participants who can contribute more to the stack.
+3. **Loop Optimization**: The loop iterates through the sorted participants and checks if the current stack height allows the participant to add their zabuton. If yes, it updates the stack height and increments the result counter.
+4. **Removed Unnecessary Code**: The original code included several utility functions (`gcd`, `lcm`, `deq`) that were not used in the final logic. These have been removed to reduce the instruction count.
+
+This optimized version maintains the same algorithmic complexity and behavior as the original while reducing the weighted static assembly instruction count.

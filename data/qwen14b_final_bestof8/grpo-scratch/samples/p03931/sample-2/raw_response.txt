@@ -1,0 +1,36 @@
+```cpp
+#include <iostream>
+#include <vector>
+#include <numeric>
+using namespace std;
+
+const int MOD = 1000000007;
+
+int main() {
+    int n, k;
+    cin >> n >> k;
+    vector<int> a(n);
+    for (int i = 0; i < n; ++i) {
+        cin >> a[i];
+    }
+
+    // dp[mask] will store the number of ways to form a subsequence with XOR equal to mask
+    vector<int> dp(1 << 8, 0);
+    dp[0] = 1; // Base case: there's one way to have an empty subsequence with XOR 0
+
+    for (int num : a) {
+        vector<int> new_dp(dp);
+        for (int mask = 0; mask < (1 << 8); ++mask) {
+            new_dp[mask ^ num] = (new_dp[mask ^ num] + dp[mask]) % MOD;
+        }
+        dp = move(new_dp);
+    }
+
+    cout << dp[k] << endl;
+    return 0;
+}
+```
+
+This C++17 program reads the input values for `n`, `k`, and the sequence `a` from standard input. It then calculates the number of ways to form a subsequence `b` from `a` such that the XOR of all elements in `b` equals `k`. The result is printed modulo `1,000,000,007`.
+
+The dynamic programming approach used here involves maintaining a `dp` array where `dp[mask]` represents the number of ways to achieve a certain XOR value (`mask`). The program iterates over each number in the sequence `a` and updates the `dp` array accordingly. Finally, it outputs the value of `dp[k]`, which gives the number of valid subsequences.

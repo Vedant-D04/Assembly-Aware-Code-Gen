@@ -1,0 +1,212 @@
+{
+  "problem_id": "p00026",
+  "seed_count": 386.0,
+  "difftest_ready": true,
+  "assembly": "excerpts_32",
+  "candidates": [
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 720,
+      "input_tokens": 2289,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 208.0,
+      "count_reduction_percent": 46.1139896373057,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 0.997530013687664,
+      "paired_interval_95": [
+        0.9913141834540216,
+        1.015455610328254
+      ],
+      "arm": "greedy",
+      "draw": 0,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 51,
+        "generated_total": 51,
+        "generated_excluded": 10,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 1136,
+      "input_tokens": 2289,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 307,
+      "weighted_instruction_count": 307.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "72\n6\n",
+          "expected_excerpt": "77\n5\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 1130,
+      "input_tokens": 2289,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 560,
+      "weighted_instruction_count": 570.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "runtime_error",
+          "exit_code": -11,
+          "error": ""
+        }
+      ],
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 958,
+      "input_tokens": 2289,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p00026/sample-3/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p00026/sample-3/solution.cpp:56:59: error: cannot convert \u2018int\u2019 to \u2018__m128i\u2019\n   56 |             max_density = _mm_extract_epi32(_mm_max_epu32(max_density, row), 0);\n      |                                                           ^~~~~~~~~~~\n      |                                                           |\n      |                                                           int\nIn file included from /usr/lib/gcc/x86_64-redhat-linux/11/include/immintrin.h:39,\n                 from /scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p00026/sample-3/solution.cpp:2:\n/usr/lib/gcc/x86_64-redhat-linux/11/include/smmintrin.h:318:24: note:   initializing argument 1 of \u2018__m128i _mm_max_epu32(__m128i, __m128i)\u2019\n  318 | _mm_max_epu32 (__m128i __X, __m128i __Y)\n      |                ~~~~~~~~^~~\n",
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 566,
+      "input_tokens": 2289,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 276,
+      "weighted_instruction_count": 276.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "66\n108\n",
+          "expected_excerpt": "77\n5\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 1058,
+      "input_tokens": 2289,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p00026/sample-5/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p00026/sample-5/solution.cpp:73:39: error: cannot convert \u2018__m128i\u2019 to \u2018int\u2019 in assignment\n   73 |         maxDensity = maxDensity > max ? maxDensity : max;\n      |                      ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~\n      |                                       |\n      |                                       __m128i\n",
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 898,
+      "input_tokens": 2289,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 335.0,
+      "count_reduction_percent": 13.212435233160623,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 0.9955922266504114,
+      "paired_interval_95": [
+        0.9752198993682711,
+        1.0075597651439323
+      ],
+      "arm": "sample",
+      "draw": 6,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 50,
+        "generated_total": 51,
+        "generated_excluded": 10,
+        "passes_originals": true,
+        "passes_generated": false,
+        "first_failure": {
+          "test": "generated-148",
+          "status": "ok",
+          "input_excerpt": "2,5,3\n3,6,1\n3,3,2\n5,5,2\n1,12,1\n9,4,1\n",
+          "expected_excerpt": "69\n2\n",
+          "actual_excerpt": "67\n2\n"
+        }
+      }
+    },
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 720,
+      "input_tokens": 2289,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 264.0,
+      "count_reduction_percent": 31.60621761658031,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 1.0072571340903953,
+      "paired_interval_95": [
+        0.9946131565918924,
+        1.0194280103332936
+      ],
+      "arm": "sample",
+      "draw": 7,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 50,
+        "generated_total": 51,
+        "generated_excluded": 10,
+        "passes_originals": true,
+        "passes_generated": false,
+        "first_failure": {
+          "test": "generated-042",
+          "status": "runtime_error",
+          "input_excerpt": "2,5,3\n3,6,1\n3,4,2\n4,5,2\n3,12,6\n2,4,1\n",
+          "expected_excerpt": "79\n4\n",
+          "actual_excerpt": ""
+        }
+      }
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 833,
+      "input_tokens": 2289,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 248,
+      "weighted_instruction_count": 270.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "78\n4\n",
+          "expected_excerpt": "77\n5\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": [
+    "generated-019",
+    "generated-033",
+    "generated-039",
+    "generated-041",
+    "generated-065",
+    "generated-066",
+    "generated-080",
+    "generated-100",
+    "generated-136",
+    "generated-141"
+  ]
+}

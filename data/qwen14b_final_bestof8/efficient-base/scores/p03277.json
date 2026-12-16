@@ -1,0 +1,237 @@
+{
+  "problem_id": "p03277",
+  "seed_count": 557.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 315,
+      "input_tokens": 698,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 834,
+      "weighted_instruction_count": 843.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "20\n",
+          "expected_excerpt": "30\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.502728,
+          "child_cpu_ms": 2.410000000004686
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "5\n",
+          "expected_excerpt": "8\n"
+        }
+      ],
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 395,
+      "input_tokens": 698,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 973,
+      "weighted_instruction_count": 982.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "20\n",
+          "expected_excerpt": "30\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.496884,
+          "child_cpu_ms": 2.387000000005912
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "5\n",
+          "expected_excerpt": "8\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 195,
+      "input_tokens": 698,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 732,
+      "weighted_instruction_count": 732.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "20\n",
+          "expected_excerpt": "30\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.784452,
+          "child_cpu_ms": 2.576999999998719
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "5\n",
+          "expected_excerpt": "8\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 342,
+      "input_tokens": 698,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p03277/sample-3/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p03277/sample-3/solution.cpp:18:5: error: \u2018multiset\u2019 was not declared in this scope\n   18 |     multiset<int> medians;\n      |     ^~~~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p03277/sample-3/solution.cpp:5:1: note: \u2018std::multiset\u2019 is defined in header \u2018<set>\u2019; did you forget to \u2018#include <set>\u2019?\n    4 | #include <queue>\n  +++ |+#include <set>\n    5 | \n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p03277/sample-3/solution.cpp:18:14: error: expected primary-expression before \u2018int\u2019\n   18 |     multiset<int> medians;\n      |              ^~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p03277/sample-3/solution.cpp:20:14: error: expected primary-expression before \u2018int\u2019\n   20 |     multiset<int> all_medians;\n      |              ^~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p03277/sample-3/solution.cpp:24:18: error: expected primary-expression before \u2018int\u2019\n   24 |         multiset<int> window;\n      |                  ^~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p03277/sample-3/solution.cpp:26:13: error: \u2018window\u2019 was not declared in this scope\n   26 |             window.insert(a[j]);\n      |             ^~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p03277/sample-3/solution.cpp:30:13: error: \u2018medians\u2019 was not declared in this scope; did you mean \u2018median\u2019?\n   30 |             medians.insert(median);\n      |             ^~~~~~~\n      |             median\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p03277/sample-3/solution.cpp:31:13: error: \u2018all_medians\u2019 was not declared in this scope\n   31 |             all_medians.insert(median);\n      |             ^~~~~~~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p03277/sample-3/solution.cpp:36:15: error: \u2018all_medians\u2019 was not declared in this scope\n   36 |     auto it = all_medians.begin();\n      |               ^~~~~~~~~~~\n",
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 709,
+      "input_tokens": 698,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p03277/sample-4/solution.cpp: In member function \u2018void FastIO::wt(T)\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p03277/sample-4/solution.cpp:40:19: error: \u2018buf\u2019 was not declared in this scope; did you mean \u2018ibuf\u2019?\n   40 |         while (x) buf[len++] = x % 10 + '0', x /= 10;\n      |                   ^~~\n      |                   ibuf\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p03277/sample-4/solution.cpp:41:27: error: \u2018buf\u2019 was not declared in this scope; did you mean \u2018ibuf\u2019?\n   41 |         while (len) write(buf[--len]);\n      |                           ^~~\n      |                           ibuf\n",
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 226,
+      "input_tokens": 698,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 592.0,
+      "count_reduction_percent": -6.283662477558348,
+      "arm": "sample",
+      "draw": 5,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 3,
+        "original_total": 3,
+        "generated_passed": 149,
+        "generated_total": 149,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 736,
+      "input_tokens": 698,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 411,
+      "weighted_instruction_count": 411.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "runtime_error",
+          "exit_code": -6,
+          "error": "free(): invalid pointer\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 5.221467,
+          "child_cpu_ms": 2.8179999999906613
+        },
+        {
+          "number": 3,
+          "status": "runtime_error",
+          "exit_code": -6,
+          "error": "free(): invalid pointer\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 817,
+      "input_tokens": 698,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 1115,
+      "weighted_instruction_count": 1124.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "20\n",
+          "expected_excerpt": "30\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.603169,
+          "child_cpu_ms": 2.441999999993172
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "5\n",
+          "expected_excerpt": "8\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 556,
+      "input_tokens": 698,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 743,
+      "weighted_instruction_count": 743.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "31\n",
+          "expected_excerpt": "30\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "11\n",
+          "expected_excerpt": "10\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "1\n",
+          "expected_excerpt": "8\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

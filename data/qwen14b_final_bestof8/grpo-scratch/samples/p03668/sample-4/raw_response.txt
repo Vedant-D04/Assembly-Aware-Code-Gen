@@ -1,0 +1,42 @@
+To solve this problem, we need to determine the winner of the game based on the structure of the tree and the rules provided. The key observation here is that the game can be reduced to a simple parity check. Here's the step-by-step reasoning:
+
+1. **Tree Structure**: Since the graph is a tree, it has exactly `N-1` edges.
+2. **Game Mechanics**: Players alternately remove an edge and the component that does not contain Vertex 1. The player who cannot make a move loses.
+3. **Optimal Play**: Both players play optimally, meaning they will always make the best possible move to ensure they win if possible.
+4. **Parity Check**: The game can be determined by the number of edges (`N-1`). If `(N-1)` is even, Bob wins; if `(N-1)` is odd, Alice wins. This is because:
+   - If `N-1` is odd, Alice will always have the last move.
+   - If `N-1` is even, Bob will always have the last move.
+
+Here is the C++17 code implementing this logic:
+
+```cpp
+#include <iostream>
+
+int main() {
+    int N;
+    std::cin >> N;
+
+    // Read edges (not needed for the solution)
+    for (int i = 0; i < N - 1; ++i) {
+        int x, y;
+        std::cin >> x >> y;
+    }
+
+    // Determine the winner based on the parity of (N-1)
+    if ((N - 1) % 2 == 0) {
+        std::cout << "Bob" << std::endl;
+    } else {
+        std::cout << "Alice" << std::endl;
+    }
+
+    return 0;
+}
+```
+
+### Explanation:
+- **Input Reading**: The program reads the number of vertices `N` and then reads the edges. However, the actual edge details are not required to determine the winner.
+- **Parity Check**: The program checks if `(N-1)` is even or odd.
+  - If `(N-1)` is even, it prints "Bob".
+  - If `(N-1)` is odd, it prints "Alice".
+
+This solution efficiently determines the winner in constant time after reading the input, making it suitable for large inputs up to `N = 100000`.

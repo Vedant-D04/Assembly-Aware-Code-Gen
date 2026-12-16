@@ -1,0 +1,204 @@
+{
+  "problem_id": "p02429",
+  "seed_count": 163.0,
+  "difftest_ready": true,
+  "assembly": "excerpts_64",
+  "candidates": [
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 478,
+      "input_tokens": 2442,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 311.0,
+      "count_reduction_percent": -90.79754601226993,
+      "arm": "greedy",
+      "draw": 0,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 40,
+        "generated_total": 40,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 517,
+      "input_tokens": 2442,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 116.0,
+      "count_reduction_percent": 28.834355828220858,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 0.9971662343312524,
+      "paired_interval_95": [
+        0.9932600117420584,
+        1.0005997338154908
+      ],
+      "arm": "sample",
+      "draw": 1,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 40,
+        "generated_total": 40,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 513,
+      "input_tokens": 2442,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 285.0,
+      "count_reduction_percent": -74.84662576687117,
+      "arm": "sample",
+      "draw": 2,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 40,
+        "generated_total": 40,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 524,
+      "input_tokens": 2442,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 404.0,
+      "count_reduction_percent": -147.85276073619633,
+      "arm": "sample",
+      "draw": 3,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 40,
+        "generated_total": 40,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 620,
+      "input_tokens": 2442,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 314.0,
+      "count_reduction_percent": -92.63803680981596,
+      "arm": "sample",
+      "draw": 4,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 40,
+        "generated_total": 40,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 508,
+      "input_tokens": 2442,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p02429/sample-5/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p02429/sample-5/solution.cpp:16:5: error: \u2018memset\u2019 was not declared in this scope\n   16 |     memset(b, 0, sizeof(b));\n      |     ^~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p02429/sample-5/solution.cpp:4:1: note: \u2018memset\u2019 is defined in header \u2018<cstring>\u2019; did you forget to \u2018#include <cstring>\u2019?\n    3 | #include <bitset>\n  +++ |+#include <cstring>\n    4 | \n",
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 558,
+      "input_tokens": 2442,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 178,
+      "weighted_instruction_count": 178.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "0:\n1: 0\n2: 2\n3: 0 2\n",
+          "expected_excerpt": "0:\n1: 0\n4: 2\n5: 0 2\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 630,
+      "input_tokens": 2442,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 303.0,
+      "count_reduction_percent": -85.88957055214723,
+      "arm": "sample",
+      "draw": 7,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 40,
+        "generated_total": 40,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 602,
+      "input_tokens": 2442,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 144.0,
+      "count_reduction_percent": 11.656441717791411,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 0.993890232781896,
+      "paired_interval_95": [
+        0.9900480001799655,
+        0.9994063355679351
+      ],
+      "arm": "sample",
+      "draw": 8,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 40,
+        "generated_total": 40,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

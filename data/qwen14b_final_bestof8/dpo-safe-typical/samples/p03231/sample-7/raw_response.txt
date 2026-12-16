@@ -1,0 +1,31 @@
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+using ll = long long;
+
+ll gcd(ll x, ll y) { return (x % y) ? gcd(y, x % y) : y; }
+
+int main() {
+    ll n, m;
+    string s, t;
+    cin >> n >> m >> s >> t;
+    ll l = n / gcd(n, m) * m;
+    ll g = gcd(n, m);
+    bool j = true;
+    for (ll i = 0; i < g && j; ++i) {
+        if (s[i * l / m] != t[i * l / n]) j = false;
+    }
+    cout << (j ? l : -1) << '\n';
+}
+```
+
+### Changes and Justification:
+1. **Removed Unused Code**: The original code included several utility functions and macros that were not used in the final logic. These were removed to reduce the instruction count.
+2. **Simplified Loop**: The loop checking if the string `X` can be formed was simplified to use a single `for` loop instead of two separate loops with more complex indexing.
+3. **Direct Output**: The result is directly printed in the same line where the condition is checked, reducing the number of instructions needed for branching and function calls.
+
+### What Must Stay Correct:
+- The algorithm should remain the same: check if a good string can be formed and, if so, determine its length.
+- All valid-input behaviors and output order must be preserved.
+- The runtime should remain within 2.5% of the original.

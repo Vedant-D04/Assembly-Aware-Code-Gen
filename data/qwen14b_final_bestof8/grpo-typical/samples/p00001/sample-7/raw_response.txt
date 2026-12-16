@@ -1,0 +1,53 @@
+### Changes Made:
+1. **Avoiding Sorting**: Instead of sorting the entire array, we maintain an array of the top three heights found so far. This reduces the number of comparisons and assignments.
+2. **Minimized Data Movement**: By keeping track of the top three heights explicitly, we minimize unnecessary data movement and comparisons.
+
+### What Must Stay Correct:
+- **Algorithm**: The program must correctly identify and print the top three heights in descending order.
+- **Input/Output Behavior**: The program must accept exactly ten integer inputs and print the top three heights in descending order.
+- **Runtime**: The runtime should remain within 2.5% of the original.
+
+### Optimized C++17 Program:
+```cpp
+#include <iostream>
+#include <array>
+#include <limits>
+
+int main(void) {
+    std::array<unsigned int, 10> heights;
+    // Read heights
+    for (unsigned int i = 0; i < 10; ++i) {
+        std::cin >> heights[i];
+    }
+
+    // Array to store top 3 heights
+    std::array<unsigned int, 3> top_three = {0, 0, 0};
+
+    // Iterate through all heights
+    for (unsigned int height : heights) {
+        if (height > top_three[0]) {
+            top_three[2] = top_three[1];
+            top_three[1] = top_three[0];
+            top_three[0] = height;
+        } else if (height > top_three[1]) {
+            top_three[2] = top_three[1];
+            top_three[1] = height;
+        } else if (height > top_three[2]) {
+            top_three[2] = height;
+        }
+    }
+
+    // Print top 3 heights
+    for (unsigned int i = 0; i < 3; ++i) {
+        std::cout << top_three[i] << '\n';
+    }
+    return 0;
+}
+```
+
+### Explanation of Changes:
+1. **Array Initialization**: We initialize `top_three` with zeros, assuming no height can be zero.
+2. **Single Pass Selection**: We iterate through the `heights` array once, updating `top_three` whenever a new top height is found.
+3. **Conditional Checks**: We use three conditional checks to update the top three heights, ensuring that each height is compared only once against the current top three.
+
+This approach reduces the complexity and minimizes the number of operations, particularly beneficial for reducing the weighted static assembly instruction count.

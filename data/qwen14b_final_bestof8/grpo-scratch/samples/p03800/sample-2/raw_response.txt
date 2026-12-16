@@ -1,0 +1,46 @@
+```cpp
+#include <iostream>
+#include <string>
+
+using namespace std;
+
+string solve(int N, const string& s) {
+    string result(N, 'S'); // Initialize all as sheep
+
+    for (int i = 0; i < N; ++i) {
+        char left = result[(i + N - 1) % N];
+        char right = result[(i + 1) % N];
+        char answer = s[i];
+
+        if ((left == right && answer == 'x') || (left != right && answer == 'o')) {
+            result[i] = 'W'; // Change to wolf if current assignment is inconsistent
+        }
+    }
+
+    // Verify the solution
+    for (int i = 0; i < N; ++i) {
+        char left = result[(i + N - 1) % N];
+        char right = result[(i + 1) % N];
+        char answer = s[i];
+
+        if ((left == right && answer == 'x') || (left != right && answer == 'o')) {
+            return "-1"; // No valid assignment
+        }
+    }
+
+    return result;
+}
+
+int main() {
+    int N;
+    cin >> N;
+    string s;
+    cin >> s;
+
+    cout << solve(N, s) << endl;
+
+    return 0;
+}
+```
+
+This C++ program reads the number of animals `N` and the string `s` from the standard input, then determines if there is a valid assignment of species to the animals that is consistent with the responses. If such an assignment exists, it outputs the assignment; otherwise, it outputs `-1`. The program uses a greedy approach to initially assume all animals are sheep and adjusts based on the responses. It then verifies the consistency of the assignment.

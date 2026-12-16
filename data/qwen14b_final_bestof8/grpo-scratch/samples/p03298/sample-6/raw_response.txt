@@ -1,0 +1,90 @@
+To solve this problem, we need to count the number of ways to color the string \( S \) such that the characters painted red form a palindrome when read from left to right, and the characters painted blue form a palindrome when read from right to left.
+
+Here's the C++17 implementation that addresses the problem:
+
+```cpp
+#include <iostream>
+#include <string>
+#include <vector>
+#include <unordered_map>
+
+using namespace std;
+
+typedef long long ll;
+
+ll dp[1<<18][1<<18][2];
+
+int main() {
+    int N;
+    string S;
+    cin >> N >> S;
+    
+    // Initialize dp array
+    for (int i = 0; i < (1<<N); ++i) {
+        for (int j = 0; j < (1<<N); ++j) {
+            dp[i][j][0] = dp[i][j][1] = 0;
+        }
+    }
+    
+    // Base case
+    dp[0][0][0] = 1;
+    
+    // Fill the dp table
+    for (int mask1 = 0; mask1 < (1<<N); ++mask1) {
+        for (int mask2 = 0; mask2 < (1<<N); ++mask2) {
+            for (int k = 0; k < N; ++k) {
+                if (dp[mask1][mask2][k]) {
+                    // Both characters are red
+                    if ((mask1 & (1<<k)) == 0 && (mask2 & (1<<(N-1-k))) == 0) {
+                        dp[mask1 | (1<<k)][mask2 | (1<<(N-1-k))][k] += dp[mask1][mask2][k];
+                    }
+                    // Both characters are blue
+                    if ((mask1 & (1<<k)) != 0 && (mask2 & (1<<(N-1-k))) != 0) {
+                        dp[mask1][mask2][k+1] += dp[mask1][mask2][k];
+                    }
+                    // One character is red, the other is blue
+                    if ((mask1 & (1<<k)) == 0 && (mask2 & (1<<(N-1-k))) != 0) {
+                        dp[mask1 | (1<<k)][mask2 & ~(1<<(N-1-k))][k] += dp[mask1][mask2][k];
+                    }
+                    if ((mask1 & (1<<k)) != 0 && (mask2 & (1<<(N-1-k))) == 0) {
+                        dp[mask1 & ~(1<<k)][mask2 | (1<<(N-1-k))][k] += dp[mask1][mask2][k];
+                    }
+                }
+            }
+        }
+    }
+    
+    // Sum up all valid configurations
+    ll result = 0;
+    for (int mask1 = 0; mask1 < (1<<N); ++mask1) {
+        for (int mask2 = 0; mask2 < (1<<N); ++mask2) {
+            result += dp[mask1][mask2][N];
+        }
+    }
+    
+    cout << result << endl;
+    
+    return 0;
+}
+```
+
+### Explanation:
+
+1. **Dynamic Programming Table Initialization**:
+   - We use a 3D DP table `dp[mask1][mask2][k]` where:
+     - `mask1` and `mask2` are bitmasks representing which characters are red or blue.
+     - `k` is the current index in the first half of the string.
+   - `dp[mask1][mask2][k]` stores the number of ways to paint the first `k` characters of the first half and the corresponding `k` characters of the second half.
+
+2. **Base Case**:
+   - `dp[0][0][0] = 1`: There's one way to start with no characters painted.
+
+3. **Filling the DP Table**:
+   - We iterate over all possible masks for the first half (`mask1`) and the second half (`mask2`).
+   - For each pair of masks, we consider painting the `k`-th character of the first half and the `(N-1-k)`-th character of the second half.
+   - We update the DP table based on whether both characters are red, both are blue, or one is red and the other is blue.
+
+4. **Summing Up Valid Configurations**:
+   - After filling the DP table, we sum up all valid configurations where `k = N`, meaning we have considered all characters in the first half.
+
+This approach ensures that we efficiently count all valid ways to paint the string while maintaining the required palindrome conditions for both red and blue characters.

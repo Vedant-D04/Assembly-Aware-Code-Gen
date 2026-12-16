@@ -1,0 +1,41 @@
+```cpp
+#include <iostream>
+#include <cmath>
+
+using namespace std;
+
+int maxOperations(long long N) {
+    int count = 0;
+    long long originalN = N;
+    
+    // Check for smallest prime factor 2
+    while (N % 2 == 0) {
+        N /= 2;
+        count++;
+    }
+    
+    // Check for odd factors from 3 onwards
+    for (long long i = 3; i <= sqrt(N); i += 2) {
+        while (N % i == 0) {
+            N /= i;
+            count++;
+        }
+    }
+    
+    // If N is still greater than 2, then it is a prime number
+    if (N > 2) {
+        count++;
+    }
+    
+    return count;
+}
+
+int main() {
+    long long N;
+    cin >> N;
+    cout << maxOperations(N) << endl;
+    return 0;
+}
+```
+
+This C++ program reads a positive integer `N` from standard input and calculates the maximum number of times the specified operation can be applied. The function `maxOperations` finds the prime factors of `N` and counts them, which gives the maximum number of operations that can be performed. The main function reads the input, calls `maxOperations`, and prints the result.

@@ -1,0 +1,38 @@
+To reduce the weighted static assembly instruction count while preserving the algorithm's functionality and runtime, we can make the following changes:
+
+1. **Remove Unnecessary Array**: Instead of storing the antenna positions in an array, we can use direct variable names to reduce memory access and instruction count.
+2. **Inline Calculations**: Perform calculations directly without storing intermediate results unless necessary.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include<iostream>
+
+int main() {
+    int a, b, c, d, e, k;
+    std::cin >> a >> b >> c >> d >> e >> k;
+
+    if (b - a > k || c - a > k || d - a > k || e - a > k ||
+        c - b > k || d - b > k || e - b > k ||
+        d - c > k || e - c > k ||
+        e - d > k) {
+        std::cout << ":(";
+    } else {
+        std::cout << "Yay!";
+    }
+
+    return 0;
+}
+```
+
+### Explanation of Changes:
+1. **Direct Variable Access**: Instead of using an array `dist`, we directly use the variables `a`, `b`, `c`, `d`, and `e`.
+2. **Inline Comparisons**: The comparisons are done directly within the `if` condition, reducing the need for additional storage and instructions.
+
+### What Must Stay Correct:
+- **Algorithm**: The logic to check if any pair of antennas cannot communicate directly must remain intact.
+- **Input/Output**: The program must still read from standard input and write the correct output based on the conditions.
+- **Constraints**: The constraints on the input values (0 to 123, and `a < b < c < d < e`) must be respected.
+- **Runtime**: The runtime should not exceed 2.5% of the original, which is ensured by the direct comparisons and reduced memory accesses.
+
+This optimized version reduces the instruction count while maintaining the required functionality and performance.

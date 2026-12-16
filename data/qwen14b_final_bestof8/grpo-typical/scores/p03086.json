@@ -1,0 +1,231 @@
+{
+  "problem_id": "p03086",
+  "seed_count": 78.0,
+  "difftest_ready": true,
+  "assembly": "excerpts_64",
+  "candidates": [
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 443,
+      "input_tokens": 2219,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 76.0,
+      "count_reduction_percent": 2.5641025641025643,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 0.9968450070708357,
+      "paired_interval_95": [
+        0.9879607368122503,
+        1.0080790676615967
+      ],
+      "arm": "greedy",
+      "draw": 0,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 3,
+        "original_total": 3,
+        "generated_passed": 150,
+        "generated_total": 150,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 394,
+      "input_tokens": 2219,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 73.0,
+      "count_reduction_percent": 6.410256410256411,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 1.0007821311662934,
+      "paired_interval_95": [
+        0.9937419936132786,
+        1.0047652628844488
+      ],
+      "arm": "sample",
+      "draw": 1,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 3,
+        "original_total": 3,
+        "generated_passed": 150,
+        "generated_total": 150,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "weighted_count_unchanged",
+      "generated_tokens": 400,
+      "input_tokens": 2219,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 78.0,
+      "count_reduction_percent": 0.0,
+      "arm": "sample",
+      "draw": 2,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 3,
+        "original_total": 3,
+        "generated_passed": 150,
+        "generated_total": 150,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 364,
+      "input_tokens": 2219,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 73.0,
+      "count_reduction_percent": 6.410256410256411,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 0.9947843641060637,
+      "paired_interval_95": [
+        0.9862754275067314,
+        1.0076064632441564
+      ],
+      "arm": "sample",
+      "draw": 3,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 3,
+        "original_total": 3,
+        "generated_passed": 150,
+        "generated_total": 150,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 478,
+      "input_tokens": 2219,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 79.0,
+      "count_reduction_percent": -1.2820512820512822,
+      "arm": "sample",
+      "draw": 4,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 3,
+        "original_total": 3,
+        "generated_passed": 150,
+        "generated_total": 150,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "weighted_count_unchanged",
+      "generated_tokens": 484,
+      "input_tokens": 2219,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 78.0,
+      "count_reduction_percent": 0.0,
+      "arm": "sample",
+      "draw": 5,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 3,
+        "original_total": 3,
+        "generated_passed": 150,
+        "generated_total": 150,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 505,
+      "input_tokens": 2219,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 85,
+      "weighted_instruction_count": 85.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "0\n",
+          "expected_excerpt": "3\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "0\n",
+          "expected_excerpt": "5\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_pass",
+          "wall_ms": 5.153779,
+          "child_cpu_ms": 2.8260000000059904
+        }
+      ],
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 557,
+      "input_tokens": 2219,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p03086/sample-7/solution.cpp: Assembler messages:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p03086/sample-7/solution.cpp:14: Error: incorrect register `%rdi' used with `l' suffix\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p03086/sample-7/solution.cpp:25: Error: incorrect register `%rdi' used with `l' suffix\n",
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 539,
+      "input_tokens": 2219,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 73,
+      "weighted_instruction_count": 73.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "1\n",
+          "expected_excerpt": "3\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "1\n",
+          "expected_excerpt": "5\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_pass",
+          "wall_ms": 4.906621,
+          "child_cpu_ms": 2.670999999999424
+        }
+      ],
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

@@ -1,0 +1,63 @@
+To reduce the weighted static assembly instruction count while preserving the algorithm's correctness and runtime, we can focus on optimizing the critical sections of the code. Specifically, we can optimize the input parsing and the DFS traversal parts. Here are the changes made:
+
+1. **Input Parsing Optimization**: Instead of using `std::cin` for each input, we use `scanf` which is generally faster for reading integers.
+2. **DFS Traversal Optimization**: Simplify the DFS function to reduce unnecessary operations and improve cache locality.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+using ll = long long;
+const ll INF = 1LL << 60;
+
+struct Edge {
+    int to;
+    ll dist;
+};
+
+bool solve() {
+    ll N, M;
+    scanf("%lld %lld", &N, &M);
+    vector<vector<Edge>> G(N);
+    int l, r;
+    ll d;
+    for (int i = 0; i < M; ++i) {
+        scanf("%d %d %lld", &l, &r, &d);
+        --l, --r;
+        G[l].emplace_back(Edge{r, d});
+        G[r].emplace_back(Edge{l, -d});
+    }
+
+    vector<ll> pos(N, -INF);
+    function<bool(int, int, ll)> dfs = [&](int v, int p, ll x) {
+        if (pos[v] != -INF) {
+            return pos[v] == x;
+        }
+        pos[v] = x;
+        for (auto& e : G[v]) {
+            if (e.to == p) continue;
+            if (!dfs(e.to, v, x + e.dist)) return false;
+        }
+        return true;
+    };
+
+    for (int i = 0; i < N; ++i) {
+        if (pos[i] == -INF && !dfs(i, -1, 0)) return false;
+    }
+
+    return true;
+}
+
+int main() {
+    string ans = solve() ? "Yes" : "No";
+    cout << ans << "\n";
+    return 0;
+}
+```
+
+### Explanation of Changes:
+1. **Input Parsing**: Replaced `std::cin` with `scanf` to speed up input reading.
+2. **DFS Function**: Simplified the DFS function to directly check and update the position without unnecessary operations.
+
+These changes should help reduce the weighted static assembly instruction count while maintaining the algorithm's correctness and runtime performance.

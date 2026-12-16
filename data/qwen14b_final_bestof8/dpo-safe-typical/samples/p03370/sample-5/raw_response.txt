@@ -1,0 +1,51 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can optimize the code by minimizing multiplication and division operations. The key optimization is to compute the remaining Moto and the minimum requirement more efficiently without unnecessary intermediate calculations.
+
+Here's the optimized version of the C++17 program:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios_base::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int N, X;
+    cin >> N >> X;
+
+    vector<int> needs(N);
+    int min_need = INT_MAX;
+    int total_need = 0;
+
+    for (int i = 0; i < N; ++i) {
+        cin >> needs[i];
+        min_need = min(min_need, needs[i]);
+        total_need += needs[i];
+    }
+
+    if (X < total_need) {
+        cout << 0 << '\n';
+        return 0;
+    }
+
+    int remaining = X - total_need;
+    int max_doughnuts = N + remaining / min_need;
+
+    cout << max_doughnuts << '\n';
+
+    return 0;
+}
+```
+
+### Explanation of Changes:
+1. **Removed Template Function**: The `get_value` template function was removed to simplify the code and reduce overhead.
+2. **Inline Reading**: Directly read the values into variables instead of using a helper function.
+3. **Combined Calculations**: Combined the calculation of `total_need` and `min_need` in a single loop to minimize the number of iterations.
+4. **Early Exit**: Added an early exit check if `X` is less than `total_need`, which avoids unnecessary calculations.
+5. **Direct Calculation**: Directly calculated the remaining Moto and the maximum number of doughnuts without unnecessary intermediate variables or operations.
+
+### What Must Stay Correct:
+1. **Algorithm**: The core algorithm to calculate the maximum number of doughnuts must remain unchanged.
+2. **Valid-Input Behavior**: The program should handle all valid inputs correctly.
+3. **Output Order**: The output should remain in the same format.
+4. **Runtime**: The runtime should stay within 2.5% of the original.

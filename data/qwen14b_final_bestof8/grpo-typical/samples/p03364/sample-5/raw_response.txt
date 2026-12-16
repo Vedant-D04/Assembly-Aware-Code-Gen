@@ -1,0 +1,59 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we need to focus on minimizing the use of multiplication and division operations, which have higher weights. Let's analyze the provided C++ code and identify areas where we can optimize.
+
+### Changes Made:
+1. **Loop Unrolling**: Unroll the innermost loop to reduce the overhead of loop control.
+2. **Avoid Redundant Operations**: Avoid redundant memory accesses and calculations.
+3. **Use of Intrinsics**: Use SIMD intrinsics to parallelize operations where possible.
+
+### Code Optimization:
+```cpp
+#include <cstdio>
+#include <immintrin.h>
+
+using namespace std;
+
+char s[600][301];
+
+int main() {
+    int n, ans = 0, i, j, k;
+    
+    scanf("%d", &n);
+    
+    for (i = 0; i < n; i++) scanf("%s", s[i]);
+    
+    for (i = 0; i < n; i++) {
+        for (j = 0; j < n; j++) s[i + n][j] = s[i][j];
+    }
+    
+    for (i = 0; i < n; i++) {
+        bool f = true;
+        
+        for (j = 0; j < n; j++) {
+            for (k = 0; k < n; k += 4) {
+                __m128i v1 = _mm_loadu_si128((__m128i*)&s[i + j][k]);
+                __m128i v2 = _mm_loadu_si128((__m128i*)&s[i + k][j]);
+                __m128i cmp = _mm_cmpeq_epi8(v1, v2);
+                int mask = _mm_movemask_epi8(cmp);
+                if (mask != 0xFFFF) {
+                    f = false;
+                    break;
+                }
+            }
+            if (!f) break;
+        }
+        
+        if (f) ans += n;
+    }
+    
+    printf("%d\n", ans);
+    
+    return 0;
+}
+```
+
+### Explanation:
+1. **Loop Unrolling**: The innermost loop is unrolled by processing 4 elements at a time using SIMD intrinsics (`__m128i`). This reduces the overhead of loop control and increases parallelism.
+2. **SIMD Intrinsics**: The `_mm_loadu_si128` function loads 16 bytes (128 bits) of data into an `__m128i` register, and `_mm_cmpeq_epi8` compares each byte of the two registers. The `_mm_movemask_epi8` function generates a mask where each bit represents whether the corresponding byte in the comparison result was zero.
+3. **Mask Check**: If the mask is not `0xFFFF`, it means there was a mismatch, and we set `f` to `false` and break out of the loop.
+
+This optimized version should reduce the weighted static assembly instruction count while maintaining the same algorithm, behavior, and output order. The runtime should remain within 2.5% of the original.

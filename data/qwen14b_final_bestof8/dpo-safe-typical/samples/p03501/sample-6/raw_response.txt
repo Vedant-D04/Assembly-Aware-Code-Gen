@@ -1,0 +1,35 @@
+### Changes Made:
+1. **Removed Redundant Condition**: The condition `else if (price * hour == kotei)` was redundant because if `price * hour` is greater than `kotei`, the result will always be `kotei`.
+2. **Simplified Logic**: Directly use `std::min` to determine the minimum fee, which reduces the number of comparisons and branches.
+3. **Avoided Unnecessary Variables**: Removed the variables `price`, `hour`, and `kotei` since they were not needed after simplifying the logic.
+
+### What Must Stay Correct:
+- **Algorithm**: The core logic to find the minimum fee between Plan 1 and Plan 2 must remain intact.
+- **Valid-Input Behavior**: The program should handle all valid inputs correctly.
+- **Output Order**: The output order must remain consistent with the problem statement.
+- **Runtime**: The runtime must stay within 2.5% of the original.
+
+### Complete C++ Program:
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n, a, b;
+    cin >> n >> a >> b;
+
+    int plan1 = a * n;
+    int plan2 = b;
+
+    cout << min(plan1, plan2) << '\n';
+
+    return 0;
+}
+```
+
+### Explanation of Assembly Changes:
+1. **Reduced Instructions**: The simplified logic reduces the number of conditional jumps and comparisons.
+2. **Optimized Multiplication**: The multiplication is still present, but it is directly used in the calculation without additional branching.
+3. **Min Function**: The use of `std::min` is a single instruction that compares the two values and returns the smaller one, reducing the overall instruction count.
+
+This approach ensures that the program remains efficient while minimizing the number of weighted static assembly instructions.

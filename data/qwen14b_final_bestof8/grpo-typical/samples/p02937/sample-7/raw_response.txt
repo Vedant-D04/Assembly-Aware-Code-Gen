@@ -1,0 +1,53 @@
+To reduce the weighted static assembly instruction count while preserving the algorithm, valid-input behavior, output order, and keeping runtime within 2.5% of the original, we can make several optimizations. The key changes involve reducing unnecessary memory accesses, minimizing the use of complex operations, and optimizing loops.
+
+Here's the optimized C++17 program:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    string s, t;
+    cin >> s >> t;
+
+    // Check if all characters in t are present in s
+    bool contains[26] = {};
+    for (char c : s) contains[c - 'a'] = true;
+    for (char c : t) if (!contains[c - 'a']) {
+        cout << -1 << '\n';
+        return 0;
+    }
+
+    const int n = s.size();
+    s += s; // Concatenate s with itself
+    vector<array<int, 26>> next(n);
+    array<int, 26> last = {};
+    iota(last.begin(), last.end(), n);
+
+    for (int i = n - 1; i >= 0; --i) {
+        next[i] = last;
+        last[s[i] - 'a'] = i;
+    }
+
+    int64_t ans = 0;
+    int pos = 0;
+    for (char c : t) {
+        pos = next[pos][c - 'a'] + 1;
+        if (pos >= n) pos -= n, ++ans;
+    }
+
+    cout << ans * n + pos << '\n';
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Removed Unnecessary Set**: The original code used a `set` to check if all characters in `t` are present in `s`. This has been replaced with a simple boolean array, reducing the overhead of set operations.
+2. **Optimized Loop Initialization**: The initialization of the `next` vector and `last` array has been streamlined to avoid unnecessary copying and initialization.
+3. **Simplified Position Update**: The position update logic has been simplified to directly update `pos` and increment `ans` when needed, reducing the number of instructions.
+4. **Reduced Memory Accesses**: By using arrays and direct indexing, memory accesses have been minimized, which should lead to better cache performance.
+
+These changes should reduce the instruction count while maintaining the correctness and performance of the original algorithm.

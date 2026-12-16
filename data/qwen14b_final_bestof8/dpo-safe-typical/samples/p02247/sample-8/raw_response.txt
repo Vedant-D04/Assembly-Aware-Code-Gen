@@ -1,0 +1,46 @@
+To reduce the weighted static assembly instruction count, we can make the following changes to the code:
+
+1. **Avoid using `std::string::at`**: This function performs bounds checking, which adds overhead. Instead, we will use array indexing directly.
+2. **Use `std::cin.getline` for input**: This avoids the need for `std::string::at` and can potentially optimize the input handling.
+3. **Optimize loops**: Ensure that loops are as tight as possible to reduce the number of iterations and instructions.
+
+Here's the modified C++ code:
+
+```cpp
+#include <iostream>
+#include <cstring>
+
+int main(){
+    char a[1001], b[1001];
+    std::cin.getline(a, sizeof(a));
+    std::cin.getline(b, sizeof(b));
+    
+    int len_a = std::strlen(a);
+    int len_b = std::strlen(b);
+    
+    if (len_a < len_b) return 0;
+    
+    for (int i = 0; i <= len_a - len_b; ++i){
+        bool isMatch = true;
+        for (int j = 0; j < len_b; ++j)
+            if (a[i + j] != b[j]) {
+                isMatch = false;
+                break;
+            }
+        if (isMatch) std::cout << i << '\n';
+    }
+}
+```
+
+### Changes Made:
+1. **Direct Array Indexing**: Replaced `std::string::at` with direct array indexing (`a[i + j]`).
+2. **`std::cin.getline`**: Used `std::cin.getline` to read input into character arrays, avoiding the overhead of `std::string::at`.
+3. **Loop Optimization**: Ensured that the inner loop breaks early if a mismatch is found.
+
+### What Must Stay Correct:
+- **Algorithm**: The core algorithm for finding substring matches must remain unchanged.
+- **Input/Output Behavior**: The program must correctly read inputs and print the starting indices of matches in ascending order.
+- **Constraints**: The constraints on input lengths (1 ≤ length of T ≤ 1000, 1 ≤ length of P ≤ 1000) must be respected.
+- **Runtime**: The runtime should remain within 2.5% of the original.
+
+This optimized version should have a reduced weighted static assembly instruction count while preserving the required functionality and performance characteristics.

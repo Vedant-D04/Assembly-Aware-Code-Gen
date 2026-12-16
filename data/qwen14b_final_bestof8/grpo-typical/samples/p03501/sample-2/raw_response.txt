@@ -1,0 +1,35 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can simplify the logic and eliminate redundant operations. The original code has three multiplication operations, which are costly. By reducing these operations, we can achieve a lower instruction count while maintaining the same functionality.
+
+### Changes Made:
+1. **Removed Redundant Comparisons**: The original code had multiple comparisons that could be combined into a single conditional check.
+2. **Simplified Logic**: Combined the logic for determining the minimum fee into a single conditional statement.
+
+### What Must Stay Correct:
+- The algorithm must correctly determine the minimum fee between the two plans.
+- All valid-input behavior and output order must be preserved.
+- The runtime must remain within 2.5% of the original.
+
+### Optimized C++ Code:
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int price, hour, kotei;
+    cin >> price >> hour >> kotei;
+    
+    int plan1 = price * hour;
+    if (plan1 <= kotei) {
+        cout << plan1 << '\n';
+    } else {
+        cout << kotei << '\n';
+    }
+}
+```
+
+### Explanation:
+- **Single Multiplication**: We compute `price * hour` only once and store it in `plan1`.
+- **Conditional Check**: We compare `plan1` with `kotei` in a single conditional statement to determine the minimum fee.
+- **Output**: The result is printed based on the comparison.
+
+This optimized version reduces the number of multiplications and simplifies the logic, leading to a lower weighted static assembly instruction count.

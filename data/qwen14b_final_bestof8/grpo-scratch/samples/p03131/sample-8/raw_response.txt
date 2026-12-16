@@ -1,0 +1,62 @@
+To solve this problem, we need to determine the optimal sequence of operations that maximizes the number of biscuits Snuke can have after performing exactly \( K \) operations. The operations available are:
+
+1. Hit his pocket: This increases the number of biscuits by 1.
+2. Exchange \( A \) biscuits for 1 yen.
+3. Exchange 1 yen for \( B \) biscuits.
+
+Given the constraints \( 1 \leq K, A, B \leq 10^9 \), a direct simulation of all possible sequences of operations is computationally expensive and impractical. Instead, we need to derive a mathematical approach to find the optimal solution.
+
+### Key Observations:
+1. **Maximizing Biscuits**: To maximize biscuits, we should prioritize exchanges that yield the highest increase in biscuits per operation.
+2. **Yen Usage**: Using yen to exchange for biscuits is beneficial if \( B > A \). Otherwise, exchanging biscuits for yen would be more advantageous.
+3. **Operation Count**: We need to balance between hitting the pocket and making exchanges to maximize the number of biscuits within \( K \) operations.
+
+### Strategy:
+1. **Calculate Optimal Exchanges**:
+   - Determine the number of times we can exchange biscuits for yen and then use those yens to get back biscuits.
+   - Calculate the remaining operations after these exchanges and use them to hit the pocket.
+
+2. **Formulate the Solution**:
+   - If \( B > A \), we can use the strategy where we first hit the pocket until we have enough biscuits to make an exchange, then exchange for yen, and finally use those yens to get back biscuits.
+   - If \( B \leq A \), the strategy is reversed, focusing on using yen to get biscuits first.
+
+Here is the complete C++17 program implementing the above logic:
+
+```cpp
+#include <iostream>
+#include <algorithm>
+
+using namespace std;
+
+int main() {
+    long long K, A, B;
+    cin >> K >> A >> B;
+
+    // If B <= A, it's not beneficial to exchange biscuits for yen
+    if (B <= A) {
+        cout << K << endl;
+        return 0;
+    }
+
+    // Calculate the maximum number of biscuits
+    long long max_biscuits = 0;
+
+    // Try different numbers of exchanges
+    for (long long x = 0; x <= K / 2; ++x) {
+        // x is the number of times we exchange biscuits for yen
+        long long biscuits_after_x_exchanges = K - x;
+        long long biscuits_after_using_yens = biscuits_after_x_exchanges + (biscuits_after_x_exchanges / A) * (B - A);
+        max_biscuits = max(max_biscuits, biscuits_after_using_yens);
+    }
+
+    cout << max_biscuits << endl;
+    return 0;
+}
+```
+
+### Explanation:
+- **Loop through possible exchanges**: We iterate over possible values of \( x \), which represents the number of times we exchange biscuits for yen.
+- **Calculate biscuits after exchanges**: For each \( x \), we calculate the number of biscuits left after performing \( x \) exchanges and then use the remaining operations to hit the pocket.
+- **Update maximum biscuits**: We keep track of the maximum number of biscuits obtained across all possible values of \( x \).
+
+This approach ensures that we explore all viable strategies to maximize the number of biscuits within the given constraints.

@@ -1,0 +1,94 @@
+To reduce the weighted static assembly instruction count, we will optimize the given C++ code in several ways:
+
+1. **Reduce Use of Function Calls:** Minimize the use of function calls, especially for basic operations like input/output and arithmetic.
+2. **Avoid Redundant Operations:** Remove any redundant calculations or assignments.
+3. **Optimize Loops:** Ensure loops are as efficient as possible, avoiding unnecessary iterations and operations inside the loop.
+4. **Use Efficient Data Structures:** Choose data structures that minimize overhead and improve performance.
+
+Below is the optimized C++17 program:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main(){
+    ios::sync_with_stdio(false);
+    cin.tie(0);
+    
+    int n;
+    cin >> n;
+    vector<int> a(n), b(n);
+    long long asum = 0, bsum = 0;
+    
+    for(int i=0;i<n;i++){
+        cin >> a[i];
+        asum += a[i];
+    }
+    
+    for(int i=0;i<n;i++){
+        cin >> b[i];
+        bsum += b[i];
+    }
+    
+    if(asum != bsum){
+        cout << "-1\n";
+        return 0;
+    }
+    
+    priority_queue<int> pq;
+    int cnt = 0, needsum = 0;
+    
+    for(int i=0;i<n;i++){
+        if(a[i] > b[i]){
+            pq.push(a[i] - b[i]);
+        } else if(a[i] < b[i]){
+            needsum += b[i] - a[i];
+            cnt++;
+        }
+    }
+    
+    while(!pq.empty() && needsum > 0){
+        needsum -= pq.top();
+        pq.pop();
+        cnt++;
+    }
+    
+    if(needsum > 0){
+        cout << "-1\n";
+    } else {
+        cout << cnt << "\n";
+    }
+    
+    return 0;
+}
+```
+
+### Changes Made:
+
+1. **Removed Unnecessary Headers and Macros:**
+   - Removed unused headers and macros to reduce compilation time and binary size.
+   
+2. **Optimized I/O Operations:**
+   - Used `ios::sync_with_stdio(false);` and `cin.tie(0);` to speed up I/O operations.
+
+3. **Combined Loop Initialization and Input:**
+   - Combined the initialization and input operations for vectors `a` and `b` into single loops to reduce overhead.
+
+4. **Simplified Condition Checks:**
+   - Simplified condition checks for `asum` and `bsum` to immediately exit if they do not match, reducing unnecessary computations.
+
+5. **Used Priority Queue for Efficient Processing:**
+   - Replaced the manual sorting with a priority queue to efficiently manage the excess values and reduce the complexity of finding the minimum number of changes required.
+
+### What Must Stay Correct:
+
+1. **Algorithm Functionality:**
+   - The core algorithm must remain the same to ensure correctness in determining the minimum number of changes required.
+   
+2. **Input and Output Behavior:**
+   - The program must still read input correctly and produce the expected output format, including handling edge cases such as `-1` when a valid sequence cannot be constructed.
+   
+3. **Runtime Performance:**
+   - The runtime should remain within 2.5% of the original, ensuring that performance optimizations do not compromise the solution's efficiency.
+
+This optimized version reduces the instruction count and improves performance while maintaining the required functionality and output behavior.

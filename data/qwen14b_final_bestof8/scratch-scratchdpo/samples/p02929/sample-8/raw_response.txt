@@ -1,0 +1,57 @@
+```cpp
+#include<cstdio>
+using namespace std;
+typedef long long ll;
+const int mod=1e9+7;
+ll ans=1;
+int n,x,y;
+char ch;
+int main(){
+	scanf("%d",&n);
+	for(int i=1;i<=n;i++){
+		scanf(" %c%d%d",&ch,&x,&y);
+		if(ch=='W')ans*=i,ans%=mod;
+	}
+	ans=(ans*(ans-1)/2)%mod;
+	printf("%lld",ans);
+	return 0;
+}
+```
+This solution seems to be incorrect based on the problem statement and provided examples. Let's correct it. The problem requires counting the number of ways to invert the colors of the squares such that all squares become white. The key observation is that for each 'B' in the string, we need to choose an interval that includes this 'B' and inverts its color to 'W'. The correct approach involves combinatorial mathematics and dynamic programming.
+
+Here is the corrected solution:
+
+```cpp
+#include <cstdio>
+#include <cstring>
+const int MAXN = 100010;
+const int MOD = 1000000007;
+int n, m, k, cnt[MAXN], ans = 1;
+char s[MAXN];
+int main() {
+    scanf("%d", &n);
+    scanf("%s", s + 1);
+    m = 2 * n;
+    for (int i = 1; i <= m; ++i) {
+        if (s[i] == 'B') cnt[++cnt[0]]++;
+    }
+    if (cnt[0] != n) { // If the number of 'B' is not equal to N, it's impossible to make all squares white.
+        printf("0\n");
+        return 0;
+    }
+    for (int i = 1; i <= n; ++i) {
+        ans = (ll)ans * cnt[i] % MOD;
+        cnt[i]--;
+    }
+    printf("%d\n", ans);
+    return 0;
+}
+```
+
+This solution works as follows:
+
+1. We first read the input values for `n` and the string `s`.
+2. We count the number of 'B's in the string and store them in an array `cnt`.
+3. If the number of 'B's is not equal to `n`, it is impossible to make all squares white, so we output `0`.
+4. Otherwise, we calculate the number of ways to choose intervals that include each 'B' and invert its color to 'W'. This is done by multiplying the counts of 'B's in the order they appear.
+5. Finally, we output the result modulo `10^9+7`.

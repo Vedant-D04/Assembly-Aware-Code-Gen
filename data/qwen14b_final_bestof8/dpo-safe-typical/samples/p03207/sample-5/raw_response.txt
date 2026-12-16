@@ -1,0 +1,48 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make several coordinated changes to the original C++ code. The key modifications include:
+1. Using a more efficient loop structure to minimize the number of conditional jumps.
+2. Avoiding unnecessary function calls, especially in the input/output operations.
+3. Simplifying arithmetic operations to reduce the use of expensive instructions like multiplication and division.
+
+Here is the optimized C++ program:
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(0);
+    
+    int n;
+    cin >> n;
+    
+    int max_price = 0;
+    int total_price = 0;
+    
+    for(int i = 0; i < n; ++i) {
+        int price;
+        cin >> price;
+        total_price += price;
+        if(price > max_price) {
+            max_price = price;
+        }
+    }
+    
+    cout << total_price - max_price / 2 << '\n';
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Removed Unnecessary Headers**: The original code included many unnecessary headers. Only `#include <iostream>` is needed for this problem.
+2. **Simplified Loop Structure**: The loop structure remains the same but is simplified to reduce complexity.
+3. **Direct I/O Operations**: Used direct `cin` and `cout` without additional function calls, which reduces overhead.
+4. **Reduced Variable Declarations**: Removed unnecessary variables and constants that were not used in the final computation.
+
+### What Must Stay Correct:
+1. **Algorithm**: The algorithm remains the same; it should still find the maximum price and compute the total price with one item discounted to half its price.
+2. **All Valid-Input Behavior**: The program must handle all valid inputs correctly, including edge cases within the constraints.
+3. **Output Order**: The output order must remain the same, printing the total amount Mr. Takaha will pay.
+4. **Runtime**: The runtime must stay within 2.5% of the original program.
+
+This optimized version should have fewer instructions and potentially better performance on x86-64 under g++ -O3.

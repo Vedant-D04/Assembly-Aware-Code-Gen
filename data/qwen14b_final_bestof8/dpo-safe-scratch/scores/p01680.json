@@ -1,0 +1,176 @@
+{
+  "problem_id": "p01680",
+  "seed_count": 525.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 418,
+      "input_tokens": 846,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 819,
+      "weighted_instruction_count": 868.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "8\n32\n607723520\n",
+          "expected_excerpt": "3\n32\n607723520\n"
+        }
+      ],
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 348,
+      "input_tokens": 846,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p01680/sample-1/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p01680/sample-1/solution.cpp:42:53: error: invalid operands of types \u2018__gnu_cxx::__promote_2<int, long unsigned int, double, double>::__type\u2019 {aka \u2018double\u2019} and \u2018const int\u2019 to binary \u2018operator%\u2019\n   42 |         long long ans = pow(2, unique_roots.size()) % MOD;\n      |                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^ ~~~\n      |                            |                          |\n      |                            |                          const int\n      |                            __gnu_cxx::__promote_2<int, long unsigned int, double, double>::__type {aka double}\n",
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 790,
+      "input_tokens": 846,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 896,
+      "weighted_instruction_count": 912.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "4\n1\n1\n",
+          "expected_excerpt": "3\n32\n607723520\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 323,
+      "input_tokens": 846,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 705,
+      "weighted_instruction_count": 754.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "8\n32\n607723520\n",
+          "expected_excerpt": "3\n32\n607723520\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 301,
+      "input_tokens": 846,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 545,
+      "weighted_instruction_count": 599.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "8\n32\n294967268\n",
+          "expected_excerpt": "3\n32\n607723520\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 1036,
+      "input_tokens": 846,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 825,
+      "weighted_instruction_count": 874.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "4\n32\n1\n",
+          "expected_excerpt": "3\n32\n607723520\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 1074,
+      "input_tokens": 846,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 771,
+      "weighted_instruction_count": 803.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "10\n10\n200000\n",
+          "expected_excerpt": "3\n32\n607723520\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 869,
+      "input_tokens": 846,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 477,
+      "weighted_instruction_count": 481.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "2\n32\n607723520\n",
+          "expected_excerpt": "3\n32\n607723520\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 315,
+      "input_tokens": 846,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 806,
+      "weighted_instruction_count": 810.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "8\n32\n607723520\n",
+          "expected_excerpt": "3\n32\n607723520\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": [
+    "generated-002",
+    "generated-037",
+    "generated-125",
+    "generated-131"
+  ]
+}

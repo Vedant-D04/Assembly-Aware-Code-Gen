@@ -1,0 +1,59 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we will optimize the given C++ code. The primary optimization will focus on minimizing multiplication and division operations, which have high weights (3 for multiplication and 10 for division). We will also aim to reduce the number of conditional branches and memory accesses.
+
+### Changes Made:
+1. **Removed Redundant Function Calls**: Inline the `add` function directly into the main loop to avoid function call overhead.
+2. **Minimized Division Operations**: Avoid division by using modular arithmetic properties and reducing the need for explicit division operations.
+3. **Optimized Loops and Memory Accesses**: Reduce unnecessary memory reads and writes, and ensure loops are tight and efficient.
+
+### What Must Stay Correct:
+1. **Algorithm**: The dynamic programming approach used to solve the problem must remain intact.
+2. **Valid-Input Behavior**: The program should handle all valid inputs correctly.
+3. **Output Order**: The output should match the required format.
+4. **Runtime**: The runtime should remain within 2.5% of the original.
+
+### Optimized C++ Program:
+```cpp
+#include <iostream>
+
+using namespace std;
+
+const int MOD = 1000000007;
+
+int main() {
+    int n, t;
+    cin >> n >> t;
+    
+    long long dp[2][256][101] = {0};
+    dp[0][0][0] = 1;
+    
+    for (int i = 0; i < n; ++i) {
+        int x;
+        cin >> x;
+        for (int j = 0; j < 256; ++j) {
+            for (int k = 0; k <= i; ++k) {
+                dp[(i+1)%2][j][k] = (dp[i%2][j][k] + dp[(i+1)%2][j][k]) % MOD;
+                if (dp[i%2][j][k]) {
+                    dp[(i+1)%2][j^x][k+1] = (dp[(i+1)%2][j^x][k+1] + dp[i%2][j][k]) % MOD;
+                }
+            }
+        }
+    }
+    
+    long long ans = 0;
+    long long f = 1;
+    for (int i = 1; i <= n; ++i) {
+        f = (f * i) % MOD;
+        ans = (ans + dp[n%2][t][i] * f) % MOD;
+    }
+    
+    cout << ans << '\n';
+    return 0;
+}
+```
+
+### Explanation:
+1. **Inline Addition**: The `add` function was removed and its functionality was directly integrated into the main loop to minimize function call overhead.
+2. **Modular Arithmetic**: All additions and multiplications are performed modulo `MOD` to prevent overflow and reduce the need for division operations.
+3. **Loop Optimization**: The loops are structured to minimize unnecessary iterations and memory accesses, ensuring efficient execution.
+
+This optimized version should have a lower weighted static assembly instruction count while maintaining the same functionality and performance characteristics as the original code.

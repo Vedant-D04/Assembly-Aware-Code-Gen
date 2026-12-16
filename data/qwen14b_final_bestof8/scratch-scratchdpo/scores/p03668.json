@@ -1,0 +1,282 @@
+{
+  "problem_id": "p03668",
+  "seed_count": 420.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 76,
+      "input_tokens": 468,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 32,
+      "weighted_instruction_count": 32.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "timeout"
+        },
+        {
+          "number": 2,
+          "status": "timeout"
+        },
+        {
+          "number": 3,
+          "status": "timeout"
+        },
+        {
+          "number": 4,
+          "status": "sample_fail",
+          "actual_excerpt": "Alice\n",
+          "expected_excerpt": "Bob\n"
+        }
+      ],
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 86,
+      "input_tokens": 468,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 27,
+      "weighted_instruction_count": 27.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_pass",
+          "wall_ms": 5.844609,
+          "child_cpu_ms": 3.0300000000025307
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 5.443202,
+          "child_cpu_ms": 2.920000000001366
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "Bob\n",
+          "expected_excerpt": "Alice\n"
+        },
+        {
+          "number": 4,
+          "status": "sample_pass",
+          "wall_ms": 5.306494,
+          "child_cpu_ms": 2.831000000000472
+        }
+      ],
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 226,
+      "input_tokens": 468,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 348,
+      "weighted_instruction_count": 348.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_pass",
+          "wall_ms": 6.020512,
+          "child_cpu_ms": 3.240999999999161
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "Alice\n",
+          "expected_excerpt": "Bob\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_pass",
+          "wall_ms": 5.681735,
+          "child_cpu_ms": 3.172000000002839
+        },
+        {
+          "number": 4,
+          "status": "sample_fail",
+          "actual_excerpt": "Alice\n",
+          "expected_excerpt": "Bob\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 49,
+      "input_tokens": 468,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 15,
+      "weighted_instruction_count": 15.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_pass",
+          "wall_ms": 5.671061,
+          "child_cpu_ms": 2.990999999999744
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "Alice\n",
+          "expected_excerpt": "Bob\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "Bob\n",
+          "expected_excerpt": "Alice\n"
+        },
+        {
+          "number": 4,
+          "status": "sample_fail",
+          "actual_excerpt": "Alice\n",
+          "expected_excerpt": "Bob\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 56,
+      "input_tokens": 468,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 22,
+      "weighted_instruction_count": 22.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "Bob",
+          "expected_excerpt": "Alice\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 5.054986,
+          "child_cpu_ms": 2.7089999999994063
+        },
+        {
+          "number": 3,
+          "status": "sample_pass",
+          "wall_ms": 4.999063,
+          "child_cpu_ms": 2.668000000001669
+        },
+        {
+          "number": 4,
+          "status": "sample_pass",
+          "wall_ms": 4.891772,
+          "child_cpu_ms": 2.611999999997394
+        }
+      ],
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 149,
+      "input_tokens": 468,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03668/sample-5/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03668/sample-5/solution.cpp:17:17: error: \u2018accumulate\u2019 was not declared in this scope\n   17 |         int ans=accumulate(a,a+n-1,0)-accumulate(b,b+n-1,0);\n      |                 ^~~~~~~~~~\n",
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 84,
+      "input_tokens": 468,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 41,
+      "weighted_instruction_count": 41.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_pass",
+          "wall_ms": 5.524537,
+          "child_cpu_ms": 2.8769999999997964
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "Alice\n",
+          "expected_excerpt": "Bob\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_pass",
+          "wall_ms": 5.443246,
+          "child_cpu_ms": 2.880000000001104
+        },
+        {
+          "number": 4,
+          "status": "sample_fail",
+          "actual_excerpt": "Alice\n",
+          "expected_excerpt": "Bob\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 79,
+      "input_tokens": 468,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 42,
+      "weighted_instruction_count": 42.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "Bob\n",
+          "expected_excerpt": "Alice\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 5.331986,
+          "child_cpu_ms": 2.8059999999978658
+        },
+        {
+          "number": 3,
+          "status": "sample_pass",
+          "wall_ms": 5.099292,
+          "child_cpu_ms": 2.685999999998856
+        },
+        {
+          "number": 4,
+          "status": "sample_pass",
+          "wall_ms": 4.973813,
+          "child_cpu_ms": 2.6859999999970796
+        }
+      ],
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 82,
+      "input_tokens": 468,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03668/sample-8/solution.cpp:4:1: warning: ISO C++ forbids declaration of \u2018main\u2019 with no type [-Wreturn-type]\n    4 | main(){\n      | ^~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03668/sample-8/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03668/sample-8/solution.cpp:6:17: error: lvalue required as decrement operand\n    6 |         while(n-1--){\n      |                 ^\n",
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

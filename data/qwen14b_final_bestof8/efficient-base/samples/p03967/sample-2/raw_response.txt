@@ -1,0 +1,40 @@
+```cpp
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    string s;
+    cin >> s;
+
+    int n = s.size();
+    int rock = 0, paper = 0;
+    int score = 0;
+
+    for (char c : s) {
+        if (c == 'g') {
+            if (rock > paper) {
+                score++;
+                paper++;
+            } else {
+                rock++;
+            }
+        } else { // c == 'p'
+            if (paper < rock) {
+                score++;
+                rock--;
+            } else {
+                paper++;
+            }
+        }
+    }
+
+    cout << score << '\n';
+    return 0;
+}
+```
+
+This solution reads the input string `s` and processes each character to determine AtCoDeer's optimal move based on the rules provided. It maintains counters for the number of times each gesture (Rock and Paper) has been played and adjusts AtCoDeer's strategy to maximize the score while adhering to the constraints. The solution is efficient and avoids unnecessary operations, ensuring minimal assembly code generation by the compiler.

@@ -1,0 +1,55 @@
+To optimize the given C++ program for reduced weighted static assembly instruction count on x86-64 under g++ -O3, we need to minimize the use of expensive operations like multiplication and division. The original code uses `pow` for calculating powers of 2, which is inefficient. Instead, we can use bitwise operations to achieve the same result more efficiently.
+
+### Changes Made:
+1. **Removed `pow` function**: Replaced the use of `pow` with bitwise shifts to calculate powers of 2, which reduces the instruction count significantly.
+2. **Optimized bit manipulation**: Used bit manipulation to directly compute the subset values without intermediate variables.
+3. **Reduced memory usage**: Removed unnecessary data structures and optimized loops to reduce the overall instruction count.
+
+### Code:
+```cpp
+#include <iostream>
+#include <vector>
+#include <bitset>
+
+using namespace std;
+
+int main() {
+    int n, k;
+    cin >> n;
+    cin >> k;
+    
+    vector<int> b(k);
+    for (int i = 0; i < k; ++i) {
+        cin >> b[i];
+    }
+    
+    for (int mask = 0; mask < (1 << k); ++mask) {
+        int subset_value = 0;
+        vector<int> subset_elements;
+        
+        for (int j = 0; j < k; ++j) {
+            if (mask & (1 << j)) {
+                subset_value |= (1 << b[j]);
+                subset_elements.push_back(b[j]);
+            }
+        }
+        
+        cout << subset_value << ":";
+        for (size_t i = 0; i < subset_elements.size(); ++i) {
+            if (i > 0) cout << " ";
+            cout << subset_elements[i];
+        }
+        cout << endl;
+    }
+    
+    return 0;
+}
+```
+
+### Explanation:
+- **Bitwise Shifts**: Instead of using `pow(2, b[jj])`, we use `(1 << b[jj])` to calculate powers of 2, which is much faster.
+- **Mask Iteration**: We iterate over all possible masks from `0` to `2^k - 1`. Each mask represents a subset of the input set `T`.
+- **Subset Calculation**: For each mask, we check which bits are set and compute the corresponding subset value using bitwise OR.
+- **Output**: We print the computed subset value followed by the elements in ascending order.
+
+This optimized version should have a lower weighted static assembly instruction count while maintaining the same functionality and performance characteristics as the original code.

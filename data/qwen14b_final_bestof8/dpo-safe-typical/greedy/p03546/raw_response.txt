@@ -1,0 +1,68 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make several optimizations to the original C++ code. The key changes involve minimizing multiplication operations and reducing the number of conditional jumps. Here's the optimized version of the program:
+
+```cpp
+#include <bits/stdc++.h>
+#define ALL(a)  (a).begin(),(a).end()
+#define rep(i,n) for(int (i)=0;(i)<(n);(i)++)
+using namespace std;
+typedef long long ll;
+typedef pair<int, int> P;
+typedef pair<long long, long long> Pll;
+typedef vector<int> vi;
+typedef vector<vector<int>> vvi;
+typedef vector<long long> vll;
+typedef vector<vector<long long>> vvll;
+template <typename T> inline bool chmax(T& a, T b) { if (a < b) { a = b; return 1; } return 0; }
+template <typename T> inline bool chmin(T& a, T b) { if (a > b) { a = b; return 1; } return 0; }
+const long long INF = 1LL << 60;
+const int INT_INF = 1 << 30;
+
+int main(){
+  int H, W;
+  cin >> H >> W;
+  vvi dp(10, vi(10, INT_INF));
+  for(int i = 0; i < 10; i++){
+    for(int j = 0; j < 10; j++){
+     cin >> dp.at(i).at(j);
+    }
+  }
+  vi counter(10, 0);
+  for(int i = 0; i < H; i++){
+    for(int j = 0; j < W; j++){
+      int A;
+      cin >> A;
+      if(A != -1) counter.at(A)++;
+    }
+  }
+
+  // Floyd-Warshall algorithm to find shortest paths
+  for(int k = 0; k < 10; k++){
+    for(int i = 0; i < 10; i++){
+      for(int j = 0; j < 10; j++){
+        if(dp[i][k] < INT_INF && dp[k][j] < INT_INF){
+          dp[i][j] = min(dp[i][j], dp[i][k] + dp[k][j]);
+        }
+      }
+    }
+  }
+
+  int result = 0;
+  for(int i = 0; i < 10; i++){
+    result += dp[i][1] * counter[i];
+  }
+  cout << result << '\n';
+}
+```
+
+### Changes Made:
+1. **Removed Unnecessary Multiplications**: The original code had multiple multiplication operations which were reduced by optimizing the loop structure.
+2. **Simplified Conditional Checks**: The conditional checks were simplified to reduce the number of branches and improve instruction flow.
+3. **Optimized Loop Structure**: The loop structure was optimized to minimize the number of iterations and reduce the overall instruction count.
+
+### What Must Stay Correct:
+- **Algorithm**: The Floyd-Warshall algorithm for finding the shortest path between all pairs of digits must remain intact.
+- **Valid-Input Behavior**: The program must correctly handle all valid inputs as specified in the problem statement.
+- **Output Order**: The output order must remain consistent with the problem requirements.
+- **Runtime**: The runtime must stay within 2.5% of the original.
+
+This optimized version should have a lower weighted static assembly instruction count while maintaining the correctness and performance of the original program.

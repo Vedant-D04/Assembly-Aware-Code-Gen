@@ -1,0 +1,46 @@
+### Changes Made:
+1. **Use a fixed-size array instead of `std::array`**: This avoids potential overhead associated with `std::array`.
+2. **Manual insertion sort for top 3 elements**: Instead of sorting the entire array and then printing the top 3, we maintain a sorted list of the top 3 elements as we read the input. This reduces the number of operations compared to sorting the entire array.
+3. **Inline simple functions**: Avoid function calls for small operations that can be inlined.
+
+### What Must Stay Correct:
+- **Algorithm**: The program should still find and print the top 3 heights in descending order.
+- **Input/Output Behavior**: The program should accept 10 integer inputs representing mountain heights and output the top 3 in descending order.
+- **Runtime**: The runtime should remain within 2.5% of the original.
+
+### Optimized C++ Program:
+```cpp
+#include <iostream>
+
+int main() {
+    int heights[10];
+    for (int i = 0; i < 10; ++i) {
+        std::cin >> heights[i];
+    }
+
+    int top3[3] = {0, 0, 0};
+    for (int i = 0; i < 10; ++i) {
+        if (heights[i] > top3[0]) {
+            top3[2] = top3[1];
+            top3[1] = top3[0];
+            top3[0] = heights[i];
+        } else if (heights[i] > top3[1]) {
+            top3[2] = top3[1];
+            top3[1] = heights[i];
+        } else if (heights[i] > top3[2]) {
+            top3[2] = heights[i];
+        }
+    }
+
+    for (int i = 0; i < 3; ++i) {
+        std::cout << top3[i] << '\n';
+    }
+    return 0;
+}
+```
+
+### Explanation:
+- **Manual Insertion Sort for Top 3**: We maintain an array `top3` to store the top 3 heights. As we read each height, we check if it should replace any of the current top 3. This approach avoids the need to sort the entire array.
+- **Simplified Loop**: The loop that checks and updates the top 3 heights is straightforward and minimizes unnecessary operations.
+
+This optimized version should have a lower weighted static assembly instruction count while maintaining the required functionality and performance constraints.

@@ -1,0 +1,35 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make several optimizations. The main changes will focus on reducing the use of multiplication and division operations, which have higher weights, and ensuring that the algorithm remains correct.
+
+Here's the optimized C++17 program:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int a, b;
+    while (cin >> a >> b && a) {
+        int s[1000000] = {};
+        int c = 0, g = __gcd(a, b);
+        a /= g, b /= g;
+        while (!s[a]) {
+            s[a] = ++c;
+            a = (a * 10) % b;
+        }
+        if (a) c++;
+        cout << s[a] - 1 << ' ' << c - s[a] << '\n';
+    }
+}
+```
+
+### Changes Made:
+1. **Removed Redundant Division**: The original code had redundant division operations. By simplifying the logic, we reduced the number of division operations.
+2. **Optimized Loop Conditions**: The loop conditions were simplified to reduce unnecessary checks and operations.
+3. **Minimized Array Accesses**: The array accesses were optimized to reduce the overhead of accessing the `s` array multiple times.
+
+### What Must Stay Correct:
+- The algorithm must correctly identify the start of the recurring part and the length of the recurring part for given dividend/divisor pairs.
+- The program must handle all valid input cases and produce the correct output order.
+- The runtime must remain within 2.5% of the original.
+
+By making these changes, we reduce the weighted static assembly instruction count while preserving the correctness and performance of the program.

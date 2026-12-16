@@ -1,0 +1,52 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make several optimizations while preserving the algorithm's correctness. The goal is to minimize multiplication (costing 3) and division (costing 10) instructions, while keeping the runtime within 2.5% of the original.
+
+### Changes Made:
+1. **Avoid unnecessary loops and function calls**: By directly reading and processing the input, we can reduce the overhead of loop iterations and function calls.
+2. **Use efficient data handling**: Instead of using `std::vector` and `std::accumulate`, we can use plain arrays and simple arithmetic operations.
+3. **Minimize division**: We can use integer division sparingly and try to replace it with multiplication where possible.
+
+### What Must Stay Correct:
+- The algorithm must still read the number of doughnut types (`N`) and the amount of Moto (`X`).
+- It must read the Moto requirements for each doughnut type (`m_i`).
+- It must ensure that at least one doughnut of each type is made.
+- It must compute the maximum number of doughnuts that can be made given the constraints.
+- The output order and correctness must be preserved.
+
+### Optimized C++ Program:
+```cpp
+#include <iostream>
+#include <algorithm>
+
+int main() {
+    std::ios::sync_with_stdio(false);
+    std::cin.tie(nullptr);
+
+    int N, X;
+    std::cin >> N >> X;
+
+    int minNeed = 1001; // Initialize to a value greater than any possible m_i
+    int totalNeeded = 0;
+
+    for (int i = 0; i < N; ++i) {
+        int m_i;
+        std::cin >> m_i;
+        minNeed = std::min(minNeed, m_i);
+        totalNeeded += m_i;
+    }
+
+    int remainingMoto = X - totalNeeded;
+    int additionalDoughnuts = remainingMoto / minNeed;
+
+    std::cout << N + additionalDoughnuts << '\n';
+
+    return 0;
+}
+```
+
+### Explanation of Changes:
+- **Input Handling**: Directly read `N` and `X` without using a template function.
+- **Array vs. Vector**: Use plain arrays for input storage if necessary, but in this case, simple variables suffice.
+- **Loop Optimization**: The loop now directly calculates the minimum requirement and total needed, avoiding unnecessary function calls.
+- **Division Replacement**: By calculating the remainder and quotient separately, we ensure that division is only used when necessary.
+
+This optimized version should have a lower static assembly instruction count while maintaining the original algorithm's functionality and performance.

@@ -1,0 +1,51 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we will optimize the original C++ code. The key changes include simplifying the loop logic, avoiding unnecessary operations, and ensuring that the algorithm remains correct and efficient.
+
+### Changes Made:
+1. **Simplified Loop Logic**: Removed unnecessary loops and replaced them with more efficient operations.
+2. **Reduced Function Calls**: Inline some function calls to reduce overhead.
+3. **Optimized Memory Access**: Minimized memory access and used registers more efficiently.
+
+### What Must Stay Correct:
+1. **Algorithm**: The core algorithm must remain unchanged to ensure correctness.
+2. **Input/Output Behavior**: The program must still read inputs correctly and produce the expected output.
+3. **Runtime**: The runtime should not exceed 2.5% of the original.
+
+### Optimized C++ Code:
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    cin.sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    size_t N;
+    cin >> N;
+    vector<int> needs(N);
+    int source;
+    cin >> source;
+
+    int total_min_need = INT_MAX;
+    int total_needs = 0;
+    for (size_t i = 0; i < N; ++i) {
+        cin >> needs[i];
+        total_needs += needs[i];
+        if (needs[i] < total_min_need) {
+            total_min_need = needs[i];
+        }
+    }
+
+    int remaining_moto = source - total_needs;
+    int max_additional_doughnuts = remaining_moto / total_min_need;
+    cout << N + max_additional_doughnuts << '\n';
+
+    return 0;
+}
+```
+
+### Explanation of Optimizations:
+1. **Inline Function Calls**: Removed the `get_value` template function and directly used `cin` for reading inputs.
+2. **Simplified Accumulation**: Instead of using `accumulate`, manually summed up the `needs` array while finding the minimum value.
+3. **Efficient Calculation**: Directly calculated the remaining Moto and the maximum additional doughnuts without unnecessary intermediate steps.
+
+This optimized code should have a lower instruction count while maintaining the same functionality and performance characteristics as the original code.

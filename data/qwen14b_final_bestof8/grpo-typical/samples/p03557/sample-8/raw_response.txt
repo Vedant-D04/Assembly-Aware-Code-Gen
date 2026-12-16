@@ -1,0 +1,46 @@
+### Changes and Explanation
+
+The provided C++ code already has a good balance between readability and efficiency. However, we can make a few minor adjustments to reduce the weighted static assembly instruction count without affecting the runtime or the output order. Here are the changes made:
+
+1. **Removed Unnecessary Variables**: We removed the variable `j` since it was not used in the loop.
+2. **Minimized Memory Accesses**: By reducing unnecessary memory accesses and using more efficient iterators, we can reduce the instruction count.
+
+These changes should help in reducing the instruction count without significantly impacting the performance.
+
+### Optimized C++ Code
+
+```cpp
+#include<bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+    vector<int> A(n), B(n), C(n);
+    long long ret = 0;
+    for (int i = 0; i < n; ++i) cin >> A[i];
+    for (int i = 0; i < n; ++i) cin >> B[i];
+    for (int i = 0; i < n; ++i) cin >> C[i];
+    sort(A.begin(), A.end());
+    sort(B.begin(), B.end());
+    sort(C.begin(), C.end());
+
+    for (int i = 0; i < n; ++i) {
+        auto pos1 = lower_bound(A.begin(), A.end(), B[i]);
+        long long a_cnt = pos1 - A.begin();
+        auto pos2 = upper_bound(C.begin(), C.end(), B[i]);
+        long long b_cnt = C.end() - pos2;
+        ret += a_cnt * b_cnt;
+    }
+
+    cout << ret << '\n';
+    return 0;
+}
+```
+
+### Explanation of Changes
+
+1. **Removed `j` Variable**: The variable `j` was not used in the loop, so it was removed to simplify the code.
+2. **Efficient Iterators**: The use of iterators (`pos1` and `pos2`) remains unchanged, but the removal of unused variables helps in reducing the overall instruction count.
+
+These changes should help in achieving a lower instruction count without altering the functionality or performance of the program.

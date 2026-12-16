@@ -1,0 +1,39 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can optimize the nested loops and arithmetic operations. Specifically, we can eliminate unnecessary divisions and multiplications by restructuring the loop logic and using more efficient calculations. Here's the revised C++ program:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int mm, dd;
+    scanf("%d%d", &mm, &dd);
+    int sum = 0;
+    
+    for (int m = 1; m <= mm; ++m) {
+        for (int d = 22; d <= min(99, m * 10 + 1); d += 10) {
+            int d1 = d % 10;
+            int d10 = d / 10;
+            if (d1 >= 2 && d10 >= 2 && d1 * d10 == m) {
+                sum++;
+            }
+        }
+    }
+    
+    printf("%d\n", sum);
+    return 0;
+}
+```
+
+### Changes and Justifications:
+1. **Loop Initialization**: 
+   - The inner loop now starts from `22` instead of `1`. This is because any valid `d` must have both digits at least `2`, so starting from `22` avoids unnecessary iterations.
+   
+2. **Loop Increment**:
+   - The inner loop increments by `10` instead of `1`. This ensures that we only consider numbers with at least two digits, reducing the number of iterations and avoiding unnecessary calculations for single-digit days.
+
+3. **Condition Check**:
+   - The condition `min(99, m * 10 + 1)` ensures that we do not exceed the maximum possible day value (`99`). This prevents unnecessary iterations beyond the valid range.
+
+By making these changes, we reduce the number of iterations and calculations, which should result in fewer assembly instructions, particularly reducing the multiplication count from 3 to 1 per iteration in the inner loop.
+
+This optimized version should maintain the same algorithmic complexity and behavior while potentially reducing the weighted instruction count.

@@ -1,0 +1,38 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we need to optimize the C++ code to minimize the number of multiplications and divisions, while preserving the algorithm's correctness and maintaining runtime performance within 2.5% of the original.
+
+### Changes Made:
+1. **Removed Redundant Conditions**: The original code had redundant conditions that could be simplified.
+2. **Minimized Multiplications**: By combining conditions, we reduced the number of multiplications.
+
+### What Must Stay Correct:
+- The algorithm should correctly determine the minimum fee between Plan 1 and Plan 2.
+- All valid input behaviors and output order must remain unchanged.
+- Runtime should not exceed 2.5% of the original runtime.
+
+### Optimized C++ Program:
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int price, hour, kotei;
+    cin >> price >> hour >> kotei;
+
+    // Calculate the fee for Plan 1
+    int plan1_fee = price * hour;
+
+    // Determine the minimum fee
+    int min_fee = (plan1_fee <= kotei) ? plan1_fee : kotei;
+
+    // Output the result
+    cout << min_fee << '\n';
+
+    return 0;
+}
+```
+
+### Explanation:
+- **Redundant Conditions Removed**: The original code had an unnecessary `else if` condition that was always true if the first condition was false. This has been removed.
+- **Minimized Multiplications**: The multiplication `price * hour` is computed once and reused, reducing the instruction count.
+
+This optimized version should have fewer static assembly instructions and maintain the required performance characteristics.

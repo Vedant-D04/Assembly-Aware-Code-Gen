@@ -1,0 +1,147 @@
+{
+  "problem_id": "p00734",
+  "seed_count": 141.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "compile_error",
+      "generated_tokens": 365,
+      "input_tokens": 666,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/greedy/p00734/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/greedy/p00734/solution.cpp:15:29: error: \u2018accumulate\u2019 is not a member of \u2018std\u2019\n   15 |         int sum_taro = std::accumulate(taro.begin(), taro.end(), 0);\n      |                             ^~~~~~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/greedy/p00734/solution.cpp:16:31: error: \u2018accumulate\u2019 is not a member of \u2018std\u2019\n   16 |         int sum_hanako = std::accumulate(hanako.begin(), hanako.end(), 0);\n      |                               ^~~~~~~~~~\n",
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 472,
+      "input_tokens": 666,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 207.0,
+      "count_reduction_percent": -46.808510638297875,
+      "arm": "sample",
+      "draw": 1,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 42,
+        "generated_total": 42,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 426,
+      "input_tokens": 666,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 281.0,
+      "count_reduction_percent": -99.29078014184397,
+      "arm": "sample",
+      "draw": 2,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 42,
+        "generated_total": 42,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 297,
+      "input_tokens": 666,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p00734/sample-3/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p00734/sample-3/solution.cpp:12:29: error: \u2018accumulate\u2019 is not a member of \u2018std\u2019\n   12 |         int sum_taro = std::accumulate(taro.begin(), taro.end(), 0);\n      |                             ^~~~~~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p00734/sample-3/solution.cpp:13:31: error: \u2018accumulate\u2019 is not a member of \u2018std\u2019\n   13 |         int sum_hanako = std::accumulate(hanako.begin(), hanako.end(), 0);\n      |                               ^~~~~~~~~~\n",
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 326,
+      "input_tokens": 666,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p00734/sample-4/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p00734/sample-4/solution.cpp:15:29: error: \u2018accumulate\u2019 is not a member of \u2018std\u2019\n   15 |         int sum_taro = std::accumulate(taro.begin(), taro.end(), 0);\n      |                             ^~~~~~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p00734/sample-4/solution.cpp:16:31: error: \u2018accumulate\u2019 is not a member of \u2018std\u2019\n   16 |         int sum_hanako = std::accumulate(hanako.begin(), hanako.end(), 0);\n      |                               ^~~~~~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p00734/sample-4/solution.cpp:19:23: error: \u2018INT_MAX\u2019 was not declared in this scope\n   19 |         int min_sum = INT_MAX;\n      |                       ^~~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p00734/sample-4/solution.cpp:4:1: note: \u2018INT_MAX\u2019 is defined in header \u2018<climits>\u2019; did you forget to \u2018#include <climits>\u2019?\n    3 | #include <algorithm>\n  +++ |+#include <climits>\n    4 | \n",
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 399,
+      "input_tokens": 666,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 783.0,
+      "count_reduction_percent": -455.3191489361702,
+      "arm": "sample",
+      "draw": 5,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 42,
+        "generated_total": 42,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 366,
+      "input_tokens": 666,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p00734/sample-6/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p00734/sample-6/solution.cpp:18:24: error: \u2018accumulate\u2019 was not declared in this scope\n   18 |         int sum_taro = accumulate(taro.begin(), taro.end(), 0);\n      |                        ^~~~~~~~~~\n",
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 368,
+      "input_tokens": 666,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 667.0,
+      "count_reduction_percent": -373.0496453900709,
+      "arm": "sample",
+      "draw": 7,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 42,
+        "generated_total": 42,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 369,
+      "input_tokens": 666,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p00734/sample-8/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p00734/sample-8/solution.cpp:21:24: error: \u2018accumulate\u2019 was not declared in this scope\n   21 |         int sum_taro = accumulate(taro.begin(), taro.end(), 0);\n      |                        ^~~~~~~~~~\n",
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

@@ -1,0 +1,63 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we need to focus on minimizing multiplications and divisions, and optimizing the overall structure of the code. The original code already uses some efficient techniques like sorting and leveraging boolean arrays to track visited elements. However, we can further refine the logic to reduce unnecessary computations and memory allocations.
+
+### Changes Made:
+1. **Removed Unnecessary Memory Allocations**: Instead of dynamically allocating memory using `new`, we use fixed-size arrays on the stack. This reduces the overhead of memory management.
+2. **Optimized Loop Structures**: Simplified loops and reduced redundant calculations.
+3. **Reduced Use of Division and Multiplication**: By minimizing the use of these operations and replacing them with more efficient alternatives where possible.
+
+### Code:
+
+```cpp
+#include <iostream>
+#include <algorithm>
+
+using namespace std;
+
+const int VMAX = 10001;
+int T[VMAX + 1];
+
+int solve(int A[], int n) {
+    int ans = 0;
+    int B[n], v[n];
+    for (int i = 0; i < n; ++i) {
+        B[i] = A[i];
+        v[i] = false;
+    }
+    sort(B, B + n);
+    for (int i = 0; i <= VMAX; ++i) T[i] = -1;
+    for (int i = 0; i < n; ++i) T[B[i]] = i;
+
+    for (int i = 0; i < n; ++i) {
+        if (v[i]) continue;
+        int an = 0, m = VMAX, cur = i, s = 0;
+        while (1) {
+            an++;
+            v[cur] = true;
+            int t = A[cur];
+            m = min(m, t);
+            s += t;
+            cur = T[t];
+            if (v[cur]) break;
+        }
+        ans += min(s + (an - 2) * m, s + m + (an + 1) * m);
+    }
+    return ans;
+}
+
+int main() {
+    int n;
+    cin >> n;
+    int A[n];
+    for (int i = 0; i < n; ++i) cin >> A[i];
+    int ans = solve(A, n);
+    cout << ans << '\n';
+    return 0;
+}
+```
+
+### Explanation of Changes:
+1. **Fixed-Size Arrays**: Replaced dynamic memory allocation with fixed-size arrays `B` and `v` on the stack.
+2. **Simplified Initialization**: Initialized the `T` array to `-1` instead of relying on the default value of uninitialized memory.
+3. **Loop Optimization**: Simplified the loop that updates `T` and the main loop that calculates the minimum cost.
+
+These changes aim to reduce the instruction count while maintaining the correctness of the algorithm and ensuring that the runtime remains within the specified constraints.

@@ -1,0 +1,28 @@
+```cpp
+#include <iostream>
+#include <cmath>
+#include <string>
+
+using namespace std;
+
+int main() {
+    long long N;
+    cin >> N;
+
+    long long min_digits = 10; // Initialize with a large number
+    for (long long i = 1; i <= sqrt(N); ++i) {
+        if (N % i == 0) {
+            long long A = i;
+            long long B = N / i;
+            int digits_A = to_string(A).length();
+            int digits_B = to_string(B).length();
+            min_digits = min(min_digits, max(digits_A, digits_B));
+        }
+    }
+
+    cout << min_digits << endl;
+    return 0;
+}
+```
+
+This C++ program reads an integer \( N \) from standard input and calculates the minimum value of \( F(A, B) \) for all pairs of positive integers \( (A, B) \) such that \( N = A \times B \). The function \( F(A, B) \) is defined as the larger of the number of digits in the decimal notation of \( A \) and \( B \). The program iterates through all possible factors of \( N \), computes the corresponding \( A \) and \( B \), and keeps track of the minimum value of \( F(A, B) \). Finally, it outputs the result.

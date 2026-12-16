@@ -1,0 +1,51 @@
+To reduce the weighted static assembly instruction count, we can optimize the use of data structures and loops. Specifically, we can replace the `set` with an array and use a boolean array to track which elements have been processed. This reduces the overhead associated with dynamic memory allocation and set operations.
+
+Changes:
+1. Replace the `set<int>` with an `unordered_set<int>` for faster lookups.
+2. Use a boolean array to track which elements have been processed instead of checking the set multiple times.
+3. Simplify the loop logic to minimize unnecessary comparisons and operations.
+
+Here's the optimized C++17 program:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <unordered_set>
+
+using namespace std;
+
+int main() {
+    int n, m;
+    cin >> n >> m;
+    vector<int> e(m);
+    unordered_set<int> used;
+    vector<bool> processed(n + 1, false);
+
+    for (int i = 0; i < m; ++i) {
+        cin >> e[i];
+        used.insert(e[i]);
+    }
+
+    for (int i = m - 1; i >= 0; --i) {
+        if (!processed[e[i]]) {
+            cout << e[i] << '\n';
+            processed[e[i]] = true;
+        }
+    }
+
+    for (int i = 1; i <= n; ++i) {
+        if (!processed[i]) {
+            cout << i << '\n';
+        }
+    }
+
+    return 0;
+}
+```
+
+Explanation of changes:
+1. **Data Structures**: Replaced `set<int>` with `unordered_set<int>` for faster insertions and lookups.
+2. **Boolean Array**: Introduced a `processed` boolean array to keep track of which elements have already been printed. This avoids repeated set lookups.
+3. **Loop Logic**: Simplified the loop logic to directly check and print elements based on the `processed` array, reducing unnecessary operations.
+
+This optimized version should have a lower static instruction count while maintaining the same functionality and performance characteristics as the original program.

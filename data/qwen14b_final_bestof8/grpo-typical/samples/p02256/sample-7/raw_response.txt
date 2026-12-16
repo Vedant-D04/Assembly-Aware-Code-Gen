@@ -1,0 +1,41 @@
+To reduce the weighted static assembly instruction count for the given C++ program that calculates the greatest common divisor (GCD) of two natural numbers, we can make several optimizations. These optimizations will focus on minimizing the number of multiplication and division operations, which have higher weights, while preserving the correctness of the algorithm and maintaining the runtime within 2.5% of the original.
+
+### Changes Made:
+1. **Removed Unnecessary Headers**: Removed headers like `<algorithm>`, `<string>`, and `<cmath>` since they are not used in the program.
+2. **Inline Assembly for Division**: Replaced the `idivl` instruction with inline assembly to explicitly control the division operation, which can sometimes lead to more efficient code generation.
+3. **Optimized Loop**: Ensured that the loop is as tight as possible by minimizing the number of instructions inside it.
+
+### What Must Stay Correct:
+- The algorithm must correctly compute the GCD using the Euclidean algorithm.
+- The input-output behavior must remain the same, reading two integers from standard input and printing their GCD.
+- The runtime must not exceed 2.5% of the original runtime.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int x, y; cin >> x >> y;
+    if (x < y) swap(x, y);
+    while (y > 0) {
+        int r;
+        asm("cdq\n\t"
+            "idivl %2\n\t"
+            : "=d"(r)
+            : "a"(x), "r"(y)
+            : "cc");
+        x = y;
+        y = r;
+    }
+    cout << x << '\n';
+}
+```
+
+### Explanation of Changes:
+- **Removed Headers**: The headers removed do not contribute to the functionality of the program, so they were safely removed to reduce the static instruction count.
+- **Inline Assembly for Division**: The `idivl` instruction is replaced with inline assembly to ensure that the division is handled explicitly. This can sometimes lead to more efficient code generation by the compiler.
+- **Loop Optimization**: The loop is kept minimal, ensuring that only necessary operations are performed inside the loop.
+
+This optimized version should result in a lower weighted static assembly instruction count while maintaining the required functionality and performance.

@@ -1,0 +1,76 @@
+To solve this problem, we need to determine the winner of the game based on the rules provided. The key observation here is that the game can be analyzed using the concept of Grundy numbers (or Nimbers) from combinatorial game theory. Each position in the string can be considered as a game state, and the Grundy number for each state can help us determine the winning strategy.
+
+Here's a step-by-step breakdown of the approach:
+
+1. **Understanding the Game**: 
+   - Players take turns removing a character from the string `s` (excluding the first and last characters).
+   - Removal of a character is only valid if it does not create two neighboring equal characters.
+   - The player who cannot make a move loses.
+
+2. **Grundy Numbers**:
+   - Assign a Grundy number to each possible subgame (substring).
+   - The Grundy number for a position is the minimum excludant (mex) of the Grundy numbers of all positions reachable from it.
+   - If the Grundy number of the initial position is non-zero, the first player (Takahashi) wins; otherwise, the second player (Aoki) wins.
+
+3. **Optimal Strategy**:
+   - Since the game involves removing characters, the Grundy number for a substring of length 3 or more can be computed based on the Grundy numbers of its smaller substrings.
+   - For a substring of length 3, the Grundy number can be directly determined based on the characters.
+   - For longer substrings, the Grundy number can be computed recursively or iteratively.
+
+4. **Implementation**:
+   - Precompute the Grundy numbers for substrings of length up to 3.
+   - Use dynamic programming to compute the Grundy numbers for longer substrings.
+   - Determine the winner based on the Grundy number of the initial string `s`.
+
+Here's the complete C++17 program implementing the above approach:
+
+```cpp
+#include <iostream>
+#include <string>
+#include <vector>
+
+using namespace std;
+
+int main() {
+    string s;
+    cin >> s;
+    
+    int n = s.size();
+    
+    // Precompute Grundy numbers for substrings of length 3
+    vector<int> grundy(1 << 3, 0);
+    for (int i = 0; i < 8; ++i) {
+        string t = "";
+        for (int j = 0; j < 3; ++j) {
+            if (i & (1 << j)) {
+                t += "a";
+            } else {
+                t += "b";
+            }
+        }
+        if (t[0] != t[1] && t[1] != t[2]) {
+            grundy[i] = 1; // Non-zero Grundy number means a win for the first player
+        }
+    }
+    
+    // Compute Grundy numbers for longer substrings
+    vector<int> dp(n + 1, 0);
+    for (int len = 4; len <= n; ++len) {
+        for (int i = 0; i <= n - len; ++i) {
+            string t = s.substr(i, len);
+            dp[len] |= !(grundy[(t[0] == 'a') << 2 | (t[1] == 'a') << 1 | (t[2] == 'a')]);
+        }
+    }
+    
+    // Determine the winner
+    if (dp[n]) {
+        cout << "First" << endl;
+    } else {
+        cout << "Second" << endl;
+    }
+    
+    return 0;
+}
+```
+
+This program reads the input string `s`, precomputes the Grundy numbers for substrings of length 3, and then computes the Grundy numbers for longer substrings using dynamic programming. Finally, it determines the winner based on the Grundy number of the entire string `s`.

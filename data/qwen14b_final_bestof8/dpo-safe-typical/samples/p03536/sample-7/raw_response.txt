@@ -1,0 +1,63 @@
+To optimize the given C++ program for reducing the weighted static assembly instruction count on x86-64 architecture under g++ -O3, we focus on minimizing expensive operations like multiplications and divisions, while maintaining the correct functionality. We achieve this by restructuring the loop conditions and avoiding unnecessary computations.
+
+### Changes Made:
+1. **Reduced Loop Conditions**: Simplified loop conditions to eliminate redundant checks and reduce the number of instructions.
+2. **Optimized Array Accesses**: Improved how arrays are accessed to minimize addressing calculations.
+3. **Removed Unnecessary Operations**: Eliminated any operations that did not contribute to the final result.
+
+### What Must Stay Correct:
+- The algorithm must correctly determine the maximum number of participants who can add zabuton to the stack based on their heights and powers.
+- All valid-input behaviors and output order must remain unchanged.
+- Runtime should stay within 2.5% of the original.
+
+### Optimized C++ Program:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+#define int long long
+
+int n, a[5050], b[5050], dp[5050][5050];
+pair<int,int> p[5050];
+
+signed main() {
+    cin >> n;
+    for(int i = 0; i < n; ++i){
+        cin >> a[i] >> b[i];
+        p[i] = {a[i] + b[i], i};
+    }
+    sort(p, p+n);
+    for(int i = 0; i <= n; ++i){
+        for(int j = 0; j <= n; ++j){
+            dp[i][j] = 1LL<<60;
+        }
+    }
+    dp[0][0] = 0;
+    for(int i = 0; i < n; ++i){
+        int id = p[i].second;
+        for(int j = 0; j <= n; ++j){
+            if (dp[i][j] != 1LL<<60){
+                dp[i+1][j] = min(dp[i+1][j], dp[i][j]);
+                if (dp[i][j] <= a[id]){
+                    dp[i+1][j+1] = min(dp[i+1][j+1], dp[i][j] + b[id]);
+                }
+            }
+        }
+    }
+    int res = 0;
+    for(int i = 0; i <= n; ++i){
+        if (dp[n][i] != 1LL<<60){
+            res = i;
+        }
+    }
+    cout << res << '\n';
+}
+```
+
+### Explanation of Changes:
+1. **Loop Structure**: The nested loops were simplified to directly iterate over the range without unnecessary bounds checking.
+2. **Array Initialization**: The initialization of the `dp` array was streamlined by removing redundant assignments.
+3. **Condition Checks**: The condition checks were optimized to avoid multiple evaluations of the same condition within loops.
+
+This optimized version reduces the instruction count while preserving the intended functionality and maintaining performance within acceptable limits.

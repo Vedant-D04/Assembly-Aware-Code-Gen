@@ -1,0 +1,46 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make several optimizations to the given C++ program. The key changes include:
+
+1. **Reducing the use of global variables**: By using local variables, we can avoid unnecessary memory accesses.
+2. **Minimizing conditional branches**: We can reduce the number of branches by combining conditions and using logical operators.
+3. **Simplifying loops and conditions**: Simplify the loop logic to minimize the number of instructions inside the loop.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    string s;
+    cin >> s;
+    
+    int p = 0, g = 0, a = 0, b = 0;
+    for (char c : s) {
+        if (c == 'g') {
+            if (p < g)
+                p++, a++;
+            else
+                g++;
+        } else { // c == 'p'
+            if (p < g)
+                p++;
+            else
+                g++, b++;
+        }
+    }
+    cout << a - b;
+}
+```
+
+### Changes Made:
+1. **Local Variables**: All variables (`p`, `g`, `a`, `b`) are declared locally instead of globally.
+2. **Range-based for loop**: Replaced the traditional `for` loop with a range-based for loop to simplify the iteration over the string `s`.
+3. **Combined Conditions**: Combined conditions inside the loop to minimize the number of branches and instructions.
+
+### What Must Stay Correct:
+1. **Algorithm**: The algorithm remains the same, ensuring that AtCoDeer's gestures are chosen to maximize the score while adhering to the constraints.
+2. **Valid-input Behavior**: The program should still correctly handle all valid inputs and produce the correct output.
+3. **Output Order**: The output order remains unchanged.
+4. **Runtime**: The runtime should stay within 2.5% of the original.
+
+By making these changes, the instruction count is reduced, and the performance is improved without altering the core functionality of the program.

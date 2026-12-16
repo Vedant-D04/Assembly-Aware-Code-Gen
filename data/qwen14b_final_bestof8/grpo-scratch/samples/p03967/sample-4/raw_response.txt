@@ -1,0 +1,38 @@
+```cpp
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    string s;
+    cin >> s;
+    
+    int n = s.size();
+    int rockCount = 0;
+    int paperCount = 0;
+    int score = 0;
+    
+    for (char c : s) {
+        if (c == 'g') { // TopCoDeer plays Rock
+            if (rockCount > paperCount) {
+                score++;
+                paperCount++;
+            } else {
+                rockCount++;
+            }
+        } else { // TopCoDeer plays Paper
+            if (paperCount < rockCount) {
+                score++;
+                rockCount++;
+            } else {
+                paperCount++;
+            }
+        }
+    }
+    
+    cout << score << endl;
+    return 0;
+}
+```
+
+This C++ program reads the input string `s` which represents TopCoDeer's gestures for each turn. It then calculates AtCoDeer's optimal strategy to maximize his score by ensuring he always follows the game's condition and plays gestures that maximize his wins over losses. The final score is printed as the output.

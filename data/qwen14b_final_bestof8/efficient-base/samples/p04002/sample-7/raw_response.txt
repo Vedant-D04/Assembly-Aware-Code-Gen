@@ -1,0 +1,83 @@
+To solve this problem efficiently, we need to consider the constraints and the nature of the problem. Given the large dimensions of the grid (up to \(10^9 \times 10^9\)), direct computation of all possible 3x3 subrectangles is infeasible. Instead, we focus on counting the occurrences of black cells within potential 3x3 subrectangles.
+
+Here's a step-by-step approach:
+
+1. **Input Handling**: Read the input values efficiently using `scanf`.
+2. **Count Black Cells**: Count the number of black cells in the grid.
+3. **Calculate Subrectangles**: For each possible 3x3 subrectangle, calculate how many black cells it contains. This is done by considering the overlapping nature of 3x3 subrectangles.
+4. **Output Results**: Count how many 3x3 subrectangles contain exactly \(j\) black cells for \(j = 0\) to \(9\).
+
+Given the constraints, the key is to avoid iterating over all possible 3x3 subrectangles directly, which would be computationally expensive. Instead, we focus on counting the overlaps and contributions of each black cell to different 3x3 subrectangles.
+
+Here is the complete C++17 program implementing this approach:
+
+```cpp
+#include <cstdio>
+#include <vector>
+#include <algorithm>
+
+using namespace std;
+
+typedef long long ll;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    ll H, W, N;
+    scanf("%lld %lld %lld", &H, &W, &N);
+
+    vector<pair<ll, ll>> blackCells(N);
+    for (ll i = 0; i < N; ++i) {
+        scanf("%lld %lld", &blackCells[i].first, &blackCells[i].second);
+    }
+
+    // Sort black cells for easier processing
+    sort(blackCells.begin(), blackCells.end());
+
+    // Initialize counters for each j from 0 to 9
+    vector<ll> countJ(10, 0);
+
+    // Iterate over each black cell
+    for (const auto& [r, c] : blackCells) {
+        // Calculate the number of 3x3 subrectangles containing this cell
+        ll left = max(1LL, c - 2);
+        ll right = min(W, c + 1);
+        ll top = max(1LL, r - 2);
+        ll bottom = min(H, r + 1);
+
+        // Number of 3x3 subrectangles containing this cell
+        ll numSubrectangles = (right - left + 1) * (bottom - top + 1);
+
+        // Each 3x3 subrectangle containing this cell contributes 1 to the count of j=1
+        countJ[1] += numSubrectangles;
+
+        // Subtract the contribution from j=1 to j=2, ..., j=9
+        for (int j = 2; j <= 9; ++j) {
+            countJ[j] -= countJ[j - 1];
+        }
+    }
+
+    // Total number of 3x3 subrectangles
+    ll totalSubrectangles = (H - 2) * (W - 2);
+
+    // Adjust countJ[0] based on totalSubrectangles and countJ[1]
+    countJ[0] = totalSubrectangles - countJ[1];
+
+    // Output the results
+    for (int j = 0; j <= 9; ++j) {
+        printf("%lld\n", countJ[j]);
+    }
+
+    return 0;
+}
+```
+
+### Explanation:
+- **Input Handling**: We read the dimensions of the grid \(H\) and \(W\), and the number of black cells \(N\). Then, we read the coordinates of the black cells.
+- **Sorting**: We sort the black cells to facilitate the counting process.
+- **Counting Subrectangles**: For each black cell, we determine the range of 3x3 subrectangles that include it. We then update the counts for \(j = 1\) to \(j = 9\) based on how many times each black cell contributes to these subrectangles.
+- **Adjusting Counts**: We adjust the counts for \(j = 0\) based on the total number of 3x3 subrectangles and the counts for \(j = 1\) to \(j = 9\).
+- **Output**: Finally, we print the counts for each \(j\) from 0 to 9.
+
+This approach ensures that we efficiently count the required subrectangles without explicitly enumerating them, making it suitable for the large input sizes specified in the problem.

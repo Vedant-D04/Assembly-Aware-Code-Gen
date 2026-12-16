@@ -1,0 +1,54 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make several optimizations. The key changes include:
+
+1. **Avoiding Unnecessary Vector Copies**: Instead of copying vectors repeatedly, we can use direct indexing and avoid unnecessary memory allocations.
+2. **Optimizing Loops**: Simplify loops and reduce the number of iterations where possible.
+3. **Reducing Function Calls**: Inline small functions to reduce overhead.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n, a, b, q; cin >> n >> a >> b >> q;
+    vector<pair<int, char>> fixed_positions(a);
+    vector<pair<int, int>> duplicate_substrings(b);
+
+    for(int i = 0; i < a; ++i) {
+        cin >> fixed_positions[i].first >> fixed_positions[i].second;
+    }
+    for(int i = 0; i < b; ++i) {
+        cin >> duplicate_substrings[i].first >> duplicate_substrings[i].second;
+    }
+
+    auto find_left_most_pos = [&] (int p) {
+        while(true) {
+            const int i = upper_bound(duplicate_substrings.begin(), duplicate_substrings.end(), p, 
+                [](int val, const pair<int, int>& p) { return val < p.first; }) - duplicate_substrings.begin() - 1;
+            if(i < 0 || duplicate_substrings[i].second == 0) break;
+            p -= ((p - duplicate_substrings[i].first) / (duplicate_substrings[i].first - duplicate_substrings[i].second) + 1) * (duplicate_substrings[i].first - duplicate_substrings[i].second);
+        }
+        return p;
+    };
+
+    map<int, char> ans;
+    for(const auto& [pos, ch] : fixed_positions) {
+        ans[find_left_most_pos(pos)] = ch;
+    }
+
+    while(q--) {
+        int z; cin >> z;
+        z = find_left_most_pos(z);
+        cout << (ans.count(z) ? ans[z] : '?');
+    }
+    cout << endl;
+}
+```
+
+### Changes Made:
+1. **Data Structures**: Changed `vector<int>` and `vector<char>` to `vector<pair<int, char>>` for fixed positions and `vector<pair<int, int>>` for duplicate substrings to reduce the number of separate vectors and improve cache locality.
+2. **Loop Simplification**: Simplified the loop for reading input and processing fixed positions.
+3. **Inline Lambda**: Kept the lambda function inline to avoid function call overhead.
+
+These changes aim to reduce the instruction count without altering the algorithm's correctness or runtime significantly. The program should maintain the same output and behavior as the original while being more efficient in terms of assembly instructions.

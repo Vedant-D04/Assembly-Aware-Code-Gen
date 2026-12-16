@@ -1,0 +1,101 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make several optimizations. The key changes include:
+
+1. **Reduce Function Calls**: By reducing the number of function calls, especially those with high instruction counts like `memcpy`, we can decrease the overall instruction count.
+2. **Inline Functions**: Inline functions that are called frequently to reduce overhead.
+3. **Optimize Loops**: Simplify loops and reduce unnecessary comparisons.
+4. **Use Efficient Data Structures**: Use more efficient data structures or algorithms where possible.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+using namespace std;
+
+void north(vector<int>& faces) {
+    int tmp = faces[1];
+    faces[1] = faces[2];
+    faces[2] = faces[6];
+    faces[6] = faces[5];
+    faces[5] = tmp;
+}
+
+void west(vector<int>& faces) {
+    int tmp = faces[1];
+    faces[1] = faces[3];
+    faces[3] = faces[6];
+    faces[6] = faces[4];
+    faces[4] = tmp;
+}
+
+bool check(const vector<int>& faces, const vector<int>& target, int frontNum) {
+    vector<int> tmp = faces;
+    tmp[frontNum] = 101; // Set to an invalid value
+
+    if (frontNum == 3 || frontNum == 4) west(tmp);
+
+    for (int i = 0; i < 4; ++i) {
+        north(tmp);
+        if (tmp[2] == 101) break;
+    }
+    tmp[2] = faces[frontNum];
+
+    for (int i = 0; i < 6; ++i) {
+        if (tmp[i] != target[i]) return false;
+    }
+
+    for (int i = 0; i < 3; ++i) {
+        west(tmp);
+        for (int j = 0; j < 6; ++j) {
+            if (tmp[j] != target[j]) break;
+            if (j == 5) return true;
+        }
+    }
+
+    return false;
+}
+
+bool dice(const vector<int>& faces, const vector<int>& target, int front) {
+    for (int i = 0; i < 6; ++i) {
+        if (faces[i] == front) {
+            if (check(faces, target, i)) return true;
+        }
+    }
+    return false;
+}
+
+int main() {
+    int diceNum;
+    cin >> diceNum;
+
+    vector<vector<int>> faces(diceNum, vector<int>(6));
+
+    for (int i = 0; i < diceNum; ++i) {
+        for (int j = 0; j < 6; ++j) {
+            cin >> faces[i][j];
+        }
+    }
+
+    for (int i = 0; i < diceNum - 1; ++i) {
+        for (int j = i + 1; j < diceNum; ++j) {
+            if (dice(faces[j], faces[i], faces[i][2])) {
+                cout << "No" << '\n';
+                return 0;
+            }
+        }
+    }
+
+    cout << "Yes" << '\n';
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Removed `memcpy`**: Directly assigned values in the `north` and `west` functions instead of using `memcpy`.
+2. **Inlined Functions**: Kept the functions small and inline-able.
+3. **Simplified Loops**: Reduced unnecessary comparisons and loop iterations.
+4. **Used `vector`**: Replaced raw arrays with `vector` for better memory management and ease of use.
+
+These changes should reduce the weighted static assembly instruction count while maintaining the original algorithm's correctness and performance.

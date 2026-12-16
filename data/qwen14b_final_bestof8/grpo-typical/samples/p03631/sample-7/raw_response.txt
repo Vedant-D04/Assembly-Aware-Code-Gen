@@ -1,0 +1,42 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can optimize the C++ code by avoiding the use of strings and directly manipulating integers. This will help in reducing the number of instructions, especially those involving multiplication and division.
+
+### Changes Made:
+1. **Avoided String Usage**: Instead of reading the input as a string and comparing characters, we read the input as an integer and perform arithmetic operations to check for palindromic properties.
+2. **Direct Integer Manipulation**: By extracting digits using division and modulus operations, we can directly compare the first and last digits of the number.
+
+### What Must Stay Correct:
+- The algorithm must still determine if the three-digit number is a palindrome.
+- The input and output behavior must remain the same.
+- The runtime should not exceed 2.5% of the original.
+
+### Optimized C++ Code:
+```cpp
+#include <iostream>
+
+int main() {
+    int n;
+    std::cin >> n;
+
+    // Extract digits
+    int hundreds = n / 100;
+    int ones = n % 10;
+
+    if (hundreds == ones) {
+        std::cout << "Yes\n";
+    } else {
+        std::cout << "No\n";
+    }
+
+    return 0;
+}
+```
+
+### Explanation:
+- **Input Reading**: We read the input directly into an integer `n`.
+- **Digit Extraction**: 
+  - `hundreds` is obtained by integer division of `n` by 100.
+  - `ones` is obtained by taking the remainder of `n` when divided by 10.
+- **Comparison**: We compare `hundreds` and `ones` to determine if the number is a palindrome.
+- **Output**: Based on the comparison, we print "Yes" or "No".
+
+This approach reduces the number of instructions by avoiding string manipulations and leveraging integer arithmetic, which is more efficient in terms of both instruction count and execution time.

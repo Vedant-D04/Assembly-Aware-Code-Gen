@@ -1,0 +1,75 @@
+To solve this problem, we need to consider the operations allowed on the string \( S \) and how they affect the possible configurations of the string. The key observation is that the operations involve moving a '1' to the left of a '0', which changes the relative order of '0's and '1's but does not change the total count of '0's and '1's.
+
+Given the constraints, a direct simulation of all possible operations up to \( K \) times is computationally infeasible due to the large value of \( K \). Instead, we need to use combinatorial counting to determine the number of distinct strings that can be formed.
+
+Here's the approach:
+
+1. **Count the Number of '0's and '1's**: First, count the number of '0's (\( z \)) and '1's (\( o \)) in the string \( S \).
+
+2. **Combinatorial Counting**: The number of distinct strings that can be formed by rearranging these '0's and '1's is given by the binomial coefficient \( \binom{z + o}{o} \), which represents the number of ways to choose positions for '1's out of \( z + o \) positions.
+
+3. **Modulo Operation**: Since the result needs to be computed modulo \( 998244353 \), we need to compute the binomial coefficient modulo \( 998244353 \).
+
+Here is the complete C++17 program to solve the problem:
+
+```cpp
+#include <iostream>
+#include <string>
+#include <vector>
+
+using namespace std;
+
+const int MOD = 998244353;
+
+// Function to compute x^y % MOD using binary exponentiation
+long long power(long long x, long long y) {
+    long long res = 1;
+    x = x % MOD;
+    while (y > 0) {
+        if (y & 1)
+            res = (res * x) % MOD;
+        y = y >> 1;
+        x = (x * x) % MOD;
+    }
+    return res;
+}
+
+// Function to compute binomial coefficient C(n, k) % MOD
+long long binomialCoefficient(int n, int k) {
+    vector<long long> fact(n + 1, 1);
+    for (int i = 2; i <= n; ++i)
+        fact[i] = (fact[i - 1] * i) % MOD;
+    
+    long long res = fact[n];
+    res = (res * power(fact[k], MOD - 2)) % MOD;
+    res = (res * power(fact[n - k], MOD - 2)) % MOD;
+    return res;
+}
+
+int main() {
+    string S;
+    long long K;
+    cin >> S >> K;
+
+    int z = 0, o = 0;
+    for (char c : S) {
+        if (c == '0') ++z;
+        else ++o;
+    }
+
+    // The number of distinct strings is given by the binomial coefficient C(z + o, o)
+    long long result = binomialCoefficient(z + o, o);
+
+    cout << result << endl;
+
+    return 0;
+}
+```
+
+### Explanation:
+
+- **Binary Exponentiation**: The `power` function computes \( x^y \mod MOD \) using binary exponentiation, which is efficient for large exponents.
+  
+- **Binomial Coefficient Calculation**: The `binomialCoefficient` function calculates \( \binom{n}{k} \mod MOD \) using precomputed factorials and modular inverses. The modular inverse is computed using Fermat's Little Theorem, which states that \( a^{MOD-1} \equiv 1 \mod MOD \) for a prime \( MOD \), thus \( a^{-1} \equiv a^{MOD-2} \mod MOD \).
+
+This solution efficiently computes the number of distinct strings that can be formed by the allowed operations, even for large values of \( K \).

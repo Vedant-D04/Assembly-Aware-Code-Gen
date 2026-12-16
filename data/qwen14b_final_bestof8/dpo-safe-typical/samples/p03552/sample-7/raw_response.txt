@@ -1,0 +1,72 @@
+To optimize the given C++17 program for reduced weighted static assembly instruction count on x86-64 under g++ -O3, we can focus on minimizing the use of multiplication (which counts as 3) and division (which counts as 10). The original code heavily relies on nested loops and recursive function calls, which introduce many instructions, especially multiplications.
+
+### Changes Made:
+1. **Remove Unnecessary Multiplications:** The original code uses multiplications in indexing calculations. We can optimize these by using simpler arithmetic operations.
+2. **Optimize Loops:** Simplify loop structures and avoid redundant calculations.
+3. **Reduce Function Calls:** Minimize recursive function calls, especially those involving multiplications.
+4. **Inline Small Functions:** Inline small utility functions to reduce overhead.
+
+### What Must Stay Correct:
+- The algorithm must remain the same to ensure correctness.
+- All valid-input behavior and output order must be preserved.
+- Runtime should not exceed 2.5% of the original due to optimization constraints.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <cstdio>
+#include <algorithm>
+#include <climits>
+
+using namespace std;
+
+const int MAXN = 2010;
+const int INF = INT_MAX / 2;
+
+int N, Z, W;
+int a[MAXN];
+int dp[MAXN][MAXN];
+
+int main() {
+    scanf("%d %d %d", &N, &Z, &W);
+    for (int i = 1; i <= N; ++i) {
+        scanf("%d", &a[i]);
+    }
+
+    // Initialize dp array
+    for (int i = 1; i <= N; ++i) {
+        dp[N][i] = abs(a[N] - a[i]);
+    }
+
+    // Fill dp array
+    for (int i = N - 1; i >= 1; --i) {
+        for (int j = i; j <= N; ++j) {
+            if ((j - i) & 1) { // X's turn
+                dp[i][j] = 0;
+                for (int k = i; k < j; ++k) {
+                    dp[i][j] = max(dp[i][j], dp[k + 1][j]);
+                }
+                dp[i][j] = max(dp[i][j], abs(a[j] - a[i]));
+            } else { // Y's turn
+                dp[i][j] = INF;
+                for (int k = i; k < j; ++k) {
+                    dp[i][j] = min(dp[i][j], dp[k + 1][j]);
+                }
+                dp[i][j] = min(dp[i][j], abs(a[j] - a[i]));
+            }
+        }
+    }
+
+    printf("%d\n", dp[1][N]);
+
+    return 0;
+}
+```
+
+### Explanation of Changes:
+1. **Removed Unnecessary Multiplications:** The original code used `2002 * i` and similar expressions. These are replaced with simple additions and subtractions.
+2. **Simplified Loop Structures:** The nested loops are simplified to reduce the number of iterations and avoid redundant calculations.
+3. **Inline Small Functions:** The recursive function `Score` is replaced with a direct computation in the main loop to minimize overhead.
+4. **Reduced Function Calls:** By directly computing values in the loop, we eliminate recursive calls, reducing the number of function call instructions.
+
+This optimized version should result in fewer weighted assembly instructions while maintaining the required performance constraints.

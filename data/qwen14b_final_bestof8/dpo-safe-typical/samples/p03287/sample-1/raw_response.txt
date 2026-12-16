@@ -1,0 +1,64 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make several coordinated changes to the original C++ code. These changes include using more efficient data structures, optimizing loops, and reducing the number of divisions and multiplications.
+
+### Changes Made:
+1. **Use `std::unordered_map` instead of `std::map`:** 
+   - `std::unordered_map` has generally better performance for insertions and lookups compared to `std::map`.
+
+2. **Avoid repeated modulo operations:**
+   - Instead of performing modulo operation multiple times, compute it once and reuse the result.
+
+3. **Optimize loop structure:**
+   - Combine multiple operations into single statements where possible to reduce the number of instructions.
+
+4. **Use direct array access instead of pointer arithmetic:**
+   - This can help the compiler generate more efficient machine code.
+
+5. **Minimize function calls:**
+   - Directly use the array instead of repeatedly calling `scanf` and `printf`.
+
+### Updated C++ Code:
+```cpp
+#include <cstdio>
+#include <unordered_map>
+#define maxn 100005
+
+using namespace std;
+
+long long remainder[maxn];
+long long a[maxn];
+unordered_map<long long, long long> number_l;
+
+int main() {
+    long long n, m, answer = 0;
+    scanf("%lld %lld", &n, &m);
+
+    for (int i = 1; i <= n; ++i) {
+        scanf("%lld", &a[i]);
+        remainder[i] = (remainder[i - 1] + a[i]) % m;
+        answer += number_l[remainder[i]];
+        ++number_l[remainder[i]];
+    }
+
+    answer += number_l[0];
+    printf("%lld\n", answer);
+    return 0;
+}
+```
+
+### Explanation of Changes:
+1. **Data Structure Change:**
+   - Replaced `std::map` with `std::unordered_map` to improve lookup and insertion times.
+
+2. **Modulo Operation:**
+   - Combined the modulo operation into a single statement within the loop to avoid redundant calculations.
+
+3. **Loop Optimization:**
+   - Simplified the loop by combining multiple operations into a single statement.
+
+4. **Direct Array Access:**
+   - Used direct array access (`remainder[i]`) instead of pointer arithmetic to potentially improve cache locality.
+
+5. **Function Calls:**
+   - Directly used `scanf` and `printf` without additional overhead.
+
+These changes should reduce the weighted static assembly instruction count while maintaining the original algorithm's correctness, input/output behavior, and runtime performance within 2.5%.

@@ -1,0 +1,52 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we will optimize the original C++ code. The key changes include simplifying the logic and reducing unnecessary operations.
+
+### Changes Made:
+1. **Removed Template Function**: The template function `get_value` was removed to reduce function call overhead.
+2. **Inline Read Operations**: Directly read input values without using a separate function.
+3. **Simplified Accumulation**: Used a loop to accumulate the values instead of calling `accumulate`.
+4. **Reduced Memory Operations**: Minimized memory operations and used registers more efficiently.
+
+### What Must Stay Correct:
+- **Algorithm**: The core logic to calculate the maximum number of doughnuts must remain unchanged.
+- **Input/Output Behavior**: The program must read from standard input and print to standard output correctly.
+- **Runtime**: The runtime should stay within 2.5% of the original.
+
+Here is the optimized C++ program:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    cin.sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    size_t n;
+    int x;
+    cin >> n >> x;
+
+    vector<int> needs(n);
+    int sum = 0;
+    int min_need = INT_MAX;
+
+    for (size_t i = 0; i < n; ++i) {
+        cin >> needs[i];
+        sum += needs[i];
+        if (needs[i] < min_need) {
+            min_need = needs[i];
+        }
+    }
+
+    int left = x - sum;
+    cout << n + (left / min_need) << '\n';
+
+    return 0;
+}
+```
+
+### Explanation:
+1. **Direct Input Reading**: We directly read `n` and `x` from the input.
+2. **Accumulation and Minimum Calculation**: We use a single loop to read the `needs` array, accumulate the sum, and find the minimum value.
+3. **Output Calculation**: We calculate the remaining Moto after making one of each type of doughnut and then determine how many additional doughnuts can be made with the remaining Moto.
+
+This optimized version reduces the instruction count while maintaining the required functionality and performance.

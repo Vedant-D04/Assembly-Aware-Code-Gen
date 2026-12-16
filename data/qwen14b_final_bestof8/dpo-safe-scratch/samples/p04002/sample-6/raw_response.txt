@@ -1,0 +1,81 @@
+To solve this problem, we need to calculate the number of 3x3 subrectangles in a grid that contain exactly \( j \) black cells, where \( j \) ranges from 0 to 9. Given the constraints, a direct brute-force approach is not feasible due to the large size of the grid. Instead, we can use a more efficient approach by leveraging prefix sums.
+
+Here's the step-by-step approach:
+
+1. **Input Parsing**: Read the input values for \( H \), \( W \), and \( N \). Then, read the coordinates of the black cells.
+
+2. **Prefix Sum Arrays**: Create prefix sum arrays to efficiently count the number of black cells in any subrectangle.
+
+3. **Counting Subrectangles**: Use the prefix sum arrays to count the number of 3x3 subrectangles containing exactly \( j \) black cells.
+
+4. **Output the Results**: Print the counts for each \( j \) from 0 to 9.
+
+Here's the complete C++17 program implementing this approach:
+
+```cpp
+#include <iostream>
+#include <vector>
+
+using namespace std;
+
+typedef long long ll;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(0);
+
+    ll H, W, N;
+    cin >> H >> W >> N;
+
+    vector<ll> a(N + 1), b(N + 1);
+    for (ll i = 1; i <= N; ++i) {
+        cin >> a[i] >> b[i];
+    }
+
+    // Create a grid to mark black cells
+    vector<vector<int>> grid(H + 2, vector<int>(W + 2, 0));
+    for (ll i = 1; i <= N; ++i) {
+        grid[a[i]][b[i]] = 1;
+    }
+
+    // Compute prefix sums
+    vector<vector<int>> ps(H + 2, vector<int>(W + 2, 0));
+    for (ll i = 1; i <= H; ++i) {
+        for (ll j = 1; j <= W; ++j) {
+            ps[i][j] = ps[i - 1][j] + ps[i][j - 1] - ps[i - 1][j - 1] + grid[i][j];
+        }
+    }
+
+    // Count the number of 3x3 subrectangles with exactly j black cells
+    vector<ll> result(10, 0);
+    for (ll i = 1; i <= H - 2; ++i) {
+        for (ll j = 1; j <= W - 2; ++j) {
+            int count = ps[i + 2][j + 2] - ps[i + 2][j - 1] - ps[i - 1][j + 2] + ps[i - 1][j - 1];
+            if (count >= 0 && count <= 9) {
+                result[count]++;
+            }
+        }
+    }
+
+    // Output the results
+    for (ll j = 0; j < 10; ++j) {
+        cout << result[j] << "\n";
+    }
+
+    return 0;
+}
+```
+
+### Explanation:
+
+- **Grid Initialization**: We initialize a grid of size \( (H+2) \times (W+2) \) to avoid boundary checks. Each cell is initially set to 0.
+
+- **Marking Black Cells**: We mark the cells corresponding to the black cells given in the input.
+
+- **Prefix Sum Calculation**: We compute the prefix sums for the grid. The prefix sum `ps[i][j]` represents the number of black cells in the subgrid from the top-left corner (1,1) to (i,j).
+
+- **Counting Subrectangles**: For each possible 3x3 subrectangle starting at position (i,j), we calculate the number of black cells using the prefix sums. We then increment the corresponding count in the result array.
+
+- **Output**: Finally, we print the counts for each \( j \) from 0 to 9.
+
+This approach ensures that we efficiently count the number of black cells in each 3x3 subrectangle without having to explicitly check each subrectangle individually.

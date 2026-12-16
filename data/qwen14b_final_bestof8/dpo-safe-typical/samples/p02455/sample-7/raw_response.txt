@@ -1,0 +1,43 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can use a `std::unordered_set` instead of a `std::set`. This change will reduce the complexity of insertions and lookups from O(log n) to O(1) on average, which should result in fewer instructions and potentially better performance.
+
+### Changes:
+1. Replace `std::set<int>` with `std::unordered_set<int>`.
+2. Preserve the algorithm, ensuring all valid-input behavior and output order remain intact.
+3. Ensure runtime remains within 2.5% of the original.
+
+### Complete C++17 Program:
+```cpp
+#include <iostream>
+#include <unordered_set>
+
+using namespace std;
+
+int main() {
+    int q;
+    cin >> q;
+
+    unordered_set<int> S;
+
+    int query, x;
+
+    for (int i = 0; i < q; i++) {
+        cin >> query >> x;
+        if (query == 0) {
+            S.insert(x);
+            cout << S.size() << '\n';
+        } else {
+            if (S.find(x) != S.end())
+                cout << 1 << '\n';
+            else
+                cout << 0 << '\n';
+        }
+    }
+}
+```
+
+### Explanation:
+- **Data Structure Change**: We use `std::unordered_set<int>` instead of `std::set<int>`. This change reduces the complexity of insertion and lookup operations from O(log n) to O(1) on average, which can lead to fewer instructions in the generated assembly.
+- **Preservation of Algorithm and Behavior**: The core logic of inserting and finding elements remains the same, ensuring that the program behaves correctly according to the problem statement.
+- **Runtime Considerations**: The use of `std::unordered_set` should not significantly impact runtime, and it is expected to be within the 2.5% threshold compared to the original `std::set` implementation.
+
+This optimized version should result in a lower weighted static assembly instruction count while maintaining the required functionality and performance characteristics.

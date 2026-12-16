@@ -1,0 +1,207 @@
+{
+  "problem_id": "p03668",
+  "seed_count": 420.0,
+  "difftest_ready": true,
+  "assembly": "excerpts_64",
+  "candidates": [
+    {
+      "status": "weighted_count_unchanged",
+      "generated_tokens": 539,
+      "input_tokens": 2934,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 420.0,
+      "count_reduction_percent": 0.0,
+      "arm": "greedy",
+      "draw": 0,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 4,
+        "original_total": 4,
+        "generated_passed": 36,
+        "generated_total": 36,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 488,
+      "input_tokens": 2934,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 422.0,
+      "count_reduction_percent": -0.47619047619047616,
+      "arm": "sample",
+      "draw": 1,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 4,
+        "original_total": 4,
+        "generated_passed": 36,
+        "generated_total": 36,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "weighted_count_unchanged",
+      "generated_tokens": 523,
+      "input_tokens": 2934,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 420.0,
+      "count_reduction_percent": 0.0,
+      "arm": "sample",
+      "draw": 2,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 4,
+        "original_total": 4,
+        "generated_passed": 36,
+        "generated_total": 36,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 596,
+      "input_tokens": 2934,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 464,
+      "weighted_instruction_count": 464.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_pass",
+          "wall_ms": 7.082915,
+          "child_cpu_ms": 4.27699999999831
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 6.621191,
+          "child_cpu_ms": 4.064000000003176
+        },
+        {
+          "number": 3,
+          "status": "sample_pass",
+          "wall_ms": 6.325106,
+          "child_cpu_ms": 3.8879999999856807
+        },
+        {
+          "number": 4,
+          "status": "sample_fail",
+          "actual_excerpt": "Alice\n",
+          "expected_excerpt": "Bob\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 605,
+      "input_tokens": 2934,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/tmp/cchSxMC7.o: in function `dfs(int, int)':\nsolution.cpp:(.text+0x2df): relocation truncated to fit: R_X86_64_32S against symbol `gnd' defined in .bss section in /tmp/cchSxMC7.o\nsolution.cpp:(.text+0x302): relocation truncated to fit: R_X86_64_32S against symbol `gnd' defined in .bss section in /tmp/cchSxMC7.o\nsolution.cpp:(.text+0x334): relocation truncated to fit: R_X86_64_32S against symbol `gnd' defined in .bss section in /tmp/cchSxMC7.o\nsolution.cpp:(.text+0x33e): relocation truncated to fit: R_X86_64_32S against symbol `gnd' defined in .bss section in /tmp/cchSxMC7.o\nsolution.cpp:(.text+0x35a): relocation truncated to fit: R_X86_64_32S against symbol `gnd' defined in .bss section in /tmp/cchSxMC7.o\nsolution.cpp:(.text+0x364): relocation truncated to fit: R_X86_64_32S against symbol `gnd' defined in .bss section in /tmp/cchSxMC7.o\nsolution.cpp:(.text+0x387): relocation truncated to fit: R_X86_64_32S against symbol `gnd' defined in .bss section in /tmp/cchSxMC7.o\nsolution.cpp:(.text+0x392): relocation truncated to fit: R_X86_64_32S against symbol `gnd' defined in .bss section in /tmp/cchSxMC7.o\nsolution.cpp:(.text+0x3b8): relocation truncated to fit: R_X86_64_32S against symbol `gnd' defined in .bss section in /tmp/cchSxMC7.o\nsolution.cpp:(.text+0x3c7): relocation truncated to fit: R_X86_64_32S against symbol `gnd' defined in .bss section in /tmp/cchSxMC7.o\nsolution.cpp:(.text+0x3f1): additional relocation overflows omitted from the output\ncollect2: error: ld returned 1 exit status\n",
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 557,
+      "input_tokens": 2934,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 419.0,
+      "count_reduction_percent": 0.23809523809523808,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 0.9877091533110003,
+      "paired_interval_95": [
+        0.9796208978790398,
+        1.0028395636356366
+      ],
+      "arm": "sample",
+      "draw": 5,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 4,
+        "original_total": 4,
+        "generated_passed": 36,
+        "generated_total": 36,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 639,
+      "input_tokens": 2934,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 442,
+      "weighted_instruction_count": 442.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "Bob\n",
+          "expected_excerpt": "Alice\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 6.282033,
+          "child_cpu_ms": 3.868999999998124
+        },
+        {
+          "number": 3,
+          "status": "sample_pass",
+          "wall_ms": 6.295528,
+          "child_cpu_ms": 3.8700000000027046
+        },
+        {
+          "number": 4,
+          "status": "sample_pass",
+          "wall_ms": 6.171139,
+          "child_cpu_ms": 3.8049999999998363
+        }
+      ],
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 583,
+      "input_tokens": 2934,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/tmp/ccS76eey.o: in function `dfs(int)':\nsolution.cpp:(.text+0x2): relocation truncated to fit: R_X86_64_PC32 against symbol `n' defined in .bss section in /tmp/ccS76eey.o\nsolution.cpp:(.text+0x62): relocation truncated to fit: R_X86_64_32S against symbol `gnd' defined in .bss section in /tmp/ccS76eey.o\nsolution.cpp:(.text+0xca): relocation truncated to fit: R_X86_64_32S against symbol `gnd' defined in .bss section in /tmp/ccS76eey.o\nsolution.cpp:(.text+0x126): relocation truncated to fit: R_X86_64_32S against symbol `gnd' defined in .bss section in /tmp/ccS76eey.o\nsolution.cpp:(.text+0x134): relocation truncated to fit: R_X86_64_32S against symbol `gnd' defined in .bss section in /tmp/ccS76eey.o\nsolution.cpp:(.text+0x188): relocation truncated to fit: R_X86_64_32S against symbol `gnd' defined in .bss section in /tmp/ccS76eey.o\nsolution.cpp:(.text+0x1d0): relocation truncated to fit: R_X86_64_32S against symbol `gnd' defined in .bss section in /tmp/ccS76eey.o\nsolution.cpp:(.text+0x228): relocation truncated to fit: R_X86_64_PC32 against symbol `n' defined in .bss section in /tmp/ccS76eey.o\n/tmp/ccS76eey.o: in function `main':\nsolution.cpp:(.text.startup+0xe): relocation truncated to fit: R_X86_64_32 against symbol `n' defined in .bss section in /tmp/ccS76eey.o\nsolution.cpp:(.text.startup+0x39): relocation truncated to fit: R_X86_64_PC32 against symbol `n' defined in .bss section in /tmp/ccS76eey.o\nsolution.cpp:(.text.startup+0xb4): additional relocation overflows omitted from the output\ncollect2: error: ld returned 1 exit status\n",
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 648,
+      "input_tokens": 2934,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/tmp/ccC1G7XB.o: in function `dfs(int)':\nsolution.cpp:(.text+0x3): relocation truncated to fit: R_X86_64_PC32 against symbol `n' defined in .bss section in /tmp/ccC1G7XB.o\nsolution.cpp:(.text+0x162): relocation truncated to fit: R_X86_64_32S against symbol `gnd' defined in .bss section in /tmp/ccC1G7XB.o\nsolution.cpp:(.text+0x169): relocation truncated to fit: R_X86_64_PC32 against symbol `n' defined in .bss section in /tmp/ccC1G7XB.o\nsolution.cpp:(.text+0x182): relocation truncated to fit: R_X86_64_32S against symbol `gnd' defined in .bss section in /tmp/ccC1G7XB.o\nsolution.cpp:(.text+0x1a4): relocation truncated to fit: R_X86_64_32S against symbol `gnd' defined in .bss section in /tmp/ccC1G7XB.o\nsolution.cpp:(.text+0x1af): relocation truncated to fit: R_X86_64_32S against symbol `gnd' defined in .bss section in /tmp/ccC1G7XB.o\nsolution.cpp:(.text+0x1ca): relocation truncated to fit: R_X86_64_32S against symbol `gnd' defined in .bss section in /tmp/ccC1G7XB.o\nsolution.cpp:(.text+0x1d4): relocation truncated to fit: R_X86_64_32S against symbol `gnd' defined in .bss section in /tmp/ccC1G7XB.o\nsolution.cpp:(.text+0x1ef): relocation truncated to fit: R_X86_64_32S against symbol `gnd' defined in .bss section in /tmp/ccC1G7XB.o\nsolution.cpp:(.text+0x1fa): relocation truncated to fit: R_X86_64_32S against symbol `gnd' defined in .bss section in /tmp/ccC1G7XB.o\nsolution.cpp:(.text+0x216): additional relocation overflows omitted from the output\ncollect2: error: ld returned 1 exit status\n",
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

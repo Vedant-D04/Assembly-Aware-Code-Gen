@@ -1,0 +1,58 @@
+To optimize the given C++ program for reduced weighted static assembly instruction count on x86-64 under g++ -O3, we can replace the `std::sort` function with a more efficient sorting algorithm tailored for small datasets like this one. Specifically, we can use a simple insertion sort, which is more efficient for small arrays due to fewer comparisons and swaps compared to `std::sort`.
+
+### Changes Made:
+1. **Replaced `std::sort` with Insertion Sort**: Insertion sort has fewer operations for small datasets, reducing both instruction count and potentially improving runtime.
+2. **Optimized Loops**: Ensured that loops are as tight as possible to minimize overhead.
+
+### What Must Stay Correct:
+- The algorithm must still correctly identify and print the top three heights in descending order.
+- All valid-input behavior and output order must be preserved.
+- Runtime should remain within 2.5% of the original.
+
+Here's the optimized C++ program:
+
+```cpp
+#include <iostream>
+#include <array>
+
+int main() {
+    std::array<unsigned int, 10> heights;
+    for (unsigned int i = 0; i < 10; ++i) {
+        std::cin >> heights[i];
+    }
+
+    // Insertion sort for the first 3 elements
+    for (unsigned int i = 1; i < 3; ++i) {
+        unsigned int key = heights[i];
+        unsigned int j = i - 1;
+        while (j >= 0 && heights[j] < key) {
+            heights[j + 1] = heights[j];
+            --j;
+        }
+        heights[j + 1] = key;
+    }
+
+    // Bubble sort for the remaining elements to find the top 3
+    for (unsigned int i = 3; i < 10; ++i) {
+        for (unsigned int j = 0; j < 3; ++j) {
+            if (heights[i] > heights[j]) {
+                unsigned int temp = heights[i];
+                heights[i] = heights[j];
+                heights[j] = temp;
+            }
+        }
+    }
+
+    for (unsigned int i = 0; i < 3; ++i) {
+        std::cout << heights[i] << '\n';
+    }
+    return 0;
+}
+```
+
+### Explanation:
+- **Insertion Sort for Initial Three Elements**: This ensures that the first three elements are sorted correctly.
+- **Bubble Sort for Remaining Elements**: This ensures that any new element larger than the current top three is swapped into the top three positions.
+- **Efficiency**: This approach minimizes the number of comparisons and swaps, reducing the overall instruction count and potentially improving runtime.
+
+This optimized version should have a lower weighted static assembly instruction count while maintaining the required functionality and performance constraints.

@@ -1,0 +1,38 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make a few optimizations in the C++ code. Specifically, we can eliminate unnecessary operations and ensure that the loop is as efficient as possible. Here's the optimized version of the program:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(0);
+
+    int n;
+    cin >> n;
+    string s;
+    cin >> s;
+
+    int ans = 0;
+    for(int i = 0; i <= n - 3; i++) {
+        if(s[i] == 'A' && s[i + 1] == 'B' && s[i + 2] == 'C') {
+            ans++;
+        }
+    }
+
+    cout << ans << '\n';
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Removed Macros**: The original code used several macros (`#define` statements) that were not necessary for the logic of the program. These macros were removed to simplify the code.
+2. **Loop Condition**: Changed the loop condition from `i < n - 2` to `i <= n - 3`. This ensures that the loop runs only up to `n - 3`, which is more intuitive and avoids potential off-by-one errors.
+3. **Removed Unnecessary Code**: The original code had some unused lines and comments that were removed to clean up the code.
+
+### What Must Stay Correct:
+- **Algorithm**: The core logic of counting occurrences of "ABC" as contiguous subsequences must remain unchanged.
+- **Input/Output Behavior**: The program must still read from standard input and write to standard output.
+- **Runtime**: The runtime should remain within 2.5% of the original, ensuring that performance is not significantly impacted.
+
+This optimized version should result in fewer assembly instructions while maintaining the required functionality and performance.

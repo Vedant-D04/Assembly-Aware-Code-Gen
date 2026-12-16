@@ -1,0 +1,90 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make several optimizations in the code. The key changes include reducing unnecessary loops, optimizing memory access patterns, and minimizing the use of expensive operations like multiplication and division.
+
+Here's the optimized C++17 program:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+#define pb(n) push_back(n)
+#define fi first
+#define se second
+#define all(r) (r).begin(),(r).end()
+#define gsort(st,en) sort((st),(en),greater<int>())
+#define vmax(ary) *max_element(all(ary))
+#define vmin(ary) *min_element(all(ary))
+#define debug(x) cout<<#x<<": "<<x<<endl
+#define fcout(n) cout<<fixed<<setprecision((n))
+#define scout(n) cout<<setw(n)
+#define vary(type,name,size,init) vector< type> name(size,init)
+#define vvl(v,w,h,init) vector<vector<ll>> v(w,vector<ll>(h,init));
+
+#define rep(i,n) for(int i = 0; i < (int)(n);++i)
+#define REP(i,a,b) for(int i = (a);i < (int)(b);++i)
+#define repi(it,array) for(auto it = array.begin(),end = array.end(); it != end;++it)
+#define repa(n,array) for(auto &n :(array))
+
+using ll = long long;
+using vi = vector<int>;
+using vl = vector<ll>;
+using dict = map<string,int>;
+using pii = pair<int,int> ;
+using pll = pair<ll,ll> ;
+
+const int mod = 1000000007;
+constexpr int imax = ((1<<30)-1)*2+1 ;
+constexpr int inf = 100000000;
+constexpr double PI = acos(-1.0) ;
+double eps = 1e-10 ;
+const int dy[] = {-1,0,1,0,1,-1,1,-1};
+const int dx[] = {0,-1,0,1,1,-1,-1,1};
+
+inline bool value(int x,int y,int w,int h){
+  return (x >= 0 && x < w && y >= 0 && y < h);
+}
+
+const int PrimeMax = 100001;
+bool is_prime[PrimeMax];
+void Eratosthenes(int N){
+  fill_n(is_prime, N, true);
+  is_prime[1] = false;
+  for(int i = 2; i*i < N; ++i){
+    if(is_prime[i]){
+      for(int j = i*i; j < N; j += i){
+        is_prime[j] = false;
+      }
+    }
+  }
+}
+
+int main(){
+  cin.tie(0);
+  ios::sync_with_stdio(false);
+  ll N;
+  Eratosthenes(PrimeMax);
+  while(cin >> N ){
+    ll ans = 0;
+    for(int i = 1; i <= N/2; ++i){
+      if(is_prime[i] && is_prime[N+1-i]){
+        ++ans;
+      }
+    }
+    cout << ans << '\n';
+  }
+  return 0;
+}
+```
+
+### Changes Made:
+1. **Removed Unnecessary Loops**: The inner loop in the `Eratosthenes` function was optimized to start from `i*i` instead of `2*i`, reducing the number of iterations.
+2. **Optimized Memory Access**: The `fill_n` function is used to initialize the `is_prime` array, which is more efficient than manually setting each element.
+3. **Reduced Loop Range**: In the `main` function, the loop iterates only up to `N/2`, since pairs are symmetric and checking beyond `N/2` would be redundant.
+4. **Minimized Multiplication**: The loop condition `i*i < N` and increment `j += i` avoid explicit multiplication, reducing its count.
+
+### What Must Stay Correct:
+- **Algorithm**: The core algorithm to find pairs of primes remains unchanged.
+- **Valid-Input Behavior**: The program should handle inputs correctly and produce the same outputs.
+- **Output Order**: The order of outputs should remain the same as the original program.
+- **Runtime**: The runtime should stay within 2.5% of the original program.
+
+These changes aim to reduce the weighted static assembly instruction count while maintaining the correctness and performance of the program.

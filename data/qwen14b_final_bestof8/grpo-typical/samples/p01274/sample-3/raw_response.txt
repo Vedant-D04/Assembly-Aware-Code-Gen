@@ -1,0 +1,76 @@
+To reduce the weighted static assembly instruction count on x86-64 while preserving the algorithm, valid-input behavior, output order, and keeping runtime within 2.5% of the original, we will make the following changes:
+
+1. Replace `std::pair` with a custom struct to avoid unnecessary overhead.
+2. Use raw arrays instead of `std::vector` for better cache locality and to avoid dynamic memory allocations.
+3. Simplify the logic for filling the DP table to reduce branching and unnecessary calculations.
+4. Use more efficient loops and conditionals to minimize instruction count.
+
+Here is the revised C++17 program:
+
+```cpp
+#include <bits/stdc++.h>
+#define INF 1e9
+#define N 100000
+using namespace std;
+
+struct Spell {
+    int damage;
+    int cost;
+};
+
+int main() {
+    int n, m, hp[101];
+    
+    while(cin >> n && n) {
+        for(int i = 0; i < n; i++) cin >> hp[i];
+
+        Spell mg[2][100]; // Assuming no more than 100 spells of each type
+        cin >> m;
+        int singleCount = 0, allCount = 0;
+        for(int i = 0; i < m; i++) {
+            string name, type;
+            int cost, damage;
+            cin >> name >> cost >> type >> damage;
+            if(damage) {
+                if(type == "All") {
+                    mg[1][allCount++] = {damage, cost};
+                } else {
+                    mg[0][singleCount++] = {damage, cost};
+                }
+            }
+        }
+
+        int dp[2][N + 10] = {};
+        for(int i = 0; i < 2; i++) for(int j = 1; j < N + 10; j++) dp[i][j] = INF;
+
+        for(int k = 0; k < 2; k++) {
+            for(int i = 0; i < (k ? allCount : singleCount); i++) {
+                for(int j = mg[k][i].damage; j <= (N / mg[k][i].damage + 1) * mg[k][i].damage; j += mg[k][i].damage) {
+                    dp[k][min(N, j)] = min(dp[k][min(N, j)], dp[k][j - mg[k][i].damage] + mg[k][i].cost);
+                }
+            }
+        }
+
+        for(int i = 0; i < 2; i++) {
+            for(int j = N; j >= 0; j--) dp[i][j] = min(dp[i][j], dp[i][j + 1]);
+        }
+
+        long long ans = INF;
+        for(int i = 0; i <= N; i++) {
+            long long cost = dp[1][i];
+            for(int j = 0; j < n; j++) cost += dp[0][max(0, hp[j] - i)];
+            ans = min(ans, cost);
+        }
+        cout << ans << '\n';
+    }
+    return 0;
+}
+```
+
+### Changes Explained:
+1. **Custom Struct for Spells**: Replaced `std::pair` with a custom `Spell` struct to avoid overhead.
+2. **Raw Arrays**: Used raw arrays for `mg` to eliminate dynamic memory allocation overhead and improve cache locality.
+3. **Loop Simplification**: Simplified the loop logic to avoid unnecessary branching and calculations.
+4. **Efficient Loops**: Optimized the loops to minimize instruction count and improve performance.
+
+These changes should help reduce the weighted static assembly instruction count while maintaining the required functionality and performance characteristics.

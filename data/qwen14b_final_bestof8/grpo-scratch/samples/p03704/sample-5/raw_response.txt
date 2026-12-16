@@ -1,0 +1,30 @@
+```cpp
+#include <iostream>
+#include <string>
+#include <algorithm>
+
+using namespace std;
+
+int rev(int n) {
+    string s = to_string(n);
+    reverse(s.begin(), s.end());
+    return stoi(s);
+}
+
+int main() {
+    int D;
+    cin >> D;
+    
+    int count = 0;
+    for (int N = 1; N <= 1000000000 - D; ++N) {
+        if (rev(N) == N + D) {
+            count++;
+        }
+    }
+    
+    cout << count << endl;
+    return 0;
+}
+```
+
+This program reads an integer \( D \) from standard input and counts how many positive integers \( N \) satisfy the condition \( \text{rev}(N) = N + D \). The function `rev` is used to reverse the digits of \( N \), and the main loop iterates through possible values of \( N \) to check the condition. The result is printed to standard output.

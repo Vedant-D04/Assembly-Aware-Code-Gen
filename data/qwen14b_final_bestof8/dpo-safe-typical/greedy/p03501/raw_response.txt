@@ -1,0 +1,29 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can optimize the conditional logic and eliminate redundant operations. Specifically, we can combine the conditions and remove unnecessary comparisons. Here's the optimized C++17 program:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int price, hour, kotei;
+    cin >> price >> hour >> kotei;
+    
+    int plan1 = price * hour;
+    int min_fee = min(plan1, kotei);
+    
+    cout << min_fee << '\n';
+}
+```
+
+### Changes Made:
+1. **Combined Conditions**: Instead of having multiple `if` statements, we calculate both plans and use the `min` function to determine the minimum fee. This reduces the number of conditional jumps.
+2. **Removed Redundant Comparisons**: The original code had redundant checks (`if(price * hour <= kotei)` and `else if (price * hour == kotei)`). By using `min`, we eliminate these checks.
+3. **Simplified Output**: Directly output the result of the `min` function.
+
+### What Must Stay Correct:
+- **Algorithm**: The logic to find the minimum fee between the two plans must remain intact.
+- **Valid-Input Behavior**: The program should handle all valid inputs within the given constraints.
+- **Output Order**: The output should still be a single integer representing the minimum fee.
+- **Runtime**: The runtime should remain within 2.5% of the original.
+
+This optimized version should have a lower weighted static assembly instruction count while preserving the required functionality.

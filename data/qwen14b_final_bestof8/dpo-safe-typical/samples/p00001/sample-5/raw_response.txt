@@ -1,0 +1,44 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, I optimized the program by avoiding the use of `std::sort` which has a high instruction count due to its general-purpose nature. Instead, I implemented a custom selection algorithm that only keeps track of the top three largest numbers. This reduces the number of operations significantly since it avoids sorting the entire array.
+
+Here's the optimized C++17 program:
+
+```cpp
+#include <iostream>
+
+int main() {
+    int heights[10];
+    for (int i = 0; i < 10; ++i) {
+        std::cin >> heights[i];
+    }
+
+    int first = 0, second = 0, third = 0;
+
+    for (int i = 0; i < 10; ++i) {
+        if (heights[i] > first) {
+            third = second;
+            second = first;
+            first = heights[i];
+        } else if (heights[i] > second) {
+            third = second;
+            second = heights[i];
+        } else if (heights[i] > third) {
+            third = heights[i];
+        }
+    }
+
+    std::cout << first << '\n' << second << '\n' << third << '\n';
+
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Custom Selection Algorithm**: Replaced `std::sort` with a custom algorithm that iterates through the array once, maintaining the top three largest values.
+2. **Removed Unnecessary Operations**: The original code included unnecessary operations such as sorting the entire array when only the top three elements were needed.
+
+### What Must Stay Correct:
+- **Algorithm**: The logic to find the top three highest values must remain intact.
+- **Input and Output Behavior**: The program must correctly read 10 integers and print the top three in descending order.
+- **Runtime Constraint**: The runtime should be within 2.5% of the original, which is ensured by reducing the number of operations without adding extra work on the hot path.
+
+By implementing these changes, we have reduced the weighted instruction count while preserving the required functionality.

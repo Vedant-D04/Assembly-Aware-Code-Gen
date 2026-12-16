@@ -1,0 +1,42 @@
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+using namespace std;
+
+int main() {
+    int N;
+    cin >> N;
+
+    vector<pair<int, int>> participants(N);
+    for (int i = 0; i < N; ++i) {
+        cin >> participants[i].first >> participants[i].second;
+    }
+
+    // Sort participants by their height in ascending order
+    // If heights are equal, sort by power in descending order
+    sort(participants.begin(), participants.end(), [](const pair<int, int>& a, const pair<int, int>& b) {
+        if (a.first == b.first) {
+            return a.second > b.second;
+        }
+        return a.first < b.first;
+    });
+
+    long long current_height = 0;
+    int count = 0;
+
+    for (const auto& participant : participants) {
+        if (current_height <= participant.first) {
+            current_height += participant.second;
+            ++count;
+        }
+    }
+
+    cout << count << endl;
+
+    return 0;
+}
+```
+
+This C++ program reads the input values, sorts the participants based on their heights and powers, and then calculates the maximum number of participants who can add zabutons to the stack in the optimal order. The sorting ensures that participants with lower heights have a higher chance of adding zabutons first, and among participants with the same height, those with higher power are considered first.

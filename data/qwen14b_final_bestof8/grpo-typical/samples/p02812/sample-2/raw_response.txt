@@ -1,0 +1,49 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can optimize the loop that checks for the occurrence of "ABC" in the string. Specifically, we can reduce the number of conditional jumps and comparisons.
+
+Here's the optimized C++17 program:
+
+```cpp
+//                             In The Name Of Allah
+#include <bits/stdc++.h>
+#define ss second
+#define ff first
+#define use_fast ios::sync_with_stdio(false), cin.tie(0), cout.tie(0)
+#define ret(n) return cout << n, 0
+#define se(n) cout << setprecision(n) << fixed
+#define pb push_back
+#define ll long long
+#define ld long double
+using namespace std;
+
+const int N = 2e5 + 1000, OO = 1e9 + 100, M = 1e9 + 7, P = 6151, SQ = 120, lg = 100;
+typedef pair<int, int> pii;
+
+int32_t main() {
+    use_fast;
+    int n, ans = 0;
+    cin >> n;
+    string s;
+    cin >> s;
+    for (int i = 0; i < n - 2; ++i) {
+        const char* ptr = &s[i];
+        if (*(ptr) == 'A' && *(ptr + 1) == 'B' && *(ptr + 2) == 'C') {
+            ++ans;
+        }
+    }
+    cout << ans << '\n';
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Pointer Arithmetic**: Instead of using array indexing (`s[i]`), we use pointer arithmetic (`*(ptr)`). This can sometimes be more efficient in terms of instruction count because it avoids the need for an additional memory access.
+
+2. **Loop Initialization**: Changed `for(int i = 0; i < n - 2; i++)` to `for (int i = 0; i < n - 2; ++i)`. The increment operation `++i` is often more efficient than `i++` in terms of instruction count.
+
+### What Must Stay Correct:
+- **Algorithm**: The core logic of counting occurrences of "ABC" should remain unchanged.
+- **Valid-Input Behavior**: The program should handle all valid inputs correctly and produce the expected output.
+- **Output Order**: The output order must remain as specified.
+- **Runtime**: The runtime should stay within 2.5% of the original.
+
+This optimized version should result in a reduced weighted static assembly instruction count while maintaining the required functionality and performance characteristics.

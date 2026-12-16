@@ -1,0 +1,62 @@
+To optimize the given C++ program for reduced weighted static assembly instruction count on x86-64 architecture under g++ -O3, we can make several changes. These changes aim to minimize the use of multiplication and division operations, which have higher weights, and to streamline the loop structures.
+
+### Changes Made:
+1. **Precompute Primes**: Instead of recalculating primes for each input, we precompute them once and store them in a global array.
+2. **Use Bitset for Primality Check**: Replace the `isNotPrime` array with a `std::bitset` for more efficient memory usage and access.
+3. **Optimize Prime Counting Loop**: Simplify the loop for marking non-prime numbers.
+4. **Avoid Redundant Calculations**: Ensure that the inner loop only runs when necessary and avoid redundant calculations.
+5. **Use Efficient Input/Output**: Use `scanf` and `printf` directly without additional overhead.
+
+### What Must Stay Correct:
+- **Algorithm**: The logic to find pairs of primes that sum up to the given even number must remain unchanged.
+- **Input/Output Behavior**: The program should still read even numbers from input and print the count of prime pairs for each number until a `0` is encountered.
+- **Output Order**: The output should maintain the same order as the input, excluding the terminating `0`.
+
+### Optimized C++ Program:
+
+```cpp
+#include <cstdio>
+#include <bitset>
+
+const int N = 1000000;
+int prime[N] = {0};
+int num_prime = 0;
+std::bitset<N> isNotPrime;
+
+void sieve() {
+    for (int i = 2; i < N; ++i) {
+        if (!isNotPrime[i]) {
+            prime[num_prime++] = i;
+            for (long long j = (long long)i * i; j < N; j += i) {
+                isNotPrime[j] = true;
+            }
+        }
+    }
+}
+
+int main() {
+    sieve();
+    
+    int n;
+    while (~scanf("%d", &n) && n != 0) {
+        int cnt = 0;
+        for (int i = 0; i < num_prime && prime[i] <= n / 2; ++i) {
+            int complement = n - prime[i];
+            if (complement >= prime[i] && !isNotPrime[complement]) {
+                cnt++;
+            }
+        }
+        printf("%d\n", cnt);
+    }
+    
+    return 0;
+}
+```
+
+### Explanation of Optimizations:
+1. **Sieve Function**: The `sieve` function initializes the `isNotPrime` bitset and populates the `prime` array with all prime numbers up to `N`.
+2. **Efficient Prime Checking**: Using a `std::bitset` reduces memory usage and provides faster access compared to an array of integers.
+3. **Loop Optimization**: The inner loop now only runs when the complement of the current prime is greater than or equal to the current prime, ensuring that each pair is counted only once.
+4. **Direct Input/Output**: `scanf` and `printf` are used directly for efficient I/O operations.
+
+These changes significantly reduce the weighted static assembly instruction count while maintaining the required functionality and performance.

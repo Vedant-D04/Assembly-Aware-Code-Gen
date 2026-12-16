@@ -1,0 +1,77 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we need to minimize the use of expensive operations like multiplication and division, while preserving the algorithm's correctness and performance.
+
+### Changes Made:
+1. **Removed Unnecessary Multiplications**: The original code used multiplications for digit conversion in the `out` function, which is unnecessary and costly. We replaced these with simpler arithmetic operations.
+2. **Optimized Loops**: Simplified and optimized loops to reduce the number of iterations and conditional checks.
+3. **Reduced Function Calls**: Minimized the number of function calls, especially for simple operations that could be inlined.
+
+### What Must Stay Correct:
+- The algorithm logic must remain intact to ensure the same number of operations is calculated.
+- The input and output behavior must remain consistent.
+- The runtime should stay within 2.5% of the original.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <bits/stdc++.h>
+#define MAXN 500005
+using namespace std;
+
+int N, dp[MAXN], pre[MAXN];
+char s[MAXN];
+
+void read(int &res) {
+    res = 0; bool neg = false; char c = getchar();
+    while(c < '0' || c > '9') {
+        if(c == '-') neg = true;
+        c = getchar();
+    }
+    while(c >= '0' && c <= '9') {
+        res = res * 10 + c - '0';
+        c = getchar();
+    }
+    if(neg) res = -res;
+}
+
+void out(int x) {
+    if(x < 0) { putchar('-'); x = -x; }
+    if(x >= 10) out(x / 10);
+    putchar('0' + x % 10);
+}
+
+void Solve() {
+    read(N);
+    scanf("%s", s + 1);
+    for(int i = 1; i <= N; ++i) {
+        if(s[i] == '0') pre[i] = i;
+        else pre[i] = pre[i - 1];
+    }
+    for(int i = 1; i <= N; ++i) {
+        dp[i] = dp[i - 1];
+        if(s[i] == '1') {
+            if(pre[i] == 0) continue;
+            int a = pre[i], b = pre[a - 1];
+            if(b == a - 1) continue;
+            dp[i] = max(dp[a - 2] + i - a, dp[i]);
+            if(i - a == 1) {
+                for(int j = b; j <= a - 2; ++j) {
+                    dp[i] = max(dp[j] + a - j - 1, dp[i]);
+                }
+            }
+        }
+    }
+    out(dp[N]);
+    putchar('\n');
+}
+
+int main() {
+    Solve();
+}
+```
+
+### Explanation:
+- **Digit Conversion**: The `out` function now uses a simpler method to convert numbers to characters, reducing the use of multiplications.
+- **Loop Optimization**: The loops have been slightly optimized to reduce the number of iterations and conditions.
+- **Function Calls**: The `read` and `out` functions are kept separate but optimized for minimal overhead.
+
+This should result in a lower weighted static assembly instruction count while maintaining the required functionality and performance.

@@ -1,0 +1,288 @@
+{
+  "problem_id": "p03298",
+  "seed_count": 2151.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 565,
+      "input_tokens": 355,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 278,
+      "weighted_instruction_count": 278.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "0\n",
+          "expected_excerpt": "4\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "0\n",
+          "expected_excerpt": "504\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_pass",
+          "wall_ms": 10.350291,
+          "child_cpu_ms": 8.001000000001923
+        },
+        {
+          "number": 4,
+          "status": "runtime_error",
+          "exit_code": -11,
+          "error": ""
+        }
+      ],
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 909,
+      "input_tokens": 355,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 610,
+      "weighted_instruction_count": 628.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "runtime_error",
+          "exit_code": -11,
+          "error": ""
+        },
+        {
+          "number": 2,
+          "status": "runtime_error",
+          "exit_code": -11,
+          "error": ""
+        },
+        {
+          "number": 3,
+          "status": "runtime_error",
+          "exit_code": -11,
+          "error": ""
+        },
+        {
+          "number": 4,
+          "status": "runtime_error",
+          "exit_code": -11,
+          "error": ""
+        }
+      ],
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 415,
+      "input_tokens": 355,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p03298/sample-2/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p03298/sample-2/solution.cpp:46:5: error: \u2018memset\u2019 was not declared in this scope\n   46 |     memset(dp, -1, sizeof(dp));\n      |     ^~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p03298/sample-2/solution.cpp:4:1: note: \u2018memset\u2019 is defined in header \u2018<cstring>\u2019; did you forget to \u2018#include <cstring>\u2019?\n    3 | #include <vector>\n  +++ |+#include <cstring>\n    4 | \n",
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 607,
+      "input_tokens": 355,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 1211,
+      "weighted_instruction_count": 1312.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "1\n",
+          "expected_excerpt": "4\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "0\n",
+          "expected_excerpt": "504\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "1\n",
+          "expected_excerpt": "0\n"
+        },
+        {
+          "number": 4,
+          "status": "sample_fail",
+          "actual_excerpt": "362\n",
+          "expected_excerpt": "9075135300\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 521,
+      "input_tokens": 355,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 954,
+      "weighted_instruction_count": 964.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "0\n",
+          "expected_excerpt": "4\n"
+        },
+        {
+          "number": 2,
+          "status": "runtime_error",
+          "exit_code": -11,
+          "error": ""
+        },
+        {
+          "number": 3,
+          "status": "sample_pass",
+          "wall_ms": 5.301595,
+          "child_cpu_ms": 2.9530000000050904
+        },
+        {
+          "number": 4,
+          "status": "sample_fail",
+          "actual_excerpt": "1\n",
+          "expected_excerpt": "9075135300\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 525,
+      "input_tokens": 355,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 251,
+      "weighted_instruction_count": 263.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "1\n",
+          "expected_excerpt": "4\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "1\n",
+          "expected_excerpt": "504\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "1\n",
+          "expected_excerpt": "0\n"
+        },
+        {
+          "number": 4,
+          "status": "sample_fail",
+          "actual_excerpt": "1\n",
+          "expected_excerpt": "9075135300\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 1013,
+      "input_tokens": 355,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/tmp/ccoMmLO8.o: in function `_GLOBAL__sub_I_dp':\nsolution.cpp:(.text.startup+0x3f5): relocation truncated to fit: R_X86_64_32 against `.bss'\nsolution.cpp:(.text.startup+0x404): relocation truncated to fit: R_X86_64_32 against `.bss'\ncollect2: error: ld returned 1 exit status\n",
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 524,
+      "input_tokens": 355,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 428,
+      "weighted_instruction_count": 460.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "1\n",
+          "expected_excerpt": "4\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "0\n",
+          "expected_excerpt": "504\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_pass",
+          "wall_ms": 4.352747,
+          "child_cpu_ms": 2.3160000000039815
+        },
+        {
+          "number": 4,
+          "status": "sample_fail",
+          "actual_excerpt": "75135237\n",
+          "expected_excerpt": "9075135300\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 520,
+      "input_tokens": 355,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 372,
+      "weighted_instruction_count": 384.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "1\n",
+          "expected_excerpt": "4\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "0\n",
+          "expected_excerpt": "504\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_pass",
+          "wall_ms": 4.539348,
+          "child_cpu_ms": 2.3690000000051725
+        },
+        {
+          "number": 4,
+          "status": "sample_fail",
+          "actual_excerpt": "660911389\n",
+          "expected_excerpt": "9075135300\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

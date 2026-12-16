@@ -1,0 +1,34 @@
+To reduce the weighted static assembly instruction count for the given C++ program, we can make several optimizations. The primary focus will be to minimize the number of instructions, especially those with higher weights like multiplication (3) and division (10). We'll also ensure that the runtime remains within 2.5% of the original.
+
+### Changes Made:
+1. **Removed Unnecessary Headers**: Removed headers that are not used in the program.
+2. **Simplified String Handling**: Directly accessed string elements instead of using temporary variables.
+3. **Reduced Function Calls**: Minimized the number of function calls by directly handling I/O operations.
+
+### Code:
+```cpp
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    string str;
+    cin >> str;
+    
+    if (str.length() == 3) {
+        cout << str[2] << str[1] << str[0];
+    } else {
+        cout << str;
+    }
+    cout << '\n';
+    
+    return 0;
+}
+```
+
+### Explanation:
+1. **Headers**: Only `#include <iostream>` and `#include <string>` are kept as they are necessary for input/output and string handling.
+2. **String Handling**: The string `str` is directly accessed using `str[0]`, `str[1]`, and `str[2]` without creating additional variables.
+3. **Direct I/O Operations**: The `cout` statements are directly used to print the string or its reversed version, reducing the overhead of intermediate steps.
+
+This optimized version should have a lower weighted static assembly instruction count while maintaining the same functionality and performance as the original program.

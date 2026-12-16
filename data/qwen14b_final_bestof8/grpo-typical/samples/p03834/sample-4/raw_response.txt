@@ -1,0 +1,27 @@
+To reduce the weighted static assembly instruction count on x86-64 while preserving the algorithm, valid-input behavior, and output order, we can simplify the code by directly manipulating the string without using the `at` method, which involves bounds checking and additional overhead. Instead, we can directly access the characters by index. This change should help reduce the instruction count without significantly affecting runtime.
+
+### Changes Made:
+1. **Removed `at` Method**: Directly accessed the characters at indices 5 and 13 to replace the commas with spaces.
+2. **Simplified Input and Output**: Used `std::getline` to read the entire line and `std::cout` for output, which is more efficient in this context.
+
+### What Must Stay Correct:
+1. **Input Format**: The input string `s` always has a specific format with commas at fixed positions.
+2. **Output Format**: The output should be the same string but with commas replaced by spaces.
+3. **Runtime**: The runtime should remain within 2.5% of the original.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <iostream>
+#include <string>
+
+int main() {
+    std::string s;
+    std::getline(std::cin, s);
+    s[5] = ' ';
+    s[13] = ' ';
+    std::cout << s << '\n';
+}
+```
+
+This version of the program should have a reduced instruction count while maintaining the required functionality and performance characteristics.

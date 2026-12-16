@@ -1,0 +1,46 @@
+```cpp
+#include <iostream>
+#include <string>
+
+using namespace std;
+
+bool isSubsequence(const string& s, const string& t) {
+    int j = 0;
+    for (char c : s) {
+        if (c == t[j]) {
+            ++j;
+        }
+        if (j == t.size()) {
+            return true;
+        }
+    }
+    return false;
+}
+
+int main() {
+    string s, t;
+    cin >> s >> t;
+
+    long long len_s = s.size();
+    long long len_t = t.size();
+
+    // If t is longer than s repeated 10^100 times, it's impossible to be a subsequence
+    if (len_t > 100 * len_s) {
+        cout << -1 << endl;
+        return 0;
+    }
+
+    // Check if t is a subsequence of s repeated multiple times
+    for (long long i = 1; i <= 100 * len_s; ++i) {
+        if (isSubsequence(s.substr(0, i % len_s), t)) {
+            cout << i << endl;
+            return 0;
+        }
+    }
+
+    cout << -1 << endl;
+    return 0;
+}
+```
+
+This C++ program reads two strings `s` and `t` from standard input. It checks if `t` is a subsequence of the string formed by repeating `s` a large number of times (up to 100 times the length of `s`). The program outputs the minimum number of repetitions needed for `t` to be a subsequence, or `-1` if it is not possible. The solution efficiently checks for the subsequence condition using a simple loop and a helper function.

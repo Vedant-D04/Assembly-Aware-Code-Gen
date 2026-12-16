@@ -1,0 +1,45 @@
+To optimize the provided C++ program for better performance on x86-64 architecture with g++ -O3, we can make several changes to reduce the number of assembly instructions while preserving the algorithm's correctness. Here is the optimized version of the code:
+
+```cpp
+#include <iostream>
+#include <algorithm>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    int minimum = INT_MAX;
+    long long max_profit = LLONG_MIN;
+
+    for (int i = 0; i < n; ++i) {
+        int price;
+        cin >> price;
+
+        if (price < minimum) {
+            minimum = price;
+        } else {
+            long long profit = price - minimum;
+            if (profit > max_profit) {
+                max_profit = profit;
+            }
+        }
+    }
+
+    cout << max(max_profit, -1) << '\n';
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Removed Array Usage**: The original code used an array `R` to store all input values. This is unnecessary as we only need to keep track of the minimum value seen so far and the maximum profit. Removing the array reduces memory usage and instruction counts related to array access.
+2. **Combined Conditions**: The condition checks for updating the minimum and calculating the profit were combined into a single loop iteration. This reduces the number of iterations and conditional checks.
+3. **Simplified Output**: The final output uses `max(max_profit, -1)` to handle cases where no profitable transaction is possible. This ensures the output is `-1` when no profit is made.
+
+### What Must Stay Correct:
+- **Algorithm**: The core logic to find the maximum difference between any two elements where the second element comes after the first must remain intact.
+- **Valid-Input Behavior**: The program should correctly handle all inputs within the constraints.
+- **Output Order**: The output should still be a single integer representing the maximum profit or `-1` if no profit is possible.
+- **Runtime**: The runtime should remain within 2.5% of the original, ensuring that the optimization does not degrade performance significantly.
+
+This optimized version should result in fewer assembly instructions, particularly those involving array access and conditionals, while maintaining the required functionality and performance characteristics.

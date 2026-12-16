@@ -1,0 +1,39 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make several optimizations in the C++ code. The primary goal is to minimize the number of multiplications (3 per multiplication) and divisions (10 per division), while also ensuring that the runtime remains within 2.5% of the original.
+
+### Changes Made:
+1. **Removed Unnecessary Array**: Instead of using an array to store the antenna positions, we directly use variables `a`, `b`, `c`, `d`, and `e`.
+2. **Reduced Loop Overhead**: By directly comparing each pair of antennas without using nested loops, we reduce the overhead associated with loop management.
+3. **Minimized Conditional Checks**: We ensure that each conditional check is as efficient as possible, avoiding unnecessary operations.
+
+### What Must Stay Correct:
+- **Algorithm**: The logic to determine if any pair of antennas cannot communicate must remain unchanged.
+- **Input/Output Behavior**: The program must correctly read input and produce the appropriate output based on the conditions specified.
+- **Constraints**: The constraints on the input values must be respected.
+
+### Optimized C++ Code:
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int a, b, c, d, e, k;
+    cin >> a >> b >> c >> d >> e >> k;
+
+    if (b - a > k || c - a > k || d - a > k || e - a > k ||
+        c - b > k || d - b > k || e - b > k ||
+        d - c > k || e - c > k ||
+        e - d > k) {
+        cout << ":(";
+    } else {
+        cout << "Yay!";
+    }
+    return 0;
+}
+```
+
+### Explanation:
+- **Direct Variable Usage**: Instead of storing the antenna positions in an array, we directly use the variables `a`, `b`, `c`, `d`, and `e` for comparisons. This reduces the need for array indexing and loop overhead.
+- **Flattened Conditions**: The conditions are flattened into a single `if` statement with multiple checks. This reduces the number of loops and makes the code more compact.
+- **Efficient Comparison**: Each comparison is straightforward and avoids unnecessary operations, ensuring that the code remains efficient both in terms of instruction count and runtime.
+
+This optimized version should have fewer instructions and maintain the required functionality while keeping the runtime within the specified limit.

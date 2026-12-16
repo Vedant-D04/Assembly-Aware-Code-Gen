@@ -1,0 +1,74 @@
+To solve this problem, we need to determine the maximum number of positive common divisors of two given integers \( A \) and \( B \) such that any two chosen divisors are coprime. The key insight is that the number of such divisors is equal to the number of distinct prime factors of the greatest common divisor (GCD) of \( A \) and \( B \).
+
+Here's the step-by-step approach:
+
+1. **Compute the GCD**: First, we compute the GCD of \( A \) and \( B \).
+2. **Prime Factorization**: Next, we find the distinct prime factors of the GCD.
+3. **Count Distinct Primes**: The number of distinct prime factors is the answer.
+
+The implementation involves using the Euclidean algorithm to compute the GCD and then factorizing the GCD to find its distinct prime factors.
+
+Here is the complete C++17 program:
+
+```cpp
+#include <iostream>
+#include <unordered_set>
+
+using namespace std;
+
+// Function to compute the GCD using the Euclidean algorithm
+long long gcd(long long a, long long b) {
+    while (b != 0) {
+        long long temp = b;
+        b = a % b;
+        a = temp;
+    }
+    return a;
+}
+
+// Function to find all distinct prime factors of a number
+int countDistinctPrimeFactors(long long n) {
+    unordered_set<long long> primeFactors;
+    
+    // Check for number of 2s that divide n
+    while (n % 2 == 0) {
+        primeFactors.insert(2);
+        n /= 2;
+    }
+    
+    // Check for odd factors from 3 onwards
+    for (long long i = 3; i * i <= n; i += 2) {
+        while (n % i == 0) {
+            primeFactors.insert(i);
+            n /= i;
+        }
+    }
+    
+    // If n is a prime number greater than 2
+    if (n > 2) {
+        primeFactors.insert(n);
+    }
+    
+    return primeFactors.size();
+}
+
+int main() {
+    long long A, B;
+    cin >> A >> B;
+    
+    long long g = gcd(A, B);
+    int result = countDistinctPrimeFactors(g);
+    
+    cout << result << endl;
+    
+    return 0;
+}
+```
+
+### Explanation:
+
+- **GCD Calculation**: The `gcd` function uses the Euclidean algorithm to compute the GCD of two numbers.
+- **Prime Factorization**: The `countDistinctPrimeFactors` function iterates over possible factors starting from 2. It checks divisibility and records distinct prime factors using an `unordered_set`.
+- **Main Function**: The `main` function reads the input values, computes the GCD, counts the distinct prime factors of the GCD, and outputs the result.
+
+This solution efficiently handles the constraints and ensures that the program runs within the limits for large inputs.

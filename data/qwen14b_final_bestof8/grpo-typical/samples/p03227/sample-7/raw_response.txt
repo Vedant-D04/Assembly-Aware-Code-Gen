@@ -1,0 +1,36 @@
+To optimize the given C++ program for reduced weighted static assembly instruction count on x86-64 under g++ -O3, we can make the following changes:
+
+1. **Remove Unnecessary Includes**: Remove includes that are not used in the program.
+2. **Simplify String Handling**: Instead of using `std::string`, use a fixed-size character array to handle the input string.
+3. **Inline Simple Logic**: Inline simple logic to reduce function call overhead.
+
+Here is the optimized C++ program:
+
+```cpp
+#include <iostream>
+
+int main() {
+    char str[4]; // Fixed-size array to hold the input string
+    std::cin >> str;
+
+    if (str[2] == '\0') { // Check if the string length is 2
+        std::cout << str << '\n';
+    } else { // The string length is 3
+        std::cout << str[2] << str[1] << str[0] << '\n';
+    }
+
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Removed Unnecessary Includes**: The program now only includes `<iostream>`, which is sufficient for the task.
+2. **Fixed-size Character Array**: Replaced `std::string` with a fixed-size character array `char str[4]` to simplify handling the input.
+3. **Simplified Length Check**: Used a null terminator check (`str[2] == '\0'`) to determine if the string length is 2, which is more efficient than calling `str.length()`.
+
+### What Must Stay Correct:
+- The algorithm must still correctly determine if the input string length is 2 or 3.
+- The program must maintain the same input and output behavior.
+- The runtime must remain within 2.5% of the original.
+
+This optimized version should result in fewer assembly instructions and improved performance while adhering to the constraints provided.

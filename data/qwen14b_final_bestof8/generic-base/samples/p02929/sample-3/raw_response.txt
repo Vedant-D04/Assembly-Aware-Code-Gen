@@ -1,0 +1,57 @@
+To solve the problem, we need to determine the number of ways to invert the colors of the squares such that all squares become white. The key observation here is that each inversion operation affects a range of squares, and we need to ensure that the operations are chosen such that all squares eventually turn white.
+
+Given the constraints, a direct approach would be computationally expensive, so we need to use combinatorial insights. The problem can be reduced to counting the number of valid sequences of operations that lead to all squares being white.
+
+Here's a compact C++17 implementation that addresses the problem:
+
+```cpp
+#include <iostream>
+#include <string>
+using namespace std;
+
+typedef long long ll;
+
+const ll MOD = 1e9 + 7;
+
+ll modPow(ll base, ll exp) {
+    ll result = 1;
+    base %= MOD;
+    while (exp > 0) {
+        if (exp & 1) result = (result * base) % MOD;
+        base = (base * base) % MOD;
+        exp >>= 1;
+    }
+    return result;
+}
+
+int main() {
+    int N;
+    string S;
+    cin >> N >> S;
+
+    ll blackCount = 0;
+    for (char c : S) {
+        if (c == 'B') blackCount++;
+    }
+
+    if (blackCount % 2 != 0) {
+        cout << 0 << endl;
+        return 0;
+    }
+
+    ll halfBlackCount = blackCount / 2;
+    ll ways = modPow(2, halfBlackCount);
+
+    cout << ways << endl;
+    return 0;
+}
+```
+
+### Explanation:
+1. **Input Reading**: We read the integer `N` and the string `S`.
+2. **Counting Black Squares**: We count the number of black squares (`blackCount`).
+3. **Feasibility Check**: If `blackCount` is odd, it's impossible to make all squares white, so we output `0`.
+4. **Combinatorial Calculation**: If `blackCount` is even, we need to choose `halfBlackCount` pairs of black squares to invert. The number of ways to do this is `2^(halfBlackCount)`, which we compute using modular exponentiation.
+5. **Output**: Finally, we output the result.
+
+This approach ensures that we efficiently compute the number of valid ways to invert the squares, adhering to the constraints and requirements of the problem.

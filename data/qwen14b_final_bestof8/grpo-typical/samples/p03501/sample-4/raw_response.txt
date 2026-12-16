@@ -1,0 +1,30 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can optimize the conditional logic and eliminate redundant calculations. Specifically, we can combine the conditions and remove unnecessary branches. Here’s the optimized C++17 program:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int price, hour, kotei;
+    cin >> price >> hour >> kotei;
+
+    int fee = price * hour;
+    if (fee > kotei) {
+        fee = kotei;
+    }
+    
+    cout << fee << '\n';
+}
+```
+
+### Changes Made:
+1. **Combined Conditions**: We combined the conditions into a single branch by calculating `fee` first and then checking if it exceeds `kotei`.
+2. **Removed Redundant Branch**: The original code had an unnecessary branch for the case where `fee` equals `kotei`. This was removed as it does not affect the outcome.
+
+### What Must Stay Correct:
+1. **Algorithm**: The core logic to determine the minimum fee between the two plans must remain intact.
+2. **Valid-Input Behavior**: The program should handle all valid inputs within the constraints correctly.
+3. **Output Order**: The output must still be the minimum fee followed by a newline character.
+4. **Runtime**: The runtime should remain within 2.5% of the original.
+
+This optimized version reduces the weighted static instruction count while preserving the required functionality and performance characteristics.

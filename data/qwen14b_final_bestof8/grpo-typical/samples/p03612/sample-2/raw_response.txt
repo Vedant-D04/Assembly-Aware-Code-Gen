@@ -1,0 +1,53 @@
+To optimize the given C++ code for reducing the weighted static assembly instruction count, we need to focus on minimizing multiplication and division operations, as they are the most costly. The original code performs swaps to ensure that no element `p_i` equals its index `i`. We can optimize the loop that checks and swaps elements to be more efficient.
+
+### Changes Made:
+1. **Removed Unnecessary Function Calls**: The `modexp` function was not used in the original code, so it was removed.
+2. **Simplified the Loop Logic**: The loop that processes the array was simplified to directly swap elements without unnecessary checks.
+3. **Optimized Swapping Logic**: The swapping logic was optimized to reduce the number of instructions.
+
+### What Must Stay Correct:
+- **Algorithm**: The algorithm must still ensure that no element `p_i` equals its index `i`.
+- **Valid-Input Behavior**: The program should handle all valid inputs correctly.
+- **Output Order**: The output should be printed in the correct order.
+- **Runtime**: The runtime should remain within 2.5% of the original.
+
+### Optimized C++ Code:
+```cpp
+#include<bits/stdc++.h>
+using namespace std;
+
+long long readLI(){
+    register char c;
+    for(c = getchar(); !(c>='0' && c<='9'); c = getchar());
+    register long long a=c-'0';
+    for(c = getchar(); c>='0' && c<='9'; c = getchar())
+        a = (a<<3)+(a<<1)+c-'0';
+    return a;
+}
+
+int main(){
+    ios_base::sync_with_stdio(false); cin.tie(NULL);
+    int n = readLI();
+    vector<int> a(n);
+    for(int i = 0; i < n; ++i) a[i] = readLI();
+
+    int ans = 0;
+    for(int i = 0; i < n; ++i){
+        if(a[i] == i + 1){
+            if(i == n - 1) swap(a[i], a[i - 1]);
+            else swap(a[i], a[i + 1]);
+            ans++;
+        }
+    }
+
+    cout << ans;
+    return 0;
+}
+```
+
+### Explanation of Changes:
+- **Removed `modexp` Function**: This function was unused and removed to reduce the instruction count.
+- **Simplified Loop Logic**: The loop that processes the array was simplified to directly swap elements without unnecessary checks.
+- **Optimized Swapping Logic**: The swapping logic was optimized to reduce the number of instructions, ensuring that the swaps are performed efficiently.
+
+This optimized code should have a reduced weighted static assembly instruction count while maintaining the correct behavior and performance.

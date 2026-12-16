@@ -1,0 +1,76 @@
+To solve the problem efficiently, we need to compute the median of all contiguous subsequences of a given array and then find the median of these medians. Given the constraints, a direct approach would be computationally expensive, so we need to optimize it.
+
+Here's a step-by-step plan to achieve this:
+
+1. **Sliding Median Calculation**: Use a data structure that allows efficient insertion, deletion, and finding the median. A balanced binary search tree (BST) like `std::multiset` in C++ can be used for this purpose.
+  
+2. **Efficiently Compute Medians**: For each starting point `l`, slide a window from `l` to `r` and maintain the median of the current window using the BST.
+
+3. **Collect All Medians**: Store all computed medians in a separate container.
+
+4. **Compute Final Median**: Once all medians are collected, sort them and find the median.
+
+Here's the complete C++17 implementation:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <set>
+#include <algorithm>
+
+int main() {
+    int N;
+    std::cin >> N;
+    std::vector<int> a(N);
+    for (int i = 0; i < N; ++i) {
+        std::cin >> a[i];
+    }
+
+    std::vector<int> medians;
+    std::multiset<int> window;
+
+    for (int l = 0; l < N; ++l) {
+        window.insert(a[l]);
+        int size = 1;
+        for (int r = l + 1; r < N; ++r) {
+            window.insert(a[r]);
+            ++size;
+            if (size % 2 == 1) {
+                auto it = window.begin();
+                std::advance(it, size / 2);
+                medians.push_back(*it);
+            } else {
+                auto it1 = window.begin();
+                std::advance(it1, size / 2 - 1);
+                auto it2 = it1;
+                ++it2;
+                medians.push_back((*it1 + *it2) / 2);
+            }
+        }
+        // Add the single element case
+        medians.push_back(a[l]);
+    }
+
+    std::sort(medians.begin(), medians.end());
+    int median_of_medians = medians[medians.size() / 2];
+    std::cout << median_of_medians << std::endl;
+
+    return 0;
+}
+```
+
+### Explanation:
+
+1. **Input Reading**: We read the input size `N` and the array `a`.
+
+2. **Median Calculation**:
+   - For each starting index `l`, we initialize a multiset `window` and insert the element at `l`.
+   - We then slide the window to the right, inserting each new element and calculating the median based on the current window size.
+   - If the window size is odd, the median is the middle element.
+   - If the window size is even, the median is the average of the two middle elements.
+
+3. **Collecting Medians**: Each calculated median is stored in the `medians` vector.
+
+4. **Sorting and Finding Final Median**: We sort the `medians` vector and find the median of these medians by accessing the middle element.
+
+This approach ensures that we efficiently compute the medians of all contiguous subsequences and find the median of these medians. The use of `std::multiset` allows us to maintain the order and perform necessary operations efficiently.

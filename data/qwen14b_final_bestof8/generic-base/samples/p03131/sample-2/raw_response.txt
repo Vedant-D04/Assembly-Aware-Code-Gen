@@ -1,0 +1,23 @@
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    long long K, A, B;
+    cin >> K >> A >> B;
+    
+    // If exchanging biscuits for yen and then back to biscuits gives no benefit, just hit K times
+    if (B <= A + 1) {
+        cout << K;
+    } else {
+        // Calculate the optimal number of exchanges
+        long long exchanges = (K - 1) / (A + 1);
+        long long remaining_hits = K - exchanges * (A + 1);
+        long long max_biscuits = exchanges * (B - A) + remaining_hits;
+        cout << max_biscuits;
+    }
+    return 0;
+}
+```
+
+This solution reads the input values, checks if exchanging biscuits for yen and then back to biscuits provides any benefit. If not, it simply performs all operations as hits. Otherwise, it calculates the optimal number of exchanges and remaining hits to maximize the number of biscuits. The implementation is efficient and avoids unnecessary operations.

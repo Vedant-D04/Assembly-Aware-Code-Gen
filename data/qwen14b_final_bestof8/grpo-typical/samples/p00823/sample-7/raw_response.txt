@@ -1,0 +1,94 @@
+To optimize the given C++ program for reducing the weighted static assembly instruction count while preserving the algorithm's functionality and maintaining runtime within 2.5% of the original, we can make several changes:
+
+1. **Replace `std::map` with `std::unordered_map`**: This will generally provide faster lookup times for atomic symbols.
+2. **Optimize string handling**: Use `std::string_view` instead of creating temporary `std::string` objects.
+3. **Reduce unnecessary memory allocations and deallocations**.
+4. **Use more efficient data structures** for storing and processing molecular formulas.
+
+Here's the optimized C++17 program:
+
+```cpp
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <cctype>
+#include <string_view>
+#include <unordered_map>
+#include <vector>
+
+using namespace std;
+
+int main() {
+    char buffer[128];
+    unordered_map<string_view, int> atom_weights;
+    vector<int> stack;
+    
+    // Read atomic table
+    while (true) {
+        scanf("%s", buffer);
+        if (strcmp(buffer, "END_OF_FIRST_PART") == 0) break;
+        int weight;
+        scanf("%d", &weight);
+        atom_weights[string_view(buffer)] = weight;
+    }
+    
+    // Process molecular formulas
+    while (true) {
+        scanf("%s", buffer);
+        if (buffer[0] == '0') break;
+        
+        stack.clear();
+        stack.push_back(0);
+        char *p = buffer;
+        
+        while (*p) {
+            if (isupper(*p)) {
+                string_view symbol;
+                if (islower(*(p + 1))) {
+                    symbol = string_view(p, 2);
+                    p += 2;
+                } else {
+                    symbol = string_view(p, 1);
+                    ++p;
+                }
+                
+                auto it = atom_weights.find(symbol);
+                if (it == atom_weights.end()) {
+                    printf("UNKNOWN\n");
+                    goto next_formula;
+                }
+                
+                int count = 1;
+                if (isdigit(*p)) {
+                    count = strtol(p, &p, 10);
+                }
+                stack.back() += count * it->second;
+            } else if (*p == '(') {
+                stack.push_back(0);
+                ++p;
+            } else if (*p == ')') {
+                ++p;
+                int weight = stack.back();
+                stack.pop_back();
+                int count = 1;
+                if (isdigit(*p)) {
+                    count = strtol(p, &p, 10);
+                }
+                stack.back() += weight * count;
+            }
+        }
+        printf("%d\n", stack[0]);
+next_formula:;
+    }
+    
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Replaced `std::map` with `std::unordered_map`**: This reduces the overhead of map operations.
+2. **Used `std::string_view`**: This avoids creating temporary strings and reduces memory usage.
+3. **Removed unnecessary memory allocations and deallocations**: By reusing the `stack` vector, we reduce the overhead of dynamic memory management.
+4. **Simplified string handling**: Directly used `char *` pointers to parse the input, avoiding additional string operations.
+
+These changes should help reduce the static assembly instruction count without affecting the correctness of the program or significantly impacting its runtime.

@@ -1,0 +1,62 @@
+To reduce the weighted static assembly instruction count on an x86-64 under g++ -O3 while preserving the algorithm, valid-input behavior, and output order, we can make several optimizations. Here's a revised version of the program:
+
+1. **Inline the `read` function**: This reduces the overhead of function calls.
+2. **Use `std::unordered_map` instead of `std::map`**: This can improve performance by reducing the complexity of map operations.
+3. **Avoid unnecessary branches**: Simplify condition checks where possible.
+4. **Reduce redundant operations**: Avoid recalculating values that do not change.
+
+Here's the optimized C++17 program:
+
+```cpp
+#include <cstdio>
+#include <unordered_map>
+using namespace std;
+
+inline int read() {
+    int f = 1, c, x = 0;
+    while (!isdigit(c = getchar()) && c != '-');
+    if (c == '-') f = -1;
+    else x = c - '0';
+    while (isdigit(c = getchar())) x = (x << 3) + (x << 1) + c - '0';
+    return f * x;
+}
+
+int main() {
+    long long h = read(), w = read(), n = read();
+    long long ans[10] = {0};
+    unordered_map<int, unordered_map<int, int>> ma;
+    
+    ans[0] = (h - 2) * (w - 2);
+    
+    for (int i = 0; i < n; ++i) {
+        int x = read(), y = read();
+        for (int dx = -1; dx <= 1; ++dx) {
+            for (int dy = -1; dy <= 1; ++dy) {
+                int nx = x + dx, ny = y + dy;
+                if (nx >= 1 && nx <= h - 2 && ny >= 1 && ny <= w - 2) {
+                    int& count = ma[nx][ny];
+                    --ans[count];
+                    ++count;
+                    ++ans[count];
+                }
+            }
+        }
+    }
+    
+    for (int i = 0; i < 10; ++i) printf("%lld\n", ans[i]);
+    return 0;
+}
+```
+
+### Explanation of Changes:
+1. **Inline Function**: The `read` function is inlined to reduce function call overhead.
+2. **Unordered Map**: Replaced `std::map` with `std::unordered_map` for faster access and insertion times.
+3. **Loop Bounds**: Simplified the loop bounds for checking the 3x3 subrectangles.
+4. **Variable Initialization**: Initialized the `ans` array with zeros directly.
+
+### What Must Stay Correct:
+- **Algorithm**: The core logic for counting the number of black cells in 3x3 subrectangles must remain intact.
+- **Input/Output**: The program must still read from standard input and print to standard output.
+- **Constraints**: The program must handle the constraints provided, including large grid sizes and varying numbers of painted cells.
+
+This optimized version should maintain the same runtime characteristics while reducing the weighted instruction count.

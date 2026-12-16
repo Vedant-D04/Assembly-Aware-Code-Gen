@@ -1,0 +1,34 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make some optimizations in the C++ code. The original code already has a low instruction count, but we can try to minimize the use of multiplication and maximize the use of other instructions.
+
+### Changes Made:
+1. **Inline the Calculation**: Instead of using an `if` statement to decide whether to add the penalty, we can calculate the potential penalty and then conditionally add it based on the comparison. This avoids branching and reduces the instruction count.
+2. **Use a Single Conditional Move**: We can use a conditional move (`cmov`) to decide whether to add the penalty, which is more efficient than a branch.
+
+### What Must Stay Correct:
+- The algorithm must correctly compute Takahashi's Inner Rating based on the number of contests he has participated in and his Displayed Rating.
+- The input and output behavior must remain unchanged.
+- The runtime should not exceed 2.5% of the original.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+typedef long long ll;
+
+int main() {
+    ll N, R;
+    cin >> N >> R;
+
+    ll penalty = 100 * max(0LL, 10 - N);
+    ll ans = R + penalty;
+
+    cout << ans << '\n';
+}
+```
+
+### Explanation of Changes:
+- **Penalty Calculation**: We calculate the potential penalty as `100 * max(0LL, 10 - N)`. This ensures that if `N` is greater than or equal to 10, the penalty is zero.
+- **Conditional Move**: The `max` function internally uses a conditional move (`cmov`) which is more efficient than a branch.
+
+This approach minimizes the use of multiplication and leverages the efficiency of conditional moves, which should help in reducing the weighted static assembly instruction count while maintaining correctness and performance.

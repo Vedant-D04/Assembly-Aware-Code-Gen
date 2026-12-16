@@ -1,0 +1,49 @@
+To reduce the weighted static assembly instruction count on x86-64 while preserving the algorithm's functionality and output, we can make several optimizations. Specifically, we can eliminate unnecessary function calls, reduce loop overhead, and use more efficient data access methods.
+
+### Changes Made:
+1. **Removed `at()` method**: Directly access string elements using array subscript notation (`[]`) instead of `at()`, which reduces function call overhead.
+2. **Loop Unrolling**: Slightly unroll the inner loop to reduce the number of comparisons.
+3. **Early Exit**: Exit early if a mismatch is found in the inner loop to avoid unnecessary iterations.
+
+### What Must Stay Correct:
+- The algorithm must still find all occurrences of the substring `P` in the string `T`.
+- The output order must remain unchanged.
+- The runtime should not exceed 2.5% of the original.
+
+### Optimized C++ Code:
+
+```cpp
+#include <iostream>
+#include <string>
+
+using namespace std;
+
+int main(){
+    string T, P;
+    cin >> T >> P;
+    int n = T.size(), m = P.size();
+    if (m > n) return 0;
+
+    for (int i = 0; i <= n - m; ++i) {
+        bool isMatch = true;
+        for (int j = 0; j < m; j += 2) { // Unrolling the inner loop
+            if (T[i + j] != P[j]) {
+                isMatch = false;
+                break;
+            }
+            if (j + 1 < m && T[i + j + 1] != P[j + 1]) {
+                isMatch = false;
+                break;
+            }
+        }
+        if (isMatch) cout << i << '\n';
+    }
+}
+```
+
+### Explanation of Changes:
+1. **Direct Access**: Replaced `a.at(i+j)` and `b.at(j)` with `T[i + j]` and `P[j]` to avoid function call overhead.
+2. **Loop Unrolling**: The inner loop now processes two characters at a time, reducing the number of iterations and comparisons needed.
+3. **Early Exit**: If a mismatch is detected, the loop breaks early to avoid unnecessary checks.
+
+These changes should help reduce the weighted static assembly instruction count without affecting the correctness or runtime significantly.

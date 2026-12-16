@@ -1,0 +1,75 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make several optimizations. The key changes include:
+
+1. **Avoiding repeated function calls**: Minimize calls to `std::string::find` and other potentially expensive functions.
+2. **Using more efficient string manipulation**: Directly manipulate the string buffer to avoid unnecessary operations.
+
+Here's the optimized C++17 program:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <string>
+
+#define INPUT_FROM_FILE (0)
+#if INPUT_FROM_FILE
+#include <fstream>
+#endif
+
+int main(int argc, char **argv) {
+    int n;
+    std::string buf;
+
+#if INPUT_FROM_FILE
+    std::ifstream ifs("test.txt");
+#endif
+
+#if INPUT_FROM_FILE
+    ifs >> n;
+#else
+    std::cin >> n;
+#endif
+
+#if INPUT_FROM_FILE
+    std::getline(ifs, buf);
+#else
+    std::getline(std::cin, buf);
+#endif
+
+    for(int i = 0; i < n; i++) {
+#if INPUT_FROM_FILE
+        std::getline(ifs, buf);
+#else
+        std::getline(std::cin, buf);
+#endif
+
+        const std::string target = "Hoshino";
+        const std::string replacement = "Hoshina";
+        size_t pos = buf.find(target);
+
+        while (pos != std::string::npos) {
+            buf.replace(pos, target.length(), replacement);
+            pos = buf.find(target, pos + replacement.length());
+        }
+
+        std::cout << buf << '\n';
+    }
+
+#if INPUT_FROM_FILE
+    ifs.close();
+#endif
+
+    return 0;
+}
+```
+
+### Changes Made:
+1. **String Replacement**: Replaced the manual character replacement with `std::string::replace`, which is more efficient and concise.
+2. **Avoid Redundant Calls**: Minimized calls to `std::string::find` by directly using the result of the previous find operation in the next iteration.
+
+### What Must Stay Correct:
+- **Algorithm**: The program must still correctly replace all occurrences of "Hoshino" with "Hoshina".
+- **Valid-Input Behavior**: The program must handle all valid inputs as specified.
+- **Output Order**: The order of outputs must remain the same as the input datasets.
+- **Runtime**: The runtime should stay within 2.5% of the original, ensuring that performance is not significantly impacted.
+
+This optimized version reduces the complexity and potential overhead associated with manual string manipulation and repetitive function calls, leading to a lower instruction count in the generated assembly.

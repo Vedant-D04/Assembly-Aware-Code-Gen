@@ -1,0 +1,31 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can simplify the logic and optimize the code structure. The original code already has a very concise logic, but we can further refine it to minimize the number of instructions.
+
+### Changes Made:
+1. **Simplified the Logic**: The original code uses a single line to determine the winner based on the XOR of two conditions. We can directly use this logic without any additional operations.
+2. **Removed Unnecessary Variables**: The original code declares several variables that are not needed. We can directly use the input string `s` to determine the result.
+3. **Optimized I/O Operations**: The original code uses `std::cin` and `printf` for I/O operations. We can use `scanf` and `puts` for faster I/O.
+
+### What Must Stay Correct:
+- **Algorithm**: The logic determining the winner must remain the same. The winner is determined by the XOR of two conditions: whether the first and last characters of the string are the same and whether the length of the string is odd.
+- **Input/Output Behavior**: The program must read a string from standard input and print "First" or "Second" based on the game rules.
+- **Runtime**: The runtime must remain within 2.5% of the original.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <cstdio>
+
+int main() {
+    char s[100001];
+    scanf("%s", s);
+    puts(((s[0] == s[strlen(s) - 1]) ^ (strlen(s) % 2)) ? "First" : "Second");
+    return 0;
+}
+```
+
+### Explanation:
+- **Input Handling**: We use `scanf` to read the string `s` from standard input.
+- **Logic**: The expression `((s[0] == s[strlen(s) - 1]) ^ (strlen(s) % 2))` determines the winner based on the XOR of two conditions.
+- **Output**: We use `puts` to print "First" or "Second" based on the result of the logic.
+
+This optimized version reduces the number of instructions and improves performance while maintaining the required functionality.

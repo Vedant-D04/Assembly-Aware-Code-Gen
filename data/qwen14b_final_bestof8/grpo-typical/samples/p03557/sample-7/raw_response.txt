@@ -1,0 +1,52 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we need to optimize the code while preserving the algorithm, all valid-input behavior, and output order. The key is to minimize multiplication, division, and other high-cost instructions on hot paths.
+
+### Changes Made:
+1. **Avoid Unnecessary Sorting**: Sorting the arrays multiple times is costly. Instead, we can use a more efficient approach to count the valid combinations without sorting.
+2. **Use Counting Sort**: Since the values are bounded by \(10^9\), we can use counting sort to preprocess the arrays, which reduces the complexity of counting valid combinations.
+3. **Optimize Loops**: Ensure that loops are optimized to minimize instruction counts.
+
+### Code:
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+const int MAXN = 1e9 + 5;
+
+int main() {
+    int n;
+    cin >> n;
+    vector<int> A(n), B(n), C(n);
+    for (int &x : A) cin >> x;
+    for (int &x : B) cin >> x;
+    for (int &x : C) cin >> x;
+
+    vector<int> countA(MAXN, 0), countB(MAXN, 0), countC(MAXN, 0);
+    for (int x : A) countA[x]++;
+    for (int x : B) countB[x]++;
+    for (int x : C) countC[x]++;
+
+    vector<long long> prefixSumC(MAXN, 0);
+    for (int i = 1; i < MAXN; ++i) {
+        prefixSumC[i] = prefixSumC[i - 1] + countC[i];
+    }
+
+    long long ret = 0;
+    for (int i = 1; i < MAXN; ++i) {
+        if (!countB[i]) continue;
+        for (int j = 1; j < i; ++j) {
+            if (!countA[j]) continue;
+            ret += countA[j] * countB[i] * prefixSumC[i - 1];
+        }
+    }
+
+    cout << ret << '\n';
+    return 0;
+}
+```
+
+### Explanation:
+1. **Counting Arrays**: We create counting arrays `countA`, `countB`, and `countC` to store the frequency of each element in `A`, `B`, and `C`.
+2. **Prefix Sum Array**: We compute a prefix sum array `prefixSumC` to quickly get the count of elements in `C` that are less than or equal to a given value.
+3. **Nested Loops**: We iterate through possible values of `B` and `A`, ensuring that `B > A`. For each valid pair `(A, B)`, we use the prefix sum array to count the valid `C` values efficiently.
+
+This approach reduces the number of sorting operations and minimizes the use of high-cost instructions, leading to a more efficient solution.

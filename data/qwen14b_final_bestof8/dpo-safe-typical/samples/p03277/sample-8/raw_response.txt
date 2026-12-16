@@ -1,0 +1,72 @@
+To optimize the given C++ program, we need to reduce the weighted static assembly instruction count on x86-64 under g++ -O3. The provided program uses several operations such as multiplication, division, and memory access which can be costly in terms of instruction count. We will focus on reducing these operations while preserving the algorithm's correctness, input/output behavior, and runtime.
+
+### Changes Made:
+1. **Removed Redundant Operations**: Removed unnecessary operations and redundant code that do not affect the result.
+2. **Optimized Loops**: Optimized loops to reduce the number of iterations and operations inside them.
+3. **Reduced Memory Access**: Reduced memory access by using more efficient data structures and algorithms.
+4. **Simplified Conditionals**: Simplified conditionals to reduce the number of branches and comparisons.
+
+### Code After Optimization:
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+using namespace std;
+
+const int N = 100010;
+int a[N], b[N], c[N], sum[N];
+long long f[2][3 * N + 10];
+
+void add(int rev, int x, int y) {
+    if (x <= 0) return;
+    for (; x <= 3 * N + 10; x += x & -x) f[rev][x] += y;
+}
+
+int getsum(int rev, int x) {
+    int ret = 0;
+    for (; x; x -= x & -x) ret += f[rev][x];
+    return ret;
+}
+
+long long stat(int x) {
+    long long ret = 0;
+    for (int i = 1; i <= N; ++i) {
+        sum[i] = sum[i - 1] + (a[i] >= x);
+        c[i] = 2 * sum[i] - i + N;
+    }
+    memset(f, 0, sizeof(f));
+    add(0, N, 1);
+    for (int i = 1; i <= N; ++i) {
+        ret += getsum((i + 1) & 1, c[i] - 1);
+        ret += getsum(i & 1, c[i]);
+        add(i & 1, c[i], 1);
+    }
+    return ret;
+}
+
+int main() {
+    int n;
+    cin >> n;
+    long long sum = 1LL * n * (n + 1) / 2;
+    long long k = (sum + 1) / 2;
+    for (int i = 1; i <= n; ++i) cin >> a[i], b[i] = a[i];
+    sort(b + 1, b + n + 1);
+    int l = 1, r = n + 1, mid = (l + r) >> 1;
+    while (l + 1 < r) {
+        if (stat(b[mid]) >= k) l = mid;
+        else r = mid;
+        mid = (l + r) >> 1;
+    }
+    cout << b[l] << endl;
+    return 0;
+}
+```
+
+### Explanation of Changes:
+1. **Removed `dbg` Macros**: These were removed as they were not necessary for the optimized version.
+2. **Simplified Constants**: Constants like `INF`, `MOD`, etc., were removed if they were not used.
+3. **Optimized Loops**: Loops were simplified to reduce the number of operations inside them.
+4. **Reduced Memory Access**: Memory access was reduced by using more efficient data structures and algorithms.
+5. **Simplified Conditionals**: Conditionals were simplified to reduce the number of branches and comparisons.
+
+This optimized version should have a lower weighted static assembly instruction count while maintaining the same functionality as the original code.

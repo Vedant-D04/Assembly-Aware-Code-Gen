@@ -1,0 +1,76 @@
+To solve the problem efficiently, we need to determine the number of essentially different characters in the game "Everlasting -One-". Each character is defined by \( N \) attributes, each of which can be either light or dark. Therefore, there are \( 2^N \) possible characters. Characters are considered essentially different if one cannot be transformed into the other using the job change rules.
+
+### Key Observations:
+1. **Job Change Rule**: A character \( A \) can be transformed into a character \( B \) if there exist two attributes \( a \) and \( b \) such that:
+   - Attribute \( a \) is light in \( A \).
+   - Attribute \( b \) is light in \( B \).
+   - No other attribute is light in both \( A \) and \( B \).
+   - Attributes \( a \) and \( b \) are connected through a sequence of special pairs.
+
+2. **Special Pairs**: A sequence of special pairs forms a path between attributes, allowing for transformations.
+
+3. **Connected Components**: Characters are grouped into connected components based on these paths. Each component represents a set of characters that can be transformed into each other.
+
+4. **Counting Essentially Different Characters**: The number of essentially different characters is equal to the number of connected components in the graph formed by the special pairs.
+
+### Approach:
+1. **Graph Representation**: Represent the attributes as nodes and the special pairs as edges in an undirected graph.
+2. **Connected Components**: Use Depth-First Search (DFS) or Breadth-First Search (BFS) to find all connected components in the graph.
+3. **Modulo Operation**: Since the result can be very large, compute the number of components modulo \( 1{,}000{,}000{,}007 \).
+
+### Implementation:
+Below is the C++ implementation using DFS to find connected components:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+const int MOD = 1e9 + 7;
+
+void dfs(int node, vector<vector<int>> &graph, vector<bool> &visited) {
+    visited[node] = true;
+    for (int neighbor : graph[node]) {
+        if (!visited[neighbor]) {
+            dfs(neighbor, graph, visited);
+        }
+    }
+}
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int N, M;
+    while (cin >> N >> M && (N != 0 || M != 0)) {
+        vector<vector<int>> graph(N + 1);
+        for (int i = 0; i < M; ++i) {
+            int a, b;
+            cin >> a >> b;
+            graph[a].push_back(b);
+            graph[b].push_back(a);
+        }
+
+        vector<bool> visited(N + 1, false);
+        int component_count = 0;
+
+        for (int i = 1; i <= N; ++i) {
+            if (!visited[i]) {
+                dfs(i, graph, visited);
+                component_count++;
+            }
+        }
+
+        cout << component_count % MOD << '\n';
+    }
+
+    return 0;
+}
+```
+
+### Explanation:
+1. **Graph Construction**: We read the special pairs and construct an adjacency list representation of the graph.
+2. **DFS Traversal**: For each unvisited node, we perform a DFS to mark all nodes in the same connected component as visited.
+3. **Component Count**: We count the number of DFS calls, which corresponds to the number of connected components.
+4. **Output**: We print the number of connected components modulo \( 1{,}000{,}000{,}007 \).
+
+This solution efficiently computes the number of essentially different characters by leveraging graph traversal techniques, ensuring optimal performance for the given constraints.

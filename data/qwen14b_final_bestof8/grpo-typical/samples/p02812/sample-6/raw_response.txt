@@ -1,0 +1,43 @@
+To reduce the weighted static assembly instruction count for the given C++ program, we can focus on optimizing the loop that checks for the occurrence of "ABC" in the string. The original code uses three separate comparisons for each character in the substring, which results in multiple instructions being generated. By combining these comparisons into a single operation, we can reduce the instruction count while maintaining the same algorithmic complexity and output.
+
+Here's the optimized C++ program:
+
+```cpp
+//                             In The Name Of Allah
+#include <bits/stdc++.h>
+#define ss second
+#define ff first
+#define use_fast ios::sync_with_stdio(false), cin.tie(0), cout.tie(0)
+#define ret(n) return cout << n, 0
+#define se(n) cout << setprecision(n) << fixed
+#define pb push_back
+#define ll long long
+#define ld long double
+using namespace std; 
+
+const int N = 2e5 + 1000, OO = 1e9 + 100, M = 1e9 + 7, P = 6151, SQ = 120, lg = 100;
+typedef pair <int, int> pii;
+
+int32_t main() {
+    use_fast;
+    int n, ans = 0;
+    cin >> n;
+    string s;
+    cin >> s;
+    for(int i = 0; i < n - 2; i++) 
+        ans += ((s[i] == 'A') & (s[i + 1] == 'B') & (s[i + 2] == 'C'));
+    cout << ans << '\n';
+    return 0; 
+}
+```
+
+### Changes Made:
+1. **Combined Comparisons**: Instead of using three separate `if` conditions, the comparisons are combined using the bitwise AND operator (`&`). This reduces the number of instructions needed for each iteration.
+2. **Bitwise Operation**: The expression `((s[i] == 'A') & (s[i + 1] == 'B') & (s[i + 2] == 'C'))` evaluates to `1` if all conditions are true and `0` otherwise. This result is directly added to `ans`.
+
+### What Must Stay Correct:
+- **Algorithm**: The logic to find occurrences of "ABC" must remain unchanged. The program should still correctly count contiguous subsequences of "ABC".
+- **Input/Output Behavior**: The program must still read the input correctly and print the output as specified.
+- **Runtime**: The runtime should remain within 2.5% of the original. The optimization should not introduce any additional overhead that could affect performance significantly.
+
+This optimization aims to reduce the instruction count without altering the program's functionality or runtime characteristics.

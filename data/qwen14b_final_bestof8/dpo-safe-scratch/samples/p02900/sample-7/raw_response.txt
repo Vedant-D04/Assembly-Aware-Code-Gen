@@ -1,0 +1,73 @@
+To solve this problem, we need to determine the maximum number of positive common divisors of two given integers \(A\) and \(B\) such that any two of the chosen divisors are coprime. Here's a step-by-step approach to implement this in C++17:
+
+1. **Compute the Greatest Common Divisor (GCD):** The common divisors of \(A\) and \(B\) are exactly the divisors of \(\text{GCD}(A, B)\).
+
+2. **Prime Factorization of GCD:** We need to find the prime factorization of the GCD. Each unique prime factor in the factorization contributes to the set of coprime divisors.
+
+3. **Count the Distinct Prime Factors:** The maximum number of coprime divisors is equal to the number of distinct prime factors of the GCD.
+
+Here is the complete C++ program implementing this logic:
+
+```cpp
+#include <iostream>
+#include <vector>
+
+using namespace std;
+
+// Function to compute the GCD using the Euclidean algorithm
+long long gcd(long long a, long long b) {
+    while (b != 0) {
+        long long temp = b;
+        b = a % b;
+        a = temp;
+    }
+    return a;
+}
+
+// Function to perform prime factorization and count distinct prime factors
+int countDistinctPrimeFactors(long long n) {
+    vector<bool> is_prime(n + 1, true);
+    int count = 0;
+
+    for (long long p = 2; p * p <= n; ++p) {
+        if (is_prime[p] && n % p == 0) {
+            ++count;
+            while (n % p == 0) {
+                n /= p;
+            }
+        }
+    }
+
+    if (n > 1) {
+        ++count;
+    }
+
+    return count;
+}
+
+int main() {
+    long long A, B;
+    cin >> A >> B;
+
+    // Compute the GCD of A and B
+    long long g = gcd(A, B);
+
+    // Count the distinct prime factors of the GCD
+    int result = countDistinctPrimeFactors(g);
+
+    // Output the result
+    cout << result << endl;
+
+    return 0;
+}
+```
+
+### Explanation:
+
+- **GCD Calculation:** The `gcd` function uses the Euclidean algorithm to compute the greatest common divisor of \(A\) and \(B\).
+
+- **Prime Factorization:** The `countDistinctPrimeFactors` function iterates over possible prime factors up to \(\sqrt{n}\) and counts each distinct prime factor. If there's any remaining factor greater than \(\sqrt{n}\), it is also counted as a prime factor.
+
+- **Main Function:** Reads the input values \(A\) and \(B\), computes their GCD, counts the distinct prime factors of the GCD, and outputs the result.
+
+This solution efficiently handles the constraints and provides the correct output for the given problem.

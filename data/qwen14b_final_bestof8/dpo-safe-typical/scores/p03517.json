@@ -1,0 +1,203 @@
+{
+  "problem_id": "p03517",
+  "seed_count": 1138.0,
+  "difftest_ready": true,
+  "assembly": "excerpts_16",
+  "candidates": [
+    {
+      "status": "weighted_count_unchanged",
+      "generated_tokens": 1198,
+      "input_tokens": 2871,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 1138.0,
+      "count_reduction_percent": 0.0,
+      "arm": "greedy",
+      "draw": 0,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 4,
+        "original_total": 4,
+        "generated_passed": 49,
+        "generated_total": 49,
+        "generated_excluded": 1,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "weighted_count_unchanged",
+      "generated_tokens": 966,
+      "input_tokens": 2871,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 1138.0,
+      "count_reduction_percent": 0.0,
+      "arm": "sample",
+      "draw": 1,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 4,
+        "original_total": 4,
+        "generated_passed": 49,
+        "generated_total": 49,
+        "generated_excluded": 1,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 1123,
+      "input_tokens": 2871,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 1130.0,
+      "count_reduction_percent": 0.70298769771529,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 0.979901553732612,
+      "paired_interval_95": [
+        0.9704281879628844,
+        0.9871501760826558
+      ],
+      "arm": "sample",
+      "draw": 2,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 4,
+        "original_total": 4,
+        "generated_passed": 49,
+        "generated_total": 49,
+        "generated_excluded": 1,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 795,
+      "input_tokens": 2871,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "cc1plus: error: \u2018::main\u2019 must return \u2018int\u2019\n",
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "weighted_count_unchanged",
+      "generated_tokens": 1163,
+      "input_tokens": 2871,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 1138.0,
+      "count_reduction_percent": 0.0,
+      "arm": "sample",
+      "draw": 4,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 4,
+        "original_total": 4,
+        "generated_passed": 49,
+        "generated_total": 49,
+        "generated_excluded": 1,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "weighted_count_unchanged",
+      "generated_tokens": 1205,
+      "input_tokens": 2871,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 1138.0,
+      "count_reduction_percent": 0.0,
+      "arm": "sample",
+      "draw": 5,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 4,
+        "original_total": 4,
+        "generated_passed": 49,
+        "generated_total": 49,
+        "generated_excluded": 1,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 790,
+      "input_tokens": 2871,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p03517/sample-6/solution.cpp:31:9: error: reference to \u2018rank\u2019 is ambiguous\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p03517/sample-6/solution.cpp:31:19: error: reference to \u2018rank\u2019 is ambiguous\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p03517/sample-6/solution.cpp:33:16: error: reference to \u2018rank\u2019 is ambiguous\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p03517/sample-6/solution.cpp:33:26: error: reference to \u2018rank\u2019 is ambiguous\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p03517/sample-6/solution.cpp: In function \u2018void union_sets(int, int)\u2019:\n   31 |     if (rank[x] < rank[y]) {\n      |         ^~~~\n      |     ^~~~\n   31 |     if (rank[x] < rank[y]) {\n      |                   ^~~~\n      |     ^~~~\n   33 |     } else if (rank[x] > rank[y]) {\n      |                ^~~~\n      |     ^~~~\n   33 |     } else if (rank[x] > rank[y]) {\n      |                          ^~~~",
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 1072,
+      "input_tokens": 2871,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 1106.0,
+      "count_reduction_percent": 2.81195079086116,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 0.9826007235757904,
+      "paired_interval_95": [
+        0.9726558955876823,
+        0.9948960683256233
+      ],
+      "arm": "sample",
+      "draw": 7,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 4,
+        "original_total": 4,
+        "generated_passed": 49,
+        "generated_total": 49,
+        "generated_excluded": 1,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 1141,
+      "input_tokens": 2871,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 1067.0,
+      "count_reduction_percent": 6.239015817223199,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 0.9825995012840776,
+      "paired_interval_95": [
+        0.9750943236170235,
+        0.9954081594225801
+      ],
+      "arm": "sample",
+      "draw": 8,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 4,
+        "original_total": 4,
+        "generated_passed": 49,
+        "generated_total": 49,
+        "generated_excluded": 1,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    }
+  ],
+  "seed_failed_generated_tests": [
+    "generated-053"
+  ]
+}

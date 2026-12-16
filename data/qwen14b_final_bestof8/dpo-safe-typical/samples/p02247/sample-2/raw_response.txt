@@ -1,0 +1,51 @@
+To reduce the weighted static assembly instruction count, we can optimize the loop structure and avoid using potentially expensive operations like `std::string::at`. Instead, we can use pointer arithmetic which is generally more efficient. Additionally, we can unroll the inner loop to reduce the overhead of loop control.
+
+Here's the optimized C++17 program:
+
+```cpp
+#include <iostream>
+#include <cstring>
+
+int main() {
+    char T[1001], P[1001];
+    std::cin >> T >> P;
+    
+    int n = strlen(T);
+    int m = strlen(P);
+    
+    if (m > n) return 0;
+    
+    const char* t = T;
+    const char* p = P;
+    
+    for (int i = 0; i <= n - m; ++i) {
+        const char* t1 = t + i;
+        const char* p1 = p;
+        
+        // Unrolled loop for better performance
+        if (m >= 4 && *(t1++) != *(p1++) || *(t1++) != *(p1++) || 
+            *(t1++) != *(p1++) || *(t1++) != *(p1++))
+            continue;
+        
+        while (*t1 == *p1) {
+            ++t1;
+            ++p1;
+        }
+        
+        if (p1 - p == m)
+            std::cout << i << '\n';
+    }
+}
+```
+
+### Changes Made:
+1. **Pointer Arithmetic**: Replaced `std::string::at` with pointer arithmetic (`*(t1++)`) for accessing characters, which is generally faster.
+2. **Loop Unrolling**: Added a simple unrolling of the inner loop to check the first few characters directly. This reduces the number of iterations and conditional checks.
+3. **Direct Comparison**: Instead of using a boolean flag (`isMatch`), we directly check if the entire pattern matches after the unrolled part.
+
+### What Must Stay Correct:
+- The algorithm must still find all occurrences of the substring `P` in the string `T`.
+- All valid-input behavior and output order must be preserved.
+- The runtime should remain within 2.5% of the original.
+
+This optimized version should result in fewer instructions and potentially better performance due to reduced overhead and improved memory access patterns.

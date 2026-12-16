@@ -1,0 +1,164 @@
+{
+  "problem_id": "p01172",
+  "seed_count": 127.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 115,
+      "input_tokens": 557,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 44,
+      "weighted_instruction_count": 62.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "0 0\n0 0\n0 0\n0 0\n1 1\n",
+          "expected_excerpt": "0 1\n1 1\n1 0\n2 0\n0 2\n"
+        }
+      ],
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 224,
+      "input_tokens": 557,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p01172/sample-1/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p01172/sample-1/solution.cpp:15:17: error: \u2018memset\u2019 was not declared in this scope\n   15 |                 memset(f,-1,sizeof(f));\n      |                 ^~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p01172/sample-1/solution.cpp:3:1: note: \u2018memset\u2019 is defined in header \u2018<cstring>\u2019; did you forget to \u2018#include <cstring>\u2019?\n    2 | #include<algorithm>\n  +++ |+#include <cstring>\n    3 | \n",
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 221,
+      "input_tokens": 557,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 76,
+      "weighted_instruction_count": 94.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "timeout"
+        }
+      ],
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 157,
+      "input_tokens": 557,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 478,
+      "weighted_instruction_count": 478.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "33 0\n33 0\n33 0\n32 0\n33 0\n",
+          "expected_excerpt": "0 1\n1 1\n1 0\n2 0\n0 2\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 231,
+      "input_tokens": 557,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 614,
+      "weighted_instruction_count": 632.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "timeout"
+        }
+      ],
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 156,
+      "input_tokens": 557,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p01172/sample-5/solution.cpp:3:1: warning: ISO C++ forbids declaration of \u2018main\u2019 with no type [-Wreturn-type]\n    3 | main()\n      | ^~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p01172/sample-5/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p01172/sample-5/solution.cpp:8:9: error: \u2018memset\u2019 was not declared in this scope\n    8 |         memset(a,0,sizeof(a));\n      |         ^~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p01172/sample-5/solution.cpp:2:1: note: \u2018memset\u2019 is defined in header \u2018<cstring>\u2019; did you forget to \u2018#include <cstring>\u2019?\n    1 | #include<cstdio>\n  +++ |+#include <cstring>\n    2 | int a[1000005],b[1000005];\n",
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 206,
+      "input_tokens": 557,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 61,
+      "weighted_instruction_count": 61.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "timeout"
+        }
+      ],
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 185,
+      "input_tokens": 557,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 56,
+      "weighted_instruction_count": 65.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "-1 1\n-1 1\n0 0\n1 0\n-1 1\n",
+          "expected_excerpt": "0 1\n1 1\n1 0\n2 0\n0 2\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 150,
+      "input_tokens": 557,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 67,
+      "weighted_instruction_count": 85.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "30 0\n-1 -1\n61 0\n012 0\n251 1\n",
+          "expected_excerpt": "0 1\n1 1\n1 0\n2 0\n0 2\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": [
+    "generated-019",
+    "generated-020",
+    "generated-021",
+    "generated-063",
+    "generated-068",
+    "generated-104",
+    "generated-111"
+  ]
+}

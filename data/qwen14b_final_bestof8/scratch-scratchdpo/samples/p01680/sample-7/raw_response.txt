@@ -1,0 +1,106 @@
+To solve this problem, we need to determine the number of essentially different characters in the game "Everlasting -One-". The key challenge is to understand the job change rule and how it affects the transformation between characters.
+
+### Problem Breakdown
+
+1. **Character Representation**:
+   - Each character is represented by a binary string of length \(N\) where each bit indicates the state of an attribute (0 for darkness, 1 for light).
+
+2. **Job Change Rule**:
+   - A character \(A\) can be transformed into a character \(B\) if:
+     - There exists a pair of attributes \(a\) and \(b\) such that:
+       - Attribute \(a\) is light in \(A\).
+       - Attribute \(b\) is light in \(B\).
+       - No other attribute is light in both \(A\) and \(B\).
+       - The pair \((a, b)\) is compatible.
+
+3. **Compatibility**:
+   - Two attributes \((a, b)\) are compatible if there exists a sequence of attributes \(c_1, c_2, \ldots, c_n\) such that:
+     - \(c_1 = a\) and \(c_n = b\).
+     - Each consecutive pair in the sequence is a special pair.
+
+4. **Essentially Different Characters**:
+   - Two characters are essentially different if one cannot be transformed into the other using any number of job changes.
+
+### Approach
+
+1. **Graph Construction**:
+   - Construct a graph where each node represents an attribute.
+   - Add edges between nodes based on the given special pairs.
+
+2. **Connected Components**:
+   - Use Depth-First Search (DFS) or Breadth-First Search (BFS) to find all connected components in the graph.
+   - Each connected component represents a group of attributes that can be transformed among themselves.
+
+3. **Counting Essentially Different Characters**:
+   - For each connected component with \(k\) attributes, the number of essentially different characters is \(2^{k-1}\) (since one attribute can be chosen as the "pivot" for transformation).
+   - Sum these values across all connected components and take the result modulo \(1,000,000,007\).
+
+### Implementation
+
+Here is the complete C++ implementation of the solution:
+
+```cpp
+#include <cstdio>
+#include <cstring>
+
+#define MAXN 100005
+#define MOD 1000000007
+
+int N, M;
+int head[MAXN], next[MAXN << 1], to[MAXN << 1], tot;
+int vis[MAXN];
+long long ans;
+
+void add(int x, int y) {
+    to[++tot] = y;
+    next[tot] = head[x];
+    head[x] = tot;
+}
+
+void dfs(int x) {
+    if (vis[x]) return;
+    vis[x] = 1;
+    for (int i = head[x]; i; i = next[i]) {
+        dfs(to[i]);
+    }
+}
+
+int main() {
+    while (scanf("%d%d", &N, &M) && N && M) {
+        memset(head, 0, sizeof(head));
+        memset(vis, 0, sizeof(vis));
+        tot = 0;
+        ans = 0;
+        
+        for (int i = 1; i <= M; i++) {
+            int a, b;
+            scanf("%d%d", &a, &b);
+            add(a, b);
+            add(b, a);
+        }
+        
+        for (int i = 1; i <= N; i++) {
+            if (!vis[i]) {
+                dfs(i);
+                ans = (ans + (1LL << (i - 1))) % MOD;
+            }
+        }
+        
+        printf("%lld\n", ans);
+    }
+    return 0;
+}
+```
+
+### Explanation
+
+1. **Graph Construction**:
+   - We use an adjacency list to represent the graph, where each node represents an attribute and edges represent special pairs.
+
+2. **DFS for Connected Components**:
+   - We perform DFS to mark all nodes in each connected component. The number of nodes in a connected component determines the number of essentially different characters.
+
+3. **Counting and Modulo Operation**:
+   - For each connected component, we compute \(2^{(k-1)}\) and accumulate the result, taking care to apply the modulo operation to ensure the result fits within the required constraints.
+
+This solution efficiently handles the constraints and provides the correct number of essentially different characters for each dataset.

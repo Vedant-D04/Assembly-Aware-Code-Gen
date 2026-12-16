@@ -1,0 +1,87 @@
+To solve this problem efficiently, we need to parse the compressed genome sequence and determine the i-th character in the uncompressed sequence. The key challenge is to handle nested repetitions and large numbers efficiently without fully expanding the sequence, as it could be extremely large.
+
+Here's the C++17 program that addresses the problem:
+
+```cpp
+#include <iostream>
+#include <string>
+#include <cctype>
+#include <stack>
+
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    string s;
+    int i;
+    while (cin >> s >> i) {
+        if (s == "0" && i == 0) break;
+
+        stack<int> repeatStack;
+        stack<pair<int, int>> rangeStack;
+        int pos = 0;
+        int len = 0;
+
+        while (pos < s.size()) {
+            if (isdigit(s[pos])) {
+                int num = 0;
+                while (pos < s.size() && isdigit(s[pos])) {
+                    num = num * 10 + (s[pos] - '0');
+                    ++pos;
+                }
+                repeatStack.push(num);
+                rangeStack.emplace(len, len - 1);
+            } else if (s[pos] == '(') {
+                ++pos;
+            } else if (s[pos] == ')') {
+                int start = rangeStack.top().first;
+                int end = rangeStack.top().second;
+                int repeat = repeatStack.top();
+                rangeStack.pop();
+                repeatStack.pop();
+                len -= (end - start + 1);
+                len += (end - start + 1) * repeat;
+            } else {
+                if (len > i) {
+                    cout << s[pos];
+                    goto end;
+                }
+                ++len;
+                ++pos;
+            }
+        }
+
+        if (len <= i) {
+            cout << '0';
+        }
+
+end:
+        cout << '\n';
+    }
+
+    return 0;
+}
+```
+
+### Explanation:
+
+1. **Fast I/O**: We use `ios::sync_with_stdio(false)` and `cin.tie(nullptr)` to speed up input/output operations.
+
+2. **Stacks for Parsing**: We use two stacks:
+   - `repeatStack` to store the repetition counts.
+   - `rangeStack` to store the ranges of characters that are being repeated.
+
+3. **Parsing the String**:
+   - We iterate through the string `s`.
+   - When encountering a digit, we parse the full number and push it onto `repeatStack`.
+   - When encountering '(', we do nothing special.
+   - When encountering ')', we pop the top values from both stacks to calculate the new length of the sequence after repetition.
+   - For any other character, we check if the current length exceeds `i`. If it does, we print the character and exit the loop.
+
+4. **Handling Edge Cases**: If the total length of the sequence is less than or equal to `i`, we print '0'.
+
+5. **Output**: After processing each line, we print the result followed by a newline.
+
+This approach ensures that we efficiently parse the compressed sequence without fully expanding it, making it suitable for handling large inputs within the given constraints.

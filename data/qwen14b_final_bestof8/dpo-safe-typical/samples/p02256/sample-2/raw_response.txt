@@ -1,0 +1,24 @@
+To optimize the given C++ program for reducing the weighted static assembly instruction count on an x86-64 architecture while maintaining the same algorithm and output, we can make several changes. The primary focus will be on reducing the number of multiplication, division, and other instructions used in the Euclidean algorithm.
+
+### Changes Made:
+1. **Use `std::gcd` from C++17**: This function is optimized and reduces the number of instructions compared to manually implementing the Euclidean algorithm.
+2. **Avoid unnecessary operations**: By using `std::gcd`, we eliminate the need for manual swapping, modulo operation, and loop control, which significantly reduces the instruction count.
+
+### Code:
+```cpp
+#include <iostream>
+#include <numeric> // For std::gcd
+
+int main() {
+    int a, b;
+    std::cin >> a >> b;
+    std::cout << std::gcd(a, b) << '\n';
+    return 0;
+}
+```
+
+### Explanation:
+- **`std::gcd`**: This function is part of the `<numeric>` header and implements the Euclidean algorithm efficiently. It replaces the manual implementation, reducing the number of instructions.
+- **Input/Output**: The input is read using `std::cin`, and the result is printed using `std::cout`, which are standard practices in C++.
+
+This optimized version maintains the same functionality and constraints as the original program while achieving a lower instruction count. The use of `std::gcd` ensures that the algorithm remains efficient and correct.

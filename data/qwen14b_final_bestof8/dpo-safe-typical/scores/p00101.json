@@ -1,0 +1,183 @@
+{
+  "problem_id": "p00101",
+  "seed_count": 124.0,
+  "difftest_ready": true,
+  "assembly": "excerpts_64",
+  "candidates": [
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 530,
+      "input_tokens": 2367,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 114.0,
+      "count_reduction_percent": 8.064516129032258,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 1.009108241989142,
+      "paired_interval_95": [
+        0.9878379370509435,
+        1.0244152953845649
+      ],
+      "arm": "greedy",
+      "draw": 0,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 150,
+        "generated_total": 150,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 492,
+      "input_tokens": 2367,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 135.0,
+      "count_reduction_percent": -8.870967741935484,
+      "arm": "sample",
+      "draw": 1,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 150,
+        "generated_total": 150,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 579,
+      "input_tokens": 2367,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p00101/sample-2/solution.cpp:33:17: error: no matching function for call to \u2018getline(std::istream&, char [1001])\u2019\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p00101/sample-2/solution.cpp:39:21: error: no matching function for call to \u2018getline(std::istream&, char [1001])\u2019\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p00101/sample-2/solution.cpp: In function \u2018int main(int, char**)\u2019:\n   33 |     std::getline(std::cin, buf);\n      |     ~~~~~~~~~~~~^~~~~~~~~~~~~~~\n      |     ~~~~~~~~~~~~^~~~~~~~~~~~~~~\n   39 |         std::getline(std::cin, buf);\n      |         ~~~~~~~~~~~~^~~~~~~~~~~~~~~",
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 445,
+      "input_tokens": 2367,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "In file included from /usr/include/c++/11/algorithm:62,\n                 from /scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p00101/sample-3/solution.cpp:3:\n/usr/include/c++/11/bits/stl_algo.h: In instantiation of \u2018void std::replace(_FIter, _FIter, const _Tp&, const _Tp&) [with _FIter = __gnu_cxx::__normal_iterator<char*, std::__cxx11::basic_string<char> >; _Tp = char [8]]\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p00101/sample-3/solution.cpp:14:21:   required from here\n/usr/include/c++/11/bits/stl_algo.h:4369:22: error: ISO C++ forbids comparison between pointer and integer [-fpermissive]\n 4369 |         if (*__first == __old_value)\n      |             ~~~~~~~~~^~~~~~~~~~~~~~\n/usr/include/c++/11/bits/stl_algo.h:4370:20: error: invalid conversion from \u2018const char*\u2019 to \u2018char\u2019 [-fpermissive]\n 4370 |           *__first = __new_value;\n      |           ~~~~~~~~~^~~~~~~~~~~~~\n      |                    |\n      |                    const char*\n",
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 547,
+      "input_tokens": 2367,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 230.0,
+      "count_reduction_percent": -85.48387096774194,
+      "arm": "sample",
+      "draw": 4,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 150,
+        "generated_total": 150,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 529,
+      "input_tokens": 2367,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 190.0,
+      "count_reduction_percent": -53.225806451612904,
+      "arm": "sample",
+      "draw": 5,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 150,
+        "generated_total": 150,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 605,
+      "input_tokens": 2367,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p00101/sample-6/solution.cpp: In function \u2018int main(int, char**)\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p00101/sample-6/solution.cpp:41:29: error: \u2018strlen\u2019 was not declared in this scope\n   41 |         size_t target_len = strlen(target);\n      |                             ^~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p00101/sample-6/solution.cpp:6:1: note: \u2018strlen\u2019 is defined in header \u2018<cstring>\u2019; did you forget to \u2018#include <cstring>\u2019?\n    5 | #include <algorithm>\n  +++ |+#include <cstring>\n    6 | #include <string>\n",
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "inconclusive_deadline_fallback",
+      "generated_tokens": 401,
+      "input_tokens": 2367,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 115.0,
+      "count_reduction_percent": 7.258064516129032,
+      "runtime_gate": "inconclusive_deadline_fallback",
+      "wall_time_ratio": 1.0167854294386263,
+      "paired_interval_95": [
+        0.9889963365323526,
+        1.0307819745216202
+      ],
+      "arm": "sample",
+      "draw": 7,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 150,
+        "generated_total": 150,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 488,
+      "input_tokens": 2367,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 206.0,
+      "count_reduction_percent": -66.12903225806451,
+      "arm": "sample",
+      "draw": 8,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 150,
+        "generated_total": 150,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

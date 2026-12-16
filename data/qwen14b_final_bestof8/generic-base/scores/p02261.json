@@ -1,0 +1,144 @@
+{
+  "problem_id": "p02261",
+  "seed_count": 316.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 595,
+      "input_tokens": 645,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 559,
+      "weighted_instruction_count": 565.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "D2 C3 H4 S4 C9\nNot stable\nD2 C3 S4 H4 C9\nNot stable\n",
+          "expected_excerpt": "D2 C3 H4 S4 C9\nStable\nD2 C3 S4 H4 C9\nNot stable\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.32308,
+          "child_cpu_ms": 2.2639999999993776
+        }
+      ],
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 726,
+      "input_tokens": 645,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "In file included from /usr/include/c++/11/bits/alloc_traits.h:33,\n                 from /usr/include/c++/11/ext/alloc_traits.h:34,\n                 from /usr/include/c++/11/bits/basic_string.h:40,\n                 from /usr/include/c++/11/string:55,\n                 from /usr/include/c++/11/bits/locale_classes.h:40,\n                 from /usr/include/c++/11/bits/ios_base.h:41,\n                 from /usr/include/c++/11/ios:42,\n                 from /usr/include/c++/11/ostream:38,\n                 from /usr/include/c++/11/iostream:39,\n                 from /scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p02261/sample-1/solution.cpp:1:\n/usr/include/c++/11/bits/stl_construct.h: In instantiation of \u2018void std::_Construct(_Tp*, _Args&& ...) [with _Tp = Card; _Args = {}]\u2019:\n/usr/include/c++/11/bits/stl_uninitialized.h:579:18:   required from \u2018static _ForwardIterator std::__uninitialized_default_n_1<_TrivialValueType>::__uninit_default_n(_ForwardIterator, _Size) [with _ForwardIterator = Card*; _Size = long unsigned int; bool _TrivialValueType = false]\u2019\n/usr/include/c++/11/bits/stl_uninitialized.h:640:20:   required from \u2018_ForwardIterator std::__uninitialized_default_n(_ForwardIterator, _Size) [with _ForwardIterator = Card*; _Size = long unsigned int]\u2019\n/usr/include/c++/11/bits/stl_uninitialized.h:704:44:   required from \u2018_ForwardIterator std::__uninitialized_default_n_a(_ForwardIterator, _Size, std::allocator<_Tp>&) [with _ForwardIterator = Card*; _Size = long unsigned int; _Tp = Card]\u2019\n/usr/include/c++/11/bits/stl_vector.h:1606:36:   required from \u2018void std::vector<_Tp, _Alloc>::_M_default_initialize(std::vector<_Tp, _Alloc>::size_type) [with _Tp = Card; _Alloc = std::allocator<Card>; std::vector<_Tp, _Alloc>::size_type = long unsigned int]\u2019\n/usr/include/c++/11/bits/stl_vector.h:512:9:   required from \u2018std::vector<_Tp, _Alloc>::vector(std::vector<_Tp, _Alloc>::size_type, const allocator_type&) [with _Tp = Card; _Alloc = std::allocator<Card>; std::vector<_Tp, _Alloc>::size_type = long unsigned int; std::vector<_Tp, _Alloc>::allocator_type = std::allocator<Card>]\u2019\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p02261/sample-1/solution.cpp:70:30:   required from here\n/usr/include/c++/11/bits/stl_construct.h:119:7: error: no matching function for call to \u2018Card::Card()\u2019\n  119 |       ::new((void*)__p) _Tp(std::forward<_Args>(__args)...);\n      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p02261/sample-1/solution.cpp:10:5: note: candidate: \u2018Card::Card(char, int)\u2019\n   10 |     Card(char s, int v) : suit(s), value(v) {}\n      |     ^~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p02261/sample-1/solution.cpp:10:5: note:   candidate expects 2 arguments, 0 provided\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p02261/sample-1/solution.cpp:6:8: note: candidate: \u2018constexpr Card::Card(const Card&)\u2019\n    6 | struct Card {\n      |        ^~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p02261/sample-1/solution.cpp:6:8: note:   candidate expects 1 argument, 0 provided\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p02261/sample-1/solution.cpp:6:8: note: candidate: \u2018constexpr Card::Card(Card&&)\u2019\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p02261/sample-1/solution.cpp:6:8: note:   candidate expects 1 argument, 0 provided\n",
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 596,
+      "input_tokens": 645,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p02261/sample-2/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p02261/sample-2/solution.cpp:64:37: error: \u2018all_of\u2019 is not a member of \u2018std\u2019\n   64 |     std::cout << (stable[0] && std::all_of(stable.begin(), stable.end(), [](bool x) { return x; }) ? \"Stable\" : \"Not stable\") << \"\\n\";\n      |                                     ^~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p02261/sample-2/solution.cpp:72:37: error: \u2018all_of\u2019 is not a member of \u2018std\u2019\n   72 |     std::cout << (stable[0] && std::all_of(stable.begin(), stable.end(), [](bool x) { return x; }) ? \"Stable\" : \"Not stable\") << \"\\n\";\n      |                                     ^~~~~~\n",
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 762,
+      "input_tokens": 645,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p02261/sample-3/solution.cpp:16:38: error: \u2018const struct Card\u2019 has no member named \u2018index\u2019\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p02261/sample-3/solution.cpp:16:48: error: \u2018const struct Card\u2019 has no member named \u2018index\u2019\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p02261/sample-3/solution.cpp:83:18: error: \u2018__gnu_cxx::__alloc_traits<std::allocator<Card>, Card>::value_type\u2019 {aka \u2018struct Card\u2019} has no member named \u2018index\u2019\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p02261/sample-3/solution.cpp:90:40: error: invalid initialization of reference of type \u2018const std::vector<Card>&\u2019 from expression of type \u2018std::__cxx11::basic_string<char>\u2019\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p02261/sample-3/solution.cpp:64:36:   required from here\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p02261/sample-3/solution.cpp: In function \u2018bool compareByValueAndOriginalIndex(const Card&, const Card&)\u2019:\n   16 |     if (a.value == b.value) return a.index < b.index;\n      |                                      ^~~~~\n   16 |     if (a.value == b.value) return a.index < b.index;\n      |                                                ^~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p02261/sample-3/solution.cpp: In function \u2018int main()\u2019:\n   83 |         cards[i].index = i;\n      |                  ^~~~~\n   90 |     std::cout << checkStability(cards, bubbleSorted) << '\\n';\n      |                                        ^~~~~~~~~~~~",
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 629,
+      "input_tokens": 645,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 376,
+      "weighted_instruction_count": 376.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "D2 C3 H4 S4 C9\nNot stable\nD2 C3 S4 H4 C9\nNot stable\n",
+          "expected_excerpt": "D2 C3 H4 S4 C9\nStable\nD2 C3 S4 H4 C9\nNot stable\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.26062,
+          "child_cpu_ms": 2.2409999999988273
+        }
+      ],
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 684,
+      "input_tokens": 645,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/usr/include/c++/11/bits/predefined_ops.h:270:24: error: no match for \u2018operator==\u2019 (operand types are \u2018const Card\u2019 and \u2018const Card\u2019)\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p02261/sample-5/solution.cpp:52:28:   required from here\n  270 |         { return *__it == _M_value; }\n      |                  ~~~~~~^~~~~~~~~~~",
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 652,
+      "input_tokens": 645,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 629,
+      "weighted_instruction_count": 635.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "D2 C3 H4 S4 C9\nStable\nD2 C3 S4 H4 C9\nStable\n",
+          "expected_excerpt": "D2 C3 H4 S4 C9\nStable\nD2 C3 S4 H4 C9\nNot stable\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.329441,
+          "child_cpu_ms": 2.214000000002825
+        }
+      ],
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 660,
+      "input_tokens": 645,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/usr/include/c++/11/bits/predefined_ops.h:270:24: error: no match for \u2018operator==\u2019 (operand types are \u2018const Card\u2019 and \u2018const Card\u2019)\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p02261/sample-7/solution.cpp:21:30:   required from here\n  270 |         { return *__it == _M_value; }\n      |                  ~~~~~~^~~~~~~~~~~",
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 525,
+      "input_tokens": 645,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p02261/sample-8/solution.cpp: In function \u2018std::string sortAndCheckStability(std::vector<Card>&, bool)\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p02261/sample-8/solution.cpp:39:62: error: \u2018class std::vector<Card>\u2019 has no member named \u2018find\u2019\n   39 |         if (cards[i].value == cards[i + 1].value && original.find(cards[i]) != original.find(cards[i + 1])) {\n      |                                                              ^~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p02261/sample-8/solution.cpp:39:89: error: \u2018class std::vector<Card>\u2019 has no member named \u2018find\u2019\n   39 |         if (cards[i].value == cards[i + 1].value && original.find(cards[i]) != original.find(cards[i + 1])) {\n      |                                                                                         ^~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p02261/sample-8/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p02261/sample-8/solution.cpp:65:31: error: \u2018std::string\u2019 {aka \u2018class std::__cxx11::basic_string<char>\u2019} has no member named \u2018first\u2019\n   65 |     std::cout << bubbleSorted.first << '\\n';\n      |                               ^~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p02261/sample-8/solution.cpp:66:31: error: \u2018std::string\u2019 {aka \u2018class std::__cxx11::basic_string<char>\u2019} has no member named \u2018second\u2019\n   66 |     std::cout << bubbleSorted.second << '\\n';\n      |                               ^~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p02261/sample-8/solution.cpp:69:34: error: \u2018std::string\u2019 {aka \u2018class std::__cxx11::basic_string<char>\u2019} has no member named \u2018first\u2019\n   69 |     std::cout << selectionSorted.first << '\\n';\n      |                                  ^~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p02261/sample-8/solution.cpp:70:34: error: \u2018std::string\u2019 {aka \u2018class std::__cxx11::basic_string<char>\u2019} has no member named \u2018second\u2019\n   70 |     std::cout << selectionSorted.second << '\\n';\n      |                                  ^~~~~~\n",
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

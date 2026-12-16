@@ -1,0 +1,98 @@
+To solve the problem of finding the number of essentially different characters in the game "Everlasting -One-", we need to understand the concept of connected components in graph theory. Each character can be represented as a node in a graph, and there is an edge between two nodes if one character can be transformed into the other using a job change. The number of essentially different characters is equal to the number of connected components in this graph.
+
+Here's the step-by-step approach to solve the problem:
+
+1. **Model the Problem as a Graph:**
+   - Each character is a node in the graph.
+   - There is an edge between two nodes if one character can be transformed into the other using a job change.
+
+2. **Determine Connectivity:**
+   - Use a union-find data structure (also known as disjoint-set union, DSU) to determine the connected components in the graph.
+   - For each special pair `(a, b)`, unite the sets containing `a` and `b`.
+
+3. **Count Connected Components:**
+   - After processing all special pairs, count the number of unique sets (connected components).
+
+4. **Calculate the Result:**
+   - For each connected component, calculate the number of characters it represents. If a component has `k` nodes, it represents `2^k` characters.
+   - Sum these values for all components and take the result modulo `1,000,000,007`.
+
+Here is the complete C++17 program implementing the above logic:
+
+```cpp
+#include <iostream>
+#include <vector>
+using namespace std;
+
+const int MOD = 1000000007;
+
+struct UnionFind {
+    vector<int> parent;
+    vector<int> size;
+
+    UnionFind(int n) : parent(n), size(n, 1) {
+        for (int i = 0; i < n; ++i) {
+            parent[i] = i;
+        }
+    }
+
+    int find(int u) {
+        if (parent[u] != u) {
+            parent[u] = find(parent[u]);
+        }
+        return parent[u];
+    }
+
+    void unite(int u, int v) {
+        int rootU = find(u);
+        int rootV = find(v);
+        if (rootU != rootV) {
+            if (size[rootU] < size[rootV]) {
+                swap(rootU, rootV);
+            }
+            parent[rootV] = rootU;
+            size[rootU] += size[rootV];
+        }
+    }
+};
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    while (true) {
+        int N, M;
+        cin >> N >> M;
+        if (N == 0 && M == 0) break;
+
+        UnionFind uf(N);
+        for (int i = 0; i < M; ++i) {
+            int a, b;
+            cin >> a >> b;
+            uf.unite(a - 1, b - 1);
+        }
+
+        vector<bool> visited(N, false);
+        long long result = 0;
+        for (int i = 0; i < N; ++i) {
+            int root = uf.find(i);
+            if (!visited[root]) {
+                visited[root] = true;
+                int componentSize = uf.size[root];
+                long long componentCount = 1LL << componentSize;
+                result = (result + componentCount) % MOD;
+            }
+        }
+
+        cout << result << '\n';
+    }
+
+    return 0;
+}
+```
+
+### Explanation:
+- **Union-Find Data Structure:** We use the union-find data structure to efficiently manage and merge sets of nodes.
+- **Processing Special Pairs:** For each special pair `(a, b)`, we unite the sets containing `a` and `b`.
+- **Counting Components:** We iterate through all nodes to count the number of unique sets (connected components) and calculate the number of characters each component represents.
+- **Modulo Operation:** Since the result can be very large, we take the result modulo `1,000,000,007` at each step to ensure it fits within standard integer limits.

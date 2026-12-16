@@ -1,0 +1,36 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, I have made the following changes to the original C++ code:
+
+1. **Removed Unnecessary Includes and Macros**: The original code included many headers and macros that were not used. These were removed to simplify the code and potentially reduce the instruction count.
+
+2. **Optimized String Handling**: Instead of using `std::string` and its methods, I directly manipulated the characters in an array. This avoids the overhead associated with `std::string` operations.
+
+3. **Simplified Conditional Logic**: The conditional logic was simplified by using a single `if` statement to check the length of the input string and handle both cases accordingly.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <iostream>
+
+int main() {
+    char str[4];
+    std::cin >> str;
+
+    if (str[2] != '\0') {
+        std::cout << str[2] << str[1] << str[0] << '\n';
+    } else {
+        std::cout << str[0] << str[1] << '\n';
+    }
+
+    return 0;
+}
+```
+
+### Explanation of Changes:
+
+- **Removed Unused Headers**: Headers like `<set>`, `<map>`, `<queue>`, `<stack>`, `<ctime>`, `<bitset>`, `<vector>`, `<cctype>`, `<cmath>`, `<iomanip>`, `<cstring>`, and `<algorithm>` were removed as they were not needed.
+
+- **Replaced `std::string` with `char[]`**: By using a character array `str[4]` to store the input, we avoid the overhead of `std::string` operations. This also simplifies the reversal logic.
+
+- **Simplified Conditional Logic**: The conditional logic was simplified by checking if the third character of the array is the null terminator (`'\0'`). If it is not, the string length is 3, and we reverse it. Otherwise, the string length is 2, and we print it as is.
+
+These changes reduce the number of instructions and improve the overall efficiency of the program while preserving the required functionality.

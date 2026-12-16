@@ -1,0 +1,279 @@
+{
+  "problem_id": "p03996",
+  "seed_count": 367.0,
+  "difftest_ready": true,
+  "assembly": "excerpts_32",
+  "candidates": [
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 494,
+      "input_tokens": 2156,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 165,
+      "weighted_instruction_count": 174.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "No\n",
+          "expected_excerpt": "Yes\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.520329,
+          "child_cpu_ms": 2.371000000000123
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "No\n",
+          "expected_excerpt": "Yes\n"
+        },
+        {
+          "number": 4,
+          "status": "sample_pass",
+          "wall_ms": 4.351073,
+          "child_cpu_ms": 2.3029999999977235
+        }
+      ],
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 754,
+      "input_tokens": 2156,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 316,
+      "weighted_instruction_count": 322.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "runtime_error",
+          "exit_code": -11,
+          "error": ""
+        },
+        {
+          "number": 2,
+          "status": "runtime_error",
+          "exit_code": -11,
+          "error": ""
+        },
+        {
+          "number": 3,
+          "status": "runtime_error",
+          "exit_code": -11,
+          "error": ""
+        },
+        {
+          "number": 4,
+          "status": "runtime_error",
+          "exit_code": -11,
+          "error": ""
+        }
+      ],
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 512,
+      "input_tokens": 2156,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 355,
+      "weighted_instruction_count": 409.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "No\n",
+          "expected_excerpt": "Yes\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.462024,
+          "child_cpu_ms": 2.3710000000072284
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "No\n",
+          "expected_excerpt": "Yes\n"
+        },
+        {
+          "number": 4,
+          "status": "sample_pass",
+          "wall_ms": 4.37178,
+          "child_cpu_ms": 2.3049999999962267
+        }
+      ],
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 596,
+      "input_tokens": 2156,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 240,
+      "weighted_instruction_count": 248.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "No\n",
+          "expected_excerpt": "Yes\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 5.07506,
+          "child_cpu_ms": 2.9250000000047294
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "No\n",
+          "expected_excerpt": "Yes\n"
+        },
+        {
+          "number": 4,
+          "status": "sample_pass",
+          "wall_ms": 4.908977,
+          "child_cpu_ms": 2.848999999997659
+        }
+      ],
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 452,
+      "input_tokens": 2156,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 175,
+      "weighted_instruction_count": 184.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "No\n",
+          "expected_excerpt": "Yes\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.463421,
+          "child_cpu_ms": 2.3700000000026478
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "No\n",
+          "expected_excerpt": "Yes\n"
+        },
+        {
+          "number": 4,
+          "status": "sample_pass",
+          "wall_ms": 4.360526,
+          "child_cpu_ms": 2.275000000000915
+        }
+      ],
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 657,
+      "input_tokens": 2156,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 691.0,
+      "count_reduction_percent": -88.28337874659401,
+      "arm": "sample",
+      "draw": 5,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 4,
+        "original_total": 4,
+        "generated_passed": 43,
+        "generated_total": 46,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": false,
+        "first_failure": {
+          "test": "generated-008",
+          "status": "ok",
+          "input_excerpt": "2 3\n3\n2 2 1\n",
+          "expected_excerpt": "Yes\n",
+          "actual_excerpt": "No\n"
+        }
+      }
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 610,
+      "input_tokens": 2156,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 690,
+      "weighted_instruction_count": 701.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "No\n",
+          "expected_excerpt": "Yes\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.510673,
+          "child_cpu_ms": 2.394999999999925
+        },
+        {
+          "number": 3,
+          "status": "sample_pass",
+          "wall_ms": 4.433611,
+          "child_cpu_ms": 2.3410000000048115
+        },
+        {
+          "number": 4,
+          "status": "sample_pass",
+          "wall_ms": 4.348244,
+          "child_cpu_ms": 2.300000000001745
+        }
+      ],
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 646,
+      "input_tokens": 2156,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p03996/sample-7/solution.cpp:34:26: error: no match for \u2018operator!=\u2019 (operand types are \u2018std::vector<std::vector<int> >\u2019 and \u2018std::vector<int>\u2019)\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p03996/sample-7/solution.cpp:35:19: error: no match for \u2018operator=\u2019 (operand types are \u2018std::vector<std::vector<int> >\u2019 and \u2018std::vector<int>\u2019)\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p03996/sample-7/solution.cpp:39:12: error: no match for \u2018operator==\u2019 (operand types are \u2018std::vector<std::vector<int> >\u2019 and \u2018std::vector<int>\u2019)\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p03996/sample-7/solution.cpp: In function \u2018int main()\u2019:\n   34 |         if(i == 0 || pos != target) {\n      |                      ~~~ ^~ ~~~~~~\n      |                  ^~~~~~~~~~~~~~~~\n   35 |             pos = target;\n      |                   ^~~~~~\n      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~\n   39 |     if(pos == target) {\n      |        ~~~ ^~ ~~~~~~",
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 510,
+      "input_tokens": 2156,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p03996/sample-8/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p03996/sample-8/solution.cpp:24:27: error: no matching function for call to \u2018find(std::vector<int>::iterator, std::vector<int>::iterator, int&)\u2019\n   24 |             auto it = find(v[j].begin(), v[j].end(), a);\n      |                       ~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nIn file included from /usr/include/c++/11/bits/locale_facets.h:48,\n                 from /usr/include/c++/11/bits/basic_ios.h:37,\n                 from /usr/include/c++/11/ios:44,\n                 from /usr/include/c++/11/ostream:38,\n                 from /usr/include/c++/11/iostream:39,\n                 from /scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p03996/sample-8/solution.cpp:1:\n/usr/include/c++/11/bits/streambuf_iterator.h:421:5: note: candidate: \u2018template<class _CharT2> typename __gnu_cxx::__enable_if<std::__is_char<_CharT2>::__value, std::istreambuf_iterator<_CharT, std::char_traits<_CharT> > >::__type std::find(std::istreambuf_iterator<_CharT, std::char_traits<_CharT> >, std::istreambuf_iterator<_CharT, std::char_traits<_CharT> >, const _CharT2&)\u2019\n  421 |     find(istreambuf_iterator<_CharT> __first,\n      |     ^~~~\n/usr/include/c++/11/bits/streambuf_iterator.h:421:5: note:   template argument deduction/substitution failed:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p03996/sample-8/solution.cpp:24:27: note:   \u2018__gnu_cxx::__normal_iterator<int*, std::vector<int> >\u2019 is not derived from \u2018std::istreambuf_iterator<_CharT, std::char_traits<_CharT> >\u2019\n   24 |             auto it = find(v[j].begin(), v[j].end(), a);\n      |                       ~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p03996/sample-8/solution.cpp:26:17: error: \u2018rotate\u2019 was not declared in this scope\n   26 |                 rotate(v[j].begin(), it, it + 1);\n      |                 ^~~~~~\n",
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

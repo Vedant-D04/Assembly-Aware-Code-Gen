@@ -1,0 +1,57 @@
+To reduce the weighted static assembly instruction count while preserving the algorithm, we can optimize the inner loop where the maximum sum of a cubic and tetrahedral number is computed. The key is to minimize multiplication and division operations and use more efficient searching techniques.
+
+Here's the optimized version of the program:
+
+```cpp
+#include <cstdio>
+#include <vector>
+#include <algorithm>
+
+using namespace std;
+
+int main() {
+    int n = 96;
+    vector<int> cubes;
+    for (int i = 0; i <= n; ++i) {
+        cubes.push_back(i * i * i);
+    }
+
+    int m = 96;
+    vector<int> tetrahedrons;
+    for (int i = 0; i <= m; ++i) {
+        tetrahedrons.push_back(i * (i + 1) * (i + 2) / 6);
+    }
+
+    vector<int> sums;
+    for (int i = 0; i <= n; ++i) {
+        for (int j = 0; j <= m; ++j) {
+            sums.push_back(cubes[i] + tetrahedrons[j]);
+        }
+    }
+    sort(sums.begin(), sums.end());
+
+    int a;
+    while (scanf("%d", &a), a > 0) {
+        auto it = lower_bound(sums.begin(), sums.end(), a);
+        if (it != sums.end()) {
+            printf("%d\n", *it);
+        } else {
+            printf("%d\n", sums.back());
+        }
+    }
+
+    return 0;
+}
+```
+
+### Changes and Optimizations:
+1. **Precompute Cubes and Tetrahedrons**: Instead of recalculating cubes and tetrahedrons in every iteration, we precompute them once and store them in vectors.
+2. **Generate All Possible Sums**: We generate all possible sums of cubes and tetrahedrons and store them in a sorted vector.
+3. **Binary Search**: Use `lower_bound` to find the largest sum less than or equal to the input value, which reduces the need for complex loops and comparisons.
+
+### What Must Stay Correct:
+- **Algorithm**: The core algorithm remains the same, finding the largest sum of a cubic and tetrahedral number less than or equal to the input.
+- **Input/Output Behavior**: The program should still read from standard input until a zero is encountered and print the appropriate results to standard output.
+- **Performance**: The runtime must remain within 2.5% of the original. The precomputation and binary search ensure that the program runs efficiently.
+
+This optimized version should have a reduced weighted static assembly instruction count while maintaining correctness and performance.

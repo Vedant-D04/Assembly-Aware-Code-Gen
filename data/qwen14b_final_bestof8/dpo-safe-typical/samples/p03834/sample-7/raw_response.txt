@@ -1,0 +1,34 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can optimize the C++ code by directly manipulating the characters in the string without using `at()` method calls which might introduce additional overhead. Additionally, we can ensure that the code remains concise and efficient.
+
+### Changes Made:
+1. **Direct Character Manipulation**: Instead of using `s.at(5)` and `s.at(13)`, we directly access the characters at these positions using array-like indexing (`s[5]` and `s[13]`). This avoids the overhead associated with the `at()` method checks.
+2. **Removed Unnecessary Headers**: Headers like `<cmath>`, `<vector>`, and `<algorithm>` were removed since they are not needed for this simple string manipulation task.
+3. **Optimized String Handling**: The string handling remains straightforward, ensuring that the input constraints are preserved and the output order is maintained.
+
+### What Must Stay Correct:
+- The program must correctly replace the commas at positions 5 and 13 with spaces.
+- The program should handle all valid inputs as specified in the problem statement.
+- The runtime must remain within 2.5% of the original.
+
+Here is the optimized C++ program:
+
+```cpp
+#include <iostream>
+#include <string>
+
+using namespace std;
+
+int main() {
+    string s;
+    cin >> s;
+    s[5] = ' ';  // Replace comma at position 5 with a space
+    s[13] = ' '; // Replace comma at position 13 with a space
+    cout << s << '\n';
+}
+```
+
+### Explanation:
+- **Direct Indexing**: By using `s[5]` and `s[13]`, we directly modify the characters at the specified positions. This avoids the function call overhead and reduces the number of instructions.
+- **Simplified Code**: The code is now more concise and easier to understand while maintaining the required functionality.
+
+This optimized version should result in fewer assembly instructions and improved performance.

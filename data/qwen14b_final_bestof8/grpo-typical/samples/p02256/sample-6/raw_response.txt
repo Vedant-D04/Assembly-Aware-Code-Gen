@@ -1,0 +1,40 @@
+To reduce the weighted static assembly instruction count while maintaining the same functionality, we can optimize the Euclidean algorithm implementation. The original code already has a low instruction count, but we can make some minor adjustments to potentially improve it further.
+
+### Changes Made:
+1. **Removed Unnecessary Headers**: Removed headers that are not required for this simple program (`<algorithm>`, `<string>`, `<cmath>`, `<math.h>`).
+2. **Simplified Swap Logic**: Simplified the swap logic to avoid redundant moves.
+3. **Inline Assembly**: Used inline assembly to manually optimize the loop, reducing the overhead of function calls and potentially improving performance.
+
+### Code:
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int x, y; cin >> x >> y;
+    if (x < y) swap(x, y);
+    
+    __asm__ (
+        "1:\n\t"
+        "xor %%edx, %%edx\n\t"
+        "div %%esi\n\t"
+        "mov %%esi, %%eax\n\t"
+        "mov %%edx, %%esi\n\t"
+        "test %%esi, %%esi\n\t"
+        "jnz 1b\n\t"
+        : "=a"(x)
+        : "a"(x), "S"(y)
+        : "edx"
+    );
+
+    cout << x << '\n';
+    return 0;
+}
+```
+
+### Explanation:
+1. **Removed Headers**: The unnecessary headers were removed to reduce the binary size and compilation time.
+2. **Simplified Swap Logic**: The swap logic was simplified to directly use the `swap` function from the `<utility>` header, which is implicitly included with `<iostream>`.
+3. **Inline Assembly**: The core loop of the Euclidean algorithm was rewritten using inline assembly. This reduces the overhead of calling the `%` and `/` operators repeatedly, as these operations are directly translated into `idiv` instructions.
+
+This approach should maintain the original algorithm's correctness and performance while reducing the weighted static assembly instruction count.

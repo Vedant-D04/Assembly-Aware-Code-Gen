@@ -1,0 +1,71 @@
+To solve the problem of finding the minimal total cost to sort the given integers using swaps with costs equal to the sum of the two integers being swapped, we can use a greedy approach. The key idea is to always swap the smallest unsorted element with the smallest element that can be swapped to bring it into its correct position.
+
+Here's the complete C++17 program to achieve this:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+    vector<int> w(n);
+    
+    for (int i = 0; i < n; ++i) {
+        cin >> w[i];
+    }
+    
+    // Create a vector of pairs (value, index)
+    vector<pair<int, int>> indexed_w(n);
+    for (int i = 0; i < n; ++i) {
+        indexed_w[i] = {w[i], i};
+    }
+    
+    // Sort the vector of pairs by value
+    sort(indexed_w.begin(), indexed_w.end());
+    
+    long long cost = 0;
+    
+    // Track which elements have been placed correctly
+    vector<bool> placed(n, false);
+    
+    for (int i = 0; i < n; ++i) {
+        if (!placed[i]) {
+            int cycle_size = 0;
+            int j = i;
+            
+            while (!placed[j]) {
+                placed[j] = true;
+                j = indexed_w[j].second;
+                cycle_size++;
+            }
+            
+            // If there is a cycle of size k, it takes k-1 swaps to sort it
+            if (cycle_size > 1) {
+                cost += w[indexed_w[i].first];
+            }
+        }
+    }
+    
+    cout << cost << endl;
+    
+    return 0;
+}
+```
+
+### Explanation:
+
+1. **Input Reading**: We read the number of integers `n` and then the integers themselves into a vector `w`.
+
+2. **Indexing and Sorting**: We create a vector of pairs where each pair consists of an integer from `w` and its original index. We then sort this vector based on the integer values.
+
+3. **Cycle Detection**: We use a boolean vector `placed` to keep track of which elements have been placed in their correct positions. For each unplaced element, we trace the cycle of indices it forms. The number of swaps needed to sort a cycle of length `k` is `k-1`.
+
+4. **Cost Calculation**: For each cycle detected, if its size is greater than 1, we add the value of the smallest element in the cycle to the total cost. This is because the smallest element will be involved in the minimum number of swaps needed to place the entire cycle correctly.
+
+5. **Output**: Finally, we print the total cost.
+
+This approach ensures that we always make the least costly swaps first, leading to the minimal total cost to sort the array.

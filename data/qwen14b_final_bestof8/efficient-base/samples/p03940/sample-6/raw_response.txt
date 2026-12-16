@@ -1,0 +1,57 @@
+To solve this problem efficiently, we need to calculate the minimum time required for Shik to give candies to all bears, collect all coins, and reach the exit. The key is to minimize the waiting time for the coins and ensure that the movement between positions is optimized.
+
+Here's the step-by-step approach:
+
+1. **Initialization**: Read the input values.
+2. **Calculate Waiting Time**: For each bear, calculate the time required to wait for the coin after giving it a candy.
+3. **Calculate Movement Time**: Calculate the time required to move from the initial position to the first bear, then to the second bear, and so on, finally to the exit.
+4. **Sum Up Times**: Sum up the waiting times and movement times to get the total time.
+
+Let's implement this in C++17:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+typedef long long ll;
+
+int main(){
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    
+    int N;
+    ll E, T;
+    cin >> N >> E >> T;
+    
+    vector<ll> x(N);
+    for(int i = 0; i < N; ++i){
+        cin >> x[i];
+    }
+    
+    ll total_time = 0;
+    for(int i = 0; i < N; ++i){
+        // Move to the i-th bear
+        total_time += abs(x[i] - (i == 0 ? 0 : x[i-1]));
+        // Wait for the coin
+        total_time += T;
+    }
+    // Move to the exit
+    total_time += E - x[N-1];
+    
+    cout << total_time << "\n";
+    
+    return 0;
+}
+```
+
+### Explanation:
+
+1. **Fast I/O**: We use `ios::sync_with_stdio(false)` and `cin.tie(nullptr)` to speed up input and output operations.
+2. **Reading Input**: We read the number of bears `N`, the exit position `E`, the time `T` for the coin to appear after giving a candy, and the positions of the bears `x`.
+3. **Calculating Total Time**:
+   - For each bear, calculate the time to move to the bear's position from the previous position (or from the start if it's the first bear).
+   - Add the waiting time `T` for the coin to appear.
+   - After giving candies to all bears, add the time to move from the last bear's position to the exit.
+4. **Output**: Print the total time.
+
+This solution ensures that we efficiently calculate the minimum time required for Shik to complete the game, adhering to the constraints and optimizing for both correctness and performance.

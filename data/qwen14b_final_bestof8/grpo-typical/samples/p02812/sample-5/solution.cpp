@@ -1,0 +1,16 @@
+#include <bits/stdc++.h>
+#define use_fast ios::sync_with_stdio(false), cin.tie(0), cout.tie(0)
+using namespace std;
+
+int main() {
+    use_fast;
+    int n, ans = 0;
+    cin >> n;
+    string s;
+    cin >> s;
+    for(int i = 0; i <= n - 3; ++i) 
+        if(s[i] == 'A' && s[i + 1] == 'B' && s[i + 2] == 'C')
+            ++ans;
+    cout << ans << '\n';
+    return 0;
+}

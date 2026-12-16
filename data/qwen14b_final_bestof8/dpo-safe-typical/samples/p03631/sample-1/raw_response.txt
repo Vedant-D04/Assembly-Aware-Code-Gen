@@ -1,0 +1,44 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can modify the C++ code to minimize the use of expensive operations like multiplication and division, and to streamline the logic where possible. The original code already has a minimal number of operations, but we can further optimize it by reducing the use of memory operations and string manipulations.
+
+### Changes Made:
+1. **Removed String Usage**: Instead of using a string to store the input and result, we use integer arithmetic to directly compare the digits.
+2. **Direct Digit Comparison**: By extracting the digits directly from the integer input, we avoid the overhead of string operations.
+
+### Code Explanation:
+- We read the integer `N` directly from the standard input.
+- We extract the first and last digits of `N` using integer arithmetic.
+- We compare these digits to determine if `N` is a palindromic number.
+- We print "Yes" if the digits match, otherwise "No".
+
+### Complete C++17 Program:
+```cpp
+#include <iostream>
+
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+    
+    // Extract the first and last digits
+    int first_digit = n / 100;
+    int last_digit = n % 10;
+    
+    // Compare the first and last digits
+    if (first_digit == last_digit) {
+        cout << "Yes" << '\n';
+    } else {
+        cout << "No" << '\n';
+    }
+    
+    return 0;
+}
+```
+
+### Assembly Analysis:
+The assembly generated for this optimized version will have fewer instructions compared to the original version because it avoids string operations and directly manipulates integers. This should result in a lower weighted static instruction count while maintaining the same functionality and performance characteristics.
+
+### What Must Stay Correct:
+- The program must correctly determine if the input integer `N` is a palindromic number.
+- The input constraints (100 ≤ N ≤ 999) must be respected.
+- The output format must remain consistent: "Yes" for palindromic numbers, "No" for non-palindromic numbers.

@@ -1,0 +1,249 @@
+{
+  "problem_id": "p03557",
+  "seed_count": 586.0,
+  "difftest_ready": true,
+  "assembly": "excerpts_64",
+  "candidates": [
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 523,
+      "input_tokens": 2610,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 569,
+      "weighted_instruction_count": 571.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_pass",
+          "wall_ms": 4.958204,
+          "child_cpu_ms": 2.651000000000181
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "1\n",
+          "expected_excerpt": "27\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "40\n",
+          "expected_excerpt": "87\n"
+        }
+      ],
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 647,
+      "input_tokens": 2610,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 561.0,
+      "count_reduction_percent": 4.266211604095563,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 0.9989649932024622,
+      "paired_interval_95": [
+        0.9968029620770316,
+        1.0012561081214821
+      ],
+      "arm": "sample",
+      "draw": 1,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 3,
+        "original_total": 3,
+        "generated_passed": 150,
+        "generated_total": 150,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 586,
+      "input_tokens": 2610,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 1391,
+      "weighted_instruction_count": 1423.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_pass",
+          "wall_ms": 4.878502,
+          "child_cpu_ms": 2.6030000000076825
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "1\n",
+          "expected_excerpt": "27\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "12\n",
+          "expected_excerpt": "87\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 560,
+      "input_tokens": 2610,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 593,
+      "weighted_instruction_count": 593.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "4\n",
+          "expected_excerpt": "3\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "9\n",
+          "expected_excerpt": "27\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "36\n",
+          "expected_excerpt": "87\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 653,
+      "input_tokens": 2610,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 644.0,
+      "count_reduction_percent": -9.897610921501707,
+      "arm": "sample",
+      "draw": 4,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 3,
+        "original_total": 3,
+        "generated_passed": 150,
+        "generated_total": 150,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 622,
+      "input_tokens": 2610,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 589.0,
+      "count_reduction_percent": -0.5119453924914675,
+      "arm": "sample",
+      "draw": 5,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 3,
+        "original_total": 3,
+        "generated_passed": 150,
+        "generated_total": 150,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "weighted_count_unchanged",
+      "generated_tokens": 557,
+      "input_tokens": 2610,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 586.0,
+      "count_reduction_percent": 0.0,
+      "arm": "sample",
+      "draw": 6,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 3,
+        "original_total": 3,
+        "generated_passed": 150,
+        "generated_total": 150,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 635,
+      "input_tokens": 2610,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 311,
+      "weighted_instruction_count": 315.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "runtime_error",
+          "exit_code": -6,
+          "error": "terminate called after throwing an instance of 'std::bad_alloc'\n  what():  std::bad_alloc\n"
+        },
+        {
+          "number": 2,
+          "status": "runtime_error",
+          "exit_code": -6,
+          "error": "terminate called after throwing an instance of 'std::bad_alloc'\n  what():  std::bad_alloc\n"
+        },
+        {
+          "number": 3,
+          "status": "runtime_error",
+          "exit_code": -6,
+          "error": "terminate called after throwing an instance of 'std::bad_alloc'\n  what():  std::bad_alloc\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "weighted_count_unchanged",
+      "generated_tokens": 454,
+      "input_tokens": 2610,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 586.0,
+      "count_reduction_percent": 0.0,
+      "arm": "sample",
+      "draw": 8,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 3,
+        "original_total": 3,
+        "generated_passed": 150,
+        "generated_total": 150,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

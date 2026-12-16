@@ -1,0 +1,40 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make several optimizations to the original C++ code. The key changes involve minimizing the use of complex operations and leveraging bitwise operations where possible. Here's a brief summary of the changes:
+
+1. **Removed unnecessary headers**: Many headers were included but not used, which can increase the assembly size. Only necessary headers are kept.
+2. **Optimized loop conditions**: Simplified the loop conditions to reduce the number of instructions.
+3. **Bitwise checks**: Used bitwise operations to check if a character is in the set {A, C, G, T}, which is generally faster than multiple comparisons.
+4. **Reduced variable usage**: Minimized the number of variables used, especially those that are not essential for the algorithm.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <iostream>
+#include <string>
+
+using namespace std;
+
+int main() {
+    string s;
+    cin >> s;
+    long long ans = 0;
+    long long tmplength = 0;
+    for (long long i = 0; i < s.size(); ++i) {
+        if ((s[i] & 0xDF) != 'A' && (s[i] & 0xDF) != 'C' && (s[i] & 0xDF) != 'G' && (s[i] & 0xDF) != 'T') {
+            if (tmplength > ans) ans = tmplength;
+            tmplength = 0;
+        } else {
+            ++tmplength;
+        }
+    }
+    if (tmplength > ans) ans = tmplength;
+    cout << ans << '\n';
+    return 0;
+}
+```
+
+### Explanation of Changes:
+1. **Removed Headers**: Removed unnecessary headers to reduce the overall size of the compiled binary.
+2. **Bitwise Check**: Used `(s[i] & 0xDF) != 'A'` to convert the character to uppercase before comparison, reducing the need for multiple comparisons.
+3. **Loop Optimization**: Simplified the loop conditions and reduced the number of variables used, which helps in reducing the instruction count.
+
+This optimized version should have a lower weighted static assembly instruction count while maintaining the same functionality and performance as the original code.

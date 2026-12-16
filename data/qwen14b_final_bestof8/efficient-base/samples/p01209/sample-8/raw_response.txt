@@ -1,0 +1,65 @@
+```cpp
+#include <iostream>
+#include <string>
+#include <vector>
+#include <algorithm>
+
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    auto getDigit = [](char c) -> int {
+        if (c >= '0' && c <= '9') return c - '0';
+        else return c - 'A' + 10;
+    };
+
+    while (true) {
+        int N;
+        string M;
+        cin >> N >> M;
+        if (N == 0 && M == "0") break;
+
+        vector<int> num(M.size());
+        for (int i = 0; i < M.size(); ++i) {
+            num[i] = getDigit(M[M.size() - 1 - i]);
+        }
+
+        int result = 0;
+        for (int base = N; base <= num.back(); base *= N) {
+            for (int i = 0; i < num.size(); ++i) {
+                result += num[i] / base;
+                if (i < num.size() - 1) {
+                    num[i + 1] += (num[i] % base) * N;
+                }
+            }
+        }
+
+        cout << result << '\n';
+    }
+
+    return 0;
+}
+```
+
+### Explanation:
+
+1. **Input Handling**:
+   - The program reads pairs of integers `N` and strings `M` from the standard input.
+   - It terminates processing when `N` and `M` are both zero.
+
+2. **Digit Conversion**:
+   - A lambda function `getDigit` converts a character to its corresponding integer value in base `N`.
+
+3. **Factorial Trailing Zeros Calculation**:
+   - The program calculates the number of trailing zeros in the factorial of `M` in base `N`.
+   - It iterates over powers of `N` and counts how many times each power divides the digits of `M`.
+   - The result accumulates the total count of such divisions, which corresponds to the number of trailing zeros.
+
+4. **Efficiency Considerations**:
+   - The program uses a vector to store the digits of `M` and processes them efficiently.
+   - The use of `ios::sync_with_stdio(false)` and `cin.tie(nullptr)` ensures fast input/output operations.
+   - The program avoids unnecessary copying and works directly with the input data.
+
+This solution is designed to be both correct and efficient, adhering to the constraints and requirements of the problem.

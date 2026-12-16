@@ -1,0 +1,50 @@
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+typedef long long ll;
+
+int main(){
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int n;
+    cin >> n;
+    vector<int> p(n + 1);
+    for(int i = 1; i <= n; ++i){
+        cin >> p[i];
+    }
+
+    ll ans = 0;
+    for(int i = 1; i <= n; ++i){
+        if(p[i] == i){
+            // Find the next position j such that p[j] != j
+            int j = i + 1;
+            while(j <= n && p[j] == j){
+                ++j;
+            }
+            if(j > n){
+                // No such j found, this should not happen as p is a permutation
+                break;
+            }
+            // Swap p[i] with p[j]
+            swap(p[i], p[j]);
+            ++ans;
+        }
+    }
+
+    cout << ans << "\n";
+    return 0;
+}
+```
+
+### Explanation:
+1. **Fast I/O**: The program uses `ios::sync_with_stdio(false);` and `cin.tie(nullptr);` to speed up input/output operations.
+2. **Reading Input**: It reads the integer `N` and the permutation array `p`.
+3. **Counting Swaps**: 
+   - The program iterates through each element of the permutation.
+   - If an element `p[i]` is equal to its index `i`, it finds the next position `j` where `p[j] != j`.
+   - It swaps `p[i]` with `p[j]` and increments the swap count.
+4. **Output**: Finally, it prints the total number of swaps needed.
+
+This approach ensures that we make the minimum number of swaps to ensure that no element is in its original position. The time complexity is \(O(N)\), which is efficient given the constraints \(2 \leq N \leq 10^5\).

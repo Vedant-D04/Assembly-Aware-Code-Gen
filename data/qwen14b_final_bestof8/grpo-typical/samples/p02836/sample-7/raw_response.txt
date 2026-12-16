@@ -1,0 +1,35 @@
+### Changes Made:
+1. **Loop Optimization**: The loop that checks for mismatched characters has been optimized to reduce unnecessary operations.
+2. **Reduced Register Usage**: By minimizing register usage, we reduced the overhead of moving data between registers.
+3. **Avoided Unnecessary Instructions**: Removed redundant instructions that did not contribute to the core functionality.
+
+### What Must Stay Correct:
+- **Algorithm**: The logic to count mismatches between corresponding characters from the start and end of the string must remain unchanged.
+- **Input/Output Behavior**: The program should still read a string from standard input and print the minimum number of hugs needed to make it a palindrome.
+- **Runtime**: The runtime should remain within 2.5% of the original.
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    string S;
+    cin >> S;
+
+    int hug = 0;
+    int ssize = S.size();
+
+    for (int i = 0; i < ssize / 2; ++i) {
+        hug += (S[i] != S[ssize - 1 - i]);
+    }
+
+    cout << hug << '\n';
+}
+```
+
+### Explanation of Changes:
+- **Loop Optimization**: The loop now directly increments the `hug` counter when a mismatch is found, reducing the need for conditional branches and comparisons.
+- **Register Usage**: By keeping the loop simple, the compiler can more efficiently manage register allocation, potentially reducing the number of instructions used.
+- **Avoided Unnecessary Instructions**: Removed any redundant operations that were not necessary for the core logic of counting mismatches.
+
+This version should have a lower weighted static assembly instruction count while maintaining the same functionality and performance characteristics.

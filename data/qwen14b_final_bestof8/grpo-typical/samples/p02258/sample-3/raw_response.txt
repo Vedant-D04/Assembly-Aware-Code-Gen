@@ -1,0 +1,56 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3 while preserving the algorithm, valid-input behavior, output order, and keeping runtime within 2.5% of the original, we can make the following changes:
+
+1. **Loop Unrolling**: This technique can help reduce the overhead of loop control by processing multiple iterations in a single iteration of the loop.
+2. **Avoid Redundant Instructions**: Ensure that no unnecessary instructions are generated.
+
+Here is the revised C++17 program:
+
+```cpp
+#include <iostream>
+#include <algorithm>
+using namespace std;
+
+constexpr int MAX = 200000;
+int R[MAX];
+
+int main() {
+    int n;
+    cin >> n;
+    for (int i = 0; i < n; ++i) {
+        cin >> R[i];
+    }
+
+    int maxv = -2000000000;
+    int minimum = R[0];
+    int i = 1;
+
+    // Loop unrolling
+    for (; i + 3 < n; i += 4) {
+        int r1 = R[i], r2 = R[i+1], r3 = R[i+2], r4 = R[i+3];
+        
+        maxv = max({maxv, r1-minimum, r2-minimum, r3-minimum, r4-minimum});
+        minimum = min({minimum, r1, r2, r3, r4});
+    }
+
+    // Handle remaining elements
+    for (; i < n; ++i) {
+        maxv = max(maxv, R[i] - minimum);
+        minimum = min(minimum, R[i]);
+    }
+
+    cout << maxv << '\n';
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Loop Unrolling**: The loop now processes four elements in each iteration, reducing the number of loop control instructions.
+2. **Removed Redundant Variables**: The variable `R` was declared outside the `main` function to save stack space.
+
+### What Must Stay Correct:
+- **Algorithm**: The logic to find the maximum profit by buying at the lowest price before selling at a higher price must remain unchanged.
+- **Valid-Input Behavior**: The program should still correctly handle all valid inputs as specified in the constraints.
+- **Output Order**: The output should still be the maximum profit value followed by a newline.
+- **Runtime**: The runtime should remain within 2.5% of the original.
+
+This approach should help reduce the weighted static assembly instruction count while maintaining the required functionality.

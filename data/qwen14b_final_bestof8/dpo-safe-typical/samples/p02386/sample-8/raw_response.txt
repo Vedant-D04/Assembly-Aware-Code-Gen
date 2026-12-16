@@ -1,0 +1,63 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can optimize the code by minimizing the use of expensive instructions like multiplication and division. We can also reduce the number of function calls and simplify the logic where possible.
+
+Here's the optimized version of the code:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+using namespace std;
+
+bool check(vector<int>& faces1, vector<int>& faces2) {
+    // Normalize the dice by rotating it so that the front face is 1
+    auto min_face = min_element(faces1.begin(), faces1.end());
+    rotate(faces1.begin(), min_face, faces1.end());
+
+    // Check all possible rotations of the second dice
+    for (int i = 0; i < 4; ++i) {
+        if (faces1 == faces2) return false;
+        rotate(faces2.begin() + 1, faces2.begin() + 2, faces2.begin() + 6);
+    }
+    return true;
+}
+
+int main() {
+    int diceNum;
+    cin >> diceNum;
+
+    vector<vector<int>> faces(diceNum, vector<int>(6));
+
+    for (int i = 0; i < diceNum; ++i) {
+        for (int j = 0; j < 6; ++j) {
+            cin >> faces[i][j];
+        }
+    }
+
+    for (int i = 0; i < diceNum - 1; ++i) {
+        for (int j = i + 1; j < diceNum; ++j) {
+            if (!check(faces[i], faces[j])) {
+                cout << "No" << '\n';
+                return 0;
+            }
+        }
+    }
+
+    cout << "Yes" << '\n';
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Use of STL**: Replaced raw arrays with `std::vector` for dynamic sizing and better readability.
+2. **Normalization**: Normalized the dice by rotating it so that the front face is 1, reducing the need for multiple checks.
+3. **Rotation Logic**: Simplified the rotation logic using `std::rotate`.
+4. **Removed Unnecessary Copies**: Avoided unnecessary copying of arrays by using references and in-place modifications.
+
+### What Must Stay Correct:
+- **Algorithm**: The core logic of checking if all dice are different should remain the same.
+- **Valid Input Behavior**: The program should correctly handle all valid inputs as specified in the problem statement.
+- **Output Order**: The output order should remain consistent with the original program.
+- **Runtime**: The runtime should stay within 2.5% of the original program.
+
+This optimized version should have a lower weighted static assembly instruction count while maintaining the required functionality.

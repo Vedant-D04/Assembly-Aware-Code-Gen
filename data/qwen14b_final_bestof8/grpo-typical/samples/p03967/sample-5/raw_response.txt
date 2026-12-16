@@ -1,0 +1,57 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can optimize the given C++ code. The goal is to minimize the use of multiplication (counting as 3) and division (counting as 10), while preserving the algorithm, valid-input behavior, output order, and keeping runtime within 2.5% of the original.
+
+### Changes Made:
+1. **Removed Unnecessary Variables**: The variables `a` and `b` were removed since they were only used to count wins and losses. Instead, we directly compute the score based on the conditions.
+2. **Simplified Logic**: The logic for deciding whether to play Rock or Paper was simplified to reduce conditional branches.
+3. **Loop Optimization**: The loop was optimized to handle the string processing more efficiently.
+
+### Code:
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    string s;
+    cin >> s;
+    
+    int rock = 0, paper = 0, score = 0;
+    
+    for(char c : s) {
+        if(c == 'g') { // TopCoDeer plays Rock
+            if(paper < rock) {
+                paper++; // Play Paper to counter Rock
+                score++; // Win
+            } else {
+                rock++; // Play Rock
+            }
+        } else { // TopCoDeer plays Paper
+            if(paper < rock) {
+                paper++; // Play Paper
+            } else {
+                rock++; // Play Rock to counter Paper
+                score--; // Lose
+            }
+        }
+    }
+    
+    cout << score;
+}
+```
+
+### Explanation:
+1. **Variables**:
+   - `rock` and `paper` keep track of the number of times AtCoDeer has played Rock and Paper, respectively.
+   - `score` keeps track of AtCoDeer's score.
+
+2. **Logic**:
+   - If TopCoDeer plays Rock (`'g'`):
+     - If AtCoDeer has already played more Paper than Rock, AtCoDeer plays Paper to win.
+     - Otherwise, AtCoDeer plays Rock.
+   - If TopCoDeer plays Paper (`'p'`):
+     - If AtCoDeer has already played more Paper than Rock, AtCoDeer plays Paper.
+     - Otherwise, AtCoDeer plays Rock to lose, reducing the score.
+
+3. **Output**:
+   - The final score is printed, which is the difference between the number of wins and losses.
+
+This optimized version should have a lower weighted static assembly instruction count while maintaining the same functionality and performance characteristics.

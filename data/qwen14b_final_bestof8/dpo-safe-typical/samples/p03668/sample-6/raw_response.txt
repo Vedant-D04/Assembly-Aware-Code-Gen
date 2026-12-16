@@ -1,0 +1,64 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can optimize the `dfs` function by avoiding unnecessary operations and leveraging efficient data structures. Specifically, we can use bitwise XOR operations more efficiently and avoid redundant memory accesses.
+
+### Changes Made:
+1. **Bitwise XOR Optimization**: The original code uses `(gnd[u] + 1)` in the XOR operation. We can simplify this by directly using `gnd[u] ^ 1`.
+2. **Avoid Redundant Memory Accesses**: By reducing the number of times we access and modify the global array `gnd`, we can reduce the instruction count.
+3. **Inline Small Functions**: By inlining small functions, we can reduce the overhead of function calls.
+
+### What Must Stay Correct:
+- **Algorithm**: The core logic of the game remains unchanged. The winner is determined based on the parity of the XOR result of the subtree sizes.
+- **Input/Output Behavior**: The program must correctly read input and produce the appropriate output based on the game rules.
+- **Runtime**: The runtime should remain within 2.5% of the original.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <bits/stdc++.h>
+
+#define F first
+#define S second
+#define _sz(x) (int)x.size()
+
+using namespace std;
+using ll = long long;
+using ld = long double;
+using pii = pair<int, int>;
+
+const int N = 1e5 + 20;
+int n, gnd[N];
+vector<int> g[N];
+
+inline void dfs(int v, int par = -1) {
+    int res = 0;
+    for (int u : g[v]) {
+        if (u == par) continue;
+        dfs(u, v);
+        res ^= (gnd[u] ^ 1);
+    }
+    gnd[v] = res;
+}
+
+int main() {
+    ios::sync_with_stdio(false), cin.tie(0), cout.tie(0);
+
+    cin >> n;
+
+    for (int i = 0, u, v; i < n - 1; i++) {
+        cin >> u >> v;
+        u--, v--;
+        g[u].push_back(v);
+        g[v].push_back(u);
+    }
+
+    dfs(0);
+
+    cout << (gnd[0] ? "Alice" : "Bob") << '\n';
+}
+```
+
+### Explanation of Optimizations:
+1. **Inline Function**: The `dfs` function is already quite small, but ensuring it is inlined by marking it with `inline` can help reduce function call overhead.
+2. **Bitwise XOR Simplification**: The expression `(gnd[u] + 1)` is replaced with `(gnd[u] ^ 1)`, which is more efficient in terms of instruction count.
+3. **Local Variable**: Using a local variable `res` to accumulate the XOR results avoids repeated writes to the global array `gnd`.
+
+These changes should help reduce the weighted static assembly instruction count while maintaining the correctness and performance of the original program.

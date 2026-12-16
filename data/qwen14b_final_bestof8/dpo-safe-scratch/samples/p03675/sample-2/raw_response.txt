@@ -1,0 +1,55 @@
+To solve this problem, we need to simulate the process of appending elements to a sequence `b` and then reversing the sequence after each append operation. Given the constraints (with \( n \) up to \( 2 \times 10^5 \)), we need an efficient approach to handle the operations.
+
+### Approach
+1. **Efficient Reversals**: Instead of actually reversing the sequence after each append, we can use a strategy where we keep track of the operations and reverse the sequence only once at the end.
+2. **Using Deque**: A deque (double-ended queue) allows efficient appending and popping from both ends. We will use it to simulate the sequence and reverse it at the end.
+
+### Steps
+1. **Read Input**: Read the integer \( n \) and the sequence \( a_1, a_2, \ldots, a_n \).
+2. **Simulate Operations**: Append each element to the deque.
+3. **Final Reverse**: After all operations, reverse the deque to get the final sequence `b`.
+4. **Output**: Print the sequence `b`.
+
+### Implementation
+Here is the C++ implementation of the above approach:
+
+```cpp
+#include <iostream>
+#include <deque>
+#include <vector>
+
+int main() {
+    std::ios::sync_with_stdio(false);
+    std::cin.tie(nullptr);
+
+    int n;
+    std::cin >> n;
+    std::deque<int> b;
+
+    for (int i = 0; i < n; ++i) {
+        int a;
+        std::cin >> a;
+        b.push_back(a);
+    }
+
+    // Reverse the deque to get the final sequence b
+    std::reverse(b.begin(), b.end());
+
+    // Output the sequence b
+    for (int i = 0; i < n; ++i) {
+        if (i > 0) std::cout << " ";
+        std::cout << b[i];
+    }
+    std::cout << "\n";
+
+    return 0;
+}
+```
+
+### Explanation
+1. **Reading Input**: We read the number of elements \( n \) and then read the sequence into a deque `b`.
+2. **Appending Elements**: For each element in the input sequence, we append it to the back of the deque.
+3. **Reversing the Deque**: After all elements are appended, we reverse the deque using `std::reverse`.
+4. **Outputting the Result**: We print the elements of the deque, ensuring proper spacing between them.
+
+This approach ensures that we handle the large input size efficiently by leveraging the properties of deques and avoiding multiple costly reversals during the simulation.

@@ -1,0 +1,60 @@
+To solve this problem efficiently, we need to handle large integers that exceed the capacity of standard integer types. We can achieve this by using strings to store and manipulate these numbers. We'll read the input using fast I/O methods and implement a function to add two large numbers represented as strings. If the result exceeds 80 digits, we'll print "overflow". Here's the complete C++17 program:
+
+```cpp
+#include <iostream>
+#include <string>
+#include <algorithm>
+
+using namespace std;
+
+string addLargeNumbers(const string& a, const string& b) {
+    string result;
+    int carry = 0;
+    int i = a.size() - 1;
+    int j = b.size() - 1;
+
+    while (i >= 0 || j >= 0 || carry) {
+        int sum = carry;
+        if (i >= 0) sum += a[i--] - '0';
+        if (j >= 0) sum += b[j--] - '0';
+        result.push_back(sum % 10 + '0');
+        carry = sum / 10;
+    }
+
+    reverse(result.begin(), result.end());
+    return result;
+}
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int N;
+    cin >> N;
+    cin.ignore();
+
+    while (N--) {
+        string num1, num2;
+        getline(cin, num1);
+        getline(cin, num2);
+
+        string sum = addLargeNumbers(num1, num2);
+
+        if (sum.size() > 80) {
+            cout << "overflow\n";
+        } else {
+            cout << sum << "\n";
+        }
+    }
+
+    return 0;
+}
+```
+
+### Explanation:
+1. **Fast I/O**: We use `ios::sync_with_stdio(false);` and `cin.tie(nullptr);` to speed up input and output operations.
+2. **Reading Input**: We read the number of datasets `N` and then read each pair of numbers as strings using `getline` to handle leading/trailing whitespaces.
+3. **Adding Large Numbers**: The `addLargeNumbers` function takes two strings representing large numbers, adds them digit by digit, and handles carries. The result is returned as a new string.
+4. **Checking Overflow**: After computing the sum, we check if its length exceeds 80 digits. If it does, we print "overflow"; otherwise, we print the sum.
+
+This approach ensures that we handle very large numbers correctly and efficiently without using additional libraries or complex data structures.

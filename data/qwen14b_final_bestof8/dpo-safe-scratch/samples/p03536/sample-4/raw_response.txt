@@ -1,0 +1,59 @@
+To solve this problem, we need to determine the optimal order of participants such that the maximum number of participants can add zabuton to the stack. The key observation here is that participants with a smaller height (H) should attempt to add zabuton before those with a larger height, as long as their addition doesn't exceed the current height of the stack.
+
+Here is the step-by-step approach to solve the problem:
+
+1. **Sort the Participants**: First, sort the participants based on their height (H). If two participants have the same height, we can sort them based on their power (P) in descending order. This ensures that participants with smaller heights get a chance to add zabuton first.
+
+2. **Simulate the Stacking Process**: Initialize an empty stack and iterate through the sorted list of participants. For each participant, check if the current height of the stack is less than or equal to their height (H). If it is, allow them to add their power (P) to the stack and increment the count of successful participants.
+
+3. **Output the Result**: Finally, print the count of participants who were able to add zabuton to the stack.
+
+Here is the complete C++ program implementing the above logic:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+using namespace std;
+
+int main() {
+    int N;
+    cin >> N;
+    
+    vector<pair<int, int>> participants(N);
+    for(int i = 0; i < N; ++i) {
+        cin >> participants[i].first >> participants[i].second;
+    }
+    
+    // Sort participants by height (ascending), and by power (descending) if heights are the same
+    sort(participants.begin(), participants.end(), [](const pair<int, int>& a, const pair<int, int>& b) {
+        if(a.first == b.first) {
+            return a.second > b.second;
+        }
+        return a.first < b.first;
+    });
+    
+    long long currentHeight = 0;
+    int count = 0;
+    
+    for(const auto& p : participants) {
+        if(currentHeight <= p.first) {
+            currentHeight += p.second;
+            ++count;
+        }
+    }
+    
+    cout << count << endl;
+    
+    return 0;
+}
+```
+
+### Explanation:
+- **Input Reading**: We read the number of participants `N` and then read the height and power for each participant into a vector of pairs.
+- **Sorting**: We sort the participants using a custom comparator that sorts by height in ascending order and by power in descending order if heights are the same.
+- **Stack Simulation**: We initialize `currentHeight` to 0 and iterate through the sorted list. For each participant, if the current height of the stack is less than or equal to their height, we add their power to the stack and increment the count of successful participants.
+- **Output**: Finally, we print the count of participants who were able to add zabuton to the stack.
+
+This approach ensures that we maximize the number of participants who can add zabuton to the stack by prioritizing those with smaller heights.

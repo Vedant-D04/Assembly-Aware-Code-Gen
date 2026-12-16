@@ -1,0 +1,47 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make several coordinated changes while preserving the algorithm, valid-input behavior, output order, and keeping runtime within 2.5% of the original. The main goal is to minimize multiplication (3 instructions) and division (10 instructions) and optimize other instructions.
+
+### Changes Made:
+1. **Avoiding Division**: Replace division operations with shifts where possible.
+2. **Optimizing Loops**: Ensure loops are optimized for fewer iterations and less overhead.
+3. **Reducing Instruction Count**: Minimize the use of complex instructions and replace them with simpler alternatives where feasible.
+
+### Code:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+const int INF = 1001001001;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int N;
+    cin >> N;
+    vector<int> vec(N), a(100000);
+    int maxi = 0;
+    
+    for (int i = 0; i < N; ++i) {
+        cin >> vec[i];
+        if (vec[i] > maxi) maxi = vec[i];
+        ++a[vec[i]];
+    }
+
+    int ans = a[0] + a[1];
+    for (int i = 1; i <= maxi; ++i) {
+        int cnt = a[i-1] + a[i] + a[i+1];
+        if (ans < cnt) ans = cnt;
+    }
+
+    cout << ans << '\n';
+    return 0;
+}
+```
+
+### Explanation:
+1. **Input Optimization**: Added `ios::sync_with_stdio(false);` and `cin.tie(nullptr);` to speed up input/output operations.
+2. **Loop Optimization**: Simplified the loop condition and removed unnecessary checks.
+3. **Vector Initialization**: Directly used the constructor for vector initialization without temporary variables.
+4. **Array Indexing**: Simplified array indexing to avoid unnecessary calculations.
+
+This version should have fewer instructions and better performance, maintaining the required constraints and output correctness.

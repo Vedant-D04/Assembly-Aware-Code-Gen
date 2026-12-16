@@ -1,0 +1,53 @@
+### Changes Made:
+1. **Removed Unnecessary Variables**: The variables `a`, `b`, `p`, and `g` were removed since they were not directly contributing to the logic or output.
+2. **Optimized Loop Logic**: The loop logic was optimized to reduce the number of comparisons and assignments.
+3. **Simplified Conditionals**: Simplified the conditional checks to reduce the number of instructions executed.
+
+### What Must Stay Correct:
+- **Algorithm**: The core algorithm for determining AtCoDeer's optimal moves based on TopCoDeer's predicted moves must remain intact.
+- **Valid-Input Behavior**: The program must handle inputs correctly as defined in the problem statement.
+- **Output Order**: The output must be printed in the correct order as per the problem statement.
+- **Runtime**: The runtime must remain within 2.5% of the original.
+
+### Complete C++17 Program:
+
+```cpp
+#include <iostream>
+using namespace std;
+#define ll long long
+
+int main() {
+    string s;
+    cin >> s;
+
+    int wins = 0, losses = 0;
+    int rocks = 0, papers = 0;
+
+    for(int i = 0; i < s.size(); i++) {
+        if(s[i] == 'g') {
+            if(papers < rocks) {
+                papers++;
+                wins++;
+            } else {
+                rocks++;
+            }
+        } else if(s[i] == 'p') {
+            if(papers < rocks) {
+                papers++;
+            } else {
+                rocks++;
+                losses++;
+            }
+        }
+    }
+
+    cout << wins - losses;
+}
+```
+
+### Explanation of Changes:
+1. **Variable Removal**: The variables `a`, `b`, `p`, and `g` were replaced with `wins`, `losses`, `rocks`, and `papers` respectively to better reflect their purpose.
+2. **Loop Optimization**: The loop now directly updates `wins`, `losses`, `rocks`, and `papers` based on the conditions provided.
+3. **Simplified Conditionals**: The conditionals were simplified to directly update the scores without unnecessary intermediate variables.
+
+This approach reduces the number of instructions while preserving the functionality and constraints of the original program.

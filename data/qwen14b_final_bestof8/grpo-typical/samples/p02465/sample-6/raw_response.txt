@@ -1,0 +1,68 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can optimize the C++ code by avoiding unnecessary function calls and using more efficient algorithms. Specifically, we can use a two-pointer technique to find the set difference directly without relying on the `set_difference` function from the STL, which might introduce additional overhead.
+
+### Changes Made:
+1. **Removed the use of `set_difference`:** Directly implement the two-pointer technique to find the difference between the two sets.
+2. **Optimized input/output operations:** Minimize the number of function calls for input and output.
+
+### What Must Stay Correct:
+1. **Algorithm:** The logic to find the set difference \( A - B \) must remain intact.
+2. **Input/Output Behavior:** The program should correctly read input and print the result in ascending order.
+3. **Runtime:** The runtime should be within 2.5% of the original.
+
+### Complete C++ Program:
+```cpp
+#include <iostream>
+#include <vector>
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(0);
+
+    int n;
+    cin >> n;
+    vector<int> a(n);
+    for(int i = 0; i < n; ++i) {
+        cin >> a[i];
+    }
+
+    int m;
+    cin >> m;
+    vector<int> b(m);
+    for(int i = 0; i < m; ++i) {
+        cin >> b[i];
+    }
+
+    vector<int> res;
+    int i = 0, j = 0;
+    while(i < n && j < m) {
+        if(a[i] == b[j]) {
+            ++i;
+            ++j;
+        } else if(a[i] < b[j]) {
+            res.push_back(a[i]);
+            ++i;
+        } else {
+            ++j;
+        }
+    }
+    while(i < n) {
+        res.push_back(a[i]);
+        ++i;
+    }
+
+    for(int x : res) {
+        cout << x << '\n';
+    }
+
+    return 0;
+}
+```
+
+### Explanation:
+1. **Input Handling:** The input is read into vectors `a` and `b`.
+2. **Two-Pointer Technique:** We use two pointers `i` and `j` to traverse vectors `a` and `b`, respectively. If elements at `a[i]` and `b[j]` are equal, both pointers are incremented. If `a[i]` is less than `b[j]`, `a[i]` is added to the result, and only `i` is incremented. If `a[i]` is greater than `b[j]`, only `j` is incremented.
+3. **Remaining Elements:** After one of the arrays is exhausted, any remaining elements in `a` are added to the result.
+4. **Output:** The result is printed in ascending order.
+
+This approach reduces the reliance on potentially expensive STL functions and optimizes the input/output operations, leading to a more efficient assembly code.

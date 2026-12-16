@@ -1,0 +1,204 @@
+{
+  "problem_id": "p02261",
+  "seed_count": 316.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 410,
+      "input_tokens": 598,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 159,
+      "weighted_instruction_count": 159.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "4  4  C9 \nH  S Stable\n4  4  C9 \nH  S Stable\n",
+          "expected_excerpt": "D2 C3 H4 S4 C9\nStable\nD2 C3 S4 H4 C9\nNot stable\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "1  \nS Stable\n1  \nS Stable\n",
+          "expected_excerpt": "S1 H1\nStable\nS1 H1\nStable\n"
+        }
+      ],
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 556,
+      "input_tokens": 598,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 234,
+      "weighted_instruction_count": 234.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "D2 C3 B4 A4 C9\nStable\nD2 C3 A4 B4 C9\nStable",
+          "expected_excerpt": "D2 C3 H4 S4 C9\nStable\nD2 C3 S4 H4 C9\nNot stable\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "A1 B1\nStable\nA1 B1\nStable",
+          "expected_excerpt": "S1 H1\nStable\nS1 H1\nStable\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 404,
+      "input_tokens": 598,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 227,
+      "weighted_instruction_count": 227.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "Not stable\nD2 C3 H4 S4 C9\nStable\nH4 C9 S4 D2 C3\n",
+          "expected_excerpt": "D2 C3 H4 S4 C9\nStable\nD2 C3 S4 H4 C9\nNot stable\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "Stable\nS1 H1\nStable\nS1 H1\n",
+          "expected_excerpt": "S1 H1\nStable\nS1 H1\nStable\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 586,
+      "input_tokens": 598,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 200,
+      "weighted_instruction_count": 206.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "D0 D0 D0 D0 D0 Stable\nD0 D0 D0 D0 D0 Stable\n",
+          "expected_excerpt": "D2 C3 H4 S4 C9\nStable\nD2 C3 S4 H4 C9\nNot stable\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "H0 S0 Stable\nH0 S0 Stable\n",
+          "expected_excerpt": "S1 H1\nStable\nS1 H1\nStable\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 284,
+      "input_tokens": 598,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p02261/sample-4/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p02261/sample-4/solution.cpp:10:52: error: \u2018swap\u2019 was not declared in this scope\n   10 |                         if(s[a[j]][1]<s[a[j-1]][1])swap(a[j],a[j-1]);\n      |                                                    ^~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p02261/sample-4/solution.cpp:18:17: error: \u2018swap\u2019 was not declared in this scope\n   18 |                 swap(b[i],b[t]);\n      |                 ^~~~\n",
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 528,
+      "input_tokens": 598,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 281,
+      "weighted_instruction_count": 281.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "D2 C3 S4 H4 C9\nNot stable\nD2 C3 S4 H4 C9\nNot stable\n",
+          "expected_excerpt": "D2 C3 H4 S4 C9\nStable\nD2 C3 S4 H4 C9\nNot stable\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.793366,
+          "child_cpu_ms": 2.4999999999999467
+        }
+      ],
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 465,
+      "input_tokens": 598,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 182,
+      "weighted_instruction_count": 182.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "D2 C3 H4 S4 C9\nNot stable\nD2 C3 S4 H4 C9\nNot stable\n",
+          "expected_excerpt": "D2 C3 H4 S4 C9\nStable\nD2 C3 S4 H4 C9\nNot stable\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "S1 H1\nNot stable\nS1 H1\nNot stable\n",
+          "expected_excerpt": "S1 H1\nStable\nS1 H1\nStable\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 686,
+      "input_tokens": 598,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 191,
+      "weighted_instruction_count": 191.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "D2 C3 H4 S4 C9 \nNot stable\nD2 C3 S4 H4 C9 \nNot stable\n",
+          "expected_excerpt": "D2 C3 H4 S4 C9\nStable\nD2 C3 S4 H4 C9\nNot stable\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "S1 H1 \nNot stable\nS1 H1 \nNot stable\n",
+          "expected_excerpt": "S1 H1\nStable\nS1 H1\nStable\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 451,
+      "input_tokens": 598,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p02261/sample-8/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p02261/sample-8/solution.cpp:61:27: error: \u2018b\u2019 was not declared in this scope\n   61 |         if(check_stable(a,b))\n      |                           ^\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p02261/sample-8/solution.cpp:71:27: error: \u2018b\u2019 was not declared in this scope\n   71 |         if(check_stable(a,b))\n      |                           ^\n",
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

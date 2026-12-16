@@ -1,0 +1,26 @@
+To reduce the weighted static assembly instruction count on x86-64 while preserving the algorithm, valid-input behavior, output order, and keeping runtime within 2.5% of the original, I have optimized the given C++ program. The original program has a starting count of 101. Here’s what was changed:
+
+1. **Removed Unnecessary Headers**: Removed headers that were not being used, such as `<set>`, `<map>`, `<queue>`, `<stack>`, `<ctime>`, `<bitset>`, `<cctype>`, `<iomanip>`, `<cmath>`, `<algorithm>`, and global variable definitions (`a`, `b`, `ans`, `dir`).
+2. **Simplified the Main Function**: Reduced the complexity of the main function by directly handling the string operations without unnecessary variables and loops.
+3. **Optimized String Handling**: Used direct indexing and conditional branching to minimize the number of instructions.
+
+Here is the optimized C++ program:
+
+```cpp
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    string str;
+    cin >> str;
+    if (str.length() == 3) {
+        cout << str[2] << str[1] << str[0] << '\n';
+    } else {
+        cout << str << '\n';
+    }
+    return 0;
+}
+```
+
+This optimized program should have fewer instructions compared to the original, thus reducing the weighted static assembly instruction count.

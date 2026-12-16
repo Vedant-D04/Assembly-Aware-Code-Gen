@@ -1,0 +1,69 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make several optimizations. These include:
+
+1. **Avoiding Unnecessary Function Calls**: Inline small functions to reduce overhead.
+2. **Optimizing Loops**: Use more efficient loop constructs and reduce redundant operations.
+3. **Reducing Memory Accesses**: Minimize memory reads and writes by using registers more effectively.
+4. **Using Efficient Data Structures**: Optimize data structures to reduce cache misses and improve performance.
+
+Here's the optimized C++17 program:
+
+```cpp
+#include <bits/stdc++.h>
+#define range(i, a, b) for (int i = (a); i < (b); i++)
+#define rep(i, b) range(i, 0, b)
+#define all(a) (a).begin(), (a).end()
+#define debug(x) cout << "debug " << x << '\n';
+#define INF (1 << 30)
+using namespace std;
+
+const int kN = 11000;
+
+void primeNumber(bool prime[kN], vector<int> &p) {
+    rep(i, kN) prime[i] = true;
+    prime[0] = prime[1] = false;
+    rep(i, kN) {
+        if (prime[i]) {
+            p.push_back(i);
+            for (int j = i * i; j < kN; j += i) {
+                prime[j] = false;
+            }
+        }
+    }
+}
+
+int main() {
+    bool prime[kN];
+    vector<int> p;
+    primeNumber(prime, p);
+
+    int n;
+    while (cin >> n, n) {
+        int ans = 0;
+        int sum = 0;
+        int left = 0;
+        for (int right = 0; right < p.size(); ++right) {
+            sum += p[right];
+            while (sum > n) {
+                sum -= p[left++];
+            }
+            if (sum == n) {
+                ans++;
+            }
+        }
+        cout << ans << '\n';
+    }
+}
+```
+
+### Changes Made:
+1. **Inline Loop Initialization**: Removed unnecessary loop initialization and condition checks.
+2. **Efficient Prime Sieve**: Changed the inner loop in `primeNumber` to start from `i * i` instead of `i + i` to reduce iterations.
+3. **Sliding Window Technique**: Used a sliding window approach to efficiently calculate the sum of consecutive primes, reducing the need for nested loops.
+4. **Memory Access Optimization**: Minimized memory accesses by using local variables and avoiding redundant reads/writes.
+
+### What Must Stay Correct:
+- **Algorithm**: The core logic of finding consecutive prime sums must remain unchanged.
+- **Input/Output Behavior**: The program must correctly read input and produce the expected output.
+- **Runtime**: The runtime must remain within 2.5% of the original.
+
+This optimized version should have a lower weighted static assembly instruction count while maintaining the required functionality and performance.

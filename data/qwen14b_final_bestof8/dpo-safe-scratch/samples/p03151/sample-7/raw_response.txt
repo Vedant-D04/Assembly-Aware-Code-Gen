@@ -1,0 +1,64 @@
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(0);
+
+    int n;
+    cin >> n;
+
+    vector<long long> A(n), B(n);
+    for(auto &x: A) cin >> x;
+    for(auto &x: B) cin >> x;
+
+    long long sumA = accumulate(A.begin(), A.end(), 0LL);
+    long long sumB = accumulate(B.begin(), B.end(), 0LL);
+
+    if(sumA < sumB) {
+        cout << "-1\n";
+        return 0;
+    }
+
+    // We need to increase some A[i] to meet B[i]
+    vector<long long> diff(n);
+    for(int i=0; i<n; i++) {
+        diff[i] = max(0LL, B[i] - A[i]);
+    }
+    
+    sort(diff.begin(), diff.end(), greater<long long>());
+    
+    // Try to use the largest diffs first
+    long long remaining = sumA - sumB;
+    int changes = 0;
+
+    for(int i=0; i<n; i++) {
+        if(diff[i] == 0) continue;
+        if(diff[i] <= remaining) {
+            remaining -= diff[i];
+            changes++;
+        } else {
+            break;
+        }
+    }
+
+    // If we can't use all diffs, then it's impossible
+    if(remaining > 0) {
+        cout << "-1\n";
+    } else {
+        cout << changes << "\n";
+    }
+
+    return 0;
+}
+```
+
+### Explanation:
+1. **Input Reading**: The program reads the number of exams `N`, followed by two arrays: `A` (current readiness) and `B` (required readiness).
+2. **Sum Calculation**: It calculates the total readiness `sumA` and the required total readiness `sumB`.
+3. **Feasibility Check**: If `sumA` is less than `sumB`, it's impossible to meet the requirements, so the program outputs `-1`.
+4. **Difference Calculation**: For each exam, it calculates the difference `diff[i] = max(0, B[i] - A[i])`, which represents how much more readiness is needed for the exam.
+5. **Sorting Differences**: It sorts these differences in descending order.
+6. **Adjusting Readiness**: It tries to adjust the readiness by increasing the values of `A[i]` to meet `B[i]` using the largest possible differences first. It keeps track of the number of changes made and the remaining readiness needed.
+7. **Output Result**: If the remaining readiness needed is greater than zero after trying to make all necessary adjustments, it outputs `-1`. Otherwise, it outputs the number of changes made.

@@ -1,0 +1,153 @@
+{
+  "problem_id": "p04002",
+  "seed_count": 564.0,
+  "difftest_ready": true,
+  "assembly": "excerpts_32",
+  "candidates": [
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 652,
+      "input_tokens": 2132,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 498,
+      "weighted_instruction_count": 500.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "-17\n23\n0\n0\n0\n0\n0\n0\n0\n0\n",
+          "expected_excerpt": "0\n0\n0\n2\n4\n0\n0\n0\n0\n0\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "-57\n121\n0\n0\n0\n0\n0\n0\n0\n0\n",
+          "expected_excerpt": "4\n26\n22\n10\n2\n0\n0\n0\n0\n0\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_pass",
+          "wall_ms": 4.843536,
+          "child_cpu_ms": 2.5909999999917943
+        }
+      ],
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 686,
+      "input_tokens": 2132,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p04002/sample-1/solution.cpp: In function \u2018int read()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p04002/sample-1/solution.cpp:8:13: error: \u2018isdigit\u2019 was not declared in this scope\n    8 |     while (!isdigit(c = getchar()) && c != '-');\n      |             ^~~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p04002/sample-1/solution.cpp:10:12: error: \u2018isdigit\u2019 was not declared in this scope\n   10 |     while (isdigit(c = getchar())) x = (x << 3) + (x << 1) + c - '0';\n      |            ^~~~~~~\n",
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 816,
+      "input_tokens": 2132,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/tmp/ccMeO9C3.o: in function `main':\nsolution.cpp:(.text.startup+0x1b): relocation truncated to fit: R_X86_64_PC32 against symbol `h' defined in .bss section in /tmp/ccMeO9C3.o\nsolution.cpp:(.text.startup+0x26): relocation truncated to fit: R_X86_64_PC32 against symbol `w' defined in .bss section in /tmp/ccMeO9C3.o\nsolution.cpp:(.text.startup+0x31): relocation truncated to fit: R_X86_64_PC32 against symbol `h' defined in .bss section in /tmp/ccMeO9C3.o\nsolution.cpp:(.text.startup+0x37): relocation truncated to fit: R_X86_64_PC32 against symbol `n' defined in .bss section in /tmp/ccMeO9C3.o\nsolution.cpp:(.text.startup+0x40): relocation truncated to fit: R_X86_64_PC32 against symbol `w' defined in .bss section in /tmp/ccMeO9C3.o\nsolution.cpp:(.text.startup+0x54): relocation truncated to fit: R_X86_64_PC32 against symbol `ans' defined in .bss section in /tmp/ccMeO9C3.o\nsolution.cpp:(.text.startup+0x108): relocation truncated to fit: R_X86_64_PC32 against symbol `h' defined in .bss section in /tmp/ccMeO9C3.o\nsolution.cpp:(.text.startup+0x10f): relocation truncated to fit: R_X86_64_PC32 against symbol `w' defined in .bss section in /tmp/ccMeO9C3.o\nsolution.cpp:(.text.startup+0x237): relocation truncated to fit: R_X86_64_PC32 against symbol `n' defined in .bss section in /tmp/ccMeO9C3.o\nsolution.cpp:(.text.startup+0x242): relocation truncated to fit: R_X86_64_32 against symbol `ans' defined in .bss section in /tmp/ccMeO9C3.o\nsolution.cpp:(.text.startup+0x247): additional relocation overflows omitted from the output\ncollect2: error: ld returned 1 exit status\n",
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 614,
+      "input_tokens": 2132,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 366,
+      "weighted_instruction_count": 370.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "-14\n1\n9\n6\n4\n0\n0\n0\n0\n0\n",
+          "expected_excerpt": "0\n0\n0\n2\n4\n0\n0\n0\n0\n0\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "-29\n50\n30\n11\n2\n0\n0\n0\n0\n0\n",
+          "expected_excerpt": "4\n26\n22\n10\n2\n0\n0\n0\n0\n0\n"
+        },
+        {
+          "number": 3,
+          "status": "runtime_error",
+          "exit_code": -6,
+          "error": "terminate called after throwing an instance of 'std::bad_alloc'\n  what():  std::bad_alloc\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 664,
+      "input_tokens": 2132,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p04002/sample-4/solution.cpp: In function \u2018void read_int(int&)\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p04002/sample-4/solution.cpp:15:39: error: \u2018isdigit\u2019 was not declared in this scope\n   15 |     while ((c = getchar()) != '-' && !isdigit(c));\n      |                                       ^~~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p04002/sample-4/solution.cpp:18:12: error: \u2018isdigit\u2019 was not declared in this scope\n   18 |     while (isdigit((c = getchar()))) x = (x << 3) + (x << 1) + c - '0';\n      |            ^~~~~~~\n",
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 761,
+      "input_tokens": 2132,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 572.0,
+      "count_reduction_percent": -1.4184397163120568,
+      "arm": "sample",
+      "draw": 5,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 3,
+        "original_total": 3,
+        "generated_passed": 102,
+        "generated_total": 102,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 969,
+      "input_tokens": 2132,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p04002/sample-6/solution.cpp: In function \u2018int read()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p04002/sample-6/solution.cpp:16:15: error: \u2018isdigit\u2019 was not declared in this scope\n   16 |     } while (!isdigit(c) && c != '-');\n      |               ^~~~~~~\n",
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 664,
+      "input_tokens": 2132,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p04002/sample-7/solution.cpp: In function \u2018int read()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p04002/sample-7/solution.cpp:7:13: error: \u2018isdigit\u2019 was not declared in this scope\n    7 |     while (!isdigit(c = getchar()) && c != '-');\n      |             ^~~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p04002/sample-7/solution.cpp:10:12: error: \u2018isdigit\u2019 was not declared in this scope\n   10 |     while (isdigit(c = getchar())) x = (x << 3) + (x << 1) + c - '0';\n      |            ^~~~~~~\n",
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 707,
+      "input_tokens": 2132,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/tmp/ccflypQA.o: in function `main':\nsolution.cpp:(.text.startup+0x2): relocation truncated to fit: R_X86_64_32 against symbol `n' defined in .bss section in /tmp/ccflypQA.o\nsolution.cpp:(.text.startup+0x7): relocation truncated to fit: R_X86_64_32 against symbol `w' defined in .bss section in /tmp/ccflypQA.o\nsolution.cpp:(.text.startup+0xc): relocation truncated to fit: R_X86_64_32 against symbol `h' defined in .bss section in /tmp/ccflypQA.o\nsolution.cpp:(.text.startup+0x23): relocation truncated to fit: R_X86_64_PC32 against symbol `h' defined in .bss section in /tmp/ccflypQA.o\nsolution.cpp:(.text.startup+0x29): relocation truncated to fit: R_X86_64_PC32 against symbol `w' defined in .bss section in /tmp/ccflypQA.o\nsolution.cpp:(.text.startup+0x3f): relocation truncated to fit: R_X86_64_PC32 against symbol `ans' defined in .bss section in /tmp/ccflypQA.o\nsolution.cpp:(.text.startup+0x45): relocation truncated to fit: R_X86_64_PC32 against symbol `n' defined in .bss section in /tmp/ccflypQA.o\nsolution.cpp:(.text.startup+0x5a): relocation truncated to fit: R_X86_64_PC32 against symbol `h' defined in .bss section in /tmp/ccflypQA.o\nsolution.cpp:(.text.startup+0x77): relocation truncated to fit: R_X86_64_PC32 against symbol `h' defined in .bss section in /tmp/ccflypQA.o\nsolution.cpp:(.text.startup+0x86): relocation truncated to fit: R_X86_64_PC32 against symbol `n' defined in .bss section in /tmp/ccflypQA.o\nsolution.cpp:(.text.startup+0x91): additional relocation overflows omitted from the output\ncollect2: error: ld returned 1 exit status\n",
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

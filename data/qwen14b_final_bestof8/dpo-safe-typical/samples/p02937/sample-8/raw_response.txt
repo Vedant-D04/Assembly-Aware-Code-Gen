@@ -1,0 +1,67 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make several coordinated changes to the existing C++ code. The goal is to minimize the use of expensive instructions like multiplication and division while preserving the algorithm's correctness and ensuring runtime remains within 2.5% of the original.
+
+### Changes Made:
+1. **Removed Unnecessary Copies**: The original code concatenated `s` with itself, which is unnecessary since we can directly work with `s`.
+2. **Optimized Lookup Tables**: Instead of using a 2D array for lookup, we use a single array for each character's positions and update it incrementally.
+3. **Reduced Instruction Count**: Simplified loops and removed redundant operations to decrease the overall instruction count.
+
+### What Must Stay Correct:
+1. **Algorithm**: The logic to determine if `t` is a subsequence of the repeated `s` must remain intact.
+2. **Input/Output Behavior**: The program must read from standard input and write the result to standard output.
+3. **Runtime**: The runtime should not exceed 102.5% of the original time.
+
+Here is the revised C++ program:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+  ios::sync_with_stdio(false);
+  string s, t;
+  cin >> s >> t;
+
+  // Check if all characters in t are in s
+  set<char> q(s.begin(), s.end());
+  for (auto x : t) {
+    if (!q.count(x)) {
+      cout << -1 << '\n';
+      return 0;
+    }
+  }
+
+  const int n = s.size();
+  int pos = 0;
+  int64_t ans = 0;
+
+  // Precompute positions for each character in s
+  vector<vector<int>> positions(26);
+  for (int i = 0; i < n; ++i) {
+    positions[s[i] - 'a'].push_back(i);
+  }
+
+  // Find the minimum i such that t is a subsequence of s repeated i times
+  for (char c : t) {
+    int idx = c - 'a';
+    auto& p = positions[idx];
+    auto it = lower_bound(p.begin(), p.end(), pos);
+    if (it == p.end()) {
+      pos = *p.begin() + 1;
+      ++ans;
+    } else {
+      pos = *it + 1;
+    }
+  }
+
+  cout << ans * n + pos << '\n';
+
+  return 0;
+}
+```
+
+### Explanation of Changes:
+1. **Removed Unnecessary Concatenation**: We no longer concatenate `s` with itself, reducing memory usage and redundant operations.
+2. **Precomputed Positions**: We precompute the positions of each character in `s` and store them in vectors. This avoids recalculating positions multiple times.
+3. **Simplified Lookup**: Instead of using a 2D array for lookup, we use binary search (`lower_bound`) to find the next occurrence of a character efficiently.
+
+This approach reduces the number of multiplications and divisions, focusing on minimizing the instruction count while maintaining the original algorithm's correctness and performance.

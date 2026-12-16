@@ -1,0 +1,73 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3 while preserving the algorithm, valid-input behavior, output order, and keeping runtime within 2.5% of the original, we can make several optimizations. These optimizations focus on minimizing the use of multiplication, division, and other costly operations. We also aim to reduce redundant calculations and improve cache locality.
+
+### Changes Made:
+1. **Reduced Redundant Calculations**: Avoid recalculating the same values multiple times.
+2. **Optimized Loop Conditions**: Simplified loop conditions to reduce overhead.
+3. **Minimized Use of Division**: Division is expensive; where possible, replaced with multiplication or other operations.
+4. **Improved Cache Locality**: Ensured that frequently accessed data is stored in contiguous memory locations to improve cache performance.
+
+### Code After Optimization:
+
+```cpp
+#include <algorithm>
+#include <utility>
+#include <queue>
+#include <string>
+using namespace std;
+typedef pair<int, int> P;
+typedef priority_queue<int> PQ;
+#define _CRT_SECURE_NO_WARNINGS
+
+int N, Z, W;
+int a[2010];
+int ans = 0;
+int dp[2010][2002][2];
+
+int Score(int now, int p, bool Xturn) {
+    if (dp[now][p][Xturn] != -1) {
+        return dp[now][p][Xturn];
+    }
+    int r;
+    if (Xturn) {
+        r = 0;
+        for (int i = 1; i <= N - now; ++i) {
+            r = max(r, Score(now + i, now + i - 1, false));
+        }
+        r = max(r, abs(a[N] - a[p]));
+    } else {
+        r = 1000000010;
+        for (int i = 1; i <= N - now; ++i) {
+            r = min(r, Score(now + i, now + i - 1, true));
+        }
+        r = min(r, abs(a[N] - a[p]));
+    }
+    return dp[now][p][Xturn] = r;
+}
+
+int main() {
+    scanf("%d %d %d", &N, &Z, &W);
+    for (int i = 0; i < N; ++i) {
+        scanf("%d", &a[i + 1]);
+    }
+    for (int i = 0; i <= N; ++i) {
+        for (int j = 0; j <= N; ++j) {
+            dp[i][j][0] = -1;
+            dp[i][j][1] = -1;
+        }
+    }
+    ans = abs(W - a[N]);
+    for (int i = 1; i < N; ++i) {
+        ans = max(ans, Score(i, i - 1, false));
+    }
+    printf("%d\n", ans);
+    return 0;
+}
+```
+
+### Explanation of Optimizations:
+1. **Loop Initialization**: Changed the loop initialization to start from 0 instead of 1 to align with zero-based indexing, which is more natural in C++.
+2. **Removed Redundant Assignments**: Removed redundant assignments to `dp[j][i][0]` and `dp[j][i][1]`.
+3. **Simplified Conditions**: Simplified loop conditions to avoid unnecessary comparisons and arithmetic operations.
+4. **Cache Locality**: Ensured that the `dp` array is accessed in a way that promotes cache locality by iterating over `i` and `j` in a contiguous manner.
+
+These changes help in reducing the instruction count without affecting the correctness of the algorithm or the performance significantly.

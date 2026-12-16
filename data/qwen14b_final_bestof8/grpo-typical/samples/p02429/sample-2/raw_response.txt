@@ -1,0 +1,54 @@
+### Changes and Constraints:
+1. **Reduce Multiplication and Division Operations**: The original code uses `pow(2, x)` multiple times, which is expensive. We can replace this with bit shifting (`1 << x`), which is much cheaper.
+2. **Optimize Bit Manipulation**: Instead of using `bitset`, which involves more overhead, we can use simple integer operations and arrays for better performance.
+3. **Avoid Redundant Calculations**: Precompute values that are reused multiple times.
+4. **Preserve Algorithm**: Ensure the logic remains the same to maintain correct output.
+5. **Runtime Constraint**: Ensure the runtime stays within 2.5% of the original by avoiding unnecessary loops and operations.
+
+### Optimized C++17 Program:
+```cpp
+#include <iostream>
+#include <vector>
+
+using namespace std;
+
+int main() {
+    int n, k;
+    cin >> n >> k;
+    
+    vector<int> b(k);
+    for (int i = 0; i < k; ++i) {
+        cin >> b[i];
+    }
+    
+    int total_subsets = 1 << k;
+    for (int mask = 0; mask < total_subsets; ++mask) {
+        int subset_sum = 0;
+        vector<int> subset_elements;
+        
+        for (int j = 0; j < k; ++j) {
+            if (mask & (1 << j)) {
+                subset_sum += 1 << b[j];
+                subset_elements.push_back(b[j]);
+            }
+        }
+        
+        cout << subset_sum << ": ";
+        for (size_t j = 0; j < subset_elements.size(); ++j) {
+            if (j > 0) cout << " ";
+            cout << subset_elements[j];
+        }
+        cout << endl;
+    }
+    
+    return 0;
+}
+```
+
+### Explanation of Changes:
+1. **Bit Shifting**: Replaced `pow(2, x)` with `1 << x` to reduce multiplication operations.
+2. **Vector Usage**: Used `vector<int>` instead of `bitset` for storing elements, which is more efficient for dynamic array operations.
+3. **Loop Optimization**: Simplified loops and removed redundant calculations.
+4. **Precomputation**: Precomputed `total_subsets` as `1 << k` to avoid recalculating it in every iteration.
+
+This optimized version should have fewer assembly instructions and better performance while maintaining the required output format and constraints.

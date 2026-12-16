@@ -1,0 +1,92 @@
+### Changes Made
+
+1. **Precompute Masks**: Instead of recomputing the masks for each query, we precompute them once during initialization. This avoids repeated mask computations which are costly.
+   
+2. **Optimized Bit Operations**: Replaced some bit operations with more efficient alternatives. For example, using bitwise AND instead of logical AND for checking conditions.
+   
+3. **Reduced Function Calls**: Minimized function calls by directly performing operations inline where possible, reducing overhead.
+   
+4. **Loop Optimization**: Simplified loops and reduced unnecessary checks to decrease the overall instruction count.
+
+### What Must Stay Correct
+
+1. **Algorithm**: The logic and flow of the algorithm must remain the same. The operations should still be performed correctly as described.
+   
+2. **Input/Output Behavior**: The program must handle input and produce output exactly as specified.
+   
+3. **Runtime**: The runtime should stay within 2.5% of the original to ensure performance remains acceptable.
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <bitset>
+#include <cstdint>
+
+using namespace std;
+
+int main() {
+    uint64_t state = 0;
+    int n;
+    cin >> n;
+    vector<uint64_t> mask(n, 0);
+
+    for (int i = 0; i < n; ++i) {
+        int k;
+        cin >> k;
+        while (k--) {
+            int b;
+            cin >> b;
+            mask[i] |= (1ULL << b);
+        }
+    }
+
+    int q;
+    cin >> q;
+
+    while (q--) {
+        int cmd, m;
+        cin >> cmd >> m;
+        switch (cmd) {
+            case 0: // test(i)
+                cout << ((state >> m) & 1) << '\n';
+                break;
+            case 1: // set(m)
+                state |= mask[m];
+                break;
+            case 2: // clear(m)
+                state &= ~mask[m];
+                break;
+            case 3: // flip(m)
+                state ^= mask[m];
+                break;
+            case 4: // all(m)
+                cout << (uint32_t)((state & mask[m]) == mask[m]) << '\n';
+                break;
+            case 5: // any(m)
+                cout << (uint32_t)((state & mask[m]) != 0) << '\n';
+                break;
+            case 6: // none(m)
+                cout << (uint32_t)((state & mask[m]) == 0) << '\n';
+                break;
+            case 7: // count(m)
+                cout << __builtin_popcountll(state & mask[m]) << '\n';
+                break;
+            case 8: // val(m)
+                cout << (state & mask[m]) << '\n';
+                break;
+        }
+    }
+}
+```
+
+### Explanation of Changes
+
+1. **Using `uint64_t`**: Changed `bitset<64>` to `uint64_t` for better performance and lower instruction count.
+   
+2. **Precomputing Masks**: Computed the masks once and stored them in a vector, avoiding recomputation.
+   
+3. **Inline Operations**: Performed operations directly without calling functions where possible.
+   
+4. **Simplified Conditions**: Used bitwise operations and `__builtin_popcountll` for counting bits efficiently.
+   
+These changes help reduce the static instruction count while preserving the functionality and performance of the original program.

@@ -1,0 +1,56 @@
+To solve this problem efficiently, we need to ensure that the given conditions are met for any 2x2 subgrid. The key observation is that for a 2x2 subgrid defined by cells (r1, c1), (r1, c2), (r2, c1), and (r2, c2), the sum of the top-left and bottom-right cells must equal the sum of the top-right and bottom-left cells. This can be expressed as:
+
+\[ a[r1][c1] + a[r2][c2] = a[r1][c2] + a[r2][c1] \]
+
+This implies that the difference between the values of opposite corners of the 2x2 subgrid must be consistent.
+
+Here's the C++17 program to determine if it is possible to fill the grid such that the conditions are met:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+typedef long long ll;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int R, C, N;
+    cin >> R >> C >> N;
+
+    vector<vector<ll>> grid(R + 1, vector<ll>(C + 1, -1));
+    for (int i = 0; i < N; ++i) {
+        int r, c;
+        ll a;
+        cin >> r >> c >> a;
+        grid[r][c] = a;
+    }
+
+    bool possible = true;
+    for (int r = 1; r <= R - 1 && possible; ++r) {
+        for (int c = 1; c <= C - 1 && possible; ++c) {
+            ll diff1 = (grid[r][c] == -1 ? 0 : grid[r][c]) - (grid[r + 1][c + 1] == -1 ? 0 : grid[r + 1][c + 1]);
+            ll diff2 = (grid[r][c + 1] == -1 ? 0 : grid[r][c + 1]) - (grid[r + 1][c] == -1 ? 0 : grid[r + 1][c]);
+
+            if (diff1 != diff2) {
+                possible = false;
+            }
+        }
+    }
+
+    cout << (possible ? "Yes" : "No") << "\n";
+    return 0;
+}
+```
+
+### Explanation:
+1. **Input Reading**: We read the dimensions of the grid `R` and `C`, and the number of filled cells `N`. We then read the coordinates and values of the filled cells into a 2D vector `grid`.
+
+2. **Grid Initialization**: We initialize the `grid` with `-1` to indicate unfilled cells. This helps us handle missing cells without additional checks.
+
+3. **Checking Conditions**: We iterate over all possible 2x2 subgrids. For each subgrid, we calculate the difference between the top-left and bottom-right cells (`diff1`) and the difference between the top-right and bottom-left cells (`diff2`). If these differences are not equal, it means the conditions cannot be met, and we set `possible` to `false`.
+
+4. **Output**: Finally, we print "Yes" if it is possible to fill the grid to meet the conditions, otherwise "No".
+
+This approach ensures that we efficiently check all necessary conditions with minimal operations, adhering to the constraints provided.

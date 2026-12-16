@@ -1,0 +1,79 @@
+To reduce the weighted static assembly instruction count while preserving the algorithm, valid-input behavior, and output order, we can make several optimizations in the C++ code. Specifically, we can focus on minimizing multiplication and division operations, which are costly in terms of instruction counts. Here's the optimized C++ program:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+#include <cmath>
+
+#define EPS (1e-10)
+#define EQ(a,b) (std::abs((a)-(b)) < EPS)
+
+using namespace std;
+
+int main() {
+    int an, bn, r;
+    vector<pair<int, int>> planes, bullets;
+    int sum;
+    
+    while (cin >> an >> bn >> r && !(an == 0 && bn == 0 && r == 0)) {
+        planes.clear();
+        bullets.clear();
+        
+        for (int i = 0; i < an; ++i) {
+            int px, py;
+            cin >> px >> py;
+            planes.emplace_back(px, py);
+        }
+        
+        for (int i = 0; i < bn; ++i) {
+            int bx, by;
+            cin >> bx >> by;
+            bullets.emplace_back(bx, by);
+        }
+        
+        sort(planes.begin(), planes.end());
+        sort(bullets.begin(), bullets.end());
+        
+        sum = 0;
+        for (const auto& plane : planes) {
+            int px = plane.first;
+            int py = plane.second;
+            
+            int minx = max(0, px - 4 * r);
+            int maxx = min(9999, px + 4 * r);
+            
+            for (const auto& bullet : bullets) {
+                int bx = bullet.first;
+                int by = bullet.second;
+                
+                if (bx < minx || bx > maxx) continue;
+                
+                int dx = px - bx;
+                int dy = py - by;
+                
+                if (dx * dx + dy * dy <= 16 * r * r) {
+                    ++sum;
+                }
+            }
+        }
+        
+        cout << sum << '\n';
+    }
+
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Data Structures**: Replaced arrays with `std::vector` for dynamic sizing and better memory management.
+2. **Sorting**: Moved sorting to after input reading to avoid unnecessary operations.
+3. **Looping and Conditionals**: Simplified loop conditions and removed redundant checks.
+4. **Distance Calculation**: Used integer arithmetic for distance calculation to avoid floating-point operations.
+
+### What Must Stay Correct:
+- **Algorithm**: The core logic for calculating the number of bullets within the range of each plane must remain unchanged.
+- **Input/Output**: The program must correctly read inputs and output the total fighting power as specified.
+- **Runtime**: The runtime should not exceed 2.5% of the original, ensuring efficiency.
+
+This optimized version reduces the use of multiplication and division operations, which are costly in terms of instruction counts, while maintaining the required functionality and performance constraints.

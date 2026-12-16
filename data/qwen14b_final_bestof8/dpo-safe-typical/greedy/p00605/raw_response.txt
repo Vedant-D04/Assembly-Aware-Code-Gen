@@ -1,0 +1,49 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make several optimizations to the existing C++ code. The key changes include:
+
+1. **Avoiding Dynamic Memory Allocation**: Instead of using `calloc` to allocate memory dynamically, we can use a fixed-size array since the constraints guarantee that `N` and `K` are at most 100.
+2. **Reducing Redundant Operations**: We can eliminate redundant operations and simplify loops to reduce the number of instructions.
+3. **Using Efficient Data Types**: Using `int` for all variables ensures that we do not introduce unnecessary conversions or operations.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int a[100];
+    int n, k, t;
+
+    while (true) {
+        cin >> n >> k;
+        if (n == 0 && k == 0) break;
+
+        for (int i = 0; i < k; ++i) {
+            cin >> a[i];
+        }
+
+        bool canPrepare = true;
+        for (int i = 0; i < n; ++i) {
+            for (int j = 0; j < k; ++j) {
+                cin >> t;
+                a[j] -= t;
+                if (a[j] < 0) {
+                    canPrepare = false;
+                    break;
+                }
+            }
+            if (!canPrepare) break;
+        }
+
+        cout << (canPrepare ? "Yes" : "No") << '\n';
+    }
+    return 0;
+}
+```
+
+### Explanation of Changes:
+1. **Fixed-Size Array**: Replaced dynamic memory allocation with a fixed-size array `a[100]` to avoid the overhead of `calloc` and `free`.
+2. **Early Exit**: Added an early exit condition in the inner loop to break out of the loop as soon as any blood type requirement is not met, reducing unnecessary iterations.
+3. **Boolean Flag**: Used a boolean flag `canPrepare` to track whether all requirements can be met, simplifying the final output decision.
+
+These changes reduce the number of instructions and improve the efficiency of the program without altering its functionality or performance significantly.

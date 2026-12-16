@@ -1,0 +1,58 @@
+To optimize the C++ code for reduced weighted static assembly instruction count while maintaining the same algorithm, constraints, and output order, we can make several coordinated changes:
+
+1. **Use a `std::unordered_set` instead of a `std::set`:** The `unordered_set` provides average O(1) time complexity for insert and find operations, which is more efficient than the logarithmic time complexity of `set`. However, we need to handle the size calculation manually since `unordered_set` does not directly provide it.
+
+2. **Avoid repeated calls to `std::cin` and `std::cout`:** We can minimize the overhead by reducing the number of I/O operations.
+
+3. **Optimize the loop and conditions:** Simplify the logic and use conditional moves where appropriate to reduce branching and improve cache locality.
+
+Here's the optimized C++ program:
+
+```cpp
+#include <iostream>
+#include <unordered_set>
+
+using namespace std;
+
+int main() {
+    int q;
+    cin >> q;
+
+    unordered_set<int> S;
+    int size = 0;
+
+    int query, x;
+
+    for (int i = 0; i < q; i++) {
+        cin >> query >> x;
+        if (query == 0) {
+            if (S.insert(x).second) {
+                ++size;
+                cout << size << '\n';
+            } else {
+                cout << size << '\n'; // Element already exists, size remains the same
+            }
+        } else {
+            if (S.find(x) != S.end()) {
+                cout << 1 << '\n';
+            } else {
+                cout << 0 << '\n';
+            }
+        }
+    }
+
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Replaced `std::set` with `std::unordered_set`:** This change reduces the time complexity of insert and find operations from O(log n) to O(1) on average.
+2. **Manual size tracking:** Since `unordered_set` does not provide a direct size method, we maintain a separate `size` variable to track the number of elements.
+3. **Optimized insert handling:** Used `insert`'s return value to determine if the element was successfully inserted and update the size accordingly.
+
+### What Must Stay Correct:
+- **Algorithm:** The logic for insert and find operations must remain unchanged.
+- **Input/Output Behavior:** The program must correctly process the input queries and produce the expected output.
+- **Runtime:** The optimized program should run within 2.5% of the original runtime.
+
+This optimized version should have a lower weighted static assembly instruction count while preserving the required functionality.

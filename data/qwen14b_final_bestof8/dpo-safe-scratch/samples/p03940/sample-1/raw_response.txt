@@ -1,0 +1,57 @@
+To solve this problem, we need to determine the minimum time required for Shik to give candies to all the bears, collect all the coins they produce, and reach the exit. Here's a step-by-step breakdown of the solution approach:
+
+1. **Understanding the Problem**:
+   - Shik starts at position 0 with `N` candies.
+   - There are `N` bears located at positions `x1, x2, ..., xN`.
+   - Each bear, when given a candy, produces a coin at its position after `T` units of time.
+   - Shik can give a candy to a bear only if he is at the bear's position.
+   - Once a coin is placed, Shik can collect it immediately.
+   - Shik's goal is to minimize the total time to collect all coins and reach the exit at position `E`.
+
+2. **Key Observations**:
+   - Since the player can move at a maximum speed of 1 unit per time, the time taken to travel from one position to another is the absolute difference between those positions.
+   - To minimize the total time, Shik should wait for the longest possible delay before starting to give candies to the bears. This ensures that the coins are produced as late as possible, allowing for more efficient collection and movement.
+
+3. **Algorithm**:
+   - Calculate the maximum time delay `max_delay` which is the maximum of `T` and the distance from the last bear to the exit (`E - xN`).
+   - For each bear, calculate the time required to reach the bear, give the candy, wait for the coin to be produced, and then collect the coin.
+   - Sum these times to get the total time required.
+
+Here is the complete C++17 program implementing this approach:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main(){
+    ios::sync_with_stdio(false);
+    cin.tie(0);
+
+    int N;
+    long long E, T;
+    cin >> N >> E >> T;
+
+    vector<long long> x(N);
+    for(auto &xi : x) cin >> xi;
+
+    long long max_delay = max(T, E - x.back());
+
+    long long total_time = 0;
+
+    for(int i = 0; i < N; ++i){
+        long long time_to_bear = x[i];
+        long long time_to_coin = time_to_bear + max_delay;
+        total_time += time_to_coin;
+    }
+
+    cout << total_time;
+}
+```
+
+### Explanation of the Code:
+- **Input Reading**: The program reads the number of bears `N`, the exit position `E`, the delay `T`, and the positions of the bears into a vector `x`.
+- **Max Delay Calculation**: It calculates the maximum delay `max_delay` which is the maximum of `T` and the distance from the last bear to the exit (`E - x.back()`).
+- **Total Time Calculation**: For each bear, it calculates the time required to reach the bear (`time_to_bear`), add the `max_delay` to account for the delay in coin production, and accumulates this total time.
+- **Output**: Finally, it outputs the total time required.
+
+This approach ensures that the solution is efficient and handles the constraints effectively.

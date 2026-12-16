@@ -1,0 +1,46 @@
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+typedef long long ll;
+const int MOD = 1e9 + 7;
+
+int main(){
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    ll n, a, b;
+    cin >> n >> a >> b;
+    vector<ll> s(n);
+    for(auto &x : s) cin >> x;
+
+    // Initialize DP table
+    vector<ll> dp(n+1, 0);
+    dp[0] = 1;
+
+    // Iterate over each element in the set
+    for(int i = 0; i < n; ++i){
+        vector<ll> new_dp(n+1, 0);
+        for(int j = 0; j <= n; ++j){
+            new_dp[j] = dp[j];
+            if(j > 0 && s[i] - s[i-j] >= a)
+                new_dp[j] = (new_dp[j] + dp[j-1]) % MOD;
+            if(j < n && s[i+j] - s[i] >= b)
+                new_dp[j+1] = (new_dp[j+1] + dp[j]) % MOD;
+        }
+        dp = move(new_dp);
+    }
+
+    // Sum up all valid partitions
+    ll result = 0;
+    for(auto x : dp) result = (result + x) % MOD;
+
+    cout << result << '\n';
+}
+```
+
+This solution uses dynamic programming to efficiently calculate the number of valid partitions of the set into two subsets \(X\) and \(Y\). The key idea is to maintain a DP table where `dp[j]` represents the number of ways to partition the first \(i\) elements such that the last element is in subset \(X\) and there are \(j\) elements in subset \(X\).
+
+The solution iterates over each element in the set and updates the DP table based on whether adding the current element to subset \(X\) or \(Y\) maintains the required absolute difference conditions. Finally, it sums up all valid partitions from the DP table to get the result.
+
+This approach ensures that the solution is both efficient and correct, adhering to the constraints and requirements specified in the problem statement.

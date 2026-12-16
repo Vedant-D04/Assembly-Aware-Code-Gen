@@ -1,0 +1,32 @@
+```cpp
+#include <iostream>
+#include <string>
+
+using namespace std;
+
+int main() {
+    string s, t;
+    cin >> s >> t;
+
+    int ns = s.size();
+    int nt = t.size();
+
+    int i = 0, j = 0;
+    while (j < nt && i < 10000000000LL * ns) {
+        if (s[i % ns] == t[j]) {
+            ++j;
+        }
+        ++i;
+    }
+
+    if (j == nt) {
+        cout << i;
+    } else {
+        cout << -1;
+    }
+
+    return 0;
+}
+```
+
+This solution reads the strings `s` and `t` from standard input, then checks if `t` is a subsequence of the repeated string `s`. The loop iterates over the repeated string `s` until the entire string `t` is matched as a subsequence. If `t` is matched, it outputs the position `i`, otherwise, it outputs `-1`. The loop runs up to `10^100` times the length of `s`, but since we are only interested in the smallest `i` where `t` is a subsequence, the loop will terminate early if `t` is found.

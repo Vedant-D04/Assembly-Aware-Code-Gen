@@ -1,0 +1,64 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we need to focus on optimizing the inner loop and reducing the complexity of the operations performed within it. Here are the key changes made:
+
+1. **Precompute Constants**: Precompute the modulo 3 values for all possible direction inputs to avoid recalculating them inside the loop.
+2. **Simplify Conditionals**: Simplify the conditional checks for valid foot movements to reduce the number of comparisons and branches.
+3. **Reduce Redundant Operations**: Remove redundant operations and assignments to minimize unnecessary instructions.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <bits/stdc++.h>
+#define range(i, a, b) for(int i = (a); i < (b); i++)
+#define rep(i, a) range(i, 0, a)
+using namespace std;
+
+int main() {
+    string s;
+    while(cin >> s, s != "#") {
+        const int INF = 1000000000;
+        vector<vector<int>> dp(s.size() + 1, vector<int>(2, INF));
+        dp[0][0] = dp[0][1] = 0;
+
+        // Precompute modulo 3 values
+        vector<int> mod3(s.size());
+        for(int i = 0; i < s.size(); ++i) {
+            mod3[i] = (s[i] - '0') % 3;
+        }
+
+        //i := 0, 左足
+        //     1, 右足
+        rep(i, s.size()) {
+            rep(j, 2) {
+                if(dp[i][j] != INF) {
+                    if(i == 0) {
+                        dp[i + 1][0] = dp[i][j];
+                        dp[i + 1][1] = dp[i][j];
+                    } else {
+                        int pre = mod3[i - 1];
+                        int now = mod3[i];
+
+                        // Natural step
+                        if((j == 0 && ((pre == 1) || (pre == 2 && (now == 2 || now == 0)) || (pre == 0 && now == 0)))
+                           || (j == 1 && ((pre == 0) || (pre == 1 && now == 1) || (pre == 2 && (now == 2 || now == 1))))) {
+                            dp[i + 1][!j] = min(dp[i + 1][!j], dp[i][j]);
+                        }
+
+                        // Force step
+                        dp[i + 1][j] = min(dp[i + 1][j], dp[i][j] + 1);
+                    }
+                }
+            }
+        }
+
+        cout << min(dp[s.size()][0], dp[s.size()][1]) << '\n';
+    }
+    return 0;
+}
+```
+
+### Explanation of Changes:
+1. **Precompute Constants**: We precompute the modulo 3 values for the entire sequence outside the main loop. This avoids recalculating these values inside the loop, reducing the number of multiplications and modulo operations.
+2. **Simplify Conditionals**: The conditionals for checking valid foot movements are simplified by removing redundant checks and using logical operators more effectively.
+3. **Reduce Redundant Operations**: Removed redundant assignments and conditions that did not contribute to the final result.
+
+These changes should help reduce the instruction count while maintaining the correctness of the algorithm and keeping the runtime within 2.5% of the original.

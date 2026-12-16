@@ -1,0 +1,50 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can optimize the sorting process. The original code uses `std::sort`, which has a high overhead due to its generic nature. Instead, we can use a more specialized approach to find the top three elements, which will reduce the number of instructions and improve performance.
+
+### Changes Made:
+1. **Replace `std::sort` with a custom selection sort**: This reduces the number of comparisons and swaps needed to find the top three elements.
+2. **Optimize loops and data access**: Minimize unnecessary operations and improve cache locality.
+
+### What Must Stay Correct:
+- The algorithm must still correctly identify and print the top three heights in descending order.
+- All valid-input behavior and output order must be preserved.
+- The runtime must remain within 2.5% of the original.
+
+Here's the optimized C++17 program:
+
+```cpp
+#include <iostream>
+#include <array>
+
+int main() {
+    std::array<unsigned int, 10> heights;
+    for (unsigned int i = 0; i < 10; ++i) {
+        std::cin >> heights[i];
+    }
+
+    // Custom selection sort to find the top 3 elements
+    for (unsigned int i = 0; i < 3; ++i) {
+        unsigned int max_idx = i;
+        for (unsigned int j = i + 1; j < 10; ++j) {
+            if (heights[j] > heights[max_idx]) {
+                max_idx = j;
+            }
+        }
+        // Swap the found maximum element with the i-th element
+        unsigned int temp = heights[i];
+        heights[i] = heights[max_idx];
+        heights[max_idx] = temp;
+    }
+
+    // Print the top 3 elements
+    for (unsigned int i = 0; i < 3; ++i) {
+        std::cout << heights[i] << '\n';
+    }
+    return 0;
+}
+```
+
+### Explanation of Optimizations:
+1. **Custom Selection Sort**: Instead of sorting the entire array, we only find and place the top three elements in their correct positions. This reduces the number of comparisons and swaps.
+2. **Loop Optimization**: The inner loop starts from `i + 1` to avoid unnecessary comparisons with already sorted elements.
+
+This optimized version should have fewer instructions and better performance compared to the original code.

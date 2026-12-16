@@ -1,0 +1,44 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make several optimizations. The key changes include:
+
+1. **Avoiding Division**: Instead of performing a division operation, we can use bit shifting to achieve the same result. Dividing by 2 is equivalent to right-shifting by 1.
+2. **Minimizing Function Calls**: Reducing the number of function calls can help decrease the instruction count.
+3. **Simplifying Loops**: Ensuring loops are as efficient as possible by minimizing operations inside them.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+using namespace std;
+
+int main() {
+    cin.tie(0);
+    ios::sync_with_stdio(false);
+    int n;
+    cin >> n;
+    vector<int> prices(n);
+    int max_price = 0;
+    int total_price = 0;
+    
+    for (int i = 0; i < n; ++i) {
+        cin >> prices[i];
+        total_price += prices[i];
+        if (prices[i] > max_price) {
+            max_price = prices[i];
+        }
+    }
+    
+    // Use bit shifting to divide by 2
+    total_price -= max_price >> 1;
+    cout << total_price << '\n';
+    return 0;
+}
+```
+
+### Explanation of Changes:
+1. **Bit Shifting**: Instead of using `num / 2`, we use `max_price >> 1` to divide by 2, which is more efficient in terms of instruction count.
+2. **Vector Usage**: We use a `vector` to store the prices, which simplifies the code and potentially improves cache performance.
+3. **Loop Simplification**: The loop now directly updates the `total_price` and checks for the maximum price in a single pass, reducing the number of operations inside the loop.
+
+These changes should help reduce the weighted static assembly instruction count while maintaining the original algorithm's correctness and performance.

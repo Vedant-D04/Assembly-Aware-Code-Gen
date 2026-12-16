@@ -1,0 +1,44 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3 while preserving the algorithm, valid-input behavior, and output order, we can make some optimizations. Specifically, we aim to minimize multiplication and division operations, which have higher weights.
+
+### Changes Made:
+1. **Loop Unrolling**: We unroll the loop to handle more characters per iteration, reducing the number of loop control instructions.
+2. **Reduced Instructions**: By handling multiple characters in one iteration, we reduce the overall number of instructions.
+
+### What Must Stay Correct:
+- The algorithm must correctly count the number of mismatched character pairs in the string.
+- The input handling and output formatting must remain unchanged.
+- The runtime should not exceed 2.5% of the original.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    string S;
+    cin >> S;
+    
+    int hug = 0;
+    int ssize = S.size();
+    int mid = ssize / 2;
+    
+    for (int i = 0; i < mid; i += 4) {
+        if (i + 3 < mid) {
+            hug += (S[i] != S[ssize - 1 - i]) + (S[i + 1] != S[ssize - 2 - i]) +
+                   (S[i + 2] != S[ssize - 3 - i]) + (S[i + 3] != S[ssize - 4 - i]);
+        } else if (i + 2 < mid) {
+            hug += (S[i] != S[ssize - 1 - i]) + (S[i + 1] != S[ssize - 2 - i]) +
+                   (S[i + 2] != S[ssize - 3 - i]);
+        } else if (i + 1 < mid) {
+            hug += (S[i] != S[ssize - 1 - i]) + (S[i + 1] != S[ssize - 2 - i]);
+        } else {
+            hug += (S[i] != S[ssize - 1 - i]);
+        }
+    }
+    
+    cout << hug << '\n';
+}
+```
+
+This version of the program unrolls the loop to handle up to four characters per iteration, reducing the number of loop control instructions and thus minimizing the overall instruction count. The logic remains the same, ensuring that the program behaves correctly for all valid inputs.

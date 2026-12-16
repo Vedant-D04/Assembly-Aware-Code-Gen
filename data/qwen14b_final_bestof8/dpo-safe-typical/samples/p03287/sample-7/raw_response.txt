@@ -1,0 +1,51 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we need to optimize the given C++ code. The original code uses a map to store remainders and counts the number of pairs efficiently. However, we can optimize it further by using an array instead of a map since the range of possible remainders (0 to M-1) is manageable.
+
+Here's the optimized version of the code:
+
+```cpp
+#include <cstdio>
+#include <vector>
+
+const int maxn = 100005;
+
+int main() {
+    long long n, m, answer = 0;
+    scanf("%lld %lld", &n, &m);
+    
+    // Initialize the remainder array with zeros
+    std::vector<int> remainder_count(m, 0);
+    
+    long long current_remainder = 0;
+    remainder_count[0] = 1; // Base case: empty prefix has a remainder of 0
+    
+    for(int i = 0; i < n; ++i) {
+        long long a_i;
+        scanf("%lld", &a_i);
+        current_remainder = (current_remainder + a_i) % m;
+        
+        // If current_remainder is negative, adjust it to be positive
+        if(current_remainder < 0) {
+            current_remainder += m;
+        }
+        
+        answer += remainder_count[current_remainder];
+        remainder_count[current_remainder]++;
+    }
+    
+    printf("%lld\n", answer);
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Replaced `map` with `vector`:** The map was used to store the count of remainders. Since the possible remainders range from 0 to M-1, a vector of size M is sufficient and more efficient.
+2. **Removed unnecessary operations:** The original code had several operations related to map handling which were removed.
+3. **Optimized loop:** The loop now directly updates the remainder and the answer without additional checks or operations.
+
+### What Must Stay Correct:
+- **Algorithm:** The logic of counting pairs based on remainders must remain the same.
+- **Valid-input behavior:** The program should handle all valid inputs correctly.
+- **Output order:** The output should be printed in the required format.
+- **Runtime:** The runtime should remain within 2.5% of the original.
+
+This optimized version reduces the instruction count while preserving the correctness and performance of the original code.

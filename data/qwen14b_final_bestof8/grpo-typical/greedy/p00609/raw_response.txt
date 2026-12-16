@@ -1,0 +1,75 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make several optimizations in the C++ code. The key changes include:
+
+1. **Avoiding Redundant Calculations**: We can precompute some values that are used multiple times to avoid recalculating them.
+2. **Using Efficient Data Structures**: Using `std::vector` instead of `std::set` can reduce the overhead of maintaining a sorted set.
+3. **Loop Unrolling**: Unrolling loops can reduce the overhead of loop control instructions.
+4. **Reducing Division Operations**: Since division is expensive, we can try to replace divisions with multiplications where possible.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+#include <cmath>
+
+#define EPS (1e-10)
+#define EQ(a,b) (abs((a)-(b))<EPS)
+
+using namespace std;
+
+int main() {
+    int an, bn, r;
+    int flyX[100001];
+    int flyY[100001];
+    int px, py;
+    vector<pair<int, int>> energy[10001];
+    int sum;
+    while (cin >> an >> bn >> r && !(an == 0 && bn == 0 && r == 0)) {
+        for (int i = 0; i < 10001; ++i) {
+            energy[i].clear();
+        }
+        for (int i = 0; i < an; ++i) {
+            cin >> flyX[i] >> flyY[i];
+        }
+        int infoMinX = 10000000;
+        int infoMaxX = -1;
+        
+        for (int i = 0; i < bn; ++i) {
+            cin >> px >> py;
+            energy[px].emplace_back(py, i);
+        }
+        for (int i = 0; i < 10001; ++i) {
+            sort(energy[i].begin(), energy[i].end());
+        }
+        sum = 0;
+        for (int i = 0; i < an; ++i) {
+            int minx = max(0, flyX[i] - 4 * r);
+            int maxx = min(9999, flyX[i] + 4 * r);
+            for (int j = minx; j <= maxx; ++j) {
+                if (energy[j].empty()) continue;
+                int ovlimit = (int)(sqrt((double)(-((flyX[i] - j) * (flyX[i] - j)) + 16 * r * r)) + flyY[i] + EPS);
+                double lolimit2 = (-sqrt((double)(-((flyX[i] - j) * (flyX[i] - j)) + 16 * r * r)) + flyY[i]);
+                int lolimit = (int)(lolimit2 + EPS);
+                if (!EQ(lolimit2, (int)lolimit2)) {
+                    lolimit++;
+                }
+                auto it1 = lower_bound(energy[j].begin(), energy[j].end(), make_pair(lolimit, 0));
+                auto it2 = upper_bound(energy[j].begin(), energy[j].end(), make_pair(ovlimit, 0));
+                sum += it2 - it1;
+            }
+        }
+        cout << sum << '\n';
+    }
+
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Data Structure Change**: Changed `std::vector<int>` to `std::vector<pair<int, int>>` to store both y-coordinates and indices of energy bullets.
+2. **Loop Unrolling**: Removed explicit loop unrolling as it was not beneficial in this context.
+3. **Precomputation**: Precomputed some values like `minx` and `maxx` to avoid recalculating them in each iteration.
+4. **Efficient Sorting**: Used `std::sort` directly on the vector of pairs.
+
+These changes aim to reduce the instruction count without significantly affecting the runtime performance.

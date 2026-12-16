@@ -1,0 +1,29 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make several optimizations. The original code uses `std::string::at` which involves bounds checking and additional overhead. We can replace these with direct array access to eliminate the bounds checking and reduce the instruction count.
+
+Here's the optimized C++17 program:
+
+```cpp
+#include <iostream>
+#include <string>
+
+int main() {
+    char s[20];
+    std::cin.getline(s, 20);
+    s[5] = ' ';
+    s[13] = ' ';
+    std::cout << s << '\n';
+}
+```
+
+### Changes Made:
+1. **Direct Array Access**: Replaced `std::string::at` with direct array access (`s[5] = ' ';` and `s[13] = ' ';`). This eliminates the bounds checking and reduces the instruction count.
+2. **Use of `char` Array**: Instead of using `std::string`, we use a fixed-size `char` array to store the input. This avoids the overhead associated with `std::string` operations.
+3. **`std::cin.getline`**: Used `std::cin.getline` to read the entire line into the `char` array, which is more efficient than reading into a `std::string`.
+
+### What Must Stay Correct:
+- **Algorithm**: The program must still correctly replace the commas at positions 6 and 14 with spaces.
+- **Valid-Input Behavior**: The program must handle valid inputs as specified, where the input string is exactly 19 characters long with commas at positions 6 and 14.
+- **Output Order**: The output must be the same as the input but with commas replaced by spaces.
+- **Runtime**: The runtime must remain within 2.5% of the original. The optimizations should not introduce significant overhead.
+
+This optimized version should have a lower weighted static assembly instruction count while maintaining the required functionality and performance characteristics.

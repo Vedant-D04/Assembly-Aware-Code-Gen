@@ -1,0 +1,43 @@
+```cpp
+#include <iostream>
+#include <cmath>
+
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    long long N;
+    cin >> N;
+
+    if (N == 1) {
+        cout << "0\n";
+        return 0;
+    }
+
+    int result = 0;
+    long long factor = 2;
+
+    while (N > 1) {
+        if (N % factor == 0) {
+            result++;
+            do {
+                N /= factor;
+            } while (N % factor == 0);
+        }
+        factor++;
+        if (factor * factor > N) {
+            if (N > 1) {
+                result++;
+            }
+            break;
+        }
+    }
+
+    cout << result << "\n";
+    return 0;
+}
+```
+
+This solution reads the input number \( N \) and checks for the maximum number of distinct prime power factors that divide \( N \). It iterates through potential factors starting from 2, and for each factor, it divides \( N \) as long as it is divisible by that factor, counting each division as an operation. The loop stops when the square of the current factor exceeds \( N \), ensuring efficiency. The final count of operations is printed.

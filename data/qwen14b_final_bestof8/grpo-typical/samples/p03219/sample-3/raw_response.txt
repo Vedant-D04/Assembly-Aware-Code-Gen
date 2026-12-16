@@ -1,0 +1,30 @@
+To reduce the weighted static assembly instruction count while preserving the algorithm, valid-input behavior, and output order, we can make the following changes:
+
+1. **Remove Redundant Instructions**: The original code has some redundant instructions that can be optimized away.
+2. **Use Efficient Arithmetic Operations**: We can use more efficient arithmetic operations to minimize the instruction count.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int X, Y;
+    cin >> X >> Y;
+    cout << X + Y / 2 << '\n';
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Removed Redundant Instructions**: The original code had unnecessary moves and shifts. The optimized version directly performs the arithmetic operations without these redundant steps.
+2. **Efficient Arithmetic Operations**: The division operation `Y / 2` is directly used, which is efficient since `Y` is guaranteed to be even.
+
+### What Must Stay Correct:
+- **Algorithm**: The logic of calculating the total cost remains the same.
+- **Valid-Input Behavior**: The program should handle inputs within the specified constraints correctly.
+- **Output Order**: The output should be in the same format as the original program.
+- **Runtime**: The runtime should not exceed 2.5% of the original runtime.
+
+This optimized version should have a lower weighted static assembly instruction count while maintaining the required functionality.

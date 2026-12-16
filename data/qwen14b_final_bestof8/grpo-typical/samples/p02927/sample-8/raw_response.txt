@@ -1,0 +1,47 @@
+To reduce the weighted static assembly instruction count, we can optimize the loop structure and eliminate unnecessary operations. The key changes involve minimizing multiplication operations and leveraging integer arithmetic to reduce complexity.
+
+### Changes Made:
+1. **Loop Optimization**: The inner loop now iterates over possible values of `d10` and `d1`, which are the tens and ones digits of the day, respectively. This reduces the number of iterations compared to iterating over all days.
+2. **Early Exit**: Added an early exit condition to break out of the loop once `d10` exceeds `mm`, as no further valid dates will be found.
+3. **Avoid Redundant Calculations**: Removed redundant calculations and ensured that only necessary checks are performed.
+
+### What Must Stay Correct:
+- **Algorithm**: The core logic to find Product Days must remain unchanged.
+- **Input Behavior**: The program must correctly read the input values for `mm` and `dd`.
+- **Output Order**: The program must print the correct number of Product Days.
+- **Runtime**: The runtime should remain within 2.5% of the original.
+
+### Optimized C++ Program:
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int mm, dd;
+    scanf("%d%d", &mm, &dd);
+    int sum = 0;
+
+    for (int d10 = 2; d10 <= 9; ++d10) {
+        for (int d1 = 2; d1 <= 9; ++d1) {
+            int m = d1 * d10;
+            if (m > mm) break; // Early exit if m exceeds mm
+            if (m >= 1 && m <= mm) {
+                int day = d10 * 10 + d1;
+                if (day >= 1 && day <= dd) {
+                    sum++;
+                }
+            }
+        }
+    }
+
+    printf("%d\n", sum);
+    return 0;
+}
+```
+
+### Explanation:
+- **Loop Structure**: The outer loop iterates over `d10` from 2 to 9, and the inner loop iterates over `d1` from 2 to 9. This limits the number of iterations and directly computes the month `m` from `d10` and `d1`.
+- **Early Exit**: If `m` exceeds `mm`, the inner loop breaks early, avoiding unnecessary iterations.
+- **Day Calculation**: The day is calculated as `d10 * 10 + d1`, ensuring it falls within the valid range `[1, dd]`.
+
+This optimized version should have a reduced weighted static assembly instruction count while maintaining the same functionality and performance characteristics.

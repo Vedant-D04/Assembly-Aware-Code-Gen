@@ -1,0 +1,39 @@
+To reduce the weighted static assembly instruction count while preserving the algorithm, we can simplify the input handling and comparison logic. The original code reads a string and compares characters, which involves several function calls and string manipulations. We can optimize this by directly reading the integer and performing bitwise operations to check for consecutive identical digits.
+
+Here's the optimized C++ code:
+
+```cpp
+#include <iostream>
+
+int main() {
+    int n;
+    std::cin >> n;
+
+    // Extract digits
+    int d1 = n / 1000;
+    int d2 = (n / 100) % 10;
+    int d3 = (n / 10) % 10;
+    int d4 = n % 10;
+
+    // Check for three or more consecutive identical digits
+    if ((d1 == d2 && d2 == d3) || (d2 == d3 && d3 == d4)) {
+        std::cout << "Yes\n";
+    } else {
+        std::cout << "No\n";
+    }
+
+    return 0;
+}
+```
+
+### Changes and Explanation:
+1. **Direct Integer Input**: Instead of reading a string, we read the integer directly. This reduces the overhead of string manipulation and function calls.
+2. **Bitwise Operations**: We extract each digit using integer division and modulo operations. This is more efficient than accessing characters in a string.
+3. **Comparison Logic**: The comparison logic remains the same but is now applied to integers instead of characters.
+
+### What Must Stay Correct:
+- **Algorithm**: The logic to determine if there are three or more consecutive identical digits must remain unchanged.
+- **Input/Output Behavior**: The program must still read a 4-digit integer from standard input and print "Yes" or "No" based on the criteria.
+- **Runtime**: The runtime should remain within 2.5% of the original. The optimized version should be faster due to reduced overhead.
+
+This optimized version should have fewer assembly instructions, particularly reducing the number of function calls and string manipulations, which are costly in terms of performance.

@@ -1,0 +1,43 @@
+To solve this problem efficiently, we can leverage the fact that the minimum cost to sort the array is achieved by repeatedly swapping the smallest unsorted element with the next smallest element until the array is sorted. This approach ensures that we always make the least costly swap at each step.
+
+Here's the complete C++17 program to achieve this:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+int main() {
+    int n;
+    std::cin >> n;
+    std::vector<int> w(n);
+    for (int i = 0; i < n; ++i) {
+        std::cin >> w[i];
+    }
+
+    // Sort the array to find the minimum cost swaps
+    std::sort(w.begin(), w.end());
+
+    // Calculate the minimum cost
+    int min_cost = 0;
+    for (int i = 0; i < n - 1; ++i) {
+        min_cost += w[i] + w[i + 1];
+    }
+
+    std::cout << min_cost << std::endl;
+
+    return 0;
+}
+```
+
+### Explanation:
+
+1. **Input Reading**: We read the integer `n` and then read the `n` integers into a vector `w`.
+
+2. **Sorting**: We sort the vector `w`. Sorting helps us to easily determine the smallest elements to swap.
+
+3. **Cost Calculation**: After sorting, the minimum cost to sort the array is calculated by summing up the pairs of consecutive elements. This is because the smallest element will always be swapped with the next smallest element to minimize the cost.
+
+4. **Output**: Finally, we print the calculated minimum cost.
+
+This approach ensures that we achieve the minimum cost efficiently with a time complexity of \(O(n \log n)\) due to the sorting step, followed by a linear scan to calculate the cost, making it suitable for the given constraints.

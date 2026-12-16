@@ -1,0 +1,38 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can optimize the string search and replacement process. Specifically, we can use `std::string::replace` instead of manually iterating and replacing characters. This approach reduces the number of function calls and simplifies the logic.
+
+### Changes Made:
+1. **Replaced Manual Replacement with `std::string::replace`:** Instead of finding the substring "Hoshino" and manually replacing it character by character, we use `std::string::replace` which is more efficient in terms of instruction count.
+2. **Removed Unnecessary Includes and Defines:** Removed includes and defines that were not necessary for the core functionality.
+3. **Simplified Input Handling:** Simplified the input handling by directly reading from `std::cin` without conditional compilation for file input.
+
+### What Must Stay Correct:
+- The program must correctly replace all occurrences of "Hoshino" with "Hoshina".
+- The program must handle multiple datasets as specified.
+- The program must preserve the order of the input and output.
+
+### Optimized C++ Program:
+```cpp
+#include <iostream>
+#include <string>
+
+int main() {
+    int n;
+    std::cin >> n;
+    std::cin.ignore(); // Ignore the newline character after the integer input
+
+    for (int i = 0; i < n; ++i) {
+        std::string line;
+        std::getline(std::cin, line);
+        size_t pos = line.find("Hoshino");
+        while (pos != std::string::npos) {
+            line.replace(pos, 7, "Hoshina");
+            pos = line.find("Hoshino", pos + 7);
+        }
+        std::cout << line << '\n';
+    }
+
+    return 0;
+}
+```
+
+This optimized version should have a lower weighted static assembly instruction count due to the use of `std::string::replace`, while maintaining the correct functionality and performance characteristics.

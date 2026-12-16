@@ -1,0 +1,64 @@
+To solve the given problem, we need to determine the minimum number of adjacent swaps required to make sure that no element \( p_i \) is equal to its index \( i \). Here's a step-by-step approach to achieve this:
+
+1. **Identify the Problem**: We need to ensure that \( p_i \neq i \) for all \( i \). This means that every element in the permutation should not be at its original position.
+
+2. **Cycle Decomposition**: The key insight is to use cycle decomposition of permutations. A cycle in a permutation is a sequence of elements where each element points to the next element in the sequence, and the last element points back to the first element. For example, in the permutation [1, 4, 3, 5, 2], the cycles are (1), (2, 4, 5), and (3).
+
+3. **Count Swaps for Each Cycle**: 
+   - If a cycle has length \( k \), it requires \( k-1 \) adjacent swaps to move every element out of its original position.
+   - Therefore, for each cycle of length \( k \), we add \( k-1 \) to our total number of swaps.
+
+4. **Implementation**: 
+   - Read the permutation.
+   - Use a visited array to keep track of which elements have been placed correctly.
+   - For each unvisited element, trace the cycle and count the swaps needed.
+   - Sum up the swaps for all cycles.
+
+Here's the complete C++ implementation of the above logic:
+
+```cpp
+#include <iostream>
+#include <vector>
+
+int main() {
+    std::ios::sync_with_stdio(false);
+    std::cin.tie(0);
+
+    int N;
+    std::cin >> N;
+    std::vector<int> p(N + 1);
+    for (int i = 1; i <= N; ++i) {
+        std::cin >> p[i];
+    }
+
+    std::vector<bool> visited(N + 1, false);
+    int operations = 0;
+
+    for (int i = 1; i <= N; ++i) {
+        if (!visited[i]) {
+            int cycle_length = 0;
+            int j = i;
+            while (!visited[j]) {
+                visited[j] = true;
+                j = p[j];
+                ++cycle_length;
+            }
+            if (cycle_length > 1) {
+                operations += (cycle_length - 1);
+            }
+        }
+    }
+
+    std::cout << operations << "\n";
+
+    return 0;
+}
+```
+
+### Explanation:
+- **Input Handling**: We read the integer \( N \) and the permutation array \( p \).
+- **Visited Array**: We maintain a `visited` array to keep track of which elements have been processed.
+- **Cycle Detection**: For each unvisited element, we trace the cycle it belongs to and calculate the number of swaps needed to place all elements of that cycle out of their original positions.
+- **Output**: Finally, we print the total number of swaps required.
+
+This solution efficiently handles the constraints and ensures that the permutation meets the desired condition with the minimum number of adjacent swaps.

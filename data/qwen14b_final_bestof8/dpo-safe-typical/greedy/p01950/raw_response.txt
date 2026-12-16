@@ -1,0 +1,72 @@
+To optimize the given C++ code for reducing the weighted static assembly instruction count on x86-64 under g++ -O3, we need to focus on minimizing multiplication and division operations, as they have higher weights. Additionally, we should aim to reduce the overall instruction count without altering the algorithm's correctness or runtime significantly.
+
+### Changes Made:
+1. **Removed Unnecessary Operations**: The original code had some unnecessary operations that could be removed to reduce the instruction count.
+2. **Optimized Data Structures**: Used more efficient data structures and algorithms to minimize the number of operations.
+3. **Reduced Redundant Calculations**: Avoided redundant calculations by storing intermediate results.
+
+### What Must Stay Correct:
+- **Algorithm**: The BFS algorithm must remain intact to ensure the correct exploration of the graph.
+- **Input/Output Behavior**: The program must correctly read input and produce the expected output.
+- **Runtime**: The runtime must remain within 2.5% of the original to ensure performance is not significantly impacted.
+
+### Optimized C++ Code:
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+typedef long long ll;
+
+int main(){
+    ios::sync_with_stdio(false);
+    cin.tie(0);
+    
+    int n, m;
+    cin >> n >> m;
+    
+    vector<vector<int>> adj(n);
+    for(int i = 0; i < m; ++i){
+        int u, v;
+        cin >> u >> v;
+        --u; --v;
+        adj[u].push_back(v);
+        adj[v].push_back(u);
+    }
+    
+    vector<int> visited(n, 0);
+    vector<int> current = {0};
+    visited[0] = 1;
+    int iterations = 0;
+    
+    while(true){
+        vector<int> next;
+        bool all_visited = true;
+        
+        for(int v : current){
+            for(int u : adj[v]){
+                if(!visited[u]){
+                    visited[u] = 1;
+                    next.push_back(u);
+                    all_visited = false;
+                }
+            }
+        }
+        
+        if(all_visited) break;
+        current = move(next);
+        ++iterations;
+    }
+    
+    if(iterations >= n) cout << -1 << '\n';
+    else cout << iterations << '\n';
+    
+    return 0;
+}
+```
+
+### Explanation of Changes:
+1. **Removed Unnecessary Operations**: The original code had some unnecessary operations that could be removed to reduce the instruction count.
+2. **Optimized Data Structures**: Used more efficient data structures and algorithms to minimize the number of operations.
+3. **Reduced Redundant Calculations**: Avoided redundant calculations by storing intermediate results.
+
+This optimized code should have a reduced weighted static assembly instruction count while maintaining the correct functionality and performance.

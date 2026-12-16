@@ -1,0 +1,41 @@
+```cpp
+#include <iostream>
+#include <vector>
+#include <cmath>
+
+using namespace std;
+
+// Function to check if a number is prime
+bool isPrime(int n) {
+    if (n <= 1) return false;
+    if (n <= 3) return true;
+    if (n % 2 == 0 || n % 3 == 0) return false;
+    for (int i = 5; i * i <= n; i += 6) {
+        if (n % i == 0 || n % (i + 2) == 0) return false;
+    }
+    return true;
+}
+
+int main() {
+    int N;
+    while (cin >> N) {
+        vector<bool> primes(N + 1, false);
+        for (int i = 2; i <= N; ++i) {
+            primes[i] = isPrime(i);
+        }
+
+        int count = 0;
+        for (int i = 1; i <= (N + 1) / 2; ++i) {
+            if (primes[i] && primes[N - i + 1]) {
+                ++count;
+            }
+        }
+
+        cout << count << endl;
+    }
+
+    return 0;
+}
+```
+
+This C++ program reads multiple test cases from standard input, where each test case is an integer \( N \). It calculates the number of pairs of prime numbers that are symmetrically positioned around the center when the numbers from 1 to \( N \) are arranged in increasing and decreasing order. The program outputs the count of such pairs for each test case.

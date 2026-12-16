@@ -1,0 +1,204 @@
+{
+  "problem_id": "p00966",
+  "seed_count": 793.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 384,
+      "input_tokens": 1371,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 293,
+      "weighted_instruction_count": 293.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "??P?\n",
+          "expected_excerpt": "ICPC\n"
+        },
+        {
+          "number": 2,
+          "status": "runtime_error",
+          "exit_code": -6,
+          "error": "terminate called after throwing an instance of 'std::bad_alloc'\n  what():  std::bad_alloc\n"
+        }
+      ],
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 360,
+      "input_tokens": 1371,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 189,
+      "weighted_instruction_count": 189.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "I???\n",
+          "expected_excerpt": "ICPC\n"
+        },
+        {
+          "number": 2,
+          "status": "runtime_error",
+          "exit_code": -11,
+          "error": ""
+        }
+      ],
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 563,
+      "input_tokens": 1371,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p00966/sample-2/solution.cpp:15:12: error: reference to \u2018fixed\u2019 is ambiguous\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p00966/sample-2/solution.cpp:15:33: error: reference to \u2018fixed\u2019 is ambiguous\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p00966/sample-2/solution.cpp:20:9: error: reference to \u2018fixed\u2019 is ambiguous\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p00966/sample-2/solution.cpp:28:18: error: reference to \u2018fixed\u2019 is ambiguous\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p00966/sample-2/solution.cpp: In function \u2018void process_hints(int, int, int, int, std::vector<std::pair<int, char> >&, std::vector<std::pair<int, int> >&, std::vector<int>&)\u2019:\n   15 |     memset(fixed, false, sizeof(fixed));\n      |            ^~~~~\n      |      ^~~~~\n   15 |     memset(fixed, false, sizeof(fixed));\n      |                                 ^~~~~\n      |      ^~~~~\n   20 |         fixed[x] = true;\n      |         ^~~~~\n      |      ^~~~~\n   28 |             if (!fixed[y + i]) {\n      |                  ^~~~~",
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 308,
+      "input_tokens": 1371,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 333,
+      "weighted_instruction_count": 333.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "????\n",
+          "expected_excerpt": "ICPC\n"
+        },
+        {
+          "number": 2,
+          "status": "runtime_error",
+          "exit_code": -11,
+          "error": ""
+        }
+      ],
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 327,
+      "input_tokens": 1371,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 291,
+      "weighted_instruction_count": 291.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "??P?\n",
+          "expected_excerpt": "ICPC\n"
+        },
+        {
+          "number": 2,
+          "status": "runtime_error",
+          "exit_code": -6,
+          "error": "terminate called after throwing an instance of 'std::bad_alloc'\n  what():  std::bad_alloc\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 761,
+      "input_tokens": 1371,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 1129,
+      "weighted_instruction_count": 1129.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "9999\n",
+          "expected_excerpt": "ICPC\n"
+        },
+        {
+          "number": 2,
+          "status": "runtime_error",
+          "exit_code": -11,
+          "error": ""
+        }
+      ],
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 432,
+      "input_tokens": 1371,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 289,
+      "weighted_instruction_count": 289.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "I??C\n",
+          "expected_excerpt": "ICPC\n"
+        },
+        {
+          "number": 2,
+          "status": "runtime_error",
+          "exit_code": -6,
+          "error": "terminate called after throwing an instance of 'std::bad_alloc'\n  what():  std::bad_alloc\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 389,
+      "input_tokens": 1371,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p00966/sample-7/solution.cpp:15:12: error: reference to \u2018fixed\u2019 is ambiguous\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p00966/sample-7/solution.cpp:15:29: error: reference to \u2018fixed\u2019 is ambiguous\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p00966/sample-7/solution.cpp:21:9: error: reference to \u2018fixed\u2019 is ambiguous\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p00966/sample-7/solution.cpp:34:29: error: reference to \u2018fixed\u2019 is ambiguous\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p00966/sample-7/solution.cpp: In function \u2018int main()\u2019:\n   15 |     memset(fixed, 0, sizeof(fixed));\n      |            ^~~~~\n      |      ^~~~~\n   15 |     memset(fixed, 0, sizeof(fixed));\n      |                             ^~~~~\n      |      ^~~~~\n   21 |         fixed[pos] = true;\n      |         ^~~~~\n      |      ^~~~~\n   34 |                         if(!fixed[s+j] || !fixed[start+j]){\n      |                             ^~~~~",
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 382,
+      "input_tokens": 1371,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 307,
+      "weighted_instruction_count": 307.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "\u0000\u0000\u0000\u0000\n",
+          "expected_excerpt": "ICPC\n"
+        },
+        {
+          "number": 2,
+          "status": "runtime_error",
+          "exit_code": -6,
+          "error": "terminate called after throwing an instance of 'std::bad_alloc'\n  what():  std::bad_alloc\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

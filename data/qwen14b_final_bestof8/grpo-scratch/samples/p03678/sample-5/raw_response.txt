@@ -1,0 +1,59 @@
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+string f(const string &s) {
+    int n = s.size();
+    string even = s + s;
+    for (int i = 0; i < n; ++i) {
+        if (even.substr(i, n) == s) {
+            return even;
+        }
+    }
+    return "";
+}
+
+vector<long long> countOccurrences(const string &s, long long l, long long r) {
+    int n = s.size();
+    vector<long long> count(26, 0);
+    for (int i = 0; i < n; ++i) {
+        count[s[i] - 'a']++;
+    }
+
+    long long fullRepeats = (r - l + 1) / n;
+    for (int i = 0; i < 26; ++i) {
+        count[i] *= fullRepeats;
+    }
+
+    for (long long i = l - 1; i < min(r, l - 1 + n); ++i) {
+        count[s[i % n] - 'a']++;
+    }
+
+    return count;
+}
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    string s;
+    cin >> s;
+    long long l, r;
+    cin >> l >> r;
+
+    string evenString = f(s);
+    vector<long long> result = countOccurrences(evenString, l, r);
+
+    for (int i = 0; i < 26; ++i) {
+        cout << result[i];
+        if (i < 25) {
+            cout << " ";
+        }
+    }
+    cout << "\n";
+
+    return 0;
+}
+```
+
+This C++ program reads an even string `S` and two integers `l` and `r` from standard input. It computes the shortest even string `f(S)` and then determines the frequency of each letter in the range `[l, r]` of `f(S)` repeated infinitely many times. The result is printed as 26 space-separated integers representing the counts of each letter from 'a' to 'z'.

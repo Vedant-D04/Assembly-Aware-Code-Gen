@@ -1,0 +1,79 @@
+To solve this problem, we need to maximize the number of biscuits Snuke can have after performing exactly K operations. The operations available are:
+
+1. Hit his pocket, which increases the number of biscuits by one.
+2. Exchange A biscuits for 1 yen.
+3. Exchange 1 yen for B biscuits.
+
+Given the constraints, a direct simulation of all possible operations is not feasible due to the large values of K, A, and B. Instead, we need to find an optimal strategy that maximizes the number of biscuits.
+
+Here's a step-by-step approach to solve the problem:
+
+1. **Initial Setup**: Start with 1 biscuit and 0 yen.
+2. **Strategy**:
+   - Use hits to accumulate biscuits until you can perform an exchange.
+   - Perform exchanges to convert biscuits to yen and then back to biscuits to maximize the gain.
+   - Continue this process until you have performed K operations.
+
+3. **Optimization**:
+   - If \( A < B \), it is beneficial to exchange biscuits for yen and then back to biscuits because each exchange increases the number of biscuits more than just hitting.
+   - If \( A \geq B \), hitting is more beneficial than exchanging.
+
+Given the constraints, the optimal strategy involves using the exchange operations strategically to maximize the number of biscuits.
+
+Here's the C++17 code implementing this logic:
+
+```cpp
+#include <iostream>
+#include <algorithm>
+
+int main() {
+    long long K, A, B;
+    std::cin >> K >> A >> B;
+
+    // Initial number of biscuits and yen
+    long long biscuits = 1;
+    long long yen = 0;
+
+    // If A < B, use the exchange strategy
+    if (A < B) {
+        // Use hits to get enough biscuits to exchange
+        long long hits = std::min(K, A - 1);
+        biscuits += hits;
+        K -= hits;
+
+        // Perform exchanges
+        while (K >= 2) {
+            if (biscuits >= A) {
+                biscuits -= A;
+                yen += 1;
+                biscuits += B;
+            } else {
+                // If not enough biscuits to exchange, hit
+                biscuits++;
+                K--;
+            }
+        }
+
+        // Use remaining hits
+        biscuits += K;
+    } else {
+        // If A >= B, just hit
+        biscuits += K;
+    }
+
+    std::cout << biscuits << std::endl;
+    return 0;
+}
+```
+
+### Explanation:
+- **Initial Setup**: Start with 1 biscuit and 0 yen.
+- **Strategy**:
+  - If \( A < B \), use hits to accumulate biscuits until you can perform an exchange.
+  - Perform exchanges to convert biscuits to yen and then back to biscuits to maximize the gain.
+  - Continue this process until you have performed K operations.
+- **Optimization**:
+  - If \( A < B \), it is beneficial to exchange biscuits for yen and then back to biscuits because each exchange increases the number of biscuits more than just hitting.
+  - If \( A \geq B \), hitting is more beneficial than exchanging.
+
+This code efficiently calculates the maximum number of biscuits Snuke can have after K operations, considering the constraints and the optimal strategy.

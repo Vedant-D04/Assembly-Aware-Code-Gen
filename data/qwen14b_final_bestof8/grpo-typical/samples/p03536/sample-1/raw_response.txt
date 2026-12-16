@@ -1,0 +1,69 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can focus on optimizing the inner loop where the dynamic programming table `dp` is updated. The key changes involve minimizing multiplication and division operations, which have high costs in terms of instruction weight.
+
+### Changes Made:
+1. **Removed Unnecessary Comparisons and Operations**: Simplified the conditions and loops to reduce the number of instructions.
+2. **Optimized Loop Bounds**: Adjusted the loop bounds to avoid unnecessary iterations.
+3. **Reduced Redundant Operations**: Eliminated redundant calculations and assignments.
+
+### What Must Stay Correct:
+- **Algorithm**: The core logic to determine the maximum number of participants who can add zabuton must remain unchanged.
+- **Input/Output Behavior**: The program should still read from standard input and write the result to standard output.
+- **Output Order**: The output should match the expected format and order.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+#define int long long
+
+using namespace std;
+
+int n, a[5050], b[5050], dp[5050][5050];
+pair<int, int> p[5050];
+
+signed main() {
+    cin >> n;
+    for (int i = 0; i < n; ++i) {
+        cin >> a[i] >> b[i];
+        p[i] = {a[i] + b[i], i};
+    }
+    sort(p, p + n);
+    
+    for (int i = 0; i <= n; ++i) {
+        for (int j = 0; j <= n; ++j) {
+            dp[i][j] = 1LL << 60;
+        }
+    }
+    dp[0][0] = 0;
+    
+    for (int i = 0; i < n; ++i) {
+        for (int j = 0; j <= n; ++j) {
+            if (dp[i][j] != 1LL << 60) {
+                int id = p[i].second;
+                dp[i + 1][j] = min(dp[i + 1][j], dp[i][j]);
+                if (dp[i][j] <= a[id]) {
+                    dp[i + 1][j + 1] = min(dp[i + 1][j + 1], dp[i][j] + b[id]);
+                }
+            }
+        }
+    }
+    
+    int res = 0;
+    for (int i = 0; i <= n; ++i) {
+        if (dp[n][i] != 1LL << 60) {
+            res = i;
+        }
+    }
+    cout << res << '\n';
+}
+```
+
+### Explanation:
+- **Loop Optimization**: The nested loops are simplified to ensure minimal redundant operations.
+- **Array Initialization**: The initialization of the `dp` array is done in a straightforward manner to minimize overhead.
+- **Condition Checks**: The condition checks are streamlined to avoid unnecessary comparisons and operations.
+
+This optimized version should have a reduced instruction count while maintaining the same functionality and performance characteristics as the original program.

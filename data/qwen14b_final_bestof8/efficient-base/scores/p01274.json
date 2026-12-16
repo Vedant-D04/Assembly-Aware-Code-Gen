@@ -1,0 +1,180 @@
+{
+  "problem_id": "p01274",
+  "seed_count": 507.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 464,
+      "input_tokens": 694,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 515,
+      "weighted_instruction_count": 517.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "2147483647\n",
+          "expected_excerpt": "232\n"
+        }
+      ],
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 491,
+      "input_tokens": 694,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 549,
+      "weighted_instruction_count": 549.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "-2147483604\n",
+          "expected_excerpt": "232\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 427,
+      "input_tokens": 694,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 579,
+      "weighted_instruction_count": 588.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "",
+          "expected_excerpt": "232\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 428,
+      "input_tokens": 694,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 1074.0,
+      "count_reduction_percent": -111.83431952662721,
+      "arm": "sample",
+      "draw": 3,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 32,
+        "generated_total": 33,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": false,
+        "first_failure": {
+          "test": "generated-047",
+          "status": "runtime_error",
+          "input_excerpt": "3\n8000 5 30000\n3\nFlare 1 Smnnle 11\nMeteor 62 All 6000\nUltimate 80 All 9999\n0\n",
+          "expected_excerpt": "241\n",
+          "actual_excerpt": ""
+        }
+      }
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 559,
+      "input_tokens": 694,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 571,
+      "weighted_instruction_count": 571.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "1000000000\n",
+          "expected_excerpt": "232\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 574,
+      "input_tokens": 694,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p01274/sample-5/solution.cpp:27:38: error: no match for \u2018operator>>\u2019 (operand types are \u2018std::basic_istream<char>::__istream_type\u2019 {aka \u2018std::basic_istream<char>\u2019} and \u2018std::vector<bool>::reference\u2019)\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p01274/sample-5/solution.cpp:27:49: error: cannot bind non-const lvalue reference of type \u2018bool&\u2019 to an rvalue of type \u2018bool\u2019\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p01274/sample-5/solution.cpp:27:49: error: cannot bind non-const lvalue reference of type \u2018short int&\u2019 to a value of type \u2018bool\u2019\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p01274/sample-5/solution.cpp:27:49: error: cannot bind non-const lvalue reference of type \u2018short unsigned int&\u2019 to a value of type \u2018bool\u2019\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p01274/sample-5/solution.cpp:27:49:   required from here\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p01274/sample-5/solution.cpp: In function \u2018int main()\u2019:\n   27 |             cin >> names[i] >> mp[i] >> is_all[i] >> damage[i];\n      |                                      ^~ ~~~~~~~~~\n/usr/include/c++/11/istream:168:7: note:   conversion of argument 1 would be ill-formed:\n   27 |             cin >> names[i] >> mp[i] >> is_all[i] >> damage[i];\n      |                                         ~~~~~~~~^\n/usr/include/c++/11/istream:172:7: note:   conversion of argument 1 would be ill-formed:\n   27 |             cin >> names[i] >> mp[i] >> is_all[i] >> damage[i];\n      |                                         ~~~~~~~~^\n/usr/include/c++/11/istream:175:7: note:   conversion of argument 1 would be ill-formed:\n   27 |             cin >> names[i] >> mp[i] >> is_all[i] >> damage[i];\n      |                                         ~~~~~~~~^",
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 535,
+      "input_tokens": 694,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 563,
+      "weighted_instruction_count": 567.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "0\n",
+          "expected_excerpt": "232\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 533,
+      "input_tokens": 694,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 516,
+      "weighted_instruction_count": 524.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "0\n",
+          "expected_excerpt": "232\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 716,
+      "input_tokens": 694,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 1830,
+      "weighted_instruction_count": 1852.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "0\n",
+          "expected_excerpt": "232\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

@@ -1,0 +1,48 @@
+To reduce the weighted static assembly instruction count for the given C++ program, we can make the following changes:
+
+1. **Remove Unnecessary String Operations**: Instead of using `std::string` to read the input and check for palindromicity, we can use integer operations. This will reduce the number of memory operations and function calls.
+
+2. **Simplify Comparison Logic**: Directly compare the digits of the number without using additional variables or strings.
+
+3. **Minimize Function Calls**: Use inline functions or direct logic to reduce the overhead of function calls.
+
+Here's the optimized C++17 program:
+
+```cpp
+#include <iostream>
+
+int main() {
+    int n;
+    std::cin >> n;
+
+    // Extract digits
+    int hundreds = n / 100;
+    int tens = (n / 10) % 10;
+    int units = n % 10;
+
+    // Check if the number is a palindrome
+    if (hundreds == units) {
+        std::cout << "Yes\n";
+    } else {
+        std::cout << "No\n";
+    }
+
+    return 0;
+}
+```
+
+### Explanation of Changes:
+
+1. **Input Handling**:
+   - Changed from `std::string` to `int` for reading the input. This reduces the overhead of string operations and allows for direct manipulation of digits.
+
+2. **Digit Extraction**:
+   - Used integer arithmetic to extract the hundreds, tens, and units place of the number. This avoids unnecessary string manipulation.
+
+3. **Comparison Logic**:
+   - Directly compared the hundreds and units digits to determine if the number is a palindrome. This simplifies the logic and avoids additional string operations.
+
+4. **Output**:
+   - Used `std::cout` directly to print the result, which is efficient and avoids the overhead of string operations.
+
+By making these changes, the program reduces the number of memory operations, function calls, and overall complexity, leading to a more efficient execution in terms of both static instruction count and runtime.

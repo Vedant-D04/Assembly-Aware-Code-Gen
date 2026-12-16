@@ -1,0 +1,54 @@
+To solve this problem efficiently, we can use the concept of prefix sums and modular arithmetic. Here's a complete C++17 program that addresses the problem:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <unordered_map>
+
+using namespace std;
+
+int main() {
+    int N, M;
+    cin >> N >> M;
+    
+    vector<long long> A(N);
+    for(int i = 0; i < N; ++i){
+        cin >> A[i];
+    }
+    
+    // Create a prefix sum array
+    vector<long long> prefix_sum(N + 1, 0);
+    for(int i = 0; i < N; ++i){
+        prefix_sum[i + 1] = (prefix_sum[i] + A[i]) % M;
+    }
+    
+    // Use a hashmap to count occurrences of each prefix sum modulo M
+    unordered_map<long long, int> count;
+    count[0] = 1; // To handle cases where the subarray itself is a valid solution
+    
+    long long result = 0;
+    for(int i = 1; i <= N; ++i){
+        long long current_mod = prefix_sum[i];
+        if(count.find(current_mod) != count.end()){
+            result += count[current_mod];
+        }
+        count[current_mod]++;
+    }
+    
+    cout << result << endl;
+    
+    return 0;
+}
+```
+
+### Explanation:
+
+1. **Prefix Sum Array**: We maintain a prefix sum array `prefix_sum` where `prefix_sum[i]` represents the cumulative sum of the first `i-1` elements modulo `M`. This helps us quickly calculate the sum of any subarray modulo `M`.
+
+2. **HashMap for Counting**: We use an unordered map `count` to keep track of how many times each prefix sum modulo `M` has been seen. This allows us to efficiently determine how many subarrays end at the current index `i` have a sum that is a multiple of `M`.
+
+3. **Initialization**: We initialize `count[0] = 1` because a prefix sum of `0` modulo `M` indicates that the subarray itself is a valid solution.
+
+4. **Result Calculation**: For each index `i`, we check how many times the current prefix sum modulo `M` has been seen before. This gives us the number of valid subarrays ending at `i`. We then update the `count` map with the current prefix sum modulo `M`.
+
+This approach ensures that we efficiently count the number of valid subarrays in O(N) time, which is suitable given the constraints.

@@ -1,0 +1,67 @@
+To solve the problem of finding the minimum cost to sort the array, we can use a greedy approach. The idea is to always swap the smallest unsorted element with the smallest element that is greater than it and comes after it in the array. This ensures that we minimize the cost at each step.
+
+Here's the C++ program that implements this approach:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+int main() {
+    int n;
+    std::cin >> n;
+    std::vector<int> w(n);
+    for (int i = 0; i < n; ++i) {
+        std::cin >> w[i];
+    }
+
+    long long total_cost = 0;
+
+    // Sort the array to get the target positions
+    std::vector<int> sorted_w = w;
+    std::sort(sorted_w.begin(), sorted_w.end());
+
+    // Create a mapping from value to its target position
+    std::vector<int> target_position(n);
+    for (int i = 0; i < n; ++i) {
+        target_position[sorted_w[i]] = i;
+    }
+
+    // Use a boolean vector to track if an element is already sorted
+    std::vector<bool> is_sorted(n, false);
+
+    for (int i = 0; i < n; ++i) {
+        if (is_sorted[i]) continue;
+
+        int current_pos = i;
+        while (!is_sorted[current_pos]) {
+            int target_pos = target_position[w[current_pos]];
+            if (current_pos == target_pos) {
+                is_sorted[current_pos] = true;
+            } else {
+                total_cost += w[current_pos] + w[target_pos];
+                std::swap(w[current_pos], w[target_pos]);
+                is_sorted[target_pos] = true;
+                current_pos = target_pos;
+            }
+        }
+    }
+
+    std::cout << total_cost << std::endl;
+    return 0;
+}
+```
+
+### Explanation:
+
+1. **Input Reading**: We read the number of elements `n` and the array `w`.
+
+2. **Sorting and Mapping**: We create a sorted version of the array `sorted_w` and map each value to its target position in the sorted array using `target_position`.
+
+3. **Tracking Sorted Elements**: We use a boolean vector `is_sorted` to keep track of which elements have been placed in their correct positions.
+
+4. **Cycle Detection and Swapping**: For each element, if it is not already sorted, we follow the cycle of positions it needs to move through to reach its correct position. We swap elements along this cycle and accumulate the cost of each swap.
+
+5. **Output**: Finally, we print the total cost.
+
+This approach ensures that we always make the locally optimal choice at each step, leading to the globally minimal cost for sorting the array.

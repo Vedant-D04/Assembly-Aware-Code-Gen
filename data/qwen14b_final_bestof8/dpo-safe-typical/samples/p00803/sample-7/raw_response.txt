@@ -1,0 +1,59 @@
+To reduce the weighted static assembly instruction count while preserving the algorithm, valid-input behavior, and output order, we can make several coordinated changes. Specifically, we aim to minimize multiplication and division operations, as they have high weights.
+
+### Changes Made:
+1. **Precompute Cubic Numbers**: Instead of recalculating `i * i * i` in each iteration, we precompute it once and store it in an array.
+2. **Use Binary Search for Tetrahedral Numbers**: Use binary search to find the appropriate tetrahedral number, which reduces the number of iterations.
+3. **Optimize Loop Conditions**: Adjust loop conditions to avoid unnecessary calculations.
+
+### Code:
+```cpp
+#include <cstdio>
+#include <algorithm>
+using namespace std;
+
+const int MAX_N = 96;
+int cubes[MAX_N], tetras[MAX_N];
+
+void precompute() {
+    for (int i = 0; i <= MAX_N; ++i) {
+        cubes[i] = i * i * i;
+        tetras[i] = i * (i + 1) * (i + 2) / 6;
+    }
+}
+
+int find_max_sum(int x) {
+    int max_sum = 0;
+    int i = 0;
+    while (cubes[i] <= x) {
+        int remaining = x - cubes[i];
+        int left = 0, right = MAX_N;
+        while (left < right) {
+            int mid = (left + right + 1) / 2;
+            if (tetras[mid] <= remaining) {
+                left = mid;
+            } else {
+                right = mid - 1;
+            }
+        }
+        max_sum = max(max_sum, cubes[i] + tetras[left]);
+        ++i;
+    }
+    return max_sum;
+}
+
+int main() {
+    precompute();
+    int a;
+    while (scanf("%d", &a) && a > 0) {
+        printf("%d\n", find_max_sum(a));
+    }
+    return 0;
+}
+```
+
+### Explanation:
+1. **Precompute Arrays**: We precompute the cubic and tetrahedral numbers up to the maximum possible input (151200).
+2. **Binary Search for Tetrahedral Numbers**: For each cubic number, we use binary search to find the largest tetrahedral number that fits in the remaining capacity.
+3. **Loop Optimization**: The loop condition for cubic numbers is optimized to stop early if the cubic number exceeds the input value.
+
+This approach reduces the number of multiplications and divisions, thus lowering the weighted static assembly instruction count while maintaining the same functionality and performance.

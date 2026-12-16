@@ -1,0 +1,200 @@
+{
+  "problem_id": "p03452",
+  "seed_count": 581.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "compile_error",
+      "generated_tokens": 389,
+      "input_tokens": 817,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/greedy/p03452/solution.cpp: In lambda function:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/greedy/p03452/solution.cpp:21:24: error: use of \u2018find\u2019 before deduction of \u2018auto\u2019\n   21 |             int root = find(parent[u]);\n      |                        ^~~~\n",
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 382,
+      "input_tokens": 817,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p03452/sample-1/solution.cpp: In lambda function:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p03452/sample-1/solution.cpp:23:24: error: use of \u2018find\u2019 before deduction of \u2018auto\u2019\n   23 |             int root = find(parent[u]);\n      |                        ^~~~\n",
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 380,
+      "input_tokens": 817,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p03452/sample-2/solution.cpp: In lambda function:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p03452/sample-2/solution.cpp:26:23: error: use of \u2018find\u2019 before deduction of \u2018auto\u2019\n   26 |             root[x] = find(root[x]);\n      |                       ^~~~\n",
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 329,
+      "input_tokens": 817,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 266,
+      "weighted_instruction_count": 266.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "No\n",
+          "expected_excerpt": "Yes\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.535525,
+          "child_cpu_ms": 2.438000000003271
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "No\n",
+          "expected_excerpt": "Yes\n"
+        },
+        {
+          "number": 4,
+          "status": "sample_pass",
+          "wall_ms": 4.316844,
+          "child_cpu_ms": 2.298000000003242
+        },
+        {
+          "number": 5,
+          "status": "sample_pass",
+          "wall_ms": 4.384285,
+          "child_cpu_ms": 2.3410000000012587
+        }
+      ],
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 387,
+      "input_tokens": 817,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p03452/sample-4/solution.cpp: In lambda function:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p03452/sample-4/solution.cpp:19:49: error: use of \u2018find\u2019 before deduction of \u2018auto\u2019\n   19 |         return parent[u] == u ? u : parent[u] = find(parent[u]);\n      |                                                 ^~~~\n",
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 408,
+      "input_tokens": 817,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p03452/sample-5/solution.cpp: In lambda function:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p03452/sample-5/solution.cpp:23:24: error: use of \u2018find\u2019 before deduction of \u2018auto\u2019\n   23 |             int root = find(parent[x]);\n      |                        ^~~~\n",
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 383,
+      "input_tokens": 817,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p03452/sample-6/solution.cpp: In lambda function:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p03452/sample-6/solution.cpp:18:26: error: inconsistent types \u2018int\u2019 and \u2018long long int\u2019 deduced for lambda return type\n   18 |         return parent[u] = find(parent[u]);\n",
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 299,
+      "input_tokens": 817,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 452,
+      "weighted_instruction_count": 452.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "No\n",
+          "expected_excerpt": "Yes\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.530246,
+          "child_cpu_ms": 2.4329999999945784
+        },
+        {
+          "number": 3,
+          "status": "sample_pass",
+          "wall_ms": 4.31676,
+          "child_cpu_ms": 2.2900000000003473
+        },
+        {
+          "number": 4,
+          "status": "sample_pass",
+          "wall_ms": 4.229653,
+          "child_cpu_ms": 2.2300000000061715
+        },
+        {
+          "number": 5,
+          "status": "sample_pass",
+          "wall_ms": 4.206499,
+          "child_cpu_ms": 2.2300000000008424
+        }
+      ],
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 369,
+      "input_tokens": 817,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 537,
+      "weighted_instruction_count": 537.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_pass",
+          "wall_ms": 4.737275,
+          "child_cpu_ms": 2.43699999999869
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "No\nYes\n",
+          "expected_excerpt": "No\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_pass",
+          "wall_ms": 4.277731,
+          "child_cpu_ms": 2.2649999999995174
+        },
+        {
+          "number": 4,
+          "status": "sample_fail",
+          "actual_excerpt": "No\nYes\n",
+          "expected_excerpt": "No\n"
+        },
+        {
+          "number": 5,
+          "status": "sample_pass",
+          "wall_ms": 4.134372,
+          "child_cpu_ms": 2.1769999999960987
+        }
+      ],
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": [
+    "generated-129"
+  ]
+}

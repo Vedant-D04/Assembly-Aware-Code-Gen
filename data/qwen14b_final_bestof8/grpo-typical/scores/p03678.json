@@ -1,0 +1,238 @@
+{
+  "problem_id": "p03678",
+  "seed_count": 1005.0,
+  "difftest_ready": true,
+  "assembly": "excerpts_16",
+  "candidates": [
+    {
+      "status": "weighted_count_unchanged",
+      "generated_tokens": 1376,
+      "input_tokens": 2616,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 1005.0,
+      "count_reduction_percent": 0.0,
+      "arm": "greedy",
+      "draw": 0,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 3,
+        "original_total": 3,
+        "generated_passed": 128,
+        "generated_total": 128,
+        "generated_excluded": 3,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 1070,
+      "input_tokens": 2616,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 1396,
+      "weighted_instruction_count": 1410.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "timeout"
+        },
+        {
+          "number": 2,
+          "status": "timeout"
+        },
+        {
+          "number": 3,
+          "status": "timeout"
+        }
+      ],
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 1026,
+      "input_tokens": 2616,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 965.0,
+      "count_reduction_percent": 3.9800995024875623,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 0.9960477247051054,
+      "paired_interval_95": [
+        0.9886546812711022,
+        1.0089335094559537
+      ],
+      "arm": "sample",
+      "draw": 2,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 3,
+        "original_total": 3,
+        "generated_passed": 128,
+        "generated_total": 128,
+        "generated_excluded": 3,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 1059,
+      "input_tokens": 2616,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 868,
+      "weighted_instruction_count": 900.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_pass",
+          "wall_ms": 5.420943,
+          "child_cpu_ms": 2.8129999999997324
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 49 0 0 ",
+          "expected_excerpt": "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1000000000000000000 0 0\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "79495601 0 0 0 0 0 801261029 0 0 0 79495601 0 79495601 0 0 79495601 0 0 0 0 79495601 900630518 0 900630518 0 0 ",
+          "expected_excerpt": "87167725689669676 0 0 0 0 0 282080685775825810 0 0 0 87167725689669676 0 87167725689669676 0 0 87167725689669676 0 0 0 0 87167725689669676 141040342887912905 0 141040342887912905 0 0\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 1383,
+      "input_tokens": 2616,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p03678/sample-4/solution.cpp:47:66: error: too many arguments to function \u2018__m256i _mm256_set_epi64x(long long int, long long int, long long int, long long int)\u2019\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p03678/sample-4/solution.cpp:65:60: error: too many arguments to function \u2018__m256i _mm256_set_epi64x(long long int, long long int, long long int, long long int)\u2019\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p03678/sample-4/solution.cpp:87:60: error: too many arguments to function \u2018__m256i _mm256_set_epi64x(long long int, long long int, long long int, long long int)\u2019\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p03678/sample-4/solution.cpp:94:37: error: too many arguments to function \u2018__m256i _mm256_set_epi64x(long long int, long long int, long long int, long long int)\u2019\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p03678/sample-4/solution.cpp: In function \u2018alphs solve(llint, llint)\u2019:\n   47 |             ans.kaz = _mm256_add_epi64(ans.kaz, _mm256_set_epi64x(0, 0, 0, 0, 0, 0, 0, i >= str.size() ? 0 : (str[i] == 'a' ? 1 : 0)));\n      |                                                 ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p03678/sample-4/solution.cpp: In function \u2018int main()\u2019:\n   65 |         it.kaz = _mm256_add_epi64(it.kaz, _mm256_set_epi64x(0, 0, 0, 0, 0, 0, 0, str[i] == 'a' ? 1 : 0));\n      |                                           ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n      | ^~~~~~~~~~~~~~~~~\n   87 |         it.kaz = _mm256_add_epi64(it.kaz, _mm256_set_epi64x(0, 0, 0, 0, 0, 0, 0, str[j] == 'a' ? 1 : 0));\n      |                                           ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n      | ^~~~~~~~~~~~~~~~~\n   94 |     __m256i mask = _mm256_set_epi64x(0, 0, 0, 0, 0, 0, 0, 1);\n      |                    ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~",
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 1115,
+      "input_tokens": 2616,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 966.0,
+      "count_reduction_percent": 3.8805970149253732,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 1.0056108859957902,
+      "paired_interval_95": [
+        0.9940966805548906,
+        1.016504110465002
+      ],
+      "arm": "sample",
+      "draw": 5,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 3,
+        "original_total": 3,
+        "generated_passed": 128,
+        "generated_total": 128,
+        "generated_excluded": 3,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 819,
+      "input_tokens": 2616,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 892,
+      "weighted_instruction_count": 898.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_pass",
+          "wall_ms": 5.55048,
+          "child_cpu_ms": 2.943000000005469
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 5.215319,
+          "child_cpu_ms": 2.7250000000016428
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "78594066595710762 0 0 0 0 0 292653400638603142 0 0 0 78594066595710762 0 78594066595710762 0 0 78594066595710762 0 0 0 0 78594066595710762 157188133191421524 0 157188133191421524 0 0 ",
+          "expected_excerpt": "87167725689669676 0 0 0 0 0 282080685775825810 0 0 0 87167725689669676 0 87167725689669676 0 0 87167725689669676 0 0 0 0 87167725689669676 141040342887912905 0 141040342887912905 0 0\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 1126,
+      "input_tokens": 2616,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 970.0,
+      "count_reduction_percent": 3.482587064676617,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 0.9974589848646133,
+      "paired_interval_95": [
+        0.9894159890455065,
+        1.0064862130222476
+      ],
+      "arm": "sample",
+      "draw": 7,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 3,
+        "original_total": 3,
+        "generated_passed": 128,
+        "generated_total": 128,
+        "generated_excluded": 3,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "weighted_count_unchanged",
+      "generated_tokens": 1291,
+      "input_tokens": 2616,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 1005.0,
+      "count_reduction_percent": 0.0,
+      "arm": "sample",
+      "draw": 8,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 3,
+        "original_total": 3,
+        "generated_passed": 128,
+        "generated_total": 128,
+        "generated_excluded": 3,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    }
+  ],
+  "seed_failed_generated_tests": [
+    "generated-079",
+    "generated-131",
+    "generated-149"
+  ]
+}

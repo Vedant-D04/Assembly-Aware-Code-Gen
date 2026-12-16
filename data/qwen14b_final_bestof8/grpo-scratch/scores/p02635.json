@@ -1,0 +1,224 @@
+{
+  "problem_id": "p02635",
+  "seed_count": 619.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 298,
+      "input_tokens": 446,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 385,
+      "weighted_instruction_count": 399.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_pass",
+          "wall_ms": 4.912021,
+          "child_cpu_ms": 2.5649999999997064
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "16\n",
+          "expected_excerpt": "14\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "134217728\n",
+          "expected_excerpt": "113434815\n"
+        }
+      ],
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "invalid_output",
+      "generated_tokens": 639,
+      "input_tokens": 446,
+      "source_changed": false,
+      "passes_original_examples": false,
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 734,
+      "input_tokens": 446,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p02635/sample-2/solution.cpp: In function \u2018long long int modInverse(long long int, int)\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p02635/sample-2/solution.cpp:20:12: error: \u2018binpow\u2019 was not declared in this scope\n   20 |     return binpow(a, p - 2, p);\n      |            ^~~~~~\n",
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 860,
+      "input_tokens": 446,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 456,
+      "weighted_instruction_count": 533.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "6\n",
+          "expected_excerpt": "4\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "70\n",
+          "expected_excerpt": "14\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "115338168\n",
+          "expected_excerpt": "113434815\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 831,
+      "input_tokens": 446,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 666,
+      "weighted_instruction_count": 728.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "runtime_error",
+          "exit_code": -11,
+          "error": ""
+        },
+        {
+          "number": 2,
+          "status": "runtime_error",
+          "exit_code": -11,
+          "error": ""
+        },
+        {
+          "number": 3,
+          "status": "runtime_error",
+          "exit_code": -11,
+          "error": ""
+        }
+      ],
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 853,
+      "input_tokens": 446,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 493,
+      "weighted_instruction_count": 559.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "6\n",
+          "expected_excerpt": "4\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "70\n",
+          "expected_excerpt": "14\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "115338168\n",
+          "expected_excerpt": "113434815\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 915,
+      "input_tokens": 446,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p02635/sample-6/solution.cpp: In lambda function:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p02635/sample-6/solution.cpp:41:16: error: \u2018power\u2019 was not declared in this scope\n   41 |         return power(x, MOD - 2);\n      |                ^~~~~\n",
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 748,
+      "input_tokens": 446,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 553,
+      "weighted_instruction_count": 579.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "3\n",
+          "expected_excerpt": "4\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "4\n",
+          "expected_excerpt": "14\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "253\n",
+          "expected_excerpt": "113434815\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 927,
+      "input_tokens": 446,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 638,
+      "weighted_instruction_count": 666.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "1\n",
+          "expected_excerpt": "4\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "1\n",
+          "expected_excerpt": "14\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "1\n",
+          "expected_excerpt": "113434815\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

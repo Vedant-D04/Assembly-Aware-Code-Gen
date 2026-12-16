@@ -1,0 +1,42 @@
+To reduce the weighted static assembly instruction count while preserving the algorithm's correctness and runtime, we can make several optimizations. Specifically, we can use integer arithmetic instead of string manipulation, which will reduce the number of memory accesses and comparisons. Additionally, we can inline the output function to avoid multiple function calls.
+
+### Changes Made:
+1. **Integer Arithmetic**: Instead of reading the input as a string and comparing characters, we read it as an integer and use integer arithmetic to extract and compare the digits.
+2. **Inline Output**: Instead of calling separate functions for output, we directly write to `stdout` using `printf`.
+
+### What Must Stay Correct:
+- The algorithm should correctly identify if the input integer has three or more consecutive identical digits.
+- The input and output constraints must be preserved.
+- The runtime must remain within 2.5% of the original.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <cstdio>
+
+int main() {
+    int n;
+    scanf("%d", &n);
+
+    int d1 = n / 1000;
+    int d2 = (n / 100) % 10;
+    int d3 = (n / 10) % 10;
+    int d4 = n % 10;
+
+    if ((d1 == d2 && d2 == d3) || (d2 == d3 && d3 == d4)) {
+        printf("Yes\n");
+    } else {
+        printf("No\n");
+    }
+
+    return 0;
+}
+```
+
+### Explanation:
+- **Input Handling**: We use `scanf` to read the integer input directly, which avoids the overhead of string processing.
+- **Digit Extraction**: We extract each digit using integer division and modulo operations.
+- **Comparison**: We compare the digits to check for three consecutive identical digits.
+- **Output**: We use `printf` to output the result directly, reducing the number of function calls.
+
+This approach reduces the number of instructions and improves performance while maintaining the required functionality and constraints.

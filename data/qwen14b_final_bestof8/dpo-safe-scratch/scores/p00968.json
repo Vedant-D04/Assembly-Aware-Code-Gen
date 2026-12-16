@@ -1,0 +1,183 @@
+{
+  "problem_id": "p00968",
+  "seed_count": 533.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "compile_error",
+      "generated_tokens": 426,
+      "input_tokens": 800,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/usr/include/c++/11/bits/stl_algobase.h:1162:29: error: no match for \u2018operator==\u2019 (operand types are \u2018const Item\u2019 and \u2018const Item\u2019)\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/greedy/p00968/solution.cpp:63:22:   required from here\n 1162 |             if (!(*__first1 == *__first2))\n      |                  ~~~~~~~~~~~^~~~~~~~~~~~~",
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 506,
+      "input_tokens": 800,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 989,
+      "weighted_instruction_count": 995.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_pass",
+          "wall_ms": 5.591001,
+          "child_cpu_ms": 3.0020000000003932
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "-\n-\n-\n-\n+\n+\n-\n-\n+\n-\n+\n",
+          "expected_excerpt": "-\n-\n-\n+\n+\n-\n-\n+\n+\n-\n+\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 461,
+      "input_tokens": 800,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 825,
+      "weighted_instruction_count": 831.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_pass",
+          "wall_ms": 5.48067,
+          "child_cpu_ms": 2.873999999998933
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "-\n-\n-\n+\n+\n-\n-\n+\n+\n-\n-\n",
+          "expected_excerpt": "-\n-\n-\n+\n+\n-\n-\n+\n+\n-\n+\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 434,
+      "input_tokens": 800,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 809,
+      "weighted_instruction_count": 811.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "-\n+\n",
+          "expected_excerpt": "+\n-\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "+\n+\n+\n+\n-\n+\n+\n-\n-\n+\n-\n",
+          "expected_excerpt": "-\n-\n-\n+\n+\n-\n-\n+\n+\n-\n+\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 601,
+      "input_tokens": 800,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p00968/sample-4/solution.cpp:78:33: error: no match for \u2018operator>\u2019 (operand types are \u2018__gnu_cxx::__alloc_traits<std::allocator<Item>, Item>::value_type\u2019 {aka \u2018Item\u2019} and \u2018__gnu_cxx::__alloc_traits<std::allocator<Item>, Item>::value_type\u2019 {aka \u2018Item\u2019})\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p00968/sample-4/solution.cpp: In function \u2018int main()\u2019:\n   78 |             } else if (items[i] > s0Items[i]) {\nIn file included from /usr/include/c++/11/bits/stl_algobase.h:64,",
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 560,
+      "input_tokens": 800,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 2160,
+      "weighted_instruction_count": 2160.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "-\n+\n",
+          "expected_excerpt": "+\n-\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "-\n-\n-\n-\n-\n-\n+\n+\n+\n+\n+\n",
+          "expected_excerpt": "-\n-\n-\n+\n+\n-\n-\n+\n+\n-\n+\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 501,
+      "input_tokens": 800,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 871,
+      "weighted_instruction_count": 871.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "timeout"
+        },
+        {
+          "number": 2,
+          "status": "timeout"
+        }
+      ],
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 444,
+      "input_tokens": 800,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/usr/include/c++/11/bits/stl_algobase.h:1162:29: error: no match for \u2018operator==\u2019 (operand types are \u2018const Item\u2019 and \u2018const Item\u2019)\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p00968/sample-7/solution.cpp:63:26:   required from here\n 1162 |             if (!(*__first1 == *__first2))\n      |                  ~~~~~~~~~~~^~~~~~~~~~~~~",
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 533,
+      "input_tokens": 800,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 511,
+      "weighted_instruction_count": 511.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_pass",
+          "wall_ms": 5.942885,
+          "child_cpu_ms": 3.2919999999982963
+        },
+        {
+          "number": 2,
+          "status": "timeout"
+        }
+      ],
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

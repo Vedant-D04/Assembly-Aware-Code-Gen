@@ -1,0 +1,46 @@
+To solve this problem efficiently, we need to determine the optimal order of participants such that the maximum number of participants can successfully add their zabutons to the stack. The key observation here is that participants with lower height requirements should attempt to add zabutons first, as this maximizes the chances for subsequent participants to also succeed.
+
+Here is a compact C++ implementation that adheres to the constraints and ensures optimal performance:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main(){
+    ios::sync_with_stdio(false);
+    cin.tie(0);
+    
+    int N;
+    cin >> N;
+    vector<pair<int, int>> participants(N);
+    for(auto &p : participants) cin >> p.first >> p.second;
+    
+    sort(participants.begin(), participants.end());
+    
+    long long stack_height = 0;
+    int count = 0;
+    
+    for(const auto &p : participants){
+        if(stack_height <= p.first){
+            stack_height += p.second;
+            ++count;
+        }
+    }
+    
+    cout << count;
+}
+```
+
+### Explanation:
+
+1. **Input Reading**: We read the number of participants `N` and their respective heights (`H_i`) and powers (`P_i`). These are stored in a vector of pairs.
+
+2. **Sorting**: We sort the participants based on their height requirements (`H_i`). Sorting helps in ensuring that participants with lower height requirements get a chance to add zabutons first, maximizing the chances for subsequent participants.
+
+3. **Stack Simulation**: We initialize a variable `stack_height` to keep track of the current height of the zabuton stack. We also maintain a counter `count` to keep track of the number of participants who successfully add zabutons.
+
+4. **Iterating through Participants**: For each participant in the sorted list, we check if the current stack height is less than or equal to the participant's height requirement. If it is, we add the participant's power (`P_i`) to the stack height and increment the count.
+
+5. **Output**: Finally, we print the count of participants who successfully added zabutons.
+
+This approach ensures that we achieve the optimal order by leveraging sorting and a simple iteration, resulting in an efficient solution that meets the problem constraints.

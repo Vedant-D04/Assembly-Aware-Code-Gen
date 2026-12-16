@@ -1,0 +1,49 @@
+```cpp
+#include <iostream>
+#include <string>
+#include <algorithm>
+#include <numeric>
+#include <vector>
+
+using namespace std;
+
+int main() {
+    int N, M;
+    cin >> N >> M;
+    string S, T;
+    cin >> S >> T;
+
+    // Function to compute the greatest common divisor (GCD)
+    auto gcd = [](int a, int b) -> int {
+        while (b != 0) {
+            int temp = b;
+            b = a % b;
+            a = temp;
+        }
+        return a;
+    };
+
+    // Compute the least common multiple (LCM) of N and M
+    int lcm = (N * M) / gcd(N, M);
+
+    // Check if a good string can exist
+    bool possible = true;
+    for (int i = 0; i < N && possible; ++i) {
+        for (int j = 0; j < M && possible; ++j) {
+            if (S[i] != T[j]) {
+                possible = false;
+            }
+        }
+    }
+
+    if (!possible) {
+        cout << -1 << endl;
+    } else {
+        cout << lcm << endl;
+    }
+
+    return 0;
+}
+```
+
+This C++ program reads the lengths of two strings `N` and `M`, followed by the strings `S` and `T`. It then checks if there exists a "good string" that meets the specified conditions. The program calculates the least common multiple (LCM) of `N` and `M` and verifies if the characters at specific positions in the hypothetical good string match those in `S` and `T`. If it's possible to form such a string, it outputs the length of the shortest good string; otherwise, it outputs `-1`.

@@ -1,0 +1,264 @@
+{
+  "problem_id": "p03995",
+  "seed_count": 880.0,
+  "difftest_ready": true,
+  "assembly": "excerpts_32",
+  "candidates": [
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 653,
+      "input_tokens": 2742,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 429,
+      "weighted_instruction_count": 442.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_pass",
+          "wall_ms": 5.538201,
+          "child_cpu_ms": 2.989999999993387
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "Yes\n",
+          "expected_excerpt": "No\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "Yes\n",
+          "expected_excerpt": "No\n"
+        },
+        {
+          "number": 4,
+          "status": "sample_pass",
+          "wall_ms": 4.802425,
+          "child_cpu_ms": 2.5830000000084397
+        },
+        {
+          "number": 5,
+          "status": "sample_fail",
+          "actual_excerpt": "Yes\n",
+          "expected_excerpt": "No\n"
+        }
+      ],
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 717,
+      "input_tokens": 2742,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p03995/sample-1/solution.cpp: In lambda function:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p03995/sample-1/solution.cpp:37:40: error: use of \u2018dfs\u2019 before deduction of \u2018auto\u2019\n   37 |             if (!visited[neighbor] && !dfs(neighbor, weight - edge_weight)) {\n      |                                        ^~~\n",
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 719,
+      "input_tokens": 2742,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 313.0,
+      "count_reduction_percent": 64.43181818181819,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 0.9893729950391814,
+      "paired_interval_95": [
+        0.9821694372292962,
+        0.996759207811293
+      ],
+      "arm": "sample",
+      "draw": 2,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 5,
+        "original_total": 5,
+        "generated_passed": 33,
+        "generated_total": 41,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": false,
+        "first_failure": {
+          "test": "generated-007",
+          "status": "ok",
+          "input_excerpt": "3 3\n4\n1 2 0\n1 3 10\n3 1 10\n3 3 20\n",
+          "expected_excerpt": "Yes\n",
+          "actual_excerpt": "No\n"
+        }
+      }
+    },
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 842,
+      "input_tokens": 2742,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 1755.0,
+      "count_reduction_percent": -99.43181818181819,
+      "arm": "sample",
+      "draw": 3,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 5,
+        "original_total": 5,
+        "generated_passed": 41,
+        "generated_total": 41,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 735,
+      "input_tokens": 2742,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p03995/sample-4/solution.cpp: In lambda function:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p03995/sample-4/solution.cpp:32:17: error: there are no arguments to \u2018exit\u2019 that depend on a template parameter, so a declaration of \u2018exit\u2019 must be available [-fpermissive]\n   32 |                 exit(0);\n      |                 ^~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p03995/sample-4/solution.cpp:32:17: note: (if you use \u2018-fpermissive\u2019, G++ will accept your code, but allowing the use of an undeclared name is deprecated)\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p03995/sample-4/solution.cpp:37:17: error: there are no arguments to \u2018exit\u2019 that depend on a template parameter, so a declaration of \u2018exit\u2019 must be available [-fpermissive]\n   37 |                 exit(0);\n      |                 ^~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p03995/sample-4/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p03995/sample-4/solution.cpp:26:16: error: use of deleted function \u2018main()::<lambda(auto:1&&, int, int)>::~<lambda>()\u2019\n   26 |     auto dfs = [&](auto&& dfs, int to, int weight) -> void {\n      |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n   27 |         visited[to] = true;\n      |         ~~~~~~~~~~~~~~~~~~~\n   28 |         w[to] = weight;\n      |         ~~~~~~~~~~~~~~~\n   29 |         if (to < r) {\n      |         ~~~~~~~~~~~~~\n   30 |             if (w[to] < 0) {\n      |             ~~~~~~~~~~~~~~~~\n   31 |                 printf(\"No\\n\");\n      |                 ~~~~~~~~~~~~~~~\n   32 |                 exit(0);\n      |                 ~~~~~~~~\n   33 |             }\n      |             ~   \n   34 |         } else {\n      |         ~~~~~~~~\n   35 |             if (w[to] < 0) {\n      |             ~~~~~~~~~~~~~~~~\n   36 |                 printf(\"No\\n\");\n      |                 ~~~~~~~~~~~~~~~\n   37 |                 exit(0);\n      |                 ~~~~~~~~\n   38 |             }\n      |             ~   \n   39 |         }\n      |         ~       \n   40 |         for (const auto& nxt : v[to]) {\n      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n   41 |             if (!visited[nxt.first]) {\n      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~\n   42 |                 dfs(dfs, nxt.first, nxt.second - weight);\n      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n   43 |             }\n      |             ~   \n   44 |         }\n      |         ~       \n   45 |     };\n      |     ~           \n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p03995/sample-4/solution.cpp:26:18: note: \u2018main()::<lambda(auto:1&&, int, int)>::~<lambda>()\u2019 is implicitly deleted because the default definition would be ill-formed:\n   26 |     auto dfs = [&](auto&& dfs, int to, int weight) -> void {\n      |                  ^\n",
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "rejected",
+      "generated_tokens": 747,
+      "input_tokens": 2742,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 137.0,
+      "count_reduction_percent": 84.43181818181819,
+      "runtime_gate": "rejected",
+      "wall_time_ratio": 1.0561180113325244,
+      "paired_interval_95": [
+        1.0516012703715456,
+        1.06132842663952
+      ],
+      "arm": "sample",
+      "draw": 5,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 5,
+        "original_total": 5,
+        "generated_passed": 41,
+        "generated_total": 41,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 879,
+      "input_tokens": 2742,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 2252.0,
+      "count_reduction_percent": -155.9090909090909,
+      "arm": "sample",
+      "draw": 6,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 5,
+        "original_total": 5,
+        "generated_passed": 41,
+        "generated_total": 41,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 698,
+      "input_tokens": 2742,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 487,
+      "weighted_instruction_count": 487.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "No\n",
+          "expected_excerpt": "Yes\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.701726,
+          "child_cpu_ms": 2.5109999999877175
+        },
+        {
+          "number": 3,
+          "status": "sample_pass",
+          "wall_ms": 4.592183,
+          "child_cpu_ms": 2.453000000013361
+        },
+        {
+          "number": 4,
+          "status": "sample_fail",
+          "actual_excerpt": "No\n",
+          "expected_excerpt": "Yes\n"
+        },
+        {
+          "number": 5,
+          "status": "sample_pass",
+          "wall_ms": 4.465057,
+          "child_cpu_ms": 2.3749999999971294
+        }
+      ],
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 712,
+      "input_tokens": 2742,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 1337,
+      "weighted_instruction_count": 1346.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "No\n",
+          "expected_excerpt": "Yes\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.807303,
+          "child_cpu_ms": 2.5400000000033174
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "Yes\n",
+          "expected_excerpt": "No\n"
+        },
+        {
+          "number": 4,
+          "status": "sample_pass",
+          "wall_ms": 4.517044,
+          "child_cpu_ms": 2.4290000000100065
+        },
+        {
+          "number": 5,
+          "status": "sample_pass",
+          "wall_ms": 4.609521,
+          "child_cpu_ms": 2.415999999985985
+        }
+      ],
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

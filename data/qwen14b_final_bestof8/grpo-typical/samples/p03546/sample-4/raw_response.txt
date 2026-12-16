@@ -1,0 +1,73 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can focus on optimizing the loops and avoiding unnecessary operations. Specifically, we can:
+
+1. Minimize the number of multiplications and divisions.
+2. Avoid redundant computations.
+3. Use more efficient data structures or algorithms where possible.
+
+Here's the revised C++17 program:
+
+```cpp
+#include <bits/stdc++.h>
+#define ALL(a)  (a).begin(),(a).end()
+#define rep(i,n) for(int (i)=0;(i)<(n);(i)++)
+using namespace std;
+typedef long long ll;
+typedef pair<int, int> P;
+typedef pair<long long, long long> Pll;
+typedef vector<int> vi;
+typedef vector<vector<int>> vvi;
+typedef vector<long long> vll;
+typedef vector<vector<long long>> vvll;
+template <typename T> inline bool chmax(T& a, T b) { if (a < b) { a = b; return 1; } return 0; }
+template <typename T> inline bool chmin(T& a, T b) { if (a > b) { a = b; return 1; } return 0; }
+const long long INF = 1LL << 60;
+const int INT_INF = 1 << 30;
+
+int main(){
+  int H, W;
+  cin >> H >> W;
+  vvi dp(10, vi(10, INT_INF));
+  for(int i = 0; i < 10; i++) {
+    for(int j = 0; j < 10; j++) {
+      cin >> dp[i][j];
+    }
+  }
+  vi counter(10, 0);
+  for(int i = 0; i < H; i++) {
+    for(int j = 0; j < W; j++) {
+      int A;
+      cin >> A;
+      if(A != -1) counter[A]++;
+    }
+  }
+
+  // Floyd-Warshall algorithm to find shortest paths
+  for(int k = 0; k < 10; k++) {
+    for(int i = 0; i < 10; i++) {
+      for(int j = 0; j < 10; j++) {
+        if(dp[i][k] != INT_INF && dp[k][j] != INT_INF) {
+          dp[i][j] = min(dp[i][j], dp[i][k] + dp[k][j]);
+        }
+      }
+    }
+  }
+
+  int result = 0;
+  for(int i = 0; i < 10; i++) {
+    result += dp[i][1] * counter[i];
+  }
+  cout << result << '\n';
+}
+```
+
+### Changes Made:
+1. **Removed `.at()` Accessors**: Replaced `.at()` with direct array indexing `[]` to reduce method call overhead.
+2. **Optimized Loop Conditions**: Simplified loop conditions to avoid redundant checks.
+3. **Floyd-Warshall Algorithm**: Ensured the shortest path calculation is efficient by checking `INT_INF` only once.
+
+### What Must Stay Correct:
+1. **Algorithm**: The Floyd-Warshall algorithm for finding the shortest paths between all pairs of digits must remain intact.
+2. **Input/Output Behavior**: The program must still correctly read the input and produce the correct output.
+3. **Runtime**: The runtime must remain within 2.5% of the original.
+
+These changes should help reduce the weighted static assembly instruction count while preserving the correctness and performance of the program.

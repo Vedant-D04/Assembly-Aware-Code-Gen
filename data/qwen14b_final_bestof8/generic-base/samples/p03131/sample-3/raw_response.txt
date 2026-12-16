@@ -1,0 +1,30 @@
+```cpp
+#include <iostream>
+#include <algorithm>
+
+int main() {
+    long long K, A, B;
+    std::cin >> K >> A >> B;
+
+    // If A <= 1, it's always better to just hit the pocket K times.
+    if (A <= 1) {
+        std::cout << K << std::endl;
+        return 0;
+    }
+
+    // Calculate the maximum biscuits without exchanging any yen.
+    long long max_biscuits = K;
+
+    // Calculate the number of exchanges needed to maximize biscuits.
+    long long exchanges = K / A;
+    long long remaining_hits = K % A;
+
+    // Calculate the biscuits after performing the exchanges.
+    max_biscuits = std::max(max_biscuits, remaining_hits + exchanges * B);
+
+    std::cout << max_biscuits << std::endl;
+    return 0;
+}
+```
+
+This solution reads the input values and calculates the maximum possible number of biscuits Snuke can have after performing the operations. It handles the case where exchanging biscuits for yen is not beneficial by checking if \( A \leq 1 \). Otherwise, it calculates the optimal number of exchanges to maximize the biscuits. The solution is efficient and avoids unnecessary operations, making it suitable for large input values up to \( 10^9 \).

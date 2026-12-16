@@ -1,0 +1,198 @@
+{
+  "problem_id": "p03298",
+  "seed_count": 2151.0,
+  "difftest_ready": true,
+  "assembly": "excerpts_32",
+  "candidates": [
+    {
+      "status": "compile_error",
+      "generated_tokens": 813,
+      "input_tokens": 2243,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/tmp/ccVRpfhV.o: in function `solve()':\nsolution.cpp:(.text+0x3): relocation truncated to fit: R_X86_64_32 against symbol `N' defined in .bss section in /tmp/ccVRpfhV.o\nsolution.cpp:(.text+0x21): relocation truncated to fit: R_X86_64_32 against symbol `S[abi:cxx11]' defined in .bss section in /tmp/ccVRpfhV.o\nsolution.cpp:(.text+0x34): relocation truncated to fit: R_X86_64_PC32 against symbol `N' defined in .bss section in /tmp/ccVRpfhV.o\nsolution.cpp:(.text+0xce): relocation truncated to fit: R_X86_64_PC32 against symbol `N' defined in .bss section in /tmp/ccVRpfhV.o\nsolution.cpp:(.text+0xd7): relocation truncated to fit: R_X86_64_PC32 against symbol `S[abi:cxx11]' defined in .bss section in /tmp/ccVRpfhV.o\nsolution.cpp:(.text+0x129): relocation truncated to fit: R_X86_64_PC32 against symbol `N' defined in .bss section in /tmp/ccVRpfhV.o\nsolution.cpp:(.text+0x215): relocation truncated to fit: R_X86_64_PC32 against symbol `N' defined in .bss section in /tmp/ccVRpfhV.o\nsolution.cpp:(.text+0x2d6): relocation truncated to fit: R_X86_64_PC32 against symbol `N' defined in .bss section in /tmp/ccVRpfhV.o\nsolution.cpp:(.text+0x2e4): relocation truncated to fit: R_X86_64_PC32 against symbol `S[abi:cxx11]' defined in .bss section in /tmp/ccVRpfhV.o\nsolution.cpp:(.text+0x339): relocation truncated to fit: R_X86_64_PC32 against symbol `N' defined in .bss section in /tmp/ccVRpfhV.o\nsolution.cpp:(.text+0x42e): additional relocation overflows omitted from the output\ncollect2: error: ld returned 1 exit status\n",
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 756,
+      "input_tokens": 2243,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/tmp/ccAHGsMa.o: in function `solve()':\nsolution.cpp:(.text+0x3): relocation truncated to fit: R_X86_64_32 against symbol `N' defined in .bss section in /tmp/ccAHGsMa.o\nsolution.cpp:(.text+0x33): relocation truncated to fit: R_X86_64_32 against symbol `S[abi:cxx11]' defined in .bss section in /tmp/ccAHGsMa.o\nsolution.cpp:(.text+0x3f): relocation truncated to fit: R_X86_64_PC32 against symbol `N' defined in .bss section in /tmp/ccAHGsMa.o\nsolution.cpp:(.text+0x51): relocation truncated to fit: R_X86_64_PC32 against symbol `S[abi:cxx11]' defined in .bss section in /tmp/ccAHGsMa.o\nsolution.cpp:(.text+0xe1): relocation truncated to fit: R_X86_64_32S against symbol `L' defined in .bss section in /tmp/ccAHGsMa.o\nsolution.cpp:(.text+0x188): relocation truncated to fit: R_X86_64_32S against symbol `L' defined in .bss section in /tmp/ccAHGsMa.o\n/tmp/ccAHGsMa.o: in function `_GLOBAL__sub_I_N':\nsolution.cpp:(.text.startup+0x175): relocation truncated to fit: R_X86_64_32 against `.bss'\nsolution.cpp:(.text.startup+0x184): relocation truncated to fit: R_X86_64_32 against `.bss'\nsolution.cpp:(.text.startup+0x198): relocation truncated to fit: R_X86_64_32 against symbol `S[abi:cxx11]' defined in .bss section in /tmp/ccAHGsMa.o\nsolution.cpp:(.text.startup+0x19f): relocation truncated to fit: R_X86_64_PC32 against symbol `S[abi:cxx11]' defined in .bss section in /tmp/ccAHGsMa.o\nsolution.cpp:(.text.startup+0x1a3): additional relocation overflows omitted from the output\ncollect2: error: ld returned 1 exit status\n",
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 767,
+      "input_tokens": 2243,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p03298/sample-2/solution.cpp:11:12: error: reference to \u2018count\u2019 is ambiguous\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p03298/sample-2/solution.cpp:11:29: error: reference to \u2018count\u2019 is ambiguous\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p03298/sample-2/solution.cpp:23:9: error: reference to \u2018count\u2019 is ambiguous\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p03298/sample-2/solution.cpp:37:16: error: reference to \u2018count\u2019 is ambiguous\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p03298/sample-2/solution.cpp: In function \u2018void solve()\u2019:\n   11 |     memset(count, 0, sizeof(count));\n      |            ^~~~~\n      |    ^~~~~\n   11 |     memset(count, 0, sizeof(count));\n      |                             ^~~~~\n      |    ^~~~~\n   23 |         count[r_mask][b_mask]++;\n      |         ^~~~~\n      |    ^~~~~\n   37 |         ret += count[r_mask][b_mask];\n      |                ^~~~~",
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 847,
+      "input_tokens": 2243,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 165,
+      "weighted_instruction_count": 169.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "8\n",
+          "expected_excerpt": "4\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "640\n",
+          "expected_excerpt": "504\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_pass",
+          "wall_ms": 4.570588,
+          "child_cpu_ms": 2.544000000000324
+        },
+        {
+          "number": 4,
+          "status": "runtime_error",
+          "exit_code": -11,
+          "error": ""
+        }
+      ],
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 603,
+      "input_tokens": 2243,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 2448,
+      "weighted_instruction_count": 2448.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "2\n",
+          "expected_excerpt": "4\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "0\n",
+          "expected_excerpt": "504\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_pass",
+          "wall_ms": 4.317146,
+          "child_cpu_ms": 2.289000000008201
+        },
+        {
+          "number": 4,
+          "status": "sample_fail",
+          "actual_excerpt": "262144\n",
+          "expected_excerpt": "9075135300\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 647,
+      "input_tokens": 2243,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/tmp/ccPaSTAh.o: in function `solve()':\nsolution.cpp:(.text+0x3): relocation truncated to fit: R_X86_64_32 against symbol `N' defined in .bss section in /tmp/ccPaSTAh.o\nsolution.cpp:(.text+0x31): relocation truncated to fit: R_X86_64_32 against symbol `S[abi:cxx11]' defined in .bss section in /tmp/ccPaSTAh.o\nsolution.cpp:(.text+0x43): relocation truncated to fit: R_X86_64_32 against symbol `L' defined in .bss section in /tmp/ccPaSTAh.o\nsolution.cpp:(.text+0x5d): relocation truncated to fit: R_X86_64_PC32 against symbol `N' defined in .bss section in /tmp/ccPaSTAh.o\nsolution.cpp:(.text+0xf9): relocation truncated to fit: R_X86_64_PC32 against symbol `N' defined in .bss section in /tmp/ccPaSTAh.o\nsolution.cpp:(.text+0x102): relocation truncated to fit: R_X86_64_PC32 against symbol `S[abi:cxx11]' defined in .bss section in /tmp/ccPaSTAh.o\nsolution.cpp:(.text+0x152): relocation truncated to fit: R_X86_64_PC32 against symbol `N' defined in .bss section in /tmp/ccPaSTAh.o\nsolution.cpp:(.text+0x16f): relocation truncated to fit: R_X86_64_32S against symbol `L' defined in .bss section in /tmp/ccPaSTAh.o\nsolution.cpp:(.text+0x1ab): relocation truncated to fit: R_X86_64_PC32 against symbol `N' defined in .bss section in /tmp/ccPaSTAh.o\nsolution.cpp:(.text+0x270): relocation truncated to fit: R_X86_64_PC32 against symbol `N' defined in .bss section in /tmp/ccPaSTAh.o\nsolution.cpp:(.text+0x27f): additional relocation overflows omitted from the output\ncollect2: error: ld returned 1 exit status\n",
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 718,
+      "input_tokens": 2243,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 545,
+      "weighted_instruction_count": 545.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "24\n",
+          "expected_excerpt": "4\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "470448\n",
+          "expected_excerpt": "504\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_pass",
+          "wall_ms": 4.291613,
+          "child_cpu_ms": 2.2610000000007346
+        },
+        {
+          "number": 4,
+          "status": "sample_fail",
+          "actual_excerpt": "68718428166\n",
+          "expected_excerpt": "9075135300\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 595,
+      "input_tokens": 2243,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 2043.0,
+      "count_reduction_percent": 5.02092050209205,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 1.0079486678209926,
+      "paired_interval_95": [
+        1.006062930328714,
+        1.0102383082444433
+      ],
+      "arm": "sample",
+      "draw": 7,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 4,
+        "original_total": 4,
+        "generated_passed": 134,
+        "generated_total": 134,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 742,
+      "input_tokens": 2243,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p03298/sample-8/solution.cpp: In function \u2018int main(int, char**)\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p03298/sample-8/solution.cpp:41:5: error: \u2018FOR\u2019 was not declared in this scope\n   41 |     FOR(i, argc - 1) s += argv[i + 1], s += '\\n'; FOR(i, s.size()) ungetc(s[s.size() - 1 - i], stdin);\n      |     ^~~\n",
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

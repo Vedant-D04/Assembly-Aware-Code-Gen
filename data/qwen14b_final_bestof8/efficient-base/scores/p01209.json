@@ -1,0 +1,171 @@
+{
+  "problem_id": "p01209",
+  "seed_count": 560.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 239,
+      "input_tokens": 455,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 110,
+      "weighted_instruction_count": 132.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "55\n0\n",
+          "expected_excerpt": "124\n2\n"
+        }
+      ],
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 221,
+      "input_tokens": 455,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 299,
+      "weighted_instruction_count": 321.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "55\n0\n",
+          "expected_excerpt": "124\n2\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 348,
+      "input_tokens": 455,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p01209/sample-2/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p01209/sample-2/solution.cpp:23:23: error: \u2018begin\u2019 was not declared in this scope; did you mean \u2018std::begin\u2019?\n   23 |         for (char c : M) {\n      |                       ^\n      |                       std::begin\nIn file included from /usr/include/c++/11/string:54,\n                 from /usr/include/c++/11/bits/locale_classes.h:40,\n                 from /usr/include/c++/11/bits/ios_base.h:41,\n                 from /usr/include/c++/11/ios:42,\n                 from /usr/include/c++/11/ostream:38,\n                 from /usr/include/c++/11/iostream:39,\n                 from /scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p01209/sample-2/solution.cpp:1:\n/usr/include/c++/11/bits/range_access.h:108:37: note: \u2018std::begin\u2019 declared here\n  108 |   template<typename _Tp> const _Tp* begin(const valarray<_Tp>&) noexcept;\n      |                                     ^~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p01209/sample-2/solution.cpp:23:23: error: \u2018end\u2019 was not declared in this scope; did you mean \u2018std::end\u2019?\n   23 |         for (char c : M) {\n      |                       ^\n      |                       std::end\nIn file included from /usr/include/c++/11/string:54,\n                 from /usr/include/c++/11/bits/locale_classes.h:40,\n                 from /usr/include/c++/11/bits/ios_base.h:41,\n                 from /usr/include/c++/11/ios:42,\n                 from /usr/include/c++/11/ostream:38,\n                 from /usr/include/c++/11/iostream:39,\n                 from /scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p01209/sample-2/solution.cpp:1:\n/usr/include/c++/11/bits/range_access.h:110:37: note: \u2018std::end\u2019 declared here\n  110 |   template<typename _Tp> const _Tp* end(const valarray<_Tp>&) noexcept;\n      |                                     ^~~\n",
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 533,
+      "input_tokens": 455,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 337,
+      "weighted_instruction_count": 455.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "0\n0\n",
+          "expected_excerpt": "124\n2\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 264,
+      "input_tokens": 455,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 109,
+      "weighted_instruction_count": 131.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "55\n0\n",
+          "expected_excerpt": "124\n2\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 244,
+      "input_tokens": 455,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 155,
+      "weighted_instruction_count": 199.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "55\n0\n",
+          "expected_excerpt": "124\n2\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 383,
+      "input_tokens": 455,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 210,
+      "weighted_instruction_count": 236.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "55\n0\n",
+          "expected_excerpt": "124\n2\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 232,
+      "input_tokens": 455,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 270,
+      "weighted_instruction_count": 292.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "6\n",
+          "expected_excerpt": "124\n2\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 525,
+      "input_tokens": 455,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 468,
+      "weighted_instruction_count": 490.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "0\n0\n",
+          "expected_excerpt": "124\n2\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

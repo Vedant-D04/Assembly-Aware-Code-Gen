@@ -1,0 +1,193 @@
+{
+  "problem_id": "p00823",
+  "seed_count": 1305.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 542,
+      "input_tokens": 765,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 945.0,
+      "count_reduction_percent": 27.586206896551722,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 1.0104078020438574,
+      "paired_interval_95": [
+        1.0011456617793801,
+        1.0190375574553898
+      ],
+      "arm": "greedy",
+      "draw": 0,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 24,
+        "generated_total": 24,
+        "generated_excluded": 2,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      },
+      "strong_scored_program": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 24,
+        "generated_total": 24,
+        "generated_excluded": 2,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 508,
+      "input_tokens": 765,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 843,
+      "weighted_instruction_count": 919.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "runtime_error",
+          "exit_code": -11,
+          "error": ""
+        }
+      ],
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 558,
+      "input_tokens": 765,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 1350.0,
+      "count_reduction_percent": -3.4482758620689653,
+      "arm": "sample",
+      "draw": 2,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 24,
+        "generated_total": 24,
+        "generated_excluded": 2,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 731,
+      "input_tokens": 765,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 1707,
+      "weighted_instruction_count": 1790.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "14\nUNKNOWN\n64\n1\n",
+          "expected_excerpt": "14\nUNKNOWN\n98\n7426\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 478,
+      "input_tokens": 765,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p00823/sample-4/solution.cpp: In lambda function:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p00823/sample-4/solution.cpp:28:28: error: use of deleted function \u2018bool std::regex_search(const std::__cxx11::basic_string<_Ch_type, _Ch_traits, _Ch_alloc>&&, std::__cxx11::match_results<typename std::__cxx11::basic_string<_Ch_type, _Ch_traits, _Ch_alloc>::const_iterator, _Alloc>&, const std::__cxx11::basic_regex<_Ch_type, _Rx_traits>&, std::regex_constants::match_flag_type) [with _Ch_traits = std::char_traits<char>; _Ch_alloc = std::allocator<char>; _Alloc = std::allocator<std::__cxx11::sub_match<__gnu_cxx::__normal_iterator<const char*, std::__cxx11::basic_string<char> > > >; _Ch_type = char; _Rx_traits = std::__cxx11::regex_traits<char>; typename std::__cxx11::basic_string<_Ch_type, _Ch_traits, _Ch_alloc>::const_iterator = std::__cxx11::basic_string<char>::const_iterator]\u2019\n   28 |         while (regex_search(formula.substr(i), match, atomRegex)) {\n      |                ~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nIn file included from /usr/include/c++/11/regex:63,\n                 from /scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p00823/sample-4/solution.cpp:4:\n/usr/include/c++/11/bits/regex.h:2476:5: note: declared here\n 2476 |     regex_search(const basic_string<_Ch_type, _Ch_traits, _Ch_alloc>&&,\n      |     ^~~~~~~~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p00823/sample-4/solution.cpp:44:33: error: use of \u2018calculateWeight\u2019 before deduction of \u2018auto\u2019\n   44 |                 string result = calculateWeight(innerFormula);\n      |                                 ^~~~~~~~~~~~~~~\n",
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 608,
+      "input_tokens": 765,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 1329,
+      "weighted_instruction_count": 1411.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "25\nUNKNOWN\n162\n192\n",
+          "expected_excerpt": "14\nUNKNOWN\n98\n7426\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 544,
+      "input_tokens": 765,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 1196,
+      "weighted_instruction_count": 1268.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "timeout"
+        }
+      ],
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 597,
+      "input_tokens": 765,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 1371,
+      "weighted_instruction_count": 1453.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "13\nUNKNOWN\n98\n7426\n",
+          "expected_excerpt": "14\nUNKNOWN\n98\n7426\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 459,
+      "input_tokens": 765,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 1127,
+      "weighted_instruction_count": 1223.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "timeout"
+        }
+      ],
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": [
+    "generated-032",
+    "generated-079"
+  ]
+}

@@ -1,0 +1,31 @@
+To reduce the weighted static assembly instruction count while preserving the algorithm, we need to simplify the logic that determines the winner. The original C++ code already does this efficiently, but let's optimize it further by reducing unnecessary operations and ensuring minimal instruction weight.
+
+### Changes Made:
+1. **Simplified Expression**: The expression `(s[0]==s[s.length()-1])^(s.length()%2)` is directly used to determine the winner. This is already optimized.
+2. **Removed Unnecessary Variables**: The `main` function was simplified by removing unnecessary variables and directly using the expression to determine the output.
+3. **Direct printf Call**: The `printf` call was directly used without intermediate variables to minimize instruction count.
+
+### What Must Stay Correct:
+1. **Algorithm**: The logic that determines the winner based on the first and last characters of the string and the parity of the string length must remain unchanged.
+2. **Input/Output Behavior**: The program must read a string from standard input and output "First" or "Second" based on the game rules.
+3. **Runtime**: The runtime should remain within 2.5% of the original to ensure performance is not significantly impacted.
+
+### Optimized C++ Code:
+```cpp
+#include <cstdio>
+#include <string>
+
+int main() {
+    std::string s;
+    std::cin >> s;
+    printf("%s\n", ((s[0] == s[s.length() - 1]) ^ (s.length() % 2)) ? "First" : "Second");
+    return 0;
+}
+```
+
+### Explanation:
+- **Include Necessary Headers**: Only `cstdio` and `string` headers are included as they are sufficient for the task.
+- **Simplified Main Function**: The `main` function reads the input string, computes the result using the same logic, and prints the result directly.
+- **Direct printf Call**: The `printf` call is used directly to print the result, minimizing the number of instructions.
+
+This optimized version maintains the original logic and ensures that the instruction count is minimized while keeping the runtime within acceptable limits.

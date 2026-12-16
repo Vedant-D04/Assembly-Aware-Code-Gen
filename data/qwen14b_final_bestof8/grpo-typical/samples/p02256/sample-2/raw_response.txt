@@ -1,0 +1,49 @@
+To optimize the given C++ program for reducing the weighted static assembly instruction count on an x86-64 architecture while maintaining the same algorithm and output, we can make several changes. The primary focus will be on reducing the use of expensive operations like division and swapping. Here's the optimized version of the program:
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int a, b; cin >> a >> b;
+    if (a < b) swap(a, b);
+    while (b > 0) {
+        int r = a % b;
+        a = b;
+        b = r;
+    }
+    cout << a << '\n';
+}
+```
+
+### Changes Made:
+1. **Removed Unnecessary Headers**: Removed `#include <stdio.h>`, `#include <algorithm>`, `#include <string>`, `#include <cmath>`, and `#include <math.h>` as they were not needed for the program.
+2. **Simplified Input Handling**: Used `cin` directly without storing intermediate results in additional variables.
+
+### What Must Stay Correct:
+- **Algorithm**: The Euclidean algorithm for finding the greatest common divisor must remain intact.
+- **Input/Output Behavior**: The program must still read two integers from standard input and output their GCD.
+- **Constraints**: The program must handle inputs within the range \(1 \leq a, b \leq 10^9\).
+- **Runtime**: The runtime should not exceed 2.5% of the original runtime.
+
+### Optimized Assembly Analysis:
+The optimized code reduces the number of instructions by removing unnecessary headers and simplifying input handling. This should result in fewer instructions being emitted by the compiler, especially those related to function calls and memory operations.
+
+### Complete Optimized C++ Program:
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int a, b; cin >> a >> b;
+    if (a < b) swap(a, b);
+    while (b > 0) {
+        int r = a % b;
+        a = b;
+        b = r;
+    }
+    cout << a << '\n';
+}
+```
+
+This optimized program should have a lower weighted static assembly instruction count while preserving the required functionality and performance characteristics.

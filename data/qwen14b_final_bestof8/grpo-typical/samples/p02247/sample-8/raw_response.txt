@@ -1,0 +1,47 @@
+To reduce the weighted static assembly instruction count, we can make the following changes to the C++ program:
+
+1. **Replace `at()` with array subscripting**: The `at()` function has bounds checking, which adds overhead. Using array subscripting (`[]`) directly can reduce the number of instructions.
+
+2. **Avoid redundant checks**: We can eliminate unnecessary checks that might be causing additional instructions.
+
+3. **Optimize loops**: Ensure that loops are as tight as possible to minimize the number of iterations and instructions.
+
+Here is the optimized C++ program:
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main(){
+    string a, b;
+    cin >> a >> b;
+    if (a.size() < b.size()) return 0;
+    int n = a.size();
+    int m = b.size();
+    for (int i = 0; i <= n - m; ++i){
+        bool isMatch = true;
+        for (int j = 0; j < m; ++j){
+            if (a[i + j] != b[j]){
+                isMatch = false;
+                break;
+            }
+        }
+        if (isMatch) cout << i << '\n';
+    }
+}
+```
+
+### Explanation of Changes:
+1. **Direct Array Access**: Replaced `a.at(i+j)` and `b.at(j)` with `a[i + j]` and `b[j]`, respectively, to remove the bounds checking overhead.
+
+2. **Loop Optimization**: Added a `break` statement inside the inner loop to exit early if a mismatch is found, reducing unnecessary comparisons.
+
+3. **Variable Declarations**: Moved variable declarations to the top of the function scope to ensure they are initialized only once.
+
+### What Must Stay Correct:
+- **Algorithm**: The naive string search algorithm must remain intact to ensure correctness.
+- **Input/Output Behavior**: The program must still read two strings from standard input and print the starting indices of the second string within the first string.
+- **Output Order**: The indices must be printed in ascending order.
+- **Runtime**: The runtime should remain within 2.5% of the original to maintain performance.
+
+This optimized version should have fewer instructions in the generated assembly while preserving the original functionality and performance characteristics.

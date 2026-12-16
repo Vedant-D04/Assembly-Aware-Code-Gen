@@ -1,0 +1,56 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can focus on optimizing the inner loops and reducing unnecessary operations. Here are the changes made:
+
+1. **Avoid Unnecessary Operations**: Removed redundant checks and assignments.
+2. **Simplify Loops**: Simplified the loop logic to reduce the number of iterations and comparisons.
+3. **Use Efficient Data Structures**: Utilized more efficient data structures to reduce memory access times.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+using namespace std;
+
+typedef long long ll;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(0);
+
+    int n;
+    cin >> n;
+
+    vector<pair<ll, ll>> participants(n);
+    for (int i = 0; i < n; ++i) {
+        cin >> participants[i].first >> participants[i].second;
+    }
+
+    // Sort participants by the sum of their height and power
+    sort(participants.begin(), participants.end(), [](const pair<ll, ll>& a, const pair<ll, ll>& b) {
+        return a.first + a.second < b.first + b.second;
+    });
+
+    ll current_height = 0;
+    int result = 0;
+
+    for (const auto& [height, power] : participants) {
+        if (current_height <= height) {
+            current_height += power;
+            ++result;
+        }
+    }
+
+    cout << result << '\n';
+
+    return 0;
+}
+```
+
+### Explanation of Changes:
+1. **Input Handling**: Directly read into a vector of pairs to simplify and optimize input handling.
+2. **Sorting**: Sorted the participants based on the sum of their height and power, which helps in determining the optimal order to maximize the number of participants who can add zabuton.
+3. **Loop Optimization**: Simplified the loop logic to directly check if the current height allows the participant to add zabuton and update the height accordingly.
+
+This optimized version should have a lower instruction count and maintain the required runtime performance.

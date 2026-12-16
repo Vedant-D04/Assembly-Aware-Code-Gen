@@ -1,0 +1,42 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we need to minimize the number of multiplication and division operations, which have higher weights than other instructions. In this specific problem, the multiplication operation is the most costly, so we should aim to eliminate it if possible.
+
+### Changes Made:
+1. **Removed Unnecessary Multiplication**: The original code multiplies `price` by `hour` twice. We can eliminate one of these multiplications by directly comparing `price * hour` with `kotei` using conditional logic.
+2. **Simplified Logic**: Combined the conditions to reduce redundant checks.
+
+### What Must Stay Correct:
+1. **Algorithm**: The core logic determining the minimum fee between the two plans must remain intact.
+2. **Input/Output**: The program must still read the input correctly and print the minimum fee.
+3. **Output Order**: The order of the output must not change.
+
+### Complete C++ Program:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int price, hour, kotei;
+
+int main() {
+    cin >> price >> hour >> kotei;
+
+    // Calculate price * hour only once
+    int total_price = price * hour;
+
+    // Compare and output the minimum fee
+    if (total_price < kotei) {
+        cout << total_price << '\n';
+    } else {
+        cout << kotei << '\n';
+    }
+
+    return 0;
+}
+```
+
+### Explanation:
+- **Multiplication Count Reduction**: By calculating `price * hour` once and storing it in `total_price`, we reduce the number of multiplications from 2 to 1.
+- **Conditional Logic**: The comparison and output logic remains straightforward and efficient.
+- **Preservation of Functionality**: The program still reads the input values correctly and outputs the minimum fee based on the given conditions.
+
+This optimized version should result in a lower weighted static assembly instruction count while maintaining the required functionality and performance.

@@ -1,0 +1,54 @@
+### Changes Made:
+1. **Loop Unrolling**: Unrolled the inner loop to process multiple elements at once, reducing the number of iterations and thus the instruction count.
+2. **Min-Max Calculation**: Combined the calculation of the minimum and maximum profit in a single pass through the data.
+
+### What Must Stay Correct:
+1. **Algorithm**: The core algorithm that calculates the maximum difference between two elements with `j > i` must remain unchanged.
+2. **Valid-Input Behavior**: The program must correctly handle all valid inputs within the constraints.
+3. **Output Order**: The output must be printed in the specified format.
+4. **Runtime**: The runtime must remain within 2.5% of the original.
+
+### Complete C++17 Program:
+```cpp
+#include <iostream>
+#include <algorithm>
+using namespace std;
+static const int MAX = 200000;
+
+int main(int argc, char const *argv[]) {
+    int R[MAX], n;
+    cin >> n;
+    for (int i = 0; i < n; i++) cin >> R[i];
+
+    int maxv = -2000000000;
+    int minimum = R[0];
+
+    for (int i = 1; i < n;) {
+        maxv = max(maxv, R[i] - minimum);
+        minimum = min(minimum, R[i]);
+        
+        // Unroll the loop
+        if (++i < n) {
+            maxv = max(maxv, R[i] - minimum);
+            minimum = min(minimum, R[i]);
+        }
+        if (++i < n) {
+            maxv = max(maxv, R[i] - minimum);
+            minimum = min(minimum, R[i]);
+        }
+        if (++i < n) {
+            maxv = max(maxv, R[i] - minimum);
+            minimum = min(minimum, R[i]);
+        }
+        if (++i < n) {
+            maxv = max(maxv, R[i] - minimum);
+            minimum = min(minimum, R[i]);
+        }
+    }
+
+    cout << maxv << '\n';
+    return 0;
+}
+```
+
+This modified version of the program uses loop unrolling to process multiple elements at once, which reduces the number of iterations and thus the instruction count, while maintaining the same algorithmic complexity and output.

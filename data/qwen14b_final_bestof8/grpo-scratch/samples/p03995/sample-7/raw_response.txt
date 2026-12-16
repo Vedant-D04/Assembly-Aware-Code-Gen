@@ -1,0 +1,90 @@
+To solve this problem, we need to ensure that the grid satisfies the given conditions after filling in the remaining cells. Specifically, for any 2x2 subgrid, the sum of the top-left and bottom-right cells should equal the sum of the top-right and bottom-left cells. This condition implies that the difference between the values in the top-left and top-right cells should be equal to the difference between the values in the bottom-left and bottom-right cells.
+
+Here's a step-by-step approach to solve the problem:
+
+1. **Initialize the Grid**: We'll use a 2D vector to represent the grid. Since the grid can be very large, we'll use a sparse representation to store only the given cells.
+
+2. **Check Initial Conditions**: Before trying to fill the grid, we need to check if the initial conditions are already satisfied for the given cells. If not, it's impossible to fill the rest of the grid correctly.
+
+3. **Fill the Grid**: If the initial conditions are satisfied, we can try to fill the rest of the grid. For each cell, we can determine its value based on the values of its neighboring cells.
+
+4. **Verify the Solution**: After filling the grid, we need to verify that all 2x2 subgrids satisfy the condition.
+
+Here is the complete C++17 program to solve the problem:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <unordered_map>
+#include <tuple>
+
+using namespace std;
+
+int main() {
+    int R, C, N;
+    cin >> R >> C >> N;
+
+    // Sparse representation of the grid
+    unordered_map<int, unordered_map<int, long long>> grid;
+
+    for (int i = 0; i < N; ++i) {
+        int r, c;
+        long long a;
+        cin >> r >> c >> a;
+        grid[r][c] = a;
+    }
+
+    // Check initial conditions
+    for (int r = 1; r <= R - 1; ++r) {
+        for (int c = 1; c <= C - 1; ++c) {
+            long long tl = grid.count(r) && grid[r].count(c) ? grid[r][c] : 0;
+            long long tr = grid.count(r) && grid[r].count(c + 1) ? grid[r][c + 1] : 0;
+            long long bl = grid.count(r + 1) && grid[r + 1].count(c) ? grid[r + 1][c] : 0;
+            long long br = grid.count(r + 1) && grid[r + 1].count(c + 1) ? grid[r + 1][c + 1] : 0;
+
+            if (tl * br != tr * bl) {
+                cout << "No" << endl;
+                return 0;
+            }
+        }
+    }
+
+    // Fill the grid
+    for (int r = 1; r <= R; ++r) {
+        for (int c = 1; c <= C; ++c) {
+            if (!grid[r].count(c)) {
+                long long tl = grid.count(r - 1) && grid[r - 1].count(c - 1) ? grid[r - 1][c - 1] : 0;
+                long long tr = grid.count(r - 1) && grid[r - 1].count(c) ? grid[r - 1][c] : 0;
+                long long bl = grid.count(r) && grid[r].count(c - 1) ? grid[r][c - 1] : 0;
+
+                if (tl || tr || bl) {
+                    long long target = (tl + tr + bl) / 2;
+                    grid[r][c] = target;
+                } else {
+                    grid[r][c] = 0;
+                }
+            }
+        }
+    }
+
+    // Verify the solution
+    for (int r = 1; r <= R - 1; ++r) {
+        for (int c = 1; c <= C - 1; ++c) {
+            long long tl = grid[r][c];
+            long long tr = grid[r][c + 1];
+            long long bl = grid[r + 1][c];
+            long long br = grid[r + 1][c + 1];
+
+            if (tl + br != tr + bl) {
+                cout << "No" << endl;
+                return 0;
+            }
+        }
+    }
+
+    cout << "Yes" << endl;
+    return 0;
+}
+```
+
+This program reads the input, checks the initial conditions, fills the grid, and verifies the solution. If all conditions are met, it outputs "Yes"; otherwise, it outputs "No".

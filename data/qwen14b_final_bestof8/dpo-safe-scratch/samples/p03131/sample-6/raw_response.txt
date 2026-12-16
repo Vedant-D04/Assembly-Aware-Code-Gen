@@ -1,0 +1,53 @@
+To solve this problem, we need to maximize the number of biscuits Snuke can have after performing exactly \( K \) operations. The operations available are:
+
+1. Hit his pocket, which increases the number of biscuits by one.
+2. Exchange \( A \) biscuits for 1 yen.
+3. Exchange 1 yen for \( B \) biscuits.
+
+Given the constraints, a direct simulation of all possible sequences of operations would be computationally expensive. Instead, we can use a mathematical approach to determine the optimal strategy.
+
+### Key Observations:
+1. **Initial Strategy**: Start by hitting the pocket \( K \) times to get \( K \) biscuits.
+2. **Exchange Strategy**: Use exchanges to maximize the number of biscuits. Specifically, we want to maximize the number of times we can exchange \( A \) biscuits for 1 yen and then use that yen to get \( B \) biscuits, which is more efficient if \( B > A \).
+
+### Steps:
+1. **Initial Biscuits**: Start with \( K \) biscuits.
+2. **Exchange Calculation**:
+   - Calculate the number of times we can perform the exchange \( \left\lfloor \frac{K}{A} \right\rfloor \).
+   - For each exchange, we gain \( B - A \) biscuits.
+   - The remaining biscuits after performing these exchanges is \( K \mod A \).
+3. **Final Count**: The total number of biscuits is the initial biscuits plus the gain from exchanges.
+
+Here's the C++ implementation of the above logic:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    long long K, A, B;
+    cin >> K >> A >> B;
+
+    // Initial biscuits after hitting the pocket K times
+    long long biscuits = K;
+
+    // Number of exchanges we can make
+    long long exchanges = K / A;
+
+    // Biscuits gained from each exchange
+    biscuits += exchanges * (B - A);
+
+    // Remaining biscuits after exchanges
+    biscuits += K % A;
+
+    cout << biscuits << endl;
+    return 0;
+}
+```
+
+### Explanation:
+- **Initial Biscuits**: We start with \( K \) biscuits after hitting the pocket \( K \) times.
+- **Exchanges**: We calculate how many full exchanges of \( A \) biscuits for 1 yen and then 1 yen for \( B \) biscuits we can perform. Each exchange effectively gives us \( B - A \) additional biscuits.
+- **Remaining Biscuits**: After performing the maximum number of exchanges, we add the remaining biscuits that cannot form another full exchange.
+
+This approach ensures that we maximize the number of biscuits efficiently, even for large values of \( K \), \( A \), and \( B \).

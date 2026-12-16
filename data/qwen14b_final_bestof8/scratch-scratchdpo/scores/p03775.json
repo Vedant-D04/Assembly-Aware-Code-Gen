@@ -1,0 +1,216 @@
+{
+  "problem_id": "p03775",
+  "seed_count": 125.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 108,
+      "input_tokens": 404,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 15,
+      "weighted_instruction_count": 15.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "timeout"
+        },
+        {
+          "number": 2,
+          "status": "timeout"
+        },
+        {
+          "number": 3,
+          "status": "timeout"
+        }
+      ],
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 81,
+      "input_tokens": 404,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03775/sample-1/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03775/sample-1/solution.cpp:8:33: error: \u2018max\u2019 was not declared in this scope\n    8 |                         m=min(m,max(i,(n/i)));\n      |                                 ^~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03775/sample-1/solution.cpp:8:27: error: \u2018min\u2019 was not declared in this scope; did you mean \u2018main\u2019?\n    8 |                         m=min(m,max(i,(n/i)));\n      |                           ^~~\n      |                           main\n",
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 94,
+      "input_tokens": 404,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 68.0,
+      "count_reduction_percent": 45.6,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 0.9962599517492723,
+      "paired_interval_95": [
+        0.988916154287507,
+        1.0046680569608957
+      ],
+      "arm": "sample",
+      "draw": 2,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 3,
+        "original_total": 3,
+        "generated_passed": 150,
+        "generated_total": 150,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 91,
+      "input_tokens": 404,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 62,
+      "weighted_instruction_count": 73.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "1",
+          "expected_excerpt": "3\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "1",
+          "expected_excerpt": "7\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "1",
+          "expected_excerpt": "6\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 95,
+      "input_tokens": 404,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03775/sample-4/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03775/sample-4/solution.cpp:10:55: error: \u2018log10\u2019 is not a member of \u2018std\u2019\n   10 |                         printf(\"%lld\\n\",std::max(std::log10(a)+1,std::log10(b)+1));\n      |                                                       ^~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03775/sample-4/solution.cpp:10:71: error: \u2018log10\u2019 is not a member of \u2018std\u2019\n   10 |                         printf(\"%lld\\n\",std::max(std::log10(a)+1,std::log10(b)+1));\n      |                                                                       ^~~~~\n",
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 207,
+      "input_tokens": 404,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 69,
+      "weighted_instruction_count": 78.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "1",
+          "expected_excerpt": "3\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "1",
+          "expected_excerpt": "7\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "1",
+          "expected_excerpt": "6\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 94,
+      "input_tokens": 404,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 31,
+      "weighted_instruction_count": 35.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "9999\n",
+          "expected_excerpt": "3\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "1000003\n",
+          "expected_excerpt": "7\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "1286608618\n",
+          "expected_excerpt": "6\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 111,
+      "input_tokens": 404,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03775/sample-7/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03775/sample-7/solution.cpp:11:25: error: \u2018pow\u2019 was not declared in this scope\n   11 |                 if((LL)(pow(10,i-1))<=(LL)sqrt((LL)atoll(s)))\n      |                         ^~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03775/sample-7/solution.cpp:11:43: error: \u2018sqrt\u2019 was not declared in this scope\n   11 |                 if((LL)(pow(10,i-1))<=(LL)sqrt((LL)atoll(s)))\n      |                                           ^~~~\n",
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 130,
+      "input_tokens": 404,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 64,
+      "weighted_instruction_count": 81.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "5",
+          "expected_excerpt": "3\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "8",
+          "expected_excerpt": "7\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "10",
+          "expected_excerpt": "6\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

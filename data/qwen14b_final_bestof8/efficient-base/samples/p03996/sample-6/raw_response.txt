@@ -1,0 +1,35 @@
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main(){
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int N, M, Q;
+    cin >> N >> M >> Q;
+    vector<int> operations(Q);
+    for(int &op : operations){
+        cin >> op;
+    }
+
+    // Count occurrences of each operation
+    vector<int> count(M + 1, 0);
+    for(int op : operations){
+        count[op]++;
+    }
+
+    // Check if all counts are multiples of N
+    for(int c : count){
+        if(c % N != 0){
+            cout << "No\n";
+            return 0;
+        }
+    }
+
+    cout << "Yes\n";
+    return 0;
+}
+```
+
+This solution reads the input values, counts the occurrences of each operation, and checks if all counts are multiples of `N`. If they are, it prints "Yes"; otherwise, it prints "No". This approach ensures that the arrays can be made identical after performing the operations. The solution is optimized for both time and space complexity, adhering to the constraints provided.

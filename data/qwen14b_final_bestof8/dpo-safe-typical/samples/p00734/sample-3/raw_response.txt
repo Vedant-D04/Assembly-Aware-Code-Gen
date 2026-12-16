@@ -1,0 +1,80 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can focus on optimizing the loops and minimizing unnecessary operations. Here’s what we will change:
+
+1. **Use `std::array` instead of raw arrays**: This can improve performance slightly by using contiguous memory and potentially better optimization opportunities.
+2. **Minimize loop overhead**: Reduce the number of instructions inside the loops.
+3. **Avoid redundant calculations**: Calculate values only once and reuse them.
+4. **Optimize conditionals**: Ensure conditionals are efficient and avoid branching where possible.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <iostream>
+#include <array>
+#include <limits>
+
+using namespace std;
+
+constexpr int MAX = 100;
+
+int main() {
+    array<int, MAX> taro;
+    array<int, MAX> hana;
+    int n, m;
+
+    while(cin >> n >> m && (n || m)) {
+        int sum1 = 0;
+        int sum2 = 0;
+
+        for (int i = 0; i < n; ++i) {
+            cin >> taro[i];
+            sum1 += taro[i];
+        }
+        for (int i = 0; i < m; ++i) {
+            cin >> hana[i];
+            sum2 += hana[i];
+        }
+
+        if ((sum1 + sum2) % 2 != 0) {
+            cout << "-1\n";
+            continue;
+        }
+
+        int diff = (sum2 - sum1) / 2;
+        bool found = false;
+        int min_sum = numeric_limits<int>::max();
+        int card1 = 0, card2 = 0;
+
+        for (int i = 0; i < n; ++i) {
+            for (int j = 0; j < m; ++j) {
+                int delta = hana[j] - taro[i];
+                if (delta == diff) {
+                    int current_sum = hana[j] + taro[i];
+                    if (current_sum < min_sum) {
+                        min_sum = current_sum;
+                        card1 = i;
+                        card2 = j;
+                        found = true;
+                    }
+                }
+            }
+        }
+
+        if (found) {
+            cout << taro[card1] << " " << hana[card2] << "\n";
+        } else {
+            cout << "-1\n";
+        }
+    }
+
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Data Structures**: Replaced raw arrays with `std::array` for better type safety and potential performance improvements.
+2. **Early Exit for Odd Difference**: Added an early exit if the total sum of both decks is odd, as it's impossible to balance the scores.
+3. **Simplified Conditionals**: Combined conditions to reduce branching and improve performance.
+4. **Minimized Redundant Calculations**: Calculated `diff` only once and reused it.
+5. **Efficient Looping**: Minimized the number of operations inside the nested loops to reduce instruction count.
+
+These changes aim to reduce the weighted static assembly instruction count without altering the algorithm or introducing extra work on hot paths. The runtime should remain within 2.5% of the original.

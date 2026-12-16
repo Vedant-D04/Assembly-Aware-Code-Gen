@@ -1,0 +1,84 @@
+To solve this problem, we need to determine if we can fill in the remaining cells of a grid such that for any 2x2 subgrid, the sum of the top-left and bottom-right cells equals the sum of the top-right and bottom-left cells. This condition implies that the sum of the diagonals of every 2x2 subgrid must be equal.
+
+Here's a step-by-step approach to solve the problem:
+
+1. **Understand the Constraints**: The grid can be large (up to \(10^5 \times 10^5\)), so the solution must be efficient.
+2. **Condition Analysis**: For a 2x2 subgrid defined by cells \((r, c)\), \((r, c+1)\), \((r+1, c)\), and \((r+1, c+1)\), the condition is:
+   \[
+   a_{r,c} + a_{r+1,c+1} = a_{r,c+1} + a_{r+1,c}
+   \]
+3. **Parity Consideration**: This condition implies that the difference between the values of adjacent cells in both directions must be consistent. Specifically, the differences \(a_{r,c} - a_{r+1,c}\) and \(a_{r,c} - a_{r,c+1}\) must be consistent across the grid.
+4. **Implementation Strategy**:
+   - Traverse the grid and check the consistency of the differences.
+   - If inconsistencies are found, it is impossible to fill the grid according to the conditions.
+   - If no inconsistencies are found, it is possible to fill the grid.
+
+Here is the implementation of the above strategy in C++17:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <map>
+using namespace std;
+
+int main() {
+    int R, C;
+    cin >> R >> C;
+    int N;
+    cin >> N;
+    
+    // Use maps to store the values and their positions
+    map<pair<int, int>, long long> values;
+    for (int i = 0; i < N; ++i) {
+        int r, c;
+        long long a;
+        cin >> r >> c >> a;
+        values[{r, c}] = a;
+    }
+    
+    // Check consistency of the differences
+    for (int r = 1; r <= R; ++r) {
+        for (int c = 1; c <= C; ++c) {
+            if (values.find({r, c}) == values.end()) continue;
+            
+            // Get the current value
+            long long cur_val = values[{r, c}];
+            
+            // Check with the cell below
+            if (r + 1 <= R && values.find({r + 1, c}) != values.end()) {
+                long long diff_row = cur_val - values[{r + 1, c}];
+                for (int rr = r + 2; rr <= R; ++rr) {
+                    if (values.find({rr, c}) != values.end()) {
+                        if (cur_val - values[{rr, c}] != diff_row) {
+                            cout << "No" << endl;
+                            return 0;
+                        }
+                    }
+                }
+            }
+            
+            // Check with the cell to the right
+            if (c + 1 <= C && values.find({r, c + 1}) != values.end()) {
+                long long diff_col = cur_val - values[{r, c + 1}];
+                for (int cc = c + 2; cc <= C; ++cc) {
+                    if (values.find({r, cc}) != values.end()) {
+                        if (cur_val - values[{r, cc}] != diff_col) {
+                            cout << "No" << endl;
+                            return 0;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    
+    cout << "Yes" << endl;
+    return 0;
+}
+```
+
+### Explanation:
+- We read the input and store the known values in a map.
+- We then traverse the grid and for each known value, we check the consistency of the differences with the adjacent cells.
+- If any inconsistency is found, we immediately output "No".
+- If no inconsistencies are found after checking all known values, we output "Yes".

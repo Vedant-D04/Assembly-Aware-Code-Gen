@@ -1,0 +1,182 @@
+{
+  "problem_id": "p04002",
+  "seed_count": 564.0,
+  "difftest_ready": true,
+  "assembly": "excerpts_32",
+  "candidates": [
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 538,
+      "input_tokens": 2132,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 540,
+      "weighted_instruction_count": 562.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "-14\n1\n9\n6\n4\n0\n0\n0\n0\n0\n",
+          "expected_excerpt": "0\n0\n0\n2\n4\n0\n0\n0\n0\n0\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "-29\n50\n30\n11\n2\n0\n0\n0\n0\n0\n",
+          "expected_excerpt": "4\n26\n22\n10\n2\n0\n0\n0\n0\n0\n"
+        },
+        {
+          "number": 3,
+          "status": "runtime_error",
+          "exit_code": -6,
+          "error": "terminate called after throwing an instance of 'std::bad_alloc'\n  what():  std::bad_alloc\n"
+        }
+      ],
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 900,
+      "input_tokens": 2132,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p04002/sample-1/solution.cpp: In function \u2018int read()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p04002/sample-1/solution.cpp:8:13: error: \u2018isdigit\u2019 was not declared in this scope\n    8 |     while (!isdigit(c = getchar()) && c != '-');\n      |             ^~~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p04002/sample-1/solution.cpp:10:12: error: \u2018isdigit\u2019 was not declared in this scope\n   10 |     while (isdigit(c = getchar())) x = (x << 3) + (x << 1) + c - '0';\n      |            ^~~~~~~\n",
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 760,
+      "input_tokens": 2132,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p04002/sample-2/solution.cpp: In function \u2018int read()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p04002/sample-2/solution.cpp:15:13: error: \u2018isdigit\u2019 was not declared in this scope\n   15 |     while (!isdigit(c) && c != '-') c = getchar();\n      |             ^~~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p04002/sample-2/solution.cpp:17:12: error: \u2018isdigit\u2019 was not declared in this scope\n   17 |     while (isdigit(c)) x = x * 10 + c - '0', c = getchar();\n      |            ^~~~~~~\n",
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 627,
+      "input_tokens": 2132,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 500.0,
+      "count_reduction_percent": 11.347517730496454,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 1.0079096485324337,
+      "paired_interval_95": [
+        0.9984345226611586,
+        1.0231848359165205
+      ],
+      "arm": "sample",
+      "draw": 3,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 3,
+        "original_total": 3,
+        "generated_passed": 81,
+        "generated_total": 102,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": false,
+        "first_failure": {
+          "test": "generated-003",
+          "status": "runtime_error",
+          "input_excerpt": "4 5 8\n9 2\n1 1\n1 5\n2 3\n3 1\n3 2\n3 8\n5 7\n",
+          "expected_excerpt": "0\n1\n3\n1\n1\n0\n0\n0\n0\n0\n",
+          "actual_excerpt": ""
+        }
+      },
+      "strong_scored_program": {
+        "status": "compiled",
+        "original_passed": 3,
+        "original_total": 3,
+        "generated_passed": 81,
+        "generated_total": 102,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": false,
+        "first_failure": {
+          "test": "generated-003",
+          "status": "runtime_error",
+          "input_excerpt": "4 5 8\n9 2\n1 1\n1 5\n2 3\n3 1\n3 2\n3 8\n5 7\n",
+          "expected_excerpt": "0\n1\n3\n1\n1\n0\n0\n0\n0\n0\n",
+          "actual_excerpt": ""
+        }
+      }
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 691,
+      "input_tokens": 2132,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p04002/sample-4/solution.cpp: In function \u2018int read()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p04002/sample-4/solution.cpp:7:13: error: \u2018isdigit\u2019 was not declared in this scope\n    7 |     while (!isdigit(c = getchar()) && c != '-');\n      |             ^~~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p04002/sample-4/solution.cpp:10:12: error: \u2018isdigit\u2019 was not declared in this scope\n   10 |     while (isdigit(c = getchar())) x = x * 10 + c - '0';\n      |            ^~~~~~~\n",
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 825,
+      "input_tokens": 2132,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/tmp/ccLsIsQd.o: in function `main':\nsolution.cpp:(.text.startup+0x3): relocation truncated to fit: R_X86_64_32 against symbol `h' defined in .bss section in /tmp/ccLsIsQd.o\nsolution.cpp:(.text.startup+0x1e): relocation truncated to fit: R_X86_64_32 against symbol `w' defined in .bss section in /tmp/ccLsIsQd.o\nsolution.cpp:(.text.startup+0x2b): relocation truncated to fit: R_X86_64_32 against symbol `n' defined in .bss section in /tmp/ccLsIsQd.o\nsolution.cpp:(.text.startup+0x39): relocation truncated to fit: R_X86_64_PC32 against symbol `w' defined in .bss section in /tmp/ccLsIsQd.o\nsolution.cpp:(.text.startup+0x3f): relocation truncated to fit: R_X86_64_PC32 against symbol `h' defined in .bss section in /tmp/ccLsIsQd.o\nsolution.cpp:(.text.startup+0x5a): relocation truncated to fit: R_X86_64_PC32 against symbol `ans' defined in .bss section in /tmp/ccLsIsQd.o\nsolution.cpp:(.text.startup+0x60): relocation truncated to fit: R_X86_64_PC32 against symbol `n' defined in .bss section in /tmp/ccLsIsQd.o\nsolution.cpp:(.text.startup+0x72): relocation truncated to fit: R_X86_64_PC32 against symbol `h' defined in .bss section in /tmp/ccLsIsQd.o\nsolution.cpp:(.text.startup+0x8f): relocation truncated to fit: R_X86_64_PC32 against symbol `h' defined in .bss section in /tmp/ccLsIsQd.o\nsolution.cpp:(.text.startup+0x9e): relocation truncated to fit: R_X86_64_PC32 against symbol `n' defined in .bss section in /tmp/ccLsIsQd.o\nsolution.cpp:(.text.startup+0xa9): additional relocation overflows omitted from the output\ncollect2: error: ld returned 1 exit status\n",
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 649,
+      "input_tokens": 2132,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p04002/sample-6/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p04002/sample-6/solution.cpp:29:56: error: expected \u2018;\u2019 before \u2018]\u2019 token\n   29 |                 ans[--ans[(X - 2) * (w - 2) + (Y - 2)]]]++;\n      |                                                        ^\n      |                                                        ;\n",
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 824,
+      "input_tokens": 2132,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 331,
+      "weighted_instruction_count": 351.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "runtime_error",
+          "exit_code": -7,
+          "error": ""
+        },
+        {
+          "number": 2,
+          "status": "runtime_error",
+          "exit_code": -7,
+          "error": ""
+        },
+        {
+          "number": 3,
+          "status": "runtime_error",
+          "exit_code": -7,
+          "error": ""
+        }
+      ],
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 676,
+      "input_tokens": 2132,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p04002/sample-8/solution.cpp: In function \u2018int read()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p04002/sample-8/solution.cpp:8:13: error: \u2018isdigit\u2019 was not declared in this scope\n    8 |     while (!isdigit(c = getchar()) && c != '-');\n      |             ^~~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p04002/sample-8/solution.cpp:10:12: error: \u2018isdigit\u2019 was not declared in this scope\n   10 |     while (isdigit(c = getchar())) x = (x << 3) + (x << 1) + c - '0';\n      |            ^~~~~~~\n",
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

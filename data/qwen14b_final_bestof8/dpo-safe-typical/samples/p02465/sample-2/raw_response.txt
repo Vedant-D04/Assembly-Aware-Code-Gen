@@ -1,0 +1,69 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can optimize the C++ code by avoiding the use of `set_difference` and implementing a more efficient algorithm that directly compares elements of the two input arrays. This approach minimizes the number of function calls and reduces the overhead associated with using the standard library functions.
+
+Here’s a brief explanation of the changes made:
+
+1. **Avoid using `set_difference`**: The original code uses `set_difference`, which involves multiple function calls and additional overhead. By implementing the set difference manually, we can reduce the number of instructions executed.
+2. **Optimize input reading**: Instead of using the generic `>>` operator for input, we can read the input directly into the arrays. This avoids the overhead of repeated function calls and memory management.
+3. **Direct comparison of elements**: We iterate through both arrays simultaneously, comparing elements and printing the ones that are unique to the first array (`A`).
+
+Here is the optimized C++ code:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main(){
+    ios::sync_with_stdio(false);
+    cin.tie(0);
+
+    int n;
+    cin >> n;
+    vector<int> a(n);
+    for(auto& ai : a) cin >> ai;
+
+    int m;
+    cin >> m;
+    vector<int> b(m);
+    for(auto& bi : b) cin >> bi;
+
+    int i = 0, j = 0;
+    while(i < n && j < m){
+        if(a[i] == b[j]){
+            ++i;
+            ++j;
+        }
+        else if(a[i] < b[j]){
+            cout << a[i] << '\n';
+            ++i;
+        }
+        else{
+            ++j;
+        }
+    }
+
+    // Print remaining elements of A
+    while(i < n){
+        cout << a[i] << '\n';
+        ++i;
+    }
+
+    return 0;
+}
+```
+
+### Explanation of the Optimized Code:
+1. **Input Reading**:
+   - Read the size of `A` and its elements.
+   - Read the size of `B` and its elements.
+
+2. **Two-pointer Technique**:
+   - Initialize two pointers `i` and `j` to traverse arrays `A` and `B`, respectively.
+   - While both pointers are within their respective bounds:
+     - If `a[i] == b[j]`, increment both pointers since this element is common to both sets.
+     - If `a[i] < b[j]`, print `a[i]` and increment `i` because `a[i]` is not in `B`.
+     - If `a[i] > b[j]`, increment `j` to move to the next element in `B`.
+
+3. **Print Remaining Elements**:
+   - After exiting the loop, any remaining elements in `A` (from position `i` to the end) are printed since they are not in `B`.
+
+By directly comparing elements and avoiding the use of `set_difference`, the optimized code has fewer function calls and less overhead, leading to a reduction in the weighted static assembly instruction count.

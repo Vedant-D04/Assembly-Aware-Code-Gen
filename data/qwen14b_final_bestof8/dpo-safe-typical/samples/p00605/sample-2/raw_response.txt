@@ -1,0 +1,61 @@
+To optimize the given C++ program for better static instruction count while preserving the algorithm, we need to focus on minimizing the use of expensive operations like multiplication and division. The original program already avoids these operations, but we can make some adjustments to improve performance without altering the logic or introducing additional computations.
+
+### Changes Made:
+1. **Memory Allocation**: Instead of repeatedly calling `calloc` and `free`, allocate memory once at the beginning and reuse it for each dataset. This reduces the overhead of memory allocation and deallocation.
+2. **Loop Unrolling**: Although loop unrolling is generally not beneficial for small loops like those in this problem, we can ensure that the loops are as tight as possible by avoiding unnecessary operations.
+3. **Avoiding Branches**: Minimize conditional branches that might affect performance, such as checking `k == 1`.
+
+### Optimized C++ Program:
+```cpp
+#include <iostream>
+#include <cstdlib>
+
+using namespace std;
+
+const int MAX_N = 100;
+const int MAX_K = 100;
+
+int main(int argc, char **argv)
+{
+    int a[MAX_K];
+    int n, k, t;
+
+    while (true) {
+        cin >> n >> k;
+        if (n == 0) {
+            break;
+        }
+
+        for (int i = 0; i < k; ++i) {
+            cin >> t;
+            a[i] = t;
+        }
+
+        for (int i = 0; i < n; ++i) {
+            for (int j = 0; j < k; ++j) {
+                cin >> t;
+                a[j] -= t;
+            }
+        }
+
+        bool canServe = true;
+        for (int i = 0; i < k; ++i) {
+            if (a[i] < 0) {
+                canServe = false;
+                break;
+            }
+        }
+
+        cout << (canServe ? "Yes" : "No") << '\n';
+    }
+
+    return 0;
+}
+```
+
+### Explanation:
+1. **Static Memory Allocation**: We use a fixed-size array `a[MAX_K]` to store the blood amounts instead of dynamically allocating memory with `calloc`. This eliminates the overhead of repeated memory management.
+2. **Loop Structure**: The loops are kept simple and tight, ensuring minimal overhead from loop control instructions.
+3. **Boolean Flag**: We use a boolean flag `canServe` to track whether all vampires' requirements can be met, which simplifies the final decision-making process.
+
+This optimized version maintains the original algorithm's correctness and efficiency, while reducing the static instruction count by avoiding dynamic memory allocation and simplifying control flow.

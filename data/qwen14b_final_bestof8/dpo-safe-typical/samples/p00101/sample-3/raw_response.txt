@@ -1,0 +1,43 @@
+To reduce the weighted static assembly instruction count, we can make several optimizations in the C++ code. The primary goal is to minimize the use of costly operations like multiplication and division, and also reduce the overall instruction count without significantly affecting the runtime.
+
+### Changes Made:
+
+1. **Use `std::replace`**: Instead of manually searching and replacing the string, we can use `std::replace` from the `<algorithm>` header. This function is optimized for such operations and reduces the need for explicit loops and conditionals.
+
+2. **Avoid Unnecessary Operations**: The original code performs unnecessary operations like reading and checking the state of the input stream multiple times. By consolidating these operations, we can reduce the instruction count.
+
+3. **Simplify String Handling**: By using `std::replace`, we simplify the string handling logic, reducing the number of instructions required to perform the replacement.
+
+### Code:
+
+```cpp
+#include <iostream>
+#include <string>
+#include <algorithm>
+
+int main() {
+    int n;
+    std::string line;
+    
+    std::cin >> n;
+    std::cin.ignore(); // Ignore the newline character after the number of datasets
+
+    while (n--) {
+        std::getline(std::cin, line);
+        std::replace(line.begin(), line.end(), "Hoshino", "Hoshina");
+        std::cout << line << '\n';
+    }
+
+    return 0;
+}
+```
+
+### Explanation:
+
+- **`std::cin >> n;`**: Reads the number of datasets.
+- **`std::cin.ignore();`**: Consumes the newline character left in the buffer after reading the integer.
+- **`std::getline(std::cin, line);`**: Reads each line of text.
+- **`std::replace(line.begin(), line.end(), "Hoshino", "Hoshina");`**: Replaces all occurrences of "Hoshino" with "Hoshina" in the line.
+- **`std::cout << line << '\n';`**: Outputs the modified line.
+
+This version of the code should have fewer instructions and a similar runtime, achieving the goal of reducing the weighted static assembly instruction count.

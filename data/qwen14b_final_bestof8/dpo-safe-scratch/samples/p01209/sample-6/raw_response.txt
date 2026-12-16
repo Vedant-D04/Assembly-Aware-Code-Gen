@@ -1,0 +1,41 @@
+```cpp
+#include <iostream>
+#include <string>
+#include <cmath>
+
+int main() {
+    long long n, m;
+    while (std::cin >> n >> m && !(n == 0 && m == 0)) {
+        long long count = 0;
+        long long currentPower = n;
+        long long totalM = 0;
+        
+        // Convert M from base N to base 10
+        std::string mStr = std::to_string(m);
+        for (int i = mStr.size() - 1; i >= 0; --i) {
+            if (mStr[i] >= 'A') {
+                totalM += (mStr[i] - 'A' + 10) * std::pow(n, mStr.size() - 1 - i);
+            } else {
+                totalM += (mStr[i] - '0') * std::pow(n, mStr.size() - 1 - i);
+            }
+        }
+
+        // Calculate the number of trailing zeros
+        while (currentPower <= totalM) {
+            count += totalM / currentPower;
+            currentPower *= n;
+        }
+
+        std::cout << count << std::endl;
+    }
+    return 0;
+}
+```
+
+### Explanation:
+- **Input Handling**: The program reads multiple lines of input until it encounters `0 0`.
+- **Base Conversion**: For each input, the string representation of `M` in base `N` is converted to a base 10 integer.
+- **Trailing Zeros Calculation**: The number of trailing zeros in base `N` is determined by counting how many times `N`, `N^2`, `N^3`, etc., divide the factorial of `M`.
+- **Output**: For each input pair, the program outputs the number of trailing zeros in the factorial of `M` in base `N`.
+
+This approach ensures that the program efficiently calculates the number of trailing zeros for large values of `M` represented in various bases.

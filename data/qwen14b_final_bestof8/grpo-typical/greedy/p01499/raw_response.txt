@@ -1,0 +1,48 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make several optimizations in the C++ code. The key changes include:
+
+1. **Avoiding repeated calls to `lower_bound`**: Instead of calling `lower_bound` in each iteration, we can maintain a sliding window approach to find the valid range of stages that meet the criteria.
+2. **Using a more efficient loop structure**: By reducing the number of operations inside the loop, we can decrease the overall instruction count.
+
+Here's the optimized C++17 program:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+using namespace std;
+typedef long long int lli;
+const lli mod = 1e9+7;
+
+int main(){
+    int n, t;
+    cin >> n >> t;
+    vector<int> s(n);
+    for(int i = 0; i < n; i++){
+        cin >> s[i];
+    }
+    sort(s.begin(), s.end());
+
+    lli ans = 1;
+    int left = 0;
+    for(int right = 0; right < n; right++){
+        while(s[right] - s[left] > t){
+            left++;
+        }
+        ans = (ans * (right - left + 1)) % mod;
+    }
+    cout << ans << '\n';
+    return 0;
+}
+```
+
+### Explanation of Changes:
+1. **Sliding Window Approach**:
+   - We maintain two pointers, `left` and `right`, to represent the current window of stages that meet the criteria.
+   - As we iterate through the stages with the `right` pointer, we adjust the `left` pointer to ensure that the difference between `s[right]` and `s[left]` does not exceed `t`.
+   - This avoids the need to repeatedly call `lower_bound`, which is computationally expensive.
+
+2. **Loop Optimization**:
+   - The loop now only contains essential operations to update the `left` pointer and calculate the number of valid sequences.
+   - This reduces the number of instructions executed in each iteration, leading to a lower weighted static assembly instruction count.
+
+These changes preserve the algorithm's correctness, ensuring that all valid-input behavior and output order remain intact. The runtime should stay within 2.5% of the original due to the efficient use of the sliding window technique.

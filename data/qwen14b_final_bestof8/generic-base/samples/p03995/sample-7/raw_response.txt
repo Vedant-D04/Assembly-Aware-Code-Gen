@@ -1,0 +1,70 @@
+To solve this problem, we need to ensure that the grid satisfies the given conditions after filling in the remaining cells. The key observation here is that the condition for a 2x2 subgrid implies that the diagonals of each 2x2 subgrid must have the same sum. This means that the values in the grid can be determined by the values at specific positions in a checkerboard pattern.
+
+Here's the step-by-step approach:
+
+1. **Checkerboard Pattern**: The grid can be divided into two sets of cells based on their parity (even or odd). Cells with even row and even column indices form one set, and cells with odd row and odd column indices form another set. Similarly, cells with even row and odd column indices, and cells with odd row and even column indices, form the other two sets. The values in these sets must be consistent with the given conditions.
+
+2. **Consistency Check**: We need to check if the given values are consistent with the checkerboard pattern. Specifically, for any two cells `(r1, c1)` and `(r2, c2)` that form a diagonal of a 2x2 subgrid, the difference `a[r1][c1] - a[r2][c2]` must be the same for all such pairs.
+
+3. **Implementation Details**: We will use arrays to store the differences for each of the four sets of cells. If any of these arrays contain conflicting values, it is impossible to fill the grid according to the conditions.
+
+Here is the complete C++17 implementation:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <unordered_map>
+
+using namespace std;
+
+int main() {
+    int R, C, N;
+    cin >> R >> C >> N;
+    
+    vector<int> diff1(100001, -1); // diff for even rows, even cols
+    vector<int> diff2(100001, -1); // diff for even rows, odd cols
+    vector<int> diff3(100001, -1); // diff for odd rows, even cols
+    vector<int> diff4(100001, -1); // diff for odd rows, odd cols
+    
+    for(int i = 0; i < N; ++i) {
+        int r, c, a;
+        cin >> r >> c >> a;
+        --r; --c; // Convert to 0-based index
+        
+        if(r % 2 == 0 && c % 2 == 0) { // even, even
+            if(diff1[c/2] == -1) {
+                diff1[c/2] = a;
+            } else if(diff1[c/2] != a) {
+                cout << "No" << endl;
+                return 0;
+            }
+        } else if(r % 2 == 0 && c % 2 == 1) { // even, odd
+            if(diff2[c/2] == -1) {
+                diff2[c/2] = a;
+            } else if(diff2[c/2] != a) {
+                cout << "No" << endl;
+                return 0;
+            }
+        } else if(r % 2 == 1 && c % 2 == 0) { // odd, even
+            if(diff3[c/2] == -1) {
+                diff3[c/2] = a;
+            } else if(diff3[c/2] != a) {
+                cout << "No" << endl;
+                return 0;
+            }
+        } else { // odd, odd
+            if(diff4[c/2] == -1) {
+                diff4[c/2] = a;
+            } else if(diff4[c/2] != a) {
+                cout << "No" << endl;
+                return 0;
+            }
+        }
+    }
+    
+    cout << "Yes" << endl;
+    return 0;
+}
+```
+
+This implementation reads the input, checks the consistency of the given values with the checkerboard pattern, and prints "Yes" if it is possible to fill the grid according to the conditions, otherwise "No". The solution ensures minimal operations and efficient memory usage, making it suitable for large inputs within the given constraints.

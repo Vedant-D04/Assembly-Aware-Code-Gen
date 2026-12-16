@@ -1,0 +1,177 @@
+{
+  "problem_id": "p00101",
+  "seed_count": 124.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 139,
+      "input_tokens": 295,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 70,
+      "weighted_instruction_count": 70.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "Hoshina\nHashino\nMasayuki\n",
+          "expected_excerpt": "Hoshina\nHashino\nMasayuki Hoshina was the grandson of Ieyasu Tokugawa.\n"
+        }
+      ],
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 220,
+      "input_tokens": 295,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 97.0,
+      "count_reduction_percent": 21.774193548387096,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 0.9893762441641554,
+      "paired_interval_95": [
+        0.9841873262873045,
+        0.992634351729303
+      ],
+      "arm": "sample",
+      "draw": 1,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 148,
+        "generated_total": 150,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": false,
+        "first_failure": {
+          "test": "generated-035",
+          "status": "ok",
+          "input_excerpt": "3\nhosHino\nHishano\nMasayuki Hoshino wds eht graodwor of Heyasu Tokugawa.\n",
+          "expected_excerpt": "hosHino\nHishano\nMasayuki Hoshina wds eht graodwor of Heyasu Tokugawa.\n",
+          "actual_excerpt": "hosHina\nHishano\nMasayuki Hoshina wds eht graodwor of Heyasu Tokugawa.\n"
+        }
+      }
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 165,
+      "input_tokens": 295,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 72,
+      "weighted_instruction_count": 72.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "Hoshiao\nHashino\nMasayuki Hoshiao was the grandson of Ieyasu Tokugawa.\n",
+          "expected_excerpt": "Hoshina\nHashino\nMasayuki Hoshina was the grandson of Ieyasu Tokugawa.\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 97,
+      "input_tokens": 295,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 35,
+      "weighted_instruction_count": 35.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "Hoshin\nHashino\nMasayuki Hoshin was the grandson of Ieyasu Tokugawa.\n",
+          "expected_excerpt": "Hoshina\nHashino\nMasayuki Hoshina was the grandson of Ieyasu Tokugawa.\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 128,
+      "input_tokens": 295,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 56,
+      "weighted_instruction_count": 56.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "Hoshiao\nHashino\nMasayuki\n",
+          "expected_excerpt": "Hoshina\nHashino\nMasayuki Hoshina was the grandson of Ieyasu Tokugawa.\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 117,
+      "input_tokens": 295,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00101/sample-5/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00101/sample-5/solution.cpp:8:25: error: \u2018strlen\u2019 was not declared in this scope\n    8 |                 int len=strlen(s);\n      |                         ^~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00101/sample-5/solution.cpp:2:1: note: \u2018strlen\u2019 is defined in header \u2018<cstring>\u2019; did you forget to \u2018#include <cstring>\u2019?\n    1 | #include<stdio.h>\n  +++ |+#include <cstring>\n    2 | int main(){\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00101/sample-5/solution.cpp:10:29: error: \u2018strncmp\u2019 was not declared in this scope\n   10 |                         if(!strncmp(&s[i],\"Hoshino\",7)){\n      |                             ^~~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00101/sample-5/solution.cpp:10:29: note: \u2018strncmp\u2019 is defined in header \u2018<cstring>\u2019; did you forget to \u2018#include <cstring>\u2019?\n",
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 189,
+      "input_tokens": 295,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 75.0,
+      "count_reduction_percent": 39.516129032258064,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 0.9883878831870263,
+      "paired_interval_95": [
+        0.9830077825515793,
+        0.9945751411304552
+      ],
+      "arm": "sample",
+      "draw": 6,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 150,
+        "generated_total": 150,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 151,
+      "input_tokens": 295,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00101/sample-7/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00101/sample-7/solution.cpp:8:31: error: \u2018strlen\u2019 was not declared in this scope\n    8 |                 for(int i=0;i<strlen(T);i++){\n      |                               ^~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00101/sample-7/solution.cpp:2:1: note: \u2018strlen\u2019 is defined in header \u2018<cstring>\u2019; did you forget to \u2018#include <cstring>\u2019?\n    1 | #include <cstdio>\n  +++ |+#include <cstring>\n    2 | char T[1005];\n",
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 103,
+      "input_tokens": 295,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00101/sample-8/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00101/sample-8/solution.cpp:8:29: error: \u2018strncmp\u2019 was not declared in this scope\n    8 |                         if(!strncmp(s+i,\"Hoshino\",7)){\n      |                             ^~~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00101/sample-8/solution.cpp:2:1: note: \u2018strncmp\u2019 is defined in header \u2018<cstring>\u2019; did you forget to \u2018#include <cstring>\u2019?\n    1 | #include <cstdio>\n  +++ |+#include <cstring>\n    2 | char s[1001];\n",
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

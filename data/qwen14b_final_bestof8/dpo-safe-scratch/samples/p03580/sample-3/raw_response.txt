@@ -1,0 +1,57 @@
+To solve this problem, we need to find the maximum number of valid operations Snuke can perform on the given string `s` of length `N`. Each operation involves choosing three consecutive cells where the first and third cells contain tokens (i.e., '1'), and the middle cell does not contain a token (i.e., '0'). After performing the operation, the middle cell gets a token, and the tokens in the first and third cells are removed.
+
+Here's a step-by-step approach to solve the problem:
+
+1. **Initialize Counters**: We'll use counters to keep track of the number of tokens ('1') and the number of valid operations.
+
+2. **Iterate Through the String**: We'll iterate through the string in steps of three characters at a time. For each triplet, we'll check if it forms a valid operation.
+
+3. **Check Validity**: For each triplet (X, Y, Z):
+   - If X and Z are '1' and Y is '0', then we can perform an operation.
+   - After performing the operation, we update the counts accordingly.
+
+4. **Count Operations**: We'll count how many such valid operations we can perform.
+
+5. **Output the Result**: Finally, we'll print the total number of operations performed.
+
+Here's the complete C++17 code to solve the problem:
+
+```cpp
+#include <iostream>
+#include <string>
+
+int main() {
+    int N;
+    std::string s;
+    std::cin >> N >> s;
+
+    int operations = 0;
+
+    // Iterate through the string in steps of 3
+    for (int i = 0; i <= N - 3; ++i) {
+        if (s[i] == '1' && s[i + 1] == '0' && s[i + 2] == '1') {
+            // Perform the operation
+            operations++;
+            // Update the string after the operation
+            s[i] = '0';
+            s[i + 2] = '0';
+            s[i + 1] = '1';
+            // Move the index forward to avoid overlapping operations
+            i += 2;
+        }
+    }
+
+    std::cout << operations << std::endl;
+
+    return 0;
+}
+```
+
+### Explanation:
+- **Initialization**: We read the input values `N` and `s`.
+- **Loop Through String**: We loop through the string from the start to `N-3` because we need at least three characters to form a triplet.
+- **Check Triplet**: For each triplet, we check if it matches the pattern '101'. If it does, we increment the operation count and update the string accordingly.
+- **Update Index**: After performing an operation, we skip the next two characters by incrementing the index by 2 to avoid overlapping operations.
+- **Output**: Finally, we print the total number of operations.
+
+This approach ensures that we maximize the number of operations by always checking and performing valid triplets in sequence. The time complexity is O(N), which is efficient given the constraints.

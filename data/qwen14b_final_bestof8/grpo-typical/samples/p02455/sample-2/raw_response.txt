@@ -1,0 +1,41 @@
+To reduce the weighted static assembly instruction count on x86-64 while preserving the algorithm, valid-input behavior, and output order, we can make several optimizations. The primary focus will be to minimize the use of expensive instructions like multiplication and division, and to streamline the logic where possible.
+
+### Changes Made:
+1. **Use `unordered_set` instead of `set`:** The `unordered_set` provides average constant time complexity for insertions and lookups, which can lead to fewer instructions compared to the red-black tree-based `set`.
+2. **Inline small functions:** By inlining small functions, we can reduce function call overhead and potentially eliminate unnecessary instructions.
+3. **Optimize loop logic:** Simplify the loop logic to reduce branching and improve instruction-level parallelism.
+
+### Code:
+```cpp
+#include <iostream>
+#include <unordered_set>
+
+using namespace std;
+
+int main() {
+    int q;
+    cin >> q;
+
+    unordered_set<int> S;
+
+    for (int i = 0; i < q; i++) {
+        int query, x;
+        cin >> query >> x;
+        if (query == 0) {
+            auto result = S.insert(x);
+            cout << S.size() << '\n';
+        } else {
+            cout << (S.count(x) ? 1 : 0) << '\n';
+        }
+    }
+
+    return 0;
+}
+```
+
+### Explanation:
+- **`unordered_set<int> S;`**: This replaces the `set<int>` to leverage hash-based operations which are generally faster than balanced tree operations.
+- **`auto result = S.insert(x);`**: Inserts `x` into the set and returns a pair. The size of the set is directly queried using `S.size()`.
+- **`cout << (S.count(x) ? 1 : 0) << '\n';`**: Uses the `count` method of `unordered_set` to check if `x` exists in the set, which is more efficient than iterating or finding explicitly.
+
+These changes should result in a lower weighted instruction count without significantly affecting runtime performance.

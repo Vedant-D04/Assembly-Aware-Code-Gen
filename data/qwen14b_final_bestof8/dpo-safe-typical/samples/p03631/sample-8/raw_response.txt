@@ -1,0 +1,33 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3 while preserving the algorithm, valid-input behavior, output order, and keeping runtime within 2.5% of the original, we can rewrite the program to use integer arithmetic instead of string operations. This change will reduce the number of instructions significantly, particularly those related to memory operations and function calls.
+
+### Changes Made:
+1. **Integer Arithmetic**: Instead of reading the input as a string, we read it as an integer and perform digit extraction using arithmetic operations.
+2. **Comparison**: Directly compare the extracted digits to determine if the number is a palindrome.
+
+### What Must Stay Correct:
+1. **Algorithm**: The logic to check if a three-digit number is a palindrome must remain unchanged.
+2. **Valid-Input Behavior**: The program must correctly handle all inputs within the range [100, 999].
+3. **Output Order**: The output must be "Yes" for palindromic numbers and "No" for non-palindromic numbers.
+4. **Runtime**: The runtime must remain within 2.5% of the original.
+
+Here's the revised C++17 program:
+
+```cpp
+#include <iostream>
+
+using namespace std;
+
+int main(){
+    int n;
+    cin >> n;
+    int hundreds = n / 100;
+    int units = n % 10;
+    string result = "No";
+    if(hundreds == units){
+        result = "Yes";
+    }
+    cout << result << '\n';
+}
+```
+
+This version of the program uses integer arithmetic to extract the first and last digits of the number and compares them. This approach reduces the number of instructions related to string manipulation and function calls, leading to a lower weighted static assembly instruction count.

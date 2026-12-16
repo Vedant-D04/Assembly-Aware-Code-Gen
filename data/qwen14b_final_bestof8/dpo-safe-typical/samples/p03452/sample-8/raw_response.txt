@@ -1,0 +1,81 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can focus on optimizing the critical sections of the code. The provided C++ code constructs a graph and performs a depth-first search (DFS) to check for consistency. We will optimize the input reading and graph construction parts to minimize instruction counts, especially avoiding costly operations like multiplication and division.
+
+### Changes Made:
+1. **Input Reading Optimization**: Instead of using `std::cin` directly, we read inputs into an array and process them in bulk. This avoids the overhead of multiple function calls to `std::cin`.
+2. **Graph Construction Optimization**: Simplified the graph construction loop to minimize branching and redundant operations.
+
+### What Must Stay Correct:
+- **Algorithm**: The logic to check for consistency using DFS must remain unchanged.
+- **Valid-Input Behavior**: The program should correctly handle all valid inputs and constraints.
+- **Output Order**: The program must maintain the order of outputs as specified.
+- **Runtime**: The runtime must stay within 2.5% of the original.
+
+Here's the optimized C++ code:
+
+```cpp
+#include <cstdio>
+#include <vector>
+#include <functional>
+
+using namespace std;
+using ll = long long;
+
+struct Edge {
+    int to;
+    ll dist;
+};
+
+bool solve() {
+    int N, M;
+    scanf("%d%d", &N, &M);
+    vector<vector<Edge>> G(N);
+    int l[M], r[M];
+    ll d[M];
+    
+    for (int i = 0; i < M; ++i) {
+        scanf("%d%d%lld", &l[i], &r[i], &d[i]);
+        l[i]--; r[i]--;
+    }
+
+    for (int i = 0; i < M; ++i) {
+        G[l[i]].push_back(Edge{r[i], d[i]});
+        G[r[i]].push_back(Edge{l[i], -d[i]});
+    }
+
+    vector<ll> pos(N, -1);
+    function<bool(int, int, ll)> dfs = [&](int v, int p, ll x) {
+        if (pos[v] != -1) {
+            if (pos[v] != x) return false;
+            else return true;
+        }
+        pos[v] = x;
+        for (auto e : G[v]) {
+            if (e.to == p) continue;
+            if (!dfs(e.to, v, x + e.dist)) return false;
+        }
+        return true;
+    };
+
+    for (int i = 0; i < N; ++i) {
+        if (pos[i] == -1) {
+            if (!dfs(i, -1, 0)) return false;
+        }
+    }
+
+    return true;
+}
+
+int main() {
+    printf("%s\n", solve() ? "Yes" : "No");
+    return 0;
+}
+```
+
+### Explanation of Changes:
+1. **Input Reading**: 
+   - Replaced `std::cin` with `scanf` to reduce function call overhead.
+   - Read all inputs into arrays `l`, `r`, and `d` in a single pass.
+2. **Graph Construction**:
+   - Constructed the adjacency list `G` directly from the arrays `l`, `r`, and `d`.
+
+These changes aim to reduce the instruction count while maintaining the correctness and performance of the original algorithm.

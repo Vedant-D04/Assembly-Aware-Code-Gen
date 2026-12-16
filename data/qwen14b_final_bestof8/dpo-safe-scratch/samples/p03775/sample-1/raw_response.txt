@@ -1,0 +1,27 @@
+```cpp
+#include <iostream>
+#include <cmath>
+using namespace std;
+
+int main() {
+    long long N;
+    cin >> N;
+    
+    // Find the smallest factor of N greater than or equal to sqrt(N)
+    long long min_digits = 10; // Maximum possible digits for numbers <= 10^10
+    for(long long i = static_cast<long long>(sqrt(N)); i >= 1; --i) {
+        if(N % i == 0) {
+            long long A = i;
+            long long B = N / i;
+            int digits_A = static_cast<int>(log10(A)) + 1;
+            int digits_B = static_cast<int>(log10(B)) + 1;
+            min_digits = min(min_digits, max(digits_A, digits_B));
+        }
+    }
+    
+    cout << min_digits << endl;
+    return 0;
+}
+```
+
+This C++ program reads an integer \( N \) from standard input and calculates the minimum value of \( F(A, B) \) where \( A \times B = N \). The function \( F(A, B) \) is defined as the maximum of the number of digits in \( A \) and \( B \). The program iterates through all factors of \( N \) starting from the largest factor less than or equal to \( \sqrt{N} \) downwards, calculating the number of digits for each pair \( (A, B) \) and keeping track of the minimum value of \( F(A, B) \). Finally, it outputs this minimum value.

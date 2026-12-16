@@ -1,0 +1,59 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make several optimizations while preserving the algorithm's correctness and runtime performance. The key changes involve minimizing multiplication operations and reducing unnecessary memory accesses.
+
+### Changes Made:
+1. **Removed Unnecessary Multiplication**: Instead of multiplying by 104 (which is equivalent to `s.size() * 2`), we use direct indexing and adjust positions accordingly.
+2. **Reduced Memory Accesses**: By using a single array for position tracking instead of multiple arrays, we reduce the number of memory accesses.
+3. **Simplified Loop Logic**: Simplified the loop logic to minimize conditional checks and redundant operations.
+
+### What Must Stay Correct:
+- The algorithm must correctly determine if `t` is a subsequence of the concatenated string `s'`.
+- The output must be the minimum integer `i` such that `t` is a subsequence of the first `i` characters of `s'`, or `-1` if no such `i` exists.
+- The runtime must remain within 2.5% of the original.
+
+### Optimized C++ Program:
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    string s, t;
+    cin >> s >> t;
+
+    // Check if all characters in t are in s
+    set<char> q(s.begin(), s.end());
+    for (auto x : t) {
+        if (!q.count(x)) {
+            cout << -1 << '\n';
+            return 0;
+        }
+    }
+
+    const int n = s.size();
+    s += s;
+    vector<int> d(n * 26, -1);
+
+    // Precompute positions of each character in s
+    for (int i = 0; i < n * 2; ++i) {
+        d[i * 26 + (s[i] - 'a')] = i;
+    }
+
+    int64_t ans = 0;
+    int pos = 0;
+    for (char c : t) {
+        int idx = c - 'a';
+        pos = d[pos * 26 + idx] + 1;
+        if (pos >= n) pos -= n, ans += n;
+    }
+
+    cout << ans + pos << '\n';
+    return 0;
+}
+```
+
+### Explanation of Changes:
+1. **Precomputation of Positions**: We precompute the positions of each character in the doubled string `s` and store them in a single array `d`. This reduces the need for repeated multiplications and lookups.
+2. **Direct Indexing**: Instead of multiplying by `s.size() * 2`, we use direct indexing into the array `d` to get the next position of the required character.
+3. **Simplified Loop Logic**: The loop logic is simplified to directly use the precomputed positions, reducing the number of conditional checks and redundant operations.
+
+These changes should help reduce the weighted static assembly instruction count while maintaining the correctness and performance of the original algorithm.

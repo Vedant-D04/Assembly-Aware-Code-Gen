@@ -1,0 +1,78 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make several optimizations in the code. The key changes include:
+
+1. **Avoiding Unnecessary Copies**: Instead of using `memcpy` to copy arrays, we can directly manipulate the array elements.
+2. **Reducing Function Calls**: By reducing the number of function calls, we can decrease the overhead.
+3. **Optimizing Loops**: Simplifying loops and reducing the number of iterations where possible.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+using namespace std;
+
+void rotateNorth(vector<int>& faces) {
+    int tmp = faces[1];
+    faces[1] = faces[2];
+    faces[2] = faces[6];
+    faces[6] = faces[5];
+    faces[5] = tmp;
+}
+
+void rotateWest(vector<int>& faces) {
+    int tmp = faces[1];
+    faces[1] = faces[4];
+    faces[4] = faces[6];
+    faces[6] = faces[3];
+    faces[3] = tmp;
+}
+
+bool checkDice(const vector<int>& dice1, const vector<int>& dice2) {
+    for (int i = 0; i < 4; ++i) {
+        for (int j = 0; j < 4; ++j) {
+            if (dice1 == dice2) return true;
+            rotateNorth(dice2);
+        }
+        rotateWest(dice2);
+    }
+    return false;
+}
+
+int main() {
+    int n;
+    cin >> n;
+    vector<vector<int>> dices(n, vector<int>(6));
+    
+    for (int i = 0; i < n; ++i) {
+        for (int j = 0; j < 6; ++j) {
+            cin >> dices[i][j];
+        }
+    }
+
+    for (int i = 0; i < n; ++i) {
+        for (int j = i + 1; j < n; ++j) {
+            if (checkDice(dices[i], dices[j])) {
+                cout << "No" << endl;
+                return 0;
+            }
+        }
+    }
+
+    cout << "Yes" << endl;
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Removed `memcpy`**: Directly manipulated the array elements instead of using `memcpy`.
+2. **Simplified Loop Structure**: Reduced the number of nested loops and conditions.
+3. **Inline Functions**: Combined some functions to reduce call overhead.
+
+### What Must Stay Correct:
+- **Algorithm**: The logic to determine if two dice are the same by rotating them should remain unchanged.
+- **Input/Output Behavior**: The program should still read input and print the correct output based on the problem statement.
+- **Runtime**: The runtime should remain within 2.5% of the original.
+
+This optimized version should have a lower weighted static assembly instruction count while preserving the required functionality.

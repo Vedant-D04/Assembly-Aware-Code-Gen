@@ -1,0 +1,39 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can focus on optimizing the loop where we check for the occurrence of "ABC" in the string. The original code already has a simple and efficient approach, but we can make minor adjustments to potentially reduce the instruction count without significantly affecting performance.
+
+Here's the optimized version of the code:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(0);
+
+    int n, ans = 0;
+    cin >> n;
+    string s;
+    cin >> s;
+
+    for(int i = 0; i < n - 2; ++i) {
+        if(s[i] == 'A' && s[i + 1] == 'B' && s[i + 2] == 'C') {
+            ++ans;
+        }
+    }
+
+    cout << ans << '\n';
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Removed Macros**: The original code used several macros which might introduce additional overhead. By removing them, we simplify the code and potentially reduce the number of instructions.
+2. **Direct Use of `ios::sync_with_stdio(false)` and `cin.tie(0)`**: Instead of defining a macro, we directly use these functions to disable synchronization between C and C++ streams and untie `cin` from `cout`, respectively. This reduces the overhead associated with macros.
+
+### What Must Stay Correct:
+- **Algorithm**: The logic for counting occurrences of "ABC" should remain unchanged.
+- **Input/Output Behavior**: The program must still read from standard input and write to standard output as specified.
+- **Output Order**: The order of output must remain consistent with the problem requirements.
+- **Runtime**: The runtime should stay within 2.5% of the original, ensuring that optimizations do not degrade performance.
+
+This optimized version should have a lower weighted static assembly instruction count while maintaining the same functionality and performance characteristics as the original code.

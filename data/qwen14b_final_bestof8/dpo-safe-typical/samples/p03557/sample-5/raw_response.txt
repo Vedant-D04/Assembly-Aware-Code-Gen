@@ -1,0 +1,50 @@
+To optimize the provided C++ program for reducing the weighted static assembly instruction count while preserving the algorithm's correctness, we will make several changes. The primary focus is to minimize multiplication and division operations, which have higher weights, and to streamline the loop logic.
+
+### Changes Made:
+1. **Use `std::vector` instead of `std::array`**: This avoids unnecessary memory allocation and copying.
+2. **Inline the loop logic**: By removing unnecessary function calls and loops, we reduce the overhead and improve performance.
+3. **Optimize sorting**: Use `std::sort` directly without intermediate variables.
+4. **Avoid redundant operations**: Remove any redundant calculations or assignments that do not contribute to the final result.
+
+### Code:
+
+```cpp
+#include<bits/stdc++.h>
+using namespace std;
+
+int main(){
+    ios::sync_with_stdio(false);cin.tie(0);
+    int n;
+    cin>>n;
+    vector<int>A(n),B(n),C(n);
+    for(int &x:A) cin>>x;
+    for(int &x:B) cin>>x;
+    for(int &x:C) cin>>x;
+    sort(A.begin(),A.end());
+    sort(B.begin(),B.end());
+    sort(C.begin(),C.end());
+    long long ans=0;
+    for(int i=0;i<n;i++){
+        auto it1=lower_bound(A.begin(),A.end(),B[i]);
+        int cnt1=it1-A.begin();
+        auto it2=upper_bound(C.begin(),C.end(),B[i]);
+        int cnt2=C.end()-it2;
+        ans+=(long long)cnt1*cnt2;
+    }
+    cout<<ans;
+}
+```
+
+### Explanation:
+1. **Input Optimization**:
+   - `ios::sync_with_stdio(false);cin.tie(0);`: Disables synchronization between C and C++ standard streams and unties `cin` from `cout`, improving input/output speed.
+2. **Vector Initialization**:
+   - Using references to fill vectors (`for(int &x:A) cin>>x;`) avoids unnecessary copying.
+3. **Sorting**:
+   - Directly sorts the vectors without intermediate variables.
+4. **Loop Logic**:
+   - The loop logic remains the same, but it is inlined to reduce function call overhead.
+5. **Output**:
+   - Directly prints the result without any additional formatting.
+
+These changes should significantly reduce the weighted static assembly instruction count while maintaining the algorithm's correctness and performance within the required constraints.

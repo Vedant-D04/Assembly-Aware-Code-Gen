@@ -1,0 +1,192 @@
+{
+  "problem_id": "p00605",
+  "seed_count": 105.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 510,
+      "input_tokens": 508,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 911.0,
+      "count_reduction_percent": -767.6190476190476,
+      "arm": "greedy",
+      "draw": 0,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 74,
+        "generated_total": 74,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 202,
+      "input_tokens": 508,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 353.0,
+      "count_reduction_percent": -236.1904761904762,
+      "arm": "sample",
+      "draw": 1,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 74,
+        "generated_total": 74,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 365,
+      "input_tokens": 508,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 452.0,
+      "count_reduction_percent": -330.4761904761905,
+      "arm": "sample",
+      "draw": 2,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 74,
+        "generated_total": 74,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 363,
+      "input_tokens": 508,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 682.0,
+      "count_reduction_percent": -549.5238095238095,
+      "arm": "sample",
+      "draw": 3,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 74,
+        "generated_total": 74,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 366,
+      "input_tokens": 508,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 465,
+      "weighted_instruction_count": 465.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "No\nNo\n",
+          "expected_excerpt": "Yes\nNo\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 354,
+      "input_tokens": 508,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 496.0,
+      "count_reduction_percent": -372.3809523809524,
+      "arm": "sample",
+      "draw": 5,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 74,
+        "generated_total": 74,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 432,
+      "input_tokens": 508,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 713.0,
+      "count_reduction_percent": -579.047619047619,
+      "arm": "sample",
+      "draw": 6,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 74,
+        "generated_total": 74,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 368,
+      "input_tokens": 508,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 642.0,
+      "count_reduction_percent": -511.42857142857144,
+      "arm": "sample",
+      "draw": 7,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 74,
+        "generated_total": 74,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 859,
+      "input_tokens": 508,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p00605/sample-8/solution.cpp: In lambda function:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p00605/sample-8/solution.cpp:39:9: error: \u2018queue\u2019 was not declared in this scope\n   39 |         queue<int> q;\n      |         ^~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p00605/sample-8/solution.cpp:4:1: note: \u2018std::queue\u2019 is defined in header \u2018<queue>\u2019; did you forget to \u2018#include <queue>\u2019?\n    3 | #include <algorithm>\n  +++ |+#include <queue>\n    4 | \n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p00605/sample-8/solution.cpp:39:15: error: expected primary-expression before \u2018int\u2019\n   39 |         queue<int> q;\n      |               ^~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p00605/sample-8/solution.cpp:40:9: error: \u2018q\u2019 was not declared in this scope\n   40 |         q.push(SOURCE);\n      |         ^\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p00605/sample-8/solution.cpp: In function \u2018bool canPrepareDinner(int, int, std::vector<int>&, std::vector<std::vector<int> >&)\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p00605/sample-8/solution.cpp:58:24: error: \u2018INT_MAX\u2019 was not declared in this scope\n   58 |         int pathFlow = INT_MAX;\n      |                        ^~~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p00605/sample-8/solution.cpp:4:1: note: \u2018INT_MAX\u2019 is defined in header \u2018<climits>\u2019; did you forget to \u2018#include <climits>\u2019?\n    3 | #include <algorithm>\n  +++ |+#include <climits>\n    4 | \n",
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

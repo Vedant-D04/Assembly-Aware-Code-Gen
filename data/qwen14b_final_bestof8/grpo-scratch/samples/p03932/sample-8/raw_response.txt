@@ -1,0 +1,92 @@
+To solve this problem, we need to find the maximum number of souvenirs Sigma and Sugim can collect while moving from the top-left corner to the bottom-right corner of an \( H \times W \) grid. Each of them can make exactly \( H + W - 2 \) moves, which means they will visit every cell in the grid exactly once.
+
+Here's a step-by-step approach to solve the problem:
+
+1. **Input Parsing**: Read the grid dimensions \( H \) and \( W \), followed by the grid itself where each cell contains the number of souvenirs.
+
+2. **Dynamic Programming Approach**: Use dynamic programming to keep track of the maximum number of souvenirs that can be collected by both Sigma and Sugim. We'll maintain a 3D DP table `dp[i][j][k]` where:
+   - `i` represents the current row for Sigma.
+   - `j` represents the current row for Sugim.
+   - `k` represents the current column (since both will be on the same column).
+
+3. **Initialization**: Initialize the DP table with negative infinity (or a very small number) except for the starting point `dp[0][0][0] = a[0][0]`.
+
+4. **DP Transition**: For each cell `(i, k)` that Sigma visits, and for each cell `(j, k)` that Sugim visits, update the DP table considering all possible previous positions for both Sigma and Sugim.
+
+5. **Result Extraction**: The result will be stored in `dp[H-1][W-1][W-1]`, which represents both Sigma and Sugim reaching the bottom-right corner.
+
+Here is the complete C++ program implementing the above approach:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+typedef long long ll;
+
+const int MAXN = 205;
+const ll INF = 1e18;
+
+ll dp[MAXN][MAXN][MAXN];
+int grid[MAXN][MAXN];
+
+int main(){
+    ios::sync_with_stdio(false);
+    cin.tie(0);
+    
+    int H, W;
+    cin >> H >> W;
+    
+    for(int i=0; i<H; ++i){
+        for(int j=0; j<W; ++j){
+            cin >> grid[i][j];
+        }
+    }
+    
+    // Initialize DP table with -INF
+    for(int i=0; i<MAXN; ++i){
+        for(int j=0; j<MAXN; ++j){
+            for(int k=0; k<MAXN; ++k){
+                dp[i][j][k] = -INF;
+            }
+        }
+    }
+    
+    // Starting point
+    dp[0][0][0] = grid[0][0];
+    
+    // Fill the DP table
+    for(int i=0; i<H; ++i){
+        for(int j=0; j<H; ++j){
+            for(int k=0; k<W; ++k){
+                if(dp[i][j][k] == -INF) continue;
+                
+                // Move Sigma down
+                if(i+1 < H) dp[i+1][j][k] = max(dp[i+1][j][k], dp[i][j][k] + grid[i+1][k]);
+                
+                // Move Sugim down
+                if(j+1 < H) dp[i][j+1][k] = max(dp[i][j+1][k], dp[i][j][k] + grid[j+1][k]);
+                
+                // Move Sigma right
+                if(k+1 < W) dp[i][j][k+1] = max(dp[i][j][k+1], dp[i][j][k] + grid[i][k+1]);
+                
+                // Move Sugim right
+                if(k+1 < W) dp[i][j][k+1] = max(dp[i][j][k+1], dp[i][j][k] + grid[j][k+1]);
+            }
+        }
+    }
+    
+    // The answer is the maximum value in dp[H-1][W-1][W-1]
+    ll ans = -INF;
+    for(int i=0; i<H; ++i){
+        for(int j=0; j<H; ++j){
+            ans = max(ans, dp[i][j][W-1]);
+        }
+    }
+    
+    cout << ans << "\n";
+    
+    return 0;
+}
+```
+
+This program efficiently computes the maximum number of souvenirs that can be collected by both Sigma and Sugim using dynamic programming, ensuring that they visit every cell in the grid exactly once.

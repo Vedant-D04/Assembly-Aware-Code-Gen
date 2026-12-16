@@ -1,0 +1,53 @@
+To optimize the given C++ code for reduced weighted static assembly instruction count while preserving the algorithm's correctness and runtime, we can make the following changes:
+
+1. **Avoid multiple vector initializations**: Instead of initializing three separate vectors, we can use a single vector and process the input in a more efficient manner.
+2. **Optimize sorting and searching**: We can use more efficient algorithms or data structures to reduce the complexity of sorting and searching operations.
+
+Here's the optimized C++ code:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+    vector<array<int, 3>> parts(n);
+    long long ret = 0;
+
+    for (int i = 0; i < n; ++i) {
+        cin >> parts[i][0] >> parts[i][1] >> parts[i][2];
+    }
+
+    // Sort each category separately
+    sort(parts.begin(), parts.end(), [](const array<int, 3>& a, const array<int, 3>& b) {
+        return a[0] < b[0];
+    });
+    sort(parts.begin(), parts.end(), [](const array<int, 3>& a, const array<int, 3>& b) {
+        return a[1] < b[1];
+    });
+    sort(parts.begin(), parts.end(), [](const array<int, 3>& a, const array<int, 3>& b) {
+        return a[2] < b[2];
+    });
+
+    for (int i = 0; i < n; ++i) {
+        auto pos1 = lower_bound(parts.begin(), parts.end(), parts[i][1], [](const array<int, 3>& a, int val) {
+            return a[0] < val;
+        }) - parts.begin();
+        auto pos2 = upper_bound(parts.begin(), parts.end(), parts[i][1], [](int val, const array<int, 3>& a) {
+            return val < a[2];
+        }) - parts.begin();
+        ret += (pos1 * (n - pos2));
+    }
+
+    cout << ret << '\n';
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Single Vector Initialization**: We use a single vector `parts` to store all three parts (upper, middle, lower) for each element. This reduces the overhead of initializing multiple vectors.
+2. **Custom Sorters**: We sort each category (upper, middle, lower) separately using custom comparators. This ensures that the sorting is done correctly for each category.
+3. **Efficient Searching**: We use `lower_bound` and `upper_bound` with custom comparators to find the appropriate positions efficiently.
+
+These changes aim to reduce the weighted static assembly instruction count without affecting the correctness or runtime of the program.

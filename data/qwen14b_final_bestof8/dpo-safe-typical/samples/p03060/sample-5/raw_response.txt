@@ -1,0 +1,36 @@
+To optimize the given C++ program, we need to reduce the weighted static assembly instruction count while maintaining the same functionality. The original program reads the number of gems, their values, and costs, then calculates the maximum possible value of \(X - Y\) where \(X\) is the sum of the values of the selected gems and \(Y\) is the sum of their costs. If the value of a gem is greater than its cost, it adds the difference to the answer.
+
+The key optimization involves avoiding unnecessary operations and reducing the complexity of the loops. Here's the optimized version of the program:
+
+```cpp
+#include<bits/stdc++.h>
+using namespace std;
+
+int main(){
+    int n;
+    cin >> n;
+    vector<int> v(n), c(n);
+    for(int i=0;i<n;++i) cin >> v[i];
+    for(int i=0;i<n;++i) cin >> c[i];
+
+    int ans = 0;
+    for(int i=0;i<n;++i){
+        if(v[i] > c[i]) ans += v[i] - c[i];
+    }
+
+    cout << ans << '\n';
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Removed Unnecessary Vector Reservations**: The original code reserved vectors of size 20 even if only `n` elements were needed. This was removed to save space and reduce initialization overhead.
+2. **Simplified Loop Initialization**: Changed the loop initialization from `rep(i, n)` to `for(int i=0;i<n;++i)` to make it more concise and potentially faster.
+3. **Removed Unused Macros and Templates**: The macros and template functions were not used in the final implementation, so they were removed to reduce the code size and potential for confusion.
+
+### What Must Stay Correct:
+- **Algorithm**: The core algorithm must remain unchanged. It should still calculate the maximum possible value of \(X - Y\).
+- **Input/Output Behavior**: The program must still read from standard input and write to standard output in the specified format.
+- **Runtime**: The runtime should remain within 2.5% of the original program.
+
+This optimized version maintains the original functionality while reducing the instruction count and simplifying the code structure.

@@ -1,0 +1,222 @@
+{
+  "problem_id": "p03775",
+  "seed_count": 125.0,
+  "difftest_ready": true,
+  "assembly": "full",
+  "candidates": [
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 453,
+      "input_tokens": 2166,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 59,
+      "weighted_instruction_count": 79.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_pass",
+          "wall_ms": 4.793442,
+          "child_cpu_ms": 2.5539999999928398
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "4\n",
+          "expected_excerpt": "7\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "5\n",
+          "expected_excerpt": "6\n"
+        }
+      ],
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 475,
+      "input_tokens": 2166,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p03775/sample-1/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p03775/sample-1/solution.cpp:28:28: error: no matching function for call to \u2018min(long int&, const int&)\u2019\n   28 |             minDigits = min(minDigits, max(b_digits, c_digits));\n      |                         ~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nIn file included from /usr/include/c++/11/bits/char_traits.h:39,\n                 from /usr/include/c++/11/ios:40,\n                 from /usr/include/c++/11/ostream:38,\n                 from /usr/include/c++/11/iostream:39,\n                 from /scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p03775/sample-1/solution.cpp:1:\n/usr/include/c++/11/bits/stl_algobase.h:230:5: note: candidate: \u2018template<class _Tp> constexpr const _Tp& std::min(const _Tp&, const _Tp&)\u2019\n  230 |     min(const _Tp& __a, const _Tp& __b)\n      |     ^~~\n/usr/include/c++/11/bits/stl_algobase.h:230:5: note:   template argument deduction/substitution failed:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p03775/sample-1/solution.cpp:28:28: note:   deduced conflicting types for parameter \u2018const _Tp\u2019 (\u2018long int\u2019 and \u2018int\u2019)\n   28 |             minDigits = min(minDigits, max(b_digits, c_digits));\n      |                         ~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nIn file included from /usr/include/c++/11/bits/char_traits.h:39,\n                 from /usr/include/c++/11/ios:40,\n                 from /usr/include/c++/11/ostream:38,\n                 from /usr/include/c++/11/iostream:39,\n                 from /scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p03775/sample-1/solution.cpp:1:\n/usr/include/c++/11/bits/stl_algobase.h:278:5: note: candidate: \u2018template<class _Tp, class _Compare> constexpr const _Tp& std::min(const _Tp&, const _Tp&, _Compare)\u2019\n  278 |     min(const _Tp& __a, const _Tp& __b, _Compare __comp)\n      |     ^~~\n/usr/include/c++/11/bits/stl_algobase.h:278:5: note:   template argument deduction/substitution failed:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p03775/sample-1/solution.cpp:28:28: note:   deduced conflicting types for parameter \u2018const _Tp\u2019 (\u2018long int\u2019 and \u2018int\u2019)\n   28 |             minDigits = min(minDigits, max(b_digits, c_digits));\n      |                         ~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n",
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 544,
+      "input_tokens": 2166,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 82,
+      "weighted_instruction_count": 109.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_pass",
+          "wall_ms": 4.996117,
+          "child_cpu_ms": 2.6639999999993336
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "1\n",
+          "expected_excerpt": "7\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "5\n",
+          "expected_excerpt": "6\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 448,
+      "input_tokens": 2166,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 89,
+      "weighted_instruction_count": 116.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_pass",
+          "wall_ms": 4.963671,
+          "child_cpu_ms": 2.6890000000001635
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "1\n",
+          "expected_excerpt": "7\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "5\n",
+          "expected_excerpt": "6\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 542,
+      "input_tokens": 2166,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 118.0,
+      "count_reduction_percent": 5.6,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 0.9993155479862373,
+      "paired_interval_95": [
+        0.9971222878576068,
+        1.001006791031906
+      ],
+      "arm": "sample",
+      "draw": 4,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 3,
+        "original_total": 3,
+        "generated_passed": 150,
+        "generated_total": 150,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 484,
+      "input_tokens": 2166,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p03775/sample-5/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p03775/sample-5/solution.cpp:17:28: error: a function-definition is not allowed here before \u2018{\u2019 token\n   17 |     int num_digits(long x) {\n      |                            ^\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p03775/sample-5/solution.cpp:21:20: error: \u2018num_digits\u2019 was not declared in this scope; did you mean \u2018b_digits\u2019?\n   21 |     int b_digits = num_digits(b);\n      |                    ^~~~~~~~~~\n      |                    b_digits\n",
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 449,
+      "input_tokens": 2166,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 63,
+      "weighted_instruction_count": 83.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "7\n",
+          "expected_excerpt": "3\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "1\n",
+          "expected_excerpt": "7\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "15\n",
+          "expected_excerpt": "6\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 481,
+      "input_tokens": 2166,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p03775/sample-7/solution.cpp:19:29: error: no matching function for call to \u2018min(long int&, const int&)\u2019\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p03775/sample-7/solution.cpp: In function \u2018int main()\u2019:\n   19 |             min_digits = min(min_digits, max(digits_i, digits_j));\n      |                          ~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 524,
+      "input_tokens": 2166,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 55,
+      "weighted_instruction_count": 55.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "5\n",
+          "expected_excerpt": "3\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.342264,
+          "child_cpu_ms": 2.2949999999895
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "10\n",
+          "expected_excerpt": "6\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

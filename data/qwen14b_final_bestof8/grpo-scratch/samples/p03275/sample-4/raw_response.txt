@@ -1,0 +1,58 @@
+To solve this problem, we need to find the median of medians of all possible contiguous subsequences of a given sequence `a`. The approach involves generating all possible subsequences, calculating their medians, storing these medians, and then finding the median of this resulting list.
+
+Here's the complete C++17 program to achieve this:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+using namespace std;
+
+int main() {
+    int N;
+    cin >> N;
+    vector<int> a(N);
+    for (int i = 0; i < N; ++i) {
+        cin >> a[i];
+    }
+
+    vector<int> medians;
+    // Generate all possible contiguous subsequences
+    for (int l = 0; l < N; ++l) {
+        vector<int> subseq;
+        for (int r = l; r < N; ++r) {
+            subseq.push_back(a[r]);
+            sort(subseq.begin(), subseq.end());
+            int median = subseq[subseq.size() / 2];
+            medians.push_back(median);
+        }
+    }
+
+    // Sort the medians to find the median of medians
+    sort(medians.begin(), medians.end());
+    int median_of_medians = medians[medians.size() / 2];
+
+    cout << median_of_medians << endl;
+
+    return 0;
+}
+```
+
+### Explanation:
+
+1. **Input Reading**: We read the integer `N` which represents the length of the sequence `a`. Then, we read the sequence `a` itself.
+
+2. **Generating Subsequences and Calculating Medians**:
+   - We use two nested loops to generate all possible contiguous subsequences of `a`.
+   - For each subsequence, we sort it and calculate its median (the middle element after sorting).
+
+3. **Storing Medians**: We store each calculated median in a vector called `medians`.
+
+4. **Finding the Median of Medians**:
+   - We sort the `medians` vector.
+   - The median of the `medians` vector is the element at the index `medians.size() / 2`.
+
+5. **Output**: Finally, we print the median of medians.
+
+This approach ensures that we correctly compute the median of medians for all possible contiguous subsequences of the input sequence `a`.

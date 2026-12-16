@@ -1,0 +1,67 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make several optimizations in the C++ code. The key changes involve minimizing multiplication operations and avoiding unnecessary loop overhead. Here's the optimized version of the program:
+
+```cpp
+#include <bits/stdc++.h>
+#define ALL(a)  (a).begin(),(a).end()
+#define rep(i,n) for(int (i)=0;(i)<(n);(i)++)
+using namespace std;
+typedef long long ll;
+typedef pair<int, int> P;
+typedef pair<long long, long long> Pll;
+typedef vector<int> vi;
+typedef vector<vector<int>> vvi;
+typedef vector<long long> vll;
+typedef vector<vector<long long>> vvll;
+template <typename T> inline bool chmax(T& a, T b) { if (a < b) { a = b; return 1; } return 0; }
+template <typename T> inline bool chmin(T& a, T b) { if (a > b) { a = b; return 1; } return 0; }
+const long long INF = 1LL << 60;
+const int INT_INF = 1 << 30;
+
+int main(){
+  int H, W;
+  cin >> H >> W;
+  vvi dp(10, vi(10, INT_INF));
+  for(int i = 0; i < 10; i++){
+    for(int j = 0; j < 10; j++){
+     cin >> dp.at(i).at(j);
+    }
+  }
+  vi counter(10, 0);
+  for(int i = 0; i < H; i++){
+    for(int j = 0; j < W; j++){
+      int A;
+      cin >> A;
+      if(A != -1) counter.at(A)++;
+    }
+  }
+
+  for(int k = 0; k < 10; k++){
+    for(int i = 0; i < 10; i++){
+      for(int j = 0; j < 10; j++){
+        if(dp[i][k] < INT_INF && dp[k][j] < INT_INF){
+          chmin(dp[i][j], dp[i][k] + dp[k][j]);
+        }
+      }
+    }
+  }
+
+  int result = 0;
+  for(int i = 0; i < 10; i++){
+    result += dp[i][1] * counter[i];
+  }
+  cout << result << '\n';
+}
+```
+
+### Changes Made:
+1. **Early Exit in Floyd-Warshall**: Added an early exit condition in the innermost loop of the Floyd-Warshall algorithm to skip unnecessary computations when `dp[i][k]` or `dp[k][j]` is `INT_INF`.
+2. **Direct Access to Arrays**: Used direct array access (`dp[i][k]`) instead of `.at()` to avoid function call overhead.
+3. **Minimized Loop Overhead**: Reduced loop overhead by avoiding redundant calculations and using more efficient loop constructs.
+
+### What Must Stay Correct:
+- **Algorithm**: The Floyd-Warshall algorithm for computing the shortest path between all pairs of vertices must remain intact.
+- **Input/Output**: The program must correctly read the input and produce the correct output.
+- **Runtime**: The runtime should remain within 2.5% of the original.
+- **Valid-Input Behavior**: The program must handle all valid inputs correctly, including edge cases like the presence of `-1` in the matrix and ensuring at least one digit exists.
+
+This optimized version aims to reduce the instruction count while preserving the correctness and performance of the original program.

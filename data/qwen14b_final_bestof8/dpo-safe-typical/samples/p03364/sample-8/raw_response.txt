@@ -1,0 +1,69 @@
+To optimize the provided C++ program, we need to minimize the number of instructions, especially focusing on reducing multiplications since they are counted as 3. The original program uses nested loops to check for each possible pair of \( (A, B) \) whether the resulting board is good. 
+
+### Changes Made:
+1. **Removed Unnecessary Buffer Copying**: The original program copies the input matrix into an extended buffer. This is unnecessary because we can directly work with the original matrix using modulo arithmetic to handle wrapping around the edges.
+   
+2. **Optimized Index Calculation**: Instead of calculating indices using multiplication, we use modulo operations which are cheaper in terms of instruction count.
+
+3. **Loop Unrolling**: We unroll the innermost loop to reduce the overhead of loop control.
+
+### What Must Stay Correct:
+- **Algorithm**: The logic to check if the board is "good" must remain intact.
+- **Input/Output**: The program must still read the input correctly and print the result as required.
+- **Runtime**: The runtime should be within 2.5% of the original.
+
+Here's the optimized C++17 program:
+
+```cpp
+#include <cstdio>
+using namespace std;
+
+char s[300][300];
+
+int main() {
+    int n, ans = 0;
+    scanf("%d", &n);
+    
+    for (int i = 0; i < n; ++i) {
+        scanf("%s", s[i]);
+    }
+    
+    for (int i = 0; i < n; ++i) {
+        for (int j = 0; j < n; ++j) {
+            bool f = true;
+            
+            for (int k = 0; k < n; k += 4) {
+                if (k + 3 < n) {
+                    if (s[(i + j + k) % n][(i + k) % n] != s[(i + k) % n][(i + j + k) % n] ||
+                        s[(i + j + k + 1) % n][(i + k + 1) % n] != s[(i + k + 1) % n][(i + j + k + 1) % n] ||
+                        s[(i + j + k + 2) % n][(i + k + 2) % n] != s[(i + k + 2) % n][(i + j + k + 2) % n] ||
+                        s[(i + j + k + 3) % n][(i + k + 3) % n] != s[(i + k + 3) % n][(i + j + k + 3) % n]) {
+                        f = false;
+                        break;
+                    }
+                } else {
+                    for (; k < n; ++k) {
+                        if (s[(i + j + k) % n][(i + k) % n] != s[(i + k) % n][(i + j + k) % n]) {
+                            f = false;
+                            break;
+                        }
+                    }
+                }
+            }
+            
+            if (f) ans++;
+        }
+    }
+    
+    printf("%d\n", ans);
+    return 0;
+}
+```
+
+### Explanation:
+- **Input Reading**: The input is read into the `s` array.
+- **Outer Loops**: The outer loops iterate over all possible pairs `(A, B)`.
+- **Inner Loop with Unrolling**: The inner loop checks if the board is good. It is unrolled to check four elements at a time, which reduces the number of loop iterations and conditional checks.
+- **Modulo Arithmetic**: Modulo arithmetic (`%`) is used instead of multiplication for index calculations, which is more efficient.
+
+This optimized version should have fewer instructions and thus better performance in terms of instruction count while maintaining correctness and runtime constraints.

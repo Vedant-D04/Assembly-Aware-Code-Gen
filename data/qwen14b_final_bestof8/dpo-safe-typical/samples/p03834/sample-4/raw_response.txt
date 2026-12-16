@@ -1,0 +1,29 @@
+To reduce the weighted static assembly instruction count on x86-64 while preserving the algorithm, valid-input behavior, and output order, we can simplify the code by directly manipulating the string without using the `at()` function, which involves bounds checking and additional overhead.
+
+Here's the revised C++ program:
+
+```cpp
+#include <iostream>
+#include <string>
+
+int main() {
+    char s[20];
+    std::cin.getline(s, 20);
+    s[5] = ' ';
+    s[13] = ' ';
+    std::cout << s << '\n';
+}
+```
+
+### Changes Made:
+1. **Removed `std::string`**: Instead of using `std::string`, which involves dynamic memory allocation and additional overhead, we use a fixed-size character array `char s[20];`.
+2. **Used `std::cin.getline`**: This reads the entire line including spaces, which simplifies the input handling.
+3. **Directly Accessed Characters**: By directly accessing the characters at positions 5 and 13, we avoid the overhead of the `at()` function.
+
+### What Must Stay Correct:
+1. **Algorithm**: The program must still replace the commas at positions 5 and 13 with spaces.
+2. **Valid-Input Behavior**: The program should handle any valid input string of the specified format without errors.
+3. **Output Order**: The output should be the same as the input but with spaces replacing the commas.
+4. **Runtime**: The runtime should remain within 2.5% of the original.
+
+This revised code should have a lower weighted static assembly instruction count while maintaining the required functionality.

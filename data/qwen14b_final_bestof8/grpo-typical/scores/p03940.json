@@ -1,0 +1,246 @@
+{
+  "problem_id": "p03940",
+  "seed_count": 498.0,
+  "difftest_ready": true,
+  "assembly": "excerpts_32",
+  "candidates": [
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 697,
+      "input_tokens": 2991,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 262,
+      "weighted_instruction_count": 262.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_pass",
+          "wall_ms": 5.491767,
+          "child_cpu_ms": 2.9210000000006175
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "31\n",
+          "expected_excerpt": "16\n"
+        },
+        {
+          "number": 3,
+          "status": "runtime_error",
+          "exit_code": -11,
+          "error": ""
+        }
+      ],
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 609,
+      "input_tokens": 2991,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 483,
+      "weighted_instruction_count": 483.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "9223372036854775773\n",
+          "expected_excerpt": "12\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "9223372036854775775\n",
+          "expected_excerpt": "16\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "2999999998\n",
+          "expected_excerpt": "2999999996\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 663,
+      "input_tokens": 2991,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 479,
+      "weighted_instruction_count": 479.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "-9223372036854775799\n",
+          "expected_excerpt": "12\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "-9223372036854775795\n",
+          "expected_excerpt": "16\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "-9223372034854775810\n",
+          "expected_excerpt": "2999999996\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 682,
+      "input_tokens": 2991,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p03940/sample-3/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p03940/sample-3/solution.cpp:16:26: error: \u2018LLONG_MAX\u2019 was not declared in this scope\n   16 |     vector<ll> dp(n + 1, LLONG_MAX);\n      |                          ^~~~~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p03940/sample-3/solution.cpp:5:1: note: \u2018LLONG_MAX\u2019 is defined in header \u2018<climits>\u2019; did you forget to \u2018#include <climits>\u2019?\n    4 | #include <algorithm>\n  +++ |+#include <climits>\n    5 | \n",
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 680,
+      "input_tokens": 2991,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 819,
+      "weighted_instruction_count": 819.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "-9223372036854775799\n",
+          "expected_excerpt": "12\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "-9223372036854775795\n",
+          "expected_excerpt": "16\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "-9223372034854775810\n",
+          "expected_excerpt": "2999999996\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 539,
+      "input_tokens": 2991,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 187,
+      "weighted_instruction_count": 187.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "-37\n",
+          "expected_excerpt": "12\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "-32\n",
+          "expected_excerpt": "16\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "2999999998\n",
+          "expected_excerpt": "2999999996\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 623,
+      "input_tokens": 2991,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 486,
+      "weighted_instruction_count": 486.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "-9223372036854775799\n",
+          "expected_excerpt": "12\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "-9223372036854775795\n",
+          "expected_excerpt": "16\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "-9223372034854775810\n",
+          "expected_excerpt": "2999999996\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 482,
+      "input_tokens": 2991,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 183,
+      "weighted_instruction_count": 183.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "10\n",
+          "expected_excerpt": "12\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "12\n",
+          "expected_excerpt": "16\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "2000000000\n",
+          "expected_excerpt": "2999999996\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 620,
+      "input_tokens": 2991,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p03940/sample-8/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p03940/sample-8/solution.cpp:26:22: error: \u2018class std::vector<std::pair<long long int, int> >\u2019 has no member named \u2018pop_front\u2019\n   26 |                 near.pop_front();\n      |                      ^~~~~~~~~\n",
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

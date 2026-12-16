@@ -1,0 +1,222 @@
+{
+  "problem_id": "p02386",
+  "seed_count": 329.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 284,
+      "input_tokens": 310,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 1567,
+      "weighted_instruction_count": 1581.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_pass",
+          "wall_ms": 5.058281,
+          "child_cpu_ms": 2.734999999999488
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "No\n",
+          "expected_excerpt": "Yes\n"
+        }
+      ],
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 137,
+      "input_tokens": 310,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 1826,
+      "weighted_instruction_count": 1858.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_pass",
+          "wall_ms": 5.016427,
+          "child_cpu_ms": 2.719000000000804
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "No\n",
+          "expected_excerpt": "Yes\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 483,
+      "input_tokens": 310,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/usr/include/c++/11/bits/stl_algo.h:1337:36: error: assignment of read-only location \u2018__p.__gnu_cxx::__normal_iterator<const int*, std::vector<int> >::operator+(__n).__gnu_cxx::__normal_iterator<const int*, std::vector<int> >::operator-(1).__gnu_cxx::__normal_iterator<const int*, std::vector<int> >::operator*()\u2019\n/usr/include/c++/11/bits/stl_algo.h:1360:24: error: assignment of read-only location \u2018__p.__gnu_cxx::__normal_iterator<const int*, std::vector<int> >::operator*()\u2019\n/usr/include/c++/11/bits/stl_algobase.h:495:51: error: no matching function for call to \u2018std::__copy_move<true, true, std::random_access_iterator_tag>::__copy_m(const int*&, const int*&, const int*&)\u2019\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p02386/sample-2/solution.cpp:16:15:   required from here\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p02386/sample-2/solution.cpp:16:15:   required from here\n 1337 |                   *(__p + __n - 1) = _GLIBCXX_MOVE(__t);\n      |                                    ^\n 1360 |                   *__p = _GLIBCXX_MOVE(__t);\n      |                        ^\n  494 |       return std::__copy_move<_IsMove, __memcpyable<_OI, _II>::__value,\n      |              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 467,
+      "input_tokens": 310,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 1652,
+      "weighted_instruction_count": 1757.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_pass",
+          "wall_ms": 5.094348,
+          "child_cpu_ms": 2.7650000000001285
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "No",
+          "expected_excerpt": "Yes\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 493,
+      "input_tokens": 310,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 1376.0,
+      "count_reduction_percent": -318.2370820668693,
+      "arm": "sample",
+      "draw": 4,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 2,
+        "original_total": 2,
+        "generated_passed": 141,
+        "generated_total": 150,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": false,
+        "first_failure": {
+          "test": "generated-013",
+          "status": "ok",
+          "input_excerpt": "3\n1 2 3 4 5 6\n6 2 4 3 5 1\n7 5 4 3 3 1\n",
+          "expected_excerpt": "No\n",
+          "actual_excerpt": "Yes\n"
+        }
+      }
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 245,
+      "input_tokens": 310,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 1234,
+      "weighted_instruction_count": 1236.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_pass",
+          "wall_ms": 5.107361,
+          "child_cpu_ms": 2.7759999999990015
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "No\n",
+          "expected_excerpt": "Yes\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 210,
+      "input_tokens": 310,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 711,
+      "weighted_instruction_count": 715.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_pass",
+          "wall_ms": 5.041497,
+          "child_cpu_ms": 2.7180000000015525
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "No\n",
+          "expected_excerpt": "Yes\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 431,
+      "input_tokens": 310,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 1405,
+      "weighted_instruction_count": 1407.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "Yes\n",
+          "expected_excerpt": "No\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.646444,
+          "child_cpu_ms": 2.50699999999604
+        }
+      ],
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 263,
+      "input_tokens": 310,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 1703,
+      "weighted_instruction_count": 1728.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_pass",
+          "wall_ms": 5.238443,
+          "child_cpu_ms": 2.8649999999945663
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "No",
+          "expected_excerpt": "Yes\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

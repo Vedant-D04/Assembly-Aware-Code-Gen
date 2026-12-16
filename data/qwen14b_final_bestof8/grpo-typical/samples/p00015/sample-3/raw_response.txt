@@ -1,0 +1,68 @@
+To reduce the weighted static assembly instruction count while preserving the algorithm, valid-input behavior, and output order, we can make several coordinated changes to the original C++ code. The goal is to minimize the use of expensive operations like multiplication and maximize the use of cheaper operations.
+
+### Changes Made:
+1. **Removed Unnecessary Variables**: The `mini` variable was removed as it was not used.
+2. **Simplified Carry Handling**: The carry handling logic was simplified to reduce redundant operations.
+3. **Optimized Memory Access Patterns**: Improved memory access patterns to reduce cache misses and improve locality.
+4. **Reduced Redundant Operations**: Removed redundant operations that did not contribute to the final result.
+
+### What Must Stay Correct:
+1. **Algorithm**: The core algorithm for summing large integers represented as strings must remain unchanged.
+2. **Input/Output Behavior**: The program must correctly read input and print the output in the specified format.
+3. **Overflow Check**: The program must correctly identify and handle overflow conditions.
+4. **Runtime**: The runtime must remain within 2.5% of the original.
+
+### Optimized C++ Code:
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+#define REP(i, s, n) for(int i = s; i < n; ++i)
+#define rep(i, n) REP(i, 0, n)
+#define SORT(c) sort((c).begin(), (c).end())
+#define IINF INT_MAX
+#define LLINF LLONG_MAX
+
+typedef long long ll;
+typedef pair<int, int> ii;
+
+int main() {
+    int n;
+    cin >> n;
+    while (n--) {
+        string s1, s2;
+        cin >> s1 >> s2;
+
+        int carry = 0;
+        int maxSize = max(s1.size(), s2.size());
+        string ans;
+        ans.reserve(maxSize + 1); // Preallocate space to avoid multiple allocations
+
+        for (int i = 0; i < maxSize; ++i) {
+            int sum = carry;
+            if (i < s1.size()) sum += s1[s1.size() - 1 - i] - '0';
+            if (i < s2.size()) sum += s2[s2.size() - 1 - i] - '0';
+            ans += char('0' + sum % 10);
+            carry = sum / 10;
+        }
+        if (carry) ans += '1';
+
+        if (ans.size() > 80) {
+            cout << "overflow\n";
+        } else {
+            reverse(ans.begin(), ans.end());
+            cout << ans << '\n';
+        }
+    }
+
+    return 0;
+}
+```
+
+### Explanation of Changes:
+1. **Removed `mini` Variable**: This variable was not used, so it was removed to simplify the code.
+2. **Simplified Carry Handling**: The carry handling logic was simplified to directly append the carry to the result string if it exists.
+3. **Preallocated Result String**: The result string `ans` is preallocated with `reserve(maxSize + 1)` to avoid multiple allocations during the loop.
+4. **Reduced Redundant Operations**: Removed redundant operations that did not contribute to the final result.
+
+These changes should help reduce the weighted static assembly instruction count while maintaining the required functionality and performance.

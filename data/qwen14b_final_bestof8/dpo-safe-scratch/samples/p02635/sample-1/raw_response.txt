@@ -1,0 +1,78 @@
+To solve this problem, we need to simulate the operations allowed and count the distinct strings that can be formed. Given the constraints, a brute-force approach would be inefficient, so we need a more optimized strategy.
+
+The key observation here is that the operation allows us to move '1's to the left of '0's. This means that the final string will always have all '1's before all '0's, but the positions of these '1's and '0's can vary. Therefore, the problem reduces to counting the number of ways to arrange a certain number of '1's and '0's.
+
+Here's the approach:
+
+1. Count the number of '1's (`count_ones`) and '0's (`count_zeros`) in the input string `S`.
+2. The total number of distinct strings that can be formed by moving '1's to the left of '0's is given by the binomial coefficient \(\binom{count\_ones + count\_zeros}{count\_ones}\).
+3. Since \(K\) can be very large, we need to consider the effect of applying the operation up to \(K\) times. However, the number of distinct strings remains constant regardless of how many times we apply the operation (as long as \(K\) is non-zero), because the only distinct strings possible are those formed by moving '1's to the left of '0's.
+4. Compute the binomial coefficient modulo \(998244353\).
+
+Here is the complete C++ program to solve the problem:
+
+```cpp
+#include <iostream>
+#include <string>
+using namespace std;
+
+const int MOD = 998244353;
+
+// Function to compute factorial modulo MOD
+long long factorial(int n) {
+    long long result = 1;
+    for (int i = 2; i <= n; ++i) {
+        result = (result * i) % MOD;
+    }
+    return result;
+}
+
+// Function to compute modular inverse using Fermat's Little Theorem
+long long modInverse(long long a, int p) {
+    return power(a, p - 2);
+}
+
+// Function to compute power modulo MOD
+long long power(long long base, int exp) {
+    long long result = 1;
+    while (exp > 0) {
+        if (exp & 1) {
+            result = (result * base) % MOD;
+        }
+        base = (base * base) % MOD;
+        exp >>= 1;
+    }
+    return result;
+}
+
+// Function to compute binomial coefficient modulo MOD
+long long binomialCoefficient(int n, int k) {
+    if (k > n) return 0;
+    long long numerator = factorial(n);
+    long long denominator = (factorial(k) * factorial(n - k)) % MOD;
+    return (numerator * modInverse(denominator, MOD)) % MOD;
+}
+
+int main() {
+    string S;
+    long long K;
+    cin >> S >> K;
+    
+    int count_ones = 0;
+    for (char c : S) {
+        if (c == '1') {
+            count_ones++;
+        }
+    }
+    int count_zeros = S.size() - count_ones;
+    
+    // The number of distinct strings is the binomial coefficient C(count_ones + count_zeros, count_ones)
+    long long result = binomialCoefficient(count_ones + count_zeros, count_ones);
+    
+    cout << result << endl;
+    
+    return 0;
+}
+```
+
+This program reads the input string `S` and integer `K`, counts the number of '1's and '0's, computes the binomial coefficient, and outputs the result modulo \(998244353\).

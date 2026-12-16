@@ -1,0 +1,267 @@
+{
+  "problem_id": "p03440",
+  "seed_count": 1440.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 293,
+      "input_tokens": 492,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 791,
+      "weighted_instruction_count": 802.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "1\n",
+          "expected_excerpt": "7\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "9\n",
+          "expected_excerpt": "Impossible\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_pass",
+          "wall_ms": 4.797941,
+          "child_cpu_ms": 2.6190000000028135
+        }
+      ],
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 295,
+      "input_tokens": 492,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 1184,
+      "weighted_instruction_count": 1193.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "Impossible\n",
+          "expected_excerpt": "7\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.978363,
+          "child_cpu_ms": 2.717999999998
+        },
+        {
+          "number": 3,
+          "status": "sample_pass",
+          "wall_ms": 4.87619,
+          "child_cpu_ms": 2.6340000000004693
+        }
+      ],
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 285,
+      "input_tokens": 492,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 909,
+      "weighted_instruction_count": 918.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "0\n",
+          "expected_excerpt": "7\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "30\n",
+          "expected_excerpt": "Impossible\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "Impossible\n",
+          "expected_excerpt": "0\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 299,
+      "input_tokens": 492,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 882,
+      "weighted_instruction_count": 891.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "13",
+          "expected_excerpt": "7\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 5.124019,
+          "child_cpu_ms": 2.828000000000941
+        },
+        {
+          "number": 3,
+          "status": "sample_pass",
+          "wall_ms": 5.00998,
+          "child_cpu_ms": 2.7429999999988297
+        }
+      ],
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 693,
+      "input_tokens": 492,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 1336,
+      "weighted_instruction_count": 1336.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "Impossible\n",
+          "expected_excerpt": "7\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.788391,
+          "child_cpu_ms": 2.5540000000052743
+        },
+        {
+          "number": 3,
+          "status": "sample_pass",
+          "wall_ms": 4.620468,
+          "child_cpu_ms": 2.464999999993722
+        }
+      ],
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 427,
+      "input_tokens": 492,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 1218,
+      "weighted_instruction_count": 1290.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "Impossible\n",
+          "expected_excerpt": "7\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "11\n",
+          "expected_excerpt": "Impossible\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_pass",
+          "wall_ms": 4.909494,
+          "child_cpu_ms": 2.669999999994843
+        }
+      ],
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 439,
+      "input_tokens": 492,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p03440/sample-6/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p03440/sample-6/solution.cpp:48:26: error: \u2018INT_MAX\u2019 was not declared in this scope\n   48 |     vector<int> min_a(cc,INT_MAX);\n      |                          ^~~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p03440/sample-6/solution.cpp:4:1: note: \u2018INT_MAX\u2019 is defined in header \u2018<climits>\u2019; did you forget to \u2018#include <climits>\u2019?\n    3 | #include <algorithm>\n  +++ |+#include <climits>\n    4 | using namespace std;\n",
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 446,
+      "input_tokens": 492,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 1111,
+      "weighted_instruction_count": 1165.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "Impossible\n",
+          "expected_excerpt": "7\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.72007,
+          "child_cpu_ms": 2.537999999999485
+        },
+        {
+          "number": 3,
+          "status": "sample_pass",
+          "wall_ms": 4.657946,
+          "child_cpu_ms": 2.488000000001378
+        }
+      ],
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 353,
+      "input_tokens": 492,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 1082,
+      "weighted_instruction_count": 1091.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "runtime_error",
+          "exit_code": -11,
+          "error": ""
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "9\n",
+          "expected_excerpt": "Impossible\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_pass",
+          "wall_ms": 5.031251,
+          "child_cpu_ms": 2.7429999999970534
+        }
+      ],
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

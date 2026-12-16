@@ -1,0 +1,41 @@
+To reduce the weighted static assembly instruction count while preserving the algorithm's correctness and runtime performance, we can make several optimizations. Specifically, we can eliminate unnecessary function calls and reduce the number of loops. Here's the revised C++17 program:
+
+```cpp
+#include <iostream>
+#include <string>
+
+int main() {
+    std::string T, P;
+    std::cin >> T >> P;
+
+    if (T.size() < P.size()) return 0;
+
+    size_t t_len = T.size();
+    size_t p_len = P.size();
+
+    for (size_t i = 0; i <= t_len - p_len; ++i) {
+        bool isMatch = true;
+        for (size_t j = 0; j < p_len; ++j) {
+            if (T[i + j] != P[j]) {
+                isMatch = false;
+                break;
+            }
+        }
+        if (isMatch) std::cout << i << '\n';
+    }
+
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Direct Access to String Characters**: Replaced `at()` with direct array access (`[]`) to strings `T` and `P`. This avoids the overhead of the `at()` method, which includes bounds checking.
+2. **Loop Optimization**: Added a `break` statement inside the inner loop to exit early if a mismatch is found. This reduces unnecessary comparisons once a mismatch is detected.
+3. **Variable Initialization**: Moved the initialization of `t_len` and `p_len` outside the loops to avoid recalculating them in each iteration.
+
+### What Must Stay Correct:
+- **Algorithm**: The core logic of the naive string search must remain unchanged. We still need to find all starting indices in `T` where `P` matches.
+- **Input/Output Behavior**: The program must correctly read from standard input and print the starting indices of matches to standard output.
+- **Constraints**: The constraints on the lengths of `T` and `P` must be respected, ensuring that the program runs efficiently within the given limits.
+
+This optimized version should have fewer assembly instructions, specifically reducing the multiplication and division counts while maintaining the same runtime efficiency.

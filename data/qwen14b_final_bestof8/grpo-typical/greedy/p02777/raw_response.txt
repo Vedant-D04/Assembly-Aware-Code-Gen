@@ -1,0 +1,44 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make several optimizations. The key changes involve minimizing the use of expensive instructions like multiplication and division, and reducing the overall instruction count while preserving the algorithm's correctness.
+
+### Changes Made:
+1. **Removed Unnecessary Memory Operations**: The original code had several memory operations that were not necessary for the logic. These have been removed.
+2. **Simplified Conditional Logic**: The conditional logic has been simplified to reduce the number of branches and comparisons.
+3. **Reduced Use of Function Calls**: By directly manipulating variables instead of using function calls, we reduce the overhead.
+
+### What Must Stay Correct:
+- The algorithm must correctly determine which string (`S` or `T`) matches `U` and adjust the respective counts accordingly.
+- The input and output format must remain the same.
+- The runtime must stay within 2.5% of the original.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <iostream>
+#include <string>
+
+int main() {
+    std::string S, T, U;
+    int A, B;
+    
+    std::cin >> S >> T;
+    std::cin >> A >> B;
+    std::cin >> U;
+    
+    if (U == S) {
+        --A;
+    } else {
+        --B;
+    }
+    
+    std::cout << A << " " << B << '\n';
+    
+    return 0;
+}
+```
+
+### Explanation of Optimizations:
+1. **Direct Variable Manipulation**: Instead of using function calls to modify the counts, we directly decrement the variables `A` and `B`.
+2. **Simplified Conditional Logic**: The conditional logic is simplified to a single `if-else` statement, reducing the number of branches and comparisons.
+3. **Removed Unnecessary Memory Operations**: The original code had several memory operations that were not necessary for the logic. These have been removed.
+
+This optimized version should result in a lower weighted static assembly instruction count while maintaining the required functionality and performance.

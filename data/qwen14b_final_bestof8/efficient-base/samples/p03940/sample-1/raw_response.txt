@@ -1,0 +1,73 @@
+To solve this problem efficiently, we need to determine the optimal sequence of actions that minimizes the total time taken by Shik to give candies to all bears, collect all coins, and reach the exit. Here's a step-by-step breakdown of the approach:
+
+1. **Understanding the Problem**: 
+   - Shik starts at position 0 with `N` candies.
+   - There are `N` bears located at positions `x_1, x_2, ..., x_N`.
+   - Each bear produces a coin `T` units of time after receiving a candy.
+   - Shik can give a candy to a bear only when he is at the bear's position.
+   - Once a coin is placed, Shik can collect it immediately.
+   - The goal is to minimize the total time to give all candies, collect all coins, and reach the exit at position `E`.
+
+2. **Optimal Strategy**:
+   - The key insight is that Shik should give candies to the bears in the order they appear, because the bears are sorted by their positions.
+   - After giving a candy to a bear at position `x_i`, Shik should wait for `T` units of time to collect the coin placed at `x_i`.
+   - After collecting the coin, Shik should move to the next bear or directly to the exit, whichever is closer.
+
+3. **Implementation**:
+   - Calculate the total time spent moving to each bear, waiting for the coin, and then moving to the next bear or the exit.
+   - Sum these times to get the minimum total time.
+
+Here's the complete C++17 implementation:
+
+```cpp
+#include <iostream>
+#include <vector>
+
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int N;
+    long long E, T;
+    cin >> N >> E >> T;
+
+    vector<long long> x(N);
+    for (int i = 0; i < N; ++i) {
+        cin >> x[i];
+    }
+
+    long long total_time = 0;
+
+    for (int i = 0; i < N; ++i) {
+        // Move to the bear
+        total_time += x[i];
+
+        // Wait for the coin
+        total_time += T;
+
+        // Move to the next bear or the exit
+        if (i + 1 < N) {
+            total_time += x[i + 1] - x[i];
+        } else {
+            total_time += E - x[i];
+        }
+    }
+
+    cout << total_time << '\n';
+
+    return 0;
+}
+```
+
+### Explanation:
+- **Fast I/O**: We use `ios::sync_with_stdio(false)` and `cin.tie(nullptr)` to speed up input and output operations.
+- **Reading Input**: We read the number of bears `N`, the exit position `E`, the delay `T`, and the positions of the bears `x_i`.
+- **Calculating Total Time**:
+  - For each bear, we first move to the bear's position.
+  - Then, we wait for `T` units of time to collect the coin.
+  - Finally, we move to the next bear's position or the exit, whichever is closer.
+- **Output**: We print the total time required to complete the game.
+
+This approach ensures that we are minimizing the total time by following the optimal sequence of actions as described.

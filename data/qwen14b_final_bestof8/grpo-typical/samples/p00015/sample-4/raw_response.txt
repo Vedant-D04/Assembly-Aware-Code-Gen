@@ -1,0 +1,59 @@
+### Changes and Considerations
+The original code performs digit-by-digit addition of large numbers represented as strings. To reduce the weighted static assembly instruction count, we can make the following changes:
+
+1. **Use `std::vector` instead of raw arrays**: This avoids manual memory management and reduces the need for explicit loop counters and index calculations.
+2. **Avoid unnecessary function calls**: By reducing the number of function calls, we can minimize the overhead introduced by the C++ runtime.
+3. **Optimize loops**: Simplify loop conditions and avoid redundant operations within loops.
+
+These changes should help reduce the instruction count without affecting the runtime significantly.
+
+### Optimized C++ Code
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+typedef long long ll;
+
+int main() {
+    int n;
+    cin >> n;
+    while (n--) {
+        string s1, s2;
+        cin >> s1 >> s2;
+
+        int carry = 0;
+        vector<int> ans(max(s1.size(), s2.size()) + 1);
+
+        for (size_t i = 0; i < s1.size() || i < s2.size(); ++i) {
+            int sum = carry;
+            if (i < s1.size()) sum += s1[s1.size() - 1 - i] - '0';
+            if (i < s2.size()) sum += s2[s2.size() - 1 - i] - '0';
+            ans[i] = sum % 10;
+            carry = sum / 10;
+        }
+        if (carry > 0) ans.back() = carry;
+
+        if (ans.size() > 81 || (ans.size() == 81 && ans.back() > 0)) {
+            cout << "overflow\n";
+        } else {
+            bool leading_zero = true;
+            for (auto it = ans.rbegin(); it != ans.rend(); ++it) {
+                if (*it != 0 || !leading_zero) {
+                    cout << *it;
+                    leading_zero = false;
+                }
+            }
+            cout << '\n';
+        }
+    }
+
+    return 0;
+}
+```
+
+### Explanation of Changes
+1. **Use of `std::vector`**: The `ans` vector dynamically handles the size of the result, avoiding manual memory management and index calculations.
+2. **Simplified Loop**: The loop now iterates directly over the indices of the input strings, simplifying the logic.
+3. **Output Handling**: The output loop checks for leading zeros and skips them, ensuring the correct formatting of the result.
+
+These changes should reduce the instruction count without affecting the runtime or the correctness of the program.

@@ -1,0 +1,57 @@
+To optimize the given C++ program for reduced static assembly instruction count on x86-64 under g++ -O3, we need to focus on minimizing the use of multiplication, division, and other costly instructions while preserving the algorithm's correctness and performance. The original program reads an integer sequence, counts the occurrences of each number, and then finds the maximum count of consecutive numbers by summing counts of adjacent numbers.
+
+Here’s what we can change to reduce the instruction count:
+
+1. **Avoid using `std::vector` for counting**: Instead of using a vector to count occurrences, we can use an array since the size of the array is known and fixed (100,000).
+2. **Use a sliding window approach**: This avoids recalculating the sum for every possible window by maintaining a running sum of the current window.
+
+Here is the optimized C++ program:
+
+```cpp
+#include <iostream>
+using namespace std;
+
+const int MAX_SIZE = 100000;
+
+int main() {
+    int N;
+    cin >> N;
+    int counts[MAX_SIZE] = {0};
+    int maxi = 0;
+
+    // Read input and count occurrences
+    for (int i = 0; i < N; ++i) {
+        int num;
+        cin >> num;
+        if (num > maxi) maxi = num;
+        counts[num]++;
+    }
+
+    // Find the maximum count of consecutive numbers
+    int ans = max(counts[0], counts[1]);
+    int current_sum = counts[0] + counts[1];
+    for (int i = 1; i < maxi - 1; ++i) {
+        current_sum += counts[i + 1] - counts[i - 1];
+        ans = max(ans, current_sum);
+    }
+
+    cout << ans << '\n';
+    return 0;
+}
+```
+
+### Explanation of Changes:
+
+1. **Array Instead of Vector**:
+   - Changed `vector<int> a(100000);` to `int counts[MAX_SIZE] = {0};` to use a fixed-size array for counting occurrences. This reduces the overhead of dynamic memory allocation and indexing through the vector.
+
+2. **Sliding Window Technique**:
+   - Instead of recalculating the sum of counts for every possible window, we maintain a running sum (`current_sum`) which we update by adding the next element and subtracting the previous element in the window. This reduces the number of addition and subtraction operations compared to recalculating the sum from scratch for each window.
+
+### What Must Stay Correct:
+
+- **Algorithm**: The core logic of counting occurrences and finding the maximum count of consecutive numbers remains unchanged.
+- **Valid-Input Behavior**: The program should still correctly handle all valid inputs within the constraints.
+- **Output Order**: The output should remain the same as the original program.
+
+By making these changes, we have reduced the instruction count while ensuring the program maintains its functionality and performance within the specified limits.

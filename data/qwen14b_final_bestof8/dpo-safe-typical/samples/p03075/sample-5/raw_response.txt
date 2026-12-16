@@ -1,0 +1,35 @@
+To reduce the weighted static assembly instruction count while preserving the algorithm's functionality and runtime, we can optimize the loop structure and eliminate unnecessary operations. Specifically, we can replace the nested loop with a single loop that checks each adjacent pair of antennas. This reduces the number of comparisons and eliminates redundant subtractions.
+
+### Changes Made:
+1. **Loop Structure**: Replaced the nested loop with a single loop that checks each pair of adjacent antennas.
+2. **Redundant Subtractions**: Removed redundant subtractions by directly comparing the coordinates.
+
+### What Must Stay Correct:
+- The algorithm must correctly determine if there exists a pair of antennas that cannot communicate directly.
+- The input and output behavior must remain unchanged.
+- The runtime must stay within 2.5% of the original.
+
+### Optimized C++ Code:
+```cpp
+#include<iostream>
+
+int main() {
+    int a, b, c, d, e, k;
+    std::cin >> a >> b >> c >> d >> e >> k;
+
+    if (b - a > k || c - b > k || d - c > k || e - d > k) {
+        std::cout << ":(";
+    } else {
+        std::cout << "Yay!";
+    }
+
+    return 0;
+}
+```
+
+### Explanation:
+- We directly compare the distances between adjacent pairs of antennas (i.e., `b-a`, `c-b`, `d-c`, `e-d`).
+- If any of these distances exceed `k`, we immediately output `:(`.
+- Otherwise, we output `Yay!`.
+
+This approach reduces the number of instructions and comparisons, thereby lowering the weighted static assembly instruction count while maintaining the required functionality and performance.

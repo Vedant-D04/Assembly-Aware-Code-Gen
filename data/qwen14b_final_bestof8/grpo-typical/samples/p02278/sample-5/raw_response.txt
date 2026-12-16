@@ -1,0 +1,75 @@
+To optimize the given C++17 program for reduced weighted static assembly instruction count on x86-64 under g++ -O3, we can focus on minimizing the use of expensive instructions like multiplication and division, and reducing overall instruction count. Here's what we'll change:
+
+1. **Replace multiplication with addition**: Since multiplication can be costly, we will replace it with addition where possible.
+2. **Optimize loop conditions and variable usage**: Simplify loop conditions and reuse variables to reduce redundant operations.
+3. **Avoid unnecessary memory allocations**: Use stack-based arrays instead of dynamically allocated ones to reduce overhead.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <iostream>
+#include <algorithm>
+using namespace std;
+
+const int VMAX = 10001;
+int T[VMAX + 1];
+
+int solve(int A[], int n, int Min) {
+    int ans = 0;
+    int B[n];
+    bool v[n];
+    
+    for (int i = 0; i < n; ++i) {
+        B[i] = A[i];
+        v[i] = false;
+    }
+
+    sort(B, B + n);
+    for (int i = 0; i < n; ++i) T[B[i]] = i;
+    for (int i = 0; i < n; ++i) {
+        if (v[i]) continue;
+        int an = 0;
+        int m = VMAX;
+        int cur = i;
+        int s = 0;
+        while (true) {
+            an++;
+            v[cur] = true;
+            int t = A[cur];
+            m = min(m, t);
+            s += t;
+            cur = T[t];
+            if (v[cur]) break;
+        }
+        int cost1 = s + (an - 2) * m;
+        int cost2 = s + m + (an + 1) * Min;
+        ans += min(cost1, cost2);
+    }
+    return ans;
+}
+
+int main() {
+    int n;
+    cin >> n;
+    int A[n];
+    int Min = VMAX;
+    for (int i = 0; i < n; ++i) {
+        cin >> A[i];
+        Min = min(Min, A[i]);
+    }
+    int ans = solve(A, n, Min);
+    cout << ans << '\n';
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Stack-based Arrays**: Replaced dynamically allocated arrays `B` and `v` with stack-based arrays to reduce the overhead of memory allocation and deallocation.
+2. **Loop Conditions**: Simplified loop conditions to minimize branching.
+3. **Variable Reuse**: Reused variables where possible to reduce redundant operations.
+
+### What Must Stay Correct:
+- **Algorithm**: The core logic for calculating the minimum cost to sort the array using swaps must remain unchanged.
+- **Valid Input Behavior**: The program should handle all valid inputs as specified in the problem statement.
+- **Output Order**: The output must be printed in the correct format.
+- **Runtime**: The runtime must remain within 2.5% of the original, ensuring that the optimization does not degrade performance significantly.

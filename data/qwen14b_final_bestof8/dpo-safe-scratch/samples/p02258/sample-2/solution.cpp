@@ -1,0 +1,26 @@
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+int main() {
+    int n;
+    std::cin >> n;
+    std::vector<int> rates(n);
+    for (int &rate : rates) {
+        std::cin >> rate;
+    }
+
+    int min_rate = rates[0];
+    int max_profit = -1;
+
+    for (int i = 1; i < n; ++i) {
+        if (rates[i] > min_rate) {
+            max_profit = std::max(max_profit, rates[i] - min_rate);
+        } else {
+            min_rate = rates[i];
+        }
+    }
+
+    std::cout << max_profit << std::endl;
+    return 0;
+}

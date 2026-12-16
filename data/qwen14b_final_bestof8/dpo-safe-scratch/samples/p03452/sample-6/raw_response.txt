@@ -1,0 +1,89 @@
+To solve this problem, we can use a graph-based approach. Each person can be represented as a node in a graph, and each piece of information can be represented as an edge between two nodes with a weight equal to the distance \( D_i \). The problem then reduces to checking if the graph is consistent, meaning there should be no negative cycles when we consider the weights of the edges.
+
+Here's the complete C++17 program to solve the problem:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <queue>
+#include <climits>
+
+using namespace std;
+
+struct Edge {
+    int u;
+    int v;
+    int weight;
+};
+
+bool bellmanFord(int n, vector<Edge>& edges, vector<int>& dist) {
+    // Initialize distances from source to all other vertices as INFINITE
+    for (int i = 1; i <= n; ++i) {
+        dist[i] = INT_MAX;
+    }
+    dist[1] = 0;
+
+    // Relax all edges |V| - 1 times. A simple shortest path from src
+    // to any other vertex can have at-most |V| - 1 edges
+    for (int i = 1; i <= n - 1; ++i) {
+        for (const auto& edge : edges) {
+            int u = edge.u;
+            int v = edge.v;
+            int weight = edge.weight;
+            if (dist[u] != INT_MAX && dist[u] + weight < dist[v]) {
+                dist[v] = dist[u] + weight;
+            }
+        }
+    }
+
+    // Check for negative-weight cycles. The above step guarantees
+    // shortest distances if graph doesn't contain negative weight cycle.
+    // If we get a shorter path, then there is a cycle.
+    for (const auto& edge : edges) {
+        int u = edge.u;
+        int v = edge.v;
+        int weight = edge.weight;
+        if (dist[u] != INT_MAX && dist[u] + weight < dist[v]) {
+            return false;
+        }
+    }
+
+    return true;
+}
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int N, M;
+    cin >> N >> M;
+
+    vector<Edge> edges;
+    for (int i = 0; i < M; ++i) {
+        int L, R, D;
+        cin >> L >> R >> D;
+        edges.emplace_back(Edge{L, R, D});
+        edges.emplace_back(Edge{R, L, -D}); // Add reverse edge with negative weight
+    }
+
+    vector<int> dist(N + 1, 0);
+
+    if (bellmanFord(N, edges, dist)) {
+        cout << "Yes\n";
+    } else {
+        cout << "No\n";
+    }
+
+    return 0;
+}
+```
+
+### Explanation:
+
+1. **Graph Representation**: We represent the problem using an adjacency list where each person is a node, and each piece of information is an edge with a weight equal to the distance \( D_i \).
+
+2. **Bellman-Ford Algorithm**: We use the Bellman-Ford algorithm to detect if there is a negative cycle in the graph. The algorithm relaxes all edges \( |V| - 1 \) times to ensure that the shortest paths are found. After that, it checks for any further relaxation, which would indicate a negative cycle.
+
+3. **Negative Cycle Detection**: If a further relaxation is possible after \( |V| - 1 \) iterations, it means there is a negative cycle, and thus, the given information is inconsistent.
+
+4. **Output**: If there is no negative cycle, the output is "Yes", indicating that the information is consistent. Otherwise, the output is "No".

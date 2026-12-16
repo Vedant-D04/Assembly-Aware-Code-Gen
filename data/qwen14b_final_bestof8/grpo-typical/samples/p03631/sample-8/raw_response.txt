@@ -1,0 +1,42 @@
+### Changes Made:
+1. **Removed String Usage**: The original code used `std::string` for input and processing, which is unnecessary for this simple problem. By using an `int` for input, we eliminate the overhead associated with string operations.
+2. **Direct Comparison**: Instead of storing the result in a string and checking characters, we directly compare the digits of the number. This reduces the number of instructions and avoids the use of string manipulation functions.
+
+### What Must Stay Correct:
+- **Algorithm**: The logic to determine if a number is a palindrome must remain intact. This means checking if the first digit is equal to the last digit.
+- **Input/Output Behavior**: The program must correctly read an integer from standard input and print "Yes" or "No" based on whether the number is a palindrome.
+- **Constraints**: The input number `N` must be within the range of 100 to 999.
+
+### Optimized C++ Program:
+
+```cpp
+#include <iostream>
+
+int main() {
+    int n;
+    std::cin >> n;
+
+    // Extract digits
+    int hundreds = n / 100;
+    int units = n % 10;
+
+    // Check if the number is a palindrome
+    if (hundreds == units) {
+        std::cout << "Yes\n";
+    } else {
+        std::cout << "No\n";
+    }
+
+    return 0;
+}
+```
+
+### Explanation:
+- **Input Handling**: The number is read into an `int` variable `n`.
+- **Digit Extraction**: 
+  - `hundreds` is obtained by integer division of `n` by 100.
+  - `units` is obtained by taking the remainder of `n` when divided by 10.
+- **Palindrome Check**: If `hundreds` equals `units`, the number is a palindrome, and "Yes" is printed. Otherwise, "No" is printed.
+- **Output**: The result is printed directly to standard output.
+
+This approach reduces the number of instructions and avoids the overhead of string operations, making it more efficient in terms of both static assembly instruction count and runtime.

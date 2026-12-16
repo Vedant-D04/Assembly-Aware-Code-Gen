@@ -1,0 +1,41 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make the following changes:
+
+1. **Remove the `dist` array**: Instead of storing the antenna positions in an array, we can directly use the input variables. This reduces memory access and potentially reduces the number of instructions.
+
+2. **Use conditional jumps directly**: Instead of using a nested loop, we can use direct conditional jumps to check each pair. This avoids the overhead of the inner loop and reduces the instruction count.
+
+3. **Optimize comparisons**: We can optimize the comparison logic to reduce the number of instructions used in each comparison.
+
+Here's the modified C++17 program:
+
+```cpp
+#include<iostream>
+
+int main() {
+    int a, b, c, d, e, k;
+    std::cin >> a >> b >> c >> d >> e >> k;
+
+    if ((b - a > k) || (c - a > k) || (d - a > k) || (e - a > k) ||
+        (c - b > k) || (d - b > k) || (e - b > k) ||
+        (d - c > k) || (e - c > k) ||
+        (e - d > k)) {
+        std::cout << ":(";
+    } else {
+        std::cout << "Yay!";
+    }
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Removed the `dist` array**: Directly used the input variables `a, b, c, d, e`.
+2. **Direct conditional jumps**: Used direct conditional checks instead of nested loops.
+3. **Optimized comparisons**: Simplified the comparison logic to reduce the number of instructions.
+
+### What Must Stay Correct:
+- **Algorithm**: The logic to determine if there exists a pair of antennas that cannot communicate directly.
+- **Input Behavior**: The program should still accept input in the same format and handle valid inputs correctly.
+- **Output Order**: The output should still be printed in the same order.
+- **Runtime**: The runtime should remain within 2.5% of the original.
+
+This optimized version should result in a reduced weighted static assembly instruction count while preserving the required functionality.

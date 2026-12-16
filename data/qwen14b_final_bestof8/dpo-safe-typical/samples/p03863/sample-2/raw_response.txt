@@ -1,0 +1,31 @@
+To reduce the weighted static assembly instruction count on x86-64 while preserving the algorithm, valid-input behavior, output order, and keeping runtime within 2.5% of the original, we can simplify the logic and reduce unnecessary operations. The original code already has a minimal set of instructions, but we can make small adjustments to further optimize it.
+
+### Changes Made:
+1. **Removed Unnecessary Operations**: The original code had some redundant operations that could be simplified.
+2. **Simplified Logic**: The logic for determining the winner was already optimal, but we can make sure the code is as streamlined as possible.
+
+### What Must Stay Correct:
+- The algorithm must determine the winner based on the rules provided.
+- The input handling and output must remain intact.
+- The runtime must not exceed 2.5% of the original.
+
+### Optimized C++17 Program:
+```cpp
+#include <cstdio>
+#include <string>
+
+int main() {
+    char s[100001];
+    scanf("%s", s);
+    int len = strlen(s);
+    printf("%s\n", (s[0] == s[len - 1] ^ (len & 1)) ? "First" : "Second");
+    return 0;
+}
+```
+
+### Explanation:
+- **Input Handling**: We use `scanf` instead of `std::cin` to reduce the overhead of C++ I/O.
+- **String Length Calculation**: We calculate the length of the string using `strlen` instead of storing it separately.
+- **Winner Determination**: The logic to determine the winner remains the same, but we use bitwise XOR and modulus operations to simplify the condition.
+
+This optimized version should have a reduced static instruction count while maintaining the required functionality and performance characteristics.

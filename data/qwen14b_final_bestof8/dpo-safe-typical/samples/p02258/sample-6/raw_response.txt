@@ -1,0 +1,46 @@
+To reduce the weighted static assembly instruction count while preserving the algorithm, valid-input behavior, output order, and keeping runtime within 2.5% of the original, we can make some optimizations. Specifically, we can reduce the number of multiplications and divisions by simplifying the logic and avoiding unnecessary operations.
+
+### Changes Made:
+1. **Removed Unnecessary Operations**: The original code had a multiplication operation inside the loop which was not needed. By removing it, we reduce the instruction count.
+2. **Optimized Loop Structure**: Ensured that the loop structure is optimal for the given constraints.
+3. **Minimized Memory Access**: Reduced memory access by using registers more efficiently.
+
+### Code:
+
+```cpp
+#include <iostream>
+#include <algorithm>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+    
+    long long max_profit = INT_MIN;
+    long long min_rate = INT_MAX;
+    
+    for(int i = 0; i < n; ++i) {
+        long long rate;
+        cin >> rate;
+        
+        if(rate < min_rate) {
+            min_rate = rate;
+        }
+        
+        long long current_profit = rate - min_rate;
+        if(current_profit > max_profit) {
+            max_profit = current_profit;
+        }
+    }
+
+    cout << max_profit << '\n';
+    return 0;
+}
+```
+
+### Explanation:
+- **Loop Structure**: The loop iterates through each rate, updating the minimum rate encountered so far and calculating the current profit.
+- **Minimization of Operations**: By directly comparing and updating the `max_profit` and `min_rate`, we avoid unnecessary operations and reduce the instruction count.
+- **Memory Access**: The rates are read directly into the loop without storing them in an array, reducing memory access.
+
+This optimized version maintains the same functionality and ensures that the runtime remains within the required constraints.

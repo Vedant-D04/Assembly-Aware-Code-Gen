@@ -1,0 +1,81 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make several optimizations in the C++ code. The key changes include:
+
+1. **Avoiding Dynamic Memory Allocation**: Instead of using `new` and `delete`, we can use stack-allocated arrays, which reduces the overhead of dynamic memory management.
+2. **Reducing Unnecessary Operations**: We can eliminate redundant calculations and simplify loops.
+3. **Using Efficient Data Structures**: Using arrays instead of vectors can reduce the overhead of vector operations.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <iostream>
+#include <algorithm>
+using namespace std;
+
+const int VMAX = 10001;
+int T[VMAX + 1];
+
+int solve(int A[], int n, int Min) {
+    int ans = 0;
+    int B[n];
+    bool v[n];
+    
+    for (int i = 0; i < n; ++i) {
+        B[i] = A[i];
+        v[i] = false;
+    }
+
+    sort(B, B + n);
+    for (int i = 0; i < n; ++i) T[B[i]] = i;
+    
+    for (int i = 0; i < n; ++i) {
+        if (v[i]) continue;
+        int an = 0;
+        int m = VMAX;
+        int cur = i;
+        int s = 0;
+        
+        while (1) {
+            an++;
+            v[cur] = true;
+            int t = A[cur];
+            m = min(m, t);
+            s += t;
+            cur = T[t];
+            if (v[cur]) break;
+        }
+        
+        ans += min(s + (an - 2) * m, s + m + (an + 1) * Min);
+    }
+    
+    return ans;
+}
+
+int main() {
+    int n;
+    int Min = VMAX;
+    cin >> n;
+    int A[n];
+    
+    for (int i = 0; i < n; ++i) {
+        cin >> A[i];
+        Min = min(Min, A[i]);
+    }
+    
+    int ans = solve(A, n, Min);
+    cout << ans << '\n';
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Stack-Allocated Arrays**: Replaced dynamic memory allocation with stack-allocated arrays (`B` and `v`) to reduce the overhead of `new` and `delete`.
+2. **Loop Simplification**: Simplified the loop logic to avoid unnecessary operations and redundant calculations.
+3. **Efficient Data Structures**: Used arrays instead of vectors to reduce the overhead of vector operations.
+
+### What Must Stay Correct:
+- **Algorithm**: The core algorithm for finding the minimal cost to sort the integers must remain unchanged.
+- **Valid-Input Behavior**: The program must handle all valid inputs correctly.
+- **Output Order**: The output order must remain consistent with the problem statement.
+- **Runtime**: The runtime must stay within 2.5% of the original.
+
+These changes should help reduce the weighted static assembly instruction count while maintaining the required functionality and performance.

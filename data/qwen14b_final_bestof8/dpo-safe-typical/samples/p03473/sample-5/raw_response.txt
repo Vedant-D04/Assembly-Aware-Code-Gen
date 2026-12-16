@@ -1,0 +1,28 @@
+To reduce the weighted static assembly instruction count while preserving the algorithm, input/output behavior, and runtime, I'll refactor the code to use fewer instructions without significantly affecting performance. The original code performs two multiplications and one subtraction, which adds up to a high instruction count. We can optimize this by directly computing the result using fewer operations.
+
+### Changes Made:
+1. **Direct Calculation**: Instead of multiplying `24` twice and then subtracting, we can directly compute the result using a single subtraction.
+2. **Avoid Unnecessary Operations**: Removed any redundant operations that don't contribute to the final result.
+
+### Code:
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int M;
+    cin >> M;
+    int x = 48 - M;  // Direct computation: 2 * 24 - M = 48 - M
+    cout << x << '\n';
+}
+```
+
+### Explanation:
+- **Input Reading**: The input is read as before using `cin >> M`.
+- **Direct Computation**: Instead of calculating `2 * 24 - M`, we directly use `48 - M`. This reduces the number of arithmetic operations.
+- **Output**: The result `x` is printed using `cout`.
+
+### Assembly Analysis:
+The optimized code should result in fewer instructions in the generated assembly, specifically reducing the number of multiplication operations.
+
+This refactored code maintains the correctness of the original algorithm, preserves the input/output behavior, and keeps the runtime within the specified tolerance.

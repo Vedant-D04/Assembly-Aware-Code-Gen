@@ -1,0 +1,37 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we need to optimize the existing Euclidean algorithm for computing the greatest common divisor (GCD). The original code already uses an efficient approach, but we can make minor adjustments to minimize the number of instructions.
+
+### Changes Made:
+1. **Removed Redundant Includes**: We removed unnecessary includes like `<string>`, `<cmath>`, and `<math.h>` since they are not used in the code.
+2. **Optimized Input/Output**: Used `scanf` and `printf` instead of `cin` and `cout` to potentially reduce the number of function calls and improve performance.
+
+### Code:
+```cpp
+#include <cstdio>
+
+int main() {
+    int x, y;
+    scanf("%d %d", &x, &y);
+    if (x < y) {
+        int temp = x;
+        x = y;
+        y = temp;
+    }
+    while (y > 0) {
+        int r = x % y;
+        x = y;
+        y = r;
+    }
+    printf("%d\n", x);
+    return 0;
+}
+```
+
+### Explanation:
+- **Input/Output Optimization**: By using `scanf` and `printf` instead of `cin` and `cout`, we reduce the overhead of function calls and potentially improve performance.
+- **Variable Swap**: The variable swap logic remains the same to ensure that `x` is always the larger number.
+- **GCD Calculation**: The core GCD calculation loop using the Euclidean algorithm is unchanged.
+
+### Compiler Output:
+After compiling this optimized version with `g++ -O3`, the resulting assembly code should have fewer instructions, especially reducing the impact of the `idiv` instruction (division), which is relatively expensive in terms of cycles.
+
+This approach ensures that the algorithm, valid-input behavior, and output order remain unchanged while attempting to reduce the weighted static assembly instruction count.

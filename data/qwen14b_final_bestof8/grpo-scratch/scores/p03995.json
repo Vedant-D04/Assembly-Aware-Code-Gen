@@ -1,0 +1,321 @@
+{
+  "problem_id": "p03995",
+  "seed_count": 880.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 775,
+      "input_tokens": 780,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 1392,
+      "weighted_instruction_count": 1682.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_pass",
+          "wall_ms": 5.543923,
+          "child_cpu_ms": 2.9950000000020793
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.825281,
+          "child_cpu_ms": 2.577000000002272
+        },
+        {
+          "number": 3,
+          "status": "sample_pass",
+          "wall_ms": 4.719539,
+          "child_cpu_ms": 2.5269999999970594
+        },
+        {
+          "number": 4,
+          "status": "sample_fail",
+          "actual_excerpt": "No\n",
+          "expected_excerpt": "Yes\n"
+        },
+        {
+          "number": 5,
+          "status": "sample_fail",
+          "actual_excerpt": "Yes\n",
+          "expected_excerpt": "No\n"
+        }
+      ],
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 902,
+      "input_tokens": 780,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 792,
+      "weighted_instruction_count": 792.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_pass",
+          "wall_ms": 5.192423,
+          "child_cpu_ms": 2.755999999990877
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.693133,
+          "child_cpu_ms": 2.501000000002307
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "Yes\n",
+          "expected_excerpt": "No\n"
+        },
+        {
+          "number": 4,
+          "status": "sample_pass",
+          "wall_ms": 4.427778,
+          "child_cpu_ms": 2.373999999999654
+        },
+        {
+          "number": 5,
+          "status": "sample_fail",
+          "actual_excerpt": "Yes\n",
+          "expected_excerpt": "No\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 501,
+      "input_tokens": 780,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 955,
+      "weighted_instruction_count": 1064.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_pass",
+          "wall_ms": 5.209475,
+          "child_cpu_ms": 2.7720000000002187
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.869169,
+          "child_cpu_ms": 2.6069999999940308
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "Yes\n",
+          "expected_excerpt": "No\n"
+        },
+        {
+          "number": 4,
+          "status": "sample_fail",
+          "actual_excerpt": "No\n",
+          "expected_excerpt": "Yes\n"
+        },
+        {
+          "number": 5,
+          "status": "sample_fail",
+          "actual_excerpt": "Yes\n",
+          "expected_excerpt": "No\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 1423,
+      "input_tokens": 780,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 488,
+      "weighted_instruction_count": 490.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "No\n",
+          "expected_excerpt": "Yes\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.738177,
+          "child_cpu_ms": 2.5159999999999627
+        },
+        {
+          "number": 3,
+          "status": "sample_pass",
+          "wall_ms": 4.751275,
+          "child_cpu_ms": 2.5529999999989172
+        },
+        {
+          "number": 4,
+          "status": "sample_fail",
+          "actual_excerpt": "No\n",
+          "expected_excerpt": "Yes\n"
+        },
+        {
+          "number": 5,
+          "status": "sample_fail",
+          "actual_excerpt": "Yes\n",
+          "expected_excerpt": "No\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 677,
+      "input_tokens": 780,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 435.0,
+      "count_reduction_percent": 50.56818181818182,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 1.0019191633826254,
+      "paired_interval_95": [
+        0.9978826941142124,
+        1.0070603556276674
+      ],
+      "arm": "sample",
+      "draw": 4,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 5,
+        "original_total": 5,
+        "generated_passed": 16,
+        "generated_total": 41,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": false,
+        "first_failure": {
+          "test": "generated-001",
+          "status": "ok",
+          "input_excerpt": "11 2\n3\n1 1 12\n1 2 10\n6 1 0\n",
+          "expected_excerpt": "No\n",
+          "actual_excerpt": "Yes\n"
+        }
+      }
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 855,
+      "input_tokens": 780,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 487,
+      "weighted_instruction_count": 491.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "No\n",
+          "expected_excerpt": "Yes\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.835137,
+          "child_cpu_ms": 2.5839999999988095
+        },
+        {
+          "number": 3,
+          "status": "sample_pass",
+          "wall_ms": 4.630548,
+          "child_cpu_ms": 2.4590000000017653
+        },
+        {
+          "number": 4,
+          "status": "sample_fail",
+          "actual_excerpt": "No\n",
+          "expected_excerpt": "Yes\n"
+        },
+        {
+          "number": 5,
+          "status": "sample_fail",
+          "actual_excerpt": "Yes\n",
+          "expected_excerpt": "No\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 828,
+      "input_tokens": 780,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p03995/sample-6/solution.cpp:28:43: error: no match for \u2018operator=\u2019 (operand types are \u2018std::unordered_map<int, std::unordered_map<int, long long int> >::mapped_type\u2019 {aka \u2018std::unordered_map<int, long long int>\u2019} and \u2018long long int\u2019)\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p03995/sample-6/solution.cpp:30:45: error: no match for \u2018operator!=\u2019 (operand types are \u2018std::unordered_map<int, std::unordered_map<int, long long int> >::mapped_type\u2019 {aka \u2018std::unordered_map<int, long long int>\u2019} and \u2018long long int\u2019)\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p03995/sample-6/solution.cpp: In function \u2018int main()\u2019:\n   28 |             groups[rParity][cParity][r] = a;\n      |                                           ^\n      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~\n   30 |             if (groups[rParity][cParity][r] != a) {\nIn file included from /usr/include/c++/11/iosfwd:40,",
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 1004,
+      "input_tokens": 780,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 1368,
+      "weighted_instruction_count": 1723.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "No\n",
+          "expected_excerpt": "Yes\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.658384,
+          "child_cpu_ms": 2.492000000007266
+        },
+        {
+          "number": 3,
+          "status": "sample_pass",
+          "wall_ms": 4.436204,
+          "child_cpu_ms": 2.347000000000321
+        },
+        {
+          "number": 4,
+          "status": "sample_fail",
+          "actual_excerpt": "No\n",
+          "expected_excerpt": "Yes\n"
+        },
+        {
+          "number": 5,
+          "status": "sample_pass",
+          "wall_ms": 4.325511,
+          "child_cpu_ms": 2.3030000000012762
+        }
+      ],
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 644,
+      "input_tokens": 780,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p03995/sample-8/solution.cpp:23:61: error: request for member \u2018count\u2019 in \u2018(& sums.std::unordered_map<long long int, std::unordered_map<long long int, long long int> >::operator[]((r - 1)))->std::unordered_map<long long int, long long int>::operator[](c)\u2019, which is of non-class type \u2018std::unordered_map<long long int, long long int>::mapped_type\u2019 {aka \u2018long long int\u2019}\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p03995/sample-8/solution.cpp:24:32: error: request for member \u2018count\u2019 in \u2018(& sums.std::unordered_map<long long int, std::unordered_map<long long int, long long int> >::operator[](r))->std::unordered_map<long long int, long long int>::operator[](c)\u2019, which is of non-class type \u2018std::unordered_map<long long int, long long int>::mapped_type\u2019 {aka \u2018long long int\u2019}\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p03995/sample-8/solution.cpp:25:31: error: invalid types \u2018std::unordered_map<long long int, long long int>::mapped_type {aka long long int}[long long int]\u2019 for array subscript\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p03995/sample-8/solution.cpp:26:38: error: invalid types \u2018std::unordered_map<long long int, long long int>::mapped_type {aka long long int}[long long int]\u2019 for array subscript\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p03995/sample-8/solution.cpp: In function \u2018int main()\u2019:\n   23 |             if (r > 1 && grid[r-1][c] != -1 && sums[r-1][c].count(c+1) == 0) {\n      |                                                             ^~~~~\n   24 |                 if (sums[r][c].count(c-1) == 0) {\n      |                                ^~~~~\n   25 |                     sums[r][c][c-1] = grid[r][c] + grid[r-1][c];\n      |                               ^\n   26 |                 } else if (sums[r][c][c-1] != grid[r][c] + grid[r-1][c]) {\n      |                                      ^",
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

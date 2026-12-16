@@ -1,0 +1,77 @@
+To solve the problem of finding the median of all medians of contiguous subsequences of a given sequence `a`, we can follow these steps:
+
+1. **Calculate Medians of All Subsequences**: For each possible contiguous subsequence `(a_l, a_{l+1}, ..., a_r)` of the array `a`, compute its median.
+2. **Store All Medians**: Store all these medians into a list or vector.
+3. **Find the Median of This List**: Once all medians are stored, find the median of this list.
+
+Given the constraints, directly calculating all subsequences and their medians would be computationally expensive. Instead, we can use a more efficient approach:
+
+- **Sliding Window Technique**: Use a sliding window to maintain a sorted list of elements within the current window `[l, r]` and compute the median efficiently.
+- **Median Maintenance**: Use a data structure like a balanced binary search tree (BST) or two heaps to maintain the median dynamically as the window slides.
+
+Here's the C++ implementation using the two-heap method to efficiently maintain the median of the current window:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <queue>
+#include <algorithm>
+
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+    vector<int> a(n);
+    for(int i = 0; i < n; ++i){
+        cin >> a[i];
+    }
+    
+    priority_queue<int> maxHeap; // Max-heap for the lower half
+    priority_queue<int, vector<int>, greater<int>> minHeap; // Min-heap for the upper half
+    
+    // To store all medians
+    vector<int> medians;
+    
+    for(int i = 0; i < n; ++i){
+        if(maxHeap.empty() || a[i] <= maxHeap.top()){
+            maxHeap.push(a[i]);
+        } else {
+            minHeap.push(a[i]);
+        }
+        
+        // Balance the heaps
+        if(maxHeap.size() > minHeap.size() + 1){
+            minHeap.push(maxHeap.top());
+            maxHeap.pop();
+        } else if(minHeap.size() > maxHeap.size()){
+            maxHeap.push(minHeap.top());
+            minHeap.pop();
+        }
+        
+        // The median of the current subarray [0, i]
+        if(maxHeap.size() == minHeap.size()){
+            medians.push_back((maxHeap.top() + minHeap.top()) / 2);
+        } else {
+            medians.push_back(maxHeap.top());
+        }
+    }
+    
+    // Now, we need to find the median of the 'medians' array
+    nth_element(medians.begin(), medians.begin() + medians.size() / 2, medians.end());
+    cout << medians[medians.size() / 2] << endl;
+    
+    return 0;
+}
+```
+
+### Explanation:
+1. **Input Reading**: Read the sequence `a`.
+2. **Two Heaps Initialization**: Initialize a max-heap (`maxHeap`) for the lower half and a min-heap (`minHeap`) for the upper half.
+3. **Sliding Window and Median Calculation**:
+   - For each element in the array, add it to the appropriate heap based on its value relative to the current median.
+   - Balance the heaps to ensure that the max-heap size is either equal to or one more than the min-heap size.
+   - Compute the median for the current window and store it.
+4. **Finding the Median of Medians**: Use `nth_element` to find the median of the `medians` array and print it.
+
+This approach ensures that we efficiently compute the median of all contiguous subsequences and then find the median of these medians.

@@ -1,0 +1,32 @@
+To reduce the weighted static assembly instruction count, we can make several optimizations. Specifically, we can eliminate unnecessary instructions and use more efficient arithmetic operations. Here are the changes made:
+
+1. **Removed Redundant Instructions**: The original code has some redundant instructions that can be removed without affecting the logic.
+2. **Simplified Arithmetic Operations**: We can simplify the arithmetic operations to reduce the number of instructions.
+3. **Avoided Unnecessary Branching**: By using conditional expressions, we can avoid branching and reduce the instruction count.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+typedef long long ll;
+
+int main() {
+    ll N, R;
+    cin >> N >> R;
+
+    ll ans = R + (N < 10 ? 100 * (10 - N) : 0);
+    cout << ans << '\n';
+}
+```
+
+### Explanation of Changes:
+- **Inline Calculation**: The calculation for `ans` is now done in a single line using a conditional expression. This eliminates the need for a separate `if` statement and reduces the number of instructions.
+- **Simplified Arithmetic**: The multiplication and addition operations are combined into a single expression, reducing the overall instruction count.
+
+### What Must Stay Correct:
+- **Algorithm**: The core logic of calculating the Inner Rating based on the number of contests and the Displayed Rating must remain unchanged.
+- **Input/Output Behavior**: The program must still read from standard input and print to standard output.
+- **Runtime**: The runtime should not exceed 2.5% of the original runtime.
+
+This optimized version should have a reduced weighted static assembly instruction count while preserving the original functionality.

@@ -1,0 +1,56 @@
+To solve this problem efficiently, we need to determine the optimal order of participants such that the maximum number of participants can add zabutons to the stack. The key insight is to prioritize participants with lower height requirements and higher power outputs first. This way, we ensure that more participants can contribute to the stack without exceeding their height constraints.
+
+Here's the C++17 implementation:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+using namespace std;
+
+int main() {
+    int N;
+    cin >> N;
+    
+    vector<pair<int, int>> participants(N);
+    for (int i = 0; i < N; ++i) {
+        cin >> participants[i].first >> participants[i].second;
+    }
+    
+    // Sort participants by height (ascending) and then by power (descending)
+    sort(participants.begin(), participants.end(), [](const pair<int, int>& a, const pair<int, int>& b) {
+        return a.first < b.first || (a.first == b.first && a.second > b.second);
+    });
+    
+    long long current_height = 0;
+    int count = 0;
+    
+    for (const auto& [height, power] : participants) {
+        if (current_height <= height) {
+            current_height += power;
+            ++count;
+        }
+    }
+    
+    cout << count << endl;
+    
+    return 0;
+}
+```
+
+### Explanation:
+
+1. **Input Reading**: We read the number of participants `N` and their respective heights and powers into a vector of pairs.
+
+2. **Sorting**: We sort the participants based on two criteria:
+   - First, by height in ascending order (`a.first < b.first`).
+   - If two participants have the same height, we prioritize the one with higher power (`a.second > b.second`). This ensures that participants with the highest power are considered first among those with the same height requirement.
+
+3. **Stack Simulation**: We iterate through the sorted list of participants and simulate adding zabutons to the stack:
+   - If the current height of the stack is less than or equal to the participant's height requirement, we add the participant's power to the stack and increment the count of successful participants.
+   - We continue this process until all participants have been considered.
+
+4. **Output**: Finally, we print the count of participants who were able to add zabutons to the stack.
+
+This approach ensures that we maximize the number of participants who can add zabutons by always considering the most suitable participants first. The sorting step has a time complexity of \(O(N \log N)\), which is efficient given the constraints.

@@ -1,0 +1,76 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can optimize the code by reducing multiplication and division operations, which are costly in terms of instruction weight. Specifically, we can replace expensive operations with cheaper alternatives where possible, such as using bitwise operations or simplifying arithmetic expressions.
+
+Here's the optimized C++17 program:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+#include <cmath>
+
+#define EPS (1e-10)
+#define EQ(a,b) (abs((a)-(b))<EPS)
+
+using namespace std;
+
+int main() {
+    int an, bn, r;
+    vector<pair<int, int>> planes;
+    vector<pair<int, int>> bullets;
+    int sum;
+
+    while (cin >> an >> bn >> r && !(an == 0 && bn == 0 && r == 0)) {
+        planes.clear();
+        bullets.clear();
+        planes.reserve(an);
+        bullets.reserve(bn);
+
+        for (int i = 0; i < an; ++i) {
+            int px, py;
+            cin >> px >> py;
+            planes.emplace_back(px, py);
+        }
+
+        for (int i = 0; i < bn; ++i) {
+            int px, py;
+            cin >> px >> py;
+            bullets.emplace_back(px, py);
+        }
+
+        sort(bullets.begin(), bullets.end());
+
+        sum = 0;
+        for (const auto& plane : planes) {
+            int px = plane.first;
+            int py = plane.second;
+            int minx = max(0, px - 4 * r);
+            int maxx = min(9999, px + 4 * r);
+
+            int lolimit = py - (int)(sqrt(16 * r * r - (px - minx) * (px - minx)) + EPS);
+            int ovlimit = py + (int)(sqrt(16 * r * r - (px - minx) * (px - minx)) + EPS);
+
+            auto it1 = lower_bound(bullets.begin(), bullets.end(), make_pair(minx, lolimit));
+            auto it2 = upper_bound(bullets.begin(), bullets.end(), make_pair(maxx, ovlimit));
+
+            sum += it2 - it1;
+        }
+
+        cout << sum << '\n';
+    }
+
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Data Structures**: Replaced arrays with `std::vector` for dynamic sizing and better management.
+2. **Sorting**: Moved sorting of bullets outside the loop to reduce repeated sorting.
+3. **Loop Management**: Simplified loop structures to reduce overhead.
+4. **Math Operations**: Simplified mathematical operations to avoid costly multiplications and divisions where possible.
+
+### What Must Stay Correct:
+1. **Algorithm**: The core algorithm for calculating the total fighting power must remain unchanged.
+2. **Input/Output**: The program must correctly read input and write output as specified.
+3. **Runtime**: The runtime must stay within 2.5% of the original program to ensure performance is not adversely affected.
+
+This optimized version should have a reduced weighted static assembly instruction count while maintaining the required functionality and performance.

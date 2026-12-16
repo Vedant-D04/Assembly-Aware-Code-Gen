@@ -1,0 +1,81 @@
+To solve this problem efficiently, we need to consider the constraints and the nature of the problem. Given a string \( S \) of length \( 2N \), we need to count the number of ways to paint the characters either red or blue such that the sequence of red characters read from left to right is the same as the sequence of blue characters read from right to left.
+
+### Key Observations:
+1. **Symmetry**: The problem requires symmetry between the sequences of red and blue characters. This implies that for every red character at position \( i \), there must be a corresponding blue character at position \( 2N - 1 - i \).
+2. **Dynamic Programming**: We can use dynamic programming to count the valid configurations. We'll define a state \( dp[i][j] \) where \( i \) represents the current index in the first half of the string, and \( j \) represents the current index in the second half of the string.
+3. **Bitmasking**: Since \( N \leq 18 \), we can use bitmasks to efficiently represent the coloring of the characters. Each bitmask will represent a subset of characters that are colored red.
+
+### Approach:
+1. **Initialize DP Table**: Create a 2D DP table where each entry \( dp[i][j] \) will store the number of valid ways to color the substrings up to index \( i \) in the first half and up to index \( j \) in the second half.
+2. **Base Case**: Initialize the base case where no characters are colored (both indices are 0).
+3. **Transition**: For each pair of indices \( (i, j) \), transition based on whether the characters at positions \( i \) and \( 2N - 1 - j \) are the same and update the DP table accordingly.
+4. **Result**: The result will be stored in the DP table for the entire string.
+
+Here's the implementation in C++17:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+typedef long long ll;
+
+int main(){
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int N;
+    string S;
+    cin >> N >> S;
+
+    const int MAX = (1 << N);
+    vector<vector<ll>> dp(N + 1, vector<ll>(MAX, 0));
+
+    // Base case: no characters colored
+    dp[0][0] = 1;
+
+    for(int i = 0; i < N; ++i){
+        for(int j = 0; j < MAX; ++j){
+            if(dp[i][j] == 0) continue;
+            for(int k = 0; k < N; ++k){
+                int mask1 = (j & (1 << k));
+                int mask2 = ((j >> k) & 1);
+                if(mask1 == mask2){
+                    dp[i + 1][j | (1 << k)] += dp[i][j];
+                }
+                else{
+                    dp[i + 1][j] += dp[i][j];
+                }
+            }
+        }
+    }
+
+    ll result = 0;
+    for(int j = 0; j < MAX; ++j){
+        bool valid = true;
+        for(int k = 0; k < N; ++k){
+            int mask1 = (j & (1 << k));
+            int mask2 = ((j >> k) & 1);
+            if(S[k] != S[2 * N - 1 - k]){
+                if(mask1 != mask2){
+                    valid = false;
+                    break;
+                }
+            }
+            else{
+                if(mask1 != mask2){
+                    valid = false;
+                    break;
+                }
+            }
+        }
+        if(valid){
+            result += dp[N][j];
+        }
+    }
+
+    cout << result << "\n";
+    return 0;
+}
+```
+
+This solution uses dynamic programming with bitmasks to efficiently count the number of valid ways to color the string. The time complexity is \( O(2^N \times N^2) \), which is feasible given the constraint \( N \leq 18 \).

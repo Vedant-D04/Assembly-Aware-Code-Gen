@@ -1,0 +1,42 @@
+To optimize the given C++ program for reduced static assembly instruction count while maintaining the same functionality and runtime, we can use a simpler approach than sorting the entire array. Instead of sorting all 10 elements, we can maintain a list of the top 3 heights encountered so far. This reduces the number of operations and thus the instruction count.
+
+Here's the optimized C++ program:
+
+```cpp
+#include <iostream>
+
+int main(void) {
+    int top1 = 0, top2 = 0, top3 = 0;
+    
+    for (int i = 0; i < 10; ++i) {
+        int height;
+        std::cin >> height;
+        
+        if (height > top1) {
+            top3 = top2;
+            top2 = top1;
+            top1 = height;
+        } else if (height > top2) {
+            top3 = top2;
+            top2 = height;
+        } else if (height > top3) {
+            top3 = height;
+        }
+    }
+    
+    std::cout << top1 << '\n' << top2 << '\n' << top3 << '\n';
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Data Structure Change**: Instead of using an array to store all heights and then sorting it, we use three variables (`top1`, `top2`, `top3`) to keep track of the top three heights.
+2. **Algorithm Change**: As we read each height, we compare it with the current top three heights and update them accordingly. This avoids the need for sorting the entire array.
+
+### What Must Stay Correct:
+1. **Input Handling**: The program must still correctly read 10 integer inputs representing the heights of the mountains.
+2. **Output Handling**: The program must still correctly output the top three heights in descending order.
+3. **Constraints**: The program must still handle heights within the range of 0 to 10,000.
+4. **Runtime**: The runtime should remain within 2.5% of the original, which is achievable with this approach since it reduces the number of operations significantly.
+
+This optimized version should have a lower static assembly instruction count due to fewer memory operations and comparisons compared to the original sorting approach.

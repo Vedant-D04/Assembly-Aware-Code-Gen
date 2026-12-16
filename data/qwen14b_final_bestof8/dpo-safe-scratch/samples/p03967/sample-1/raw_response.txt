@@ -1,0 +1,36 @@
+```cpp
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    string s;
+    cin >> s;
+    int n = s.length();
+    int rock = 0, paper = 0;
+    int score = 0;
+
+    for(int i = 0; i < n; ++i) {
+        if(s[i] == 'g') { // TopCoDeer plays Rock
+            if(rock > paper) {
+                --rock;
+                ++score;
+            } else {
+                ++paper;
+            }
+        } else { // TopCoDeer plays Paper
+            if(paper >= rock) {
+                --paper;
+                ++score;
+            } else {
+                ++rock;
+            }
+        }
+    }
+
+    cout << score << endl;
+    return 0;
+}
+```
+
+This C++ program reads a string `s` representing the gestures TopCoDeer will play in each turn. It then calculates the maximum possible score for AtCoDeer by keeping track of the number of times AtCoDeer has played Rock and Paper. The program ensures that at any point, the number of times AtCoDeer has played Paper does not exceed the number of times he has played Rock, as required by the game's condition. The score is updated based on the outcomes of each turn. Finally, the program outputs AtCoDeer's maximum possible score.

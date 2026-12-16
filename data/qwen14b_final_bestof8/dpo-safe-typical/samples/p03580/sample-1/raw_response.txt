@@ -1,0 +1,81 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, I will optimize the `out` function and the loops in the `Solve` function. The `out` function can be simplified to reduce the number of multiplications and divisions. Additionally, I will streamline the loops to minimize the use of complex arithmetic operations.
+
+Here's the optimized C++ code:
+
+```cpp
+#include <bits/stdc++.h>
+#define MAXN 500005
+using namespace std;
+
+int N, dp[MAXN], pre[MAXN];
+char s[MAXN];
+
+void out(int x) {
+    if (x < 0) {
+        putchar('-');
+        x = -x;
+    }
+    char buffer[12];
+    int pos = 0;
+    do {
+        buffer[pos++] = '0' + x % 10;
+        x /= 10;
+    } while (x > 0);
+    while (pos--) {
+        putchar(buffer[pos]);
+    }
+}
+
+void Solve() {
+    scanf("%d", &N);
+    scanf("%s", s + 1);
+    pre[0] = 0;
+    for (int i = 1; i <= N; ++i) {
+        pre[i] = (s[i] == '0') ? i : pre[i - 1];
+    }
+    dp[0] = 0;
+    for (int i = 1; i <= N; ++i) {
+        dp[i] = dp[i - 1];
+        if (s[i] == '1') {
+            int a = pre[i];
+            if (a > 0) {
+                int b = pre[a - 1];
+                if (b != a - 1) {
+                    dp[i] = max(dp[i], dp[a - 2] + i - a);
+                    if (i - a == 1) {
+                        for (int j = b; j <= a - 2; ++j) {
+                            dp[i] = max(dp[i], dp[j] + a - j - 1);
+                        }
+                    }
+                }
+            }
+        }
+    }
+    out(dp[N]);
+    putchar('\n');
+}
+
+int main() {
+    Solve();
+}
+```
+
+### Changes Made:
+1. **Optimized `out` Function:**
+   - Replaced the complex arithmetic operations with a simple loop to construct the digits of the number in reverse order and then print them.
+   - This reduces the multiplication and division operations significantly.
+
+2. **Streamlined Loops:**
+   - Removed unnecessary variables and calculations inside the loops.
+   - Simplified the conditions and calculations to reduce complexity.
+
+3. **Removed Unnecessary Macros and Typedefs:**
+   - Removed macros like `fi`, `se`, `pii`, `mp`, `pb`, `space`, `enter`, and `eps` as they were not used.
+   - Simplified the typedefs for standard types.
+
+### What Must Stay Correct:
+- The algorithm must remain the same to ensure the correctness of the solution.
+- The input and output behavior must be preserved to maintain the expected functionality.
+- The runtime should remain within 2.5% of the original to ensure performance is not adversely affected.
+
+This optimized version should have a reduced weighted static assembly instruction count while maintaining the required functionality and performance.

@@ -1,0 +1,237 @@
+{
+  "problem_id": "p02426",
+  "seed_count": 233.0,
+  "difftest_ready": true,
+  "assembly": "excerpts_32",
+  "candidates": [
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 796,
+      "input_tokens": 2391,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 266.0,
+      "count_reduction_percent": -14.163090128755364,
+      "arm": "greedy",
+      "draw": 0,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 46,
+        "generated_total": 47,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": false,
+        "first_failure": {
+          "test": "generated-040",
+          "status": "ok",
+          "input_excerpt": "3\n3 0 1 3\n1 2\n3 0 1 2\n8\n1 0\n2 1\n3 1\n4 2\n5 2\n1 2\n8 2\n8 10\n",
+          "expected_excerpt": "1\n1\n7\n0\n",
+          "actual_excerpt": "1\n1\n7\n8\n"
+        }
+      }
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 724,
+      "input_tokens": 2391,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p02426/sample-1/solution.cpp:47:33: error: no match for \u2018operator|\u2019 (operand types are \u2018std::bitset<64>\u2019 and \u2018__gnu_cxx::__alloc_traits<std::allocator<long long unsigned int>, long long unsigned int>::value_type\u2019 {aka \u2018long long unsigned int\u2019})\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p02426/sample-1/solution.cpp:50:33: error: no match for \u2018operator&\u2019 (operand types are \u2018std::bitset<64>\u2019 and \u2018__gnu_cxx::__alloc_traits<std::allocator<long long unsigned int>, long long unsigned int>::value_type\u2019 {aka \u2018long long unsigned int\u2019})\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p02426/sample-1/solution.cpp:53:33: error: no match for \u2018operator&\u2019 (operand types are \u2018std::bitset<64>\u2019 and \u2018__gnu_cxx::__alloc_traits<std::allocator<long long unsigned int>, long long unsigned int>::value_type\u2019 {aka \u2018long long unsigned int\u2019})\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p02426/sample-1/solution.cpp:56:32: error: no match for \u2018operator&\u2019 (operand types are \u2018std::bitset<64>\u2019 and \u2018__gnu_cxx::__alloc_traits<std::allocator<long long unsigned int>, long long unsigned int>::value_type\u2019 {aka \u2018long long unsigned int\u2019})\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p02426/sample-1/solution.cpp: In function \u2018int main()\u2019:\n   47 |                 cout << ((state | ~mask[idx]).all()) << '\\n';\n      |                           ~~~~~ ^\n      |             ~~~~~~~~~~~~~^~~\n   50 |                 cout << ((state & mask[idx]).any()) << '\\n';\nIn file included from /scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p02426/sample-1/solution.cpp:3:\n      |             ~~~~~~~~~~~~~^~~\n   53 |                 cout << ((state & mask[idx]).none()) << '\\n';\nIn file included from /scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p02426/sample-1/solution.cpp:3:\n      |             ~~~~~~~~~~~~~^~~\n   56 |                 cout << (state & mask[idx]).count() << '\\n';\nIn file included from /scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p02426/sample-1/solution.cpp:3:",
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 809,
+      "input_tokens": 2391,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 718.0,
+      "count_reduction_percent": -208.15450643776825,
+      "arm": "sample",
+      "draw": 2,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 46,
+        "generated_total": 47,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": false,
+        "first_failure": {
+          "test": "generated-016",
+          "status": "ok",
+          "input_excerpt": "3\n3 2 4 3\n1 2\n1 0 1 4\n8\n1 1\n2 1\n3 6\n4 2\n6 2\n1 2\n7 2\n8 1\n",
+          "expected_excerpt": "1\n",
+          "actual_excerpt": "0\n"
+        }
+      }
+    },
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 633,
+      "input_tokens": 2391,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 231.0,
+      "count_reduction_percent": 0.8583690987124464,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 0.9951351097928363,
+      "paired_interval_95": [
+        0.9855420494389135,
+        1.002694214989836
+      ],
+      "arm": "sample",
+      "draw": 3,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 47,
+        "generated_total": 47,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 642,
+      "input_tokens": 2391,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 231.0,
+      "count_reduction_percent": 0.8583690987124464,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 0.9920282869331982,
+      "paired_interval_95": [
+        0.9868746070460178,
+        1.001777554444575
+      ],
+      "arm": "sample",
+      "draw": 4,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 47,
+        "generated_total": 47,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 730,
+      "input_tokens": 2391,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 224.0,
+      "count_reduction_percent": 3.8626609442060085,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 1.0003471764767984,
+      "paired_interval_95": [
+        0.988032495972372,
+        1.009115557008094
+      ],
+      "arm": "sample",
+      "draw": 5,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 47,
+        "generated_total": 47,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 630,
+      "input_tokens": 2391,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 231.0,
+      "count_reduction_percent": 0.8583690987124464,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 1.0002768827723132,
+      "paired_interval_95": [
+        0.9818042426090245,
+        1.0121006798166912
+      ],
+      "arm": "sample",
+      "draw": 6,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 47,
+        "generated_total": 47,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 602,
+      "input_tokens": 2391,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 229.0,
+      "count_reduction_percent": 1.7167381974248928,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 1.0152851480941847,
+      "paired_interval_95": [
+        0.9898501953624215,
+        1.0207951658700554
+      ],
+      "arm": "sample",
+      "draw": 7,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 47,
+        "generated_total": 47,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 896,
+      "input_tokens": 2391,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 305.0,
+      "count_reduction_percent": -30.901287553648068,
+      "arm": "sample",
+      "draw": 8,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 47,
+        "generated_total": 47,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

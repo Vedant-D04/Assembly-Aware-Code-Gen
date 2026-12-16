@@ -1,0 +1,117 @@
+{
+  "problem_id": "p01274",
+  "seed_count": 507.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 408,
+      "input_tokens": 605,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 121,
+      "weighted_instruction_count": 123.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "284\n",
+          "expected_excerpt": "232\n"
+        }
+      ],
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 487,
+      "input_tokens": 605,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p01274/sample-1/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p01274/sample-1/solution.cpp:28:66: error: \u2018min\u2019 was not declared in this scope; did you mean \u2018main\u2019?\n   28 |                                                         dp[i][t]=min(dp[i][t],dp[i-1][j]);\n      |                                                                  ^~~\n      |                                                                  main\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p01274/sample-1/solution.cpp:38:58: error: \u2018min\u2019 was not declared in this scope; did you mean \u2018main\u2019?\n   38 |                                                 dp[i][t]=min(dp[i][t],dp[i-1][j]);\n      |                                                          ^~~\n      |                                                          main\n",
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 392,
+      "input_tokens": 605,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p01274/sample-2/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p01274/sample-2/solution.cpp:38:53: error: \u2018t1\u2019 was not declared in this scope; did you mean \u2018t\u2019?\n   38 |                         scanf(\"%*s%d%s%d\",&a[i].mp,&t1,&a[i].damage),\n      |                                                     ^~\n      |                                                     t\n",
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 485,
+      "input_tokens": 605,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p01274/sample-3/solution.cpp:34:78: error: no matching function for call to \u2018max(long long int&, int&)\u2019\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p01274/sample-3/solution.cpp:35:74: error: no matching function for call to \u2018max(long long int&, int&)\u2019\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p01274/sample-3/solution.cpp: In function \u2018int main()\u2019:\n   34 |                 if(!hasall)for(int i=0;i<MAXM;++i)if(dp[0][i]>=0)ans=std::max(ans,i);\n      |                                                                      ~~~~~~~~^~~~~~~\n      |                                                                      ~~~~~~~~^~~~~~~\n   35 |                 else for(int i=0;i<MAXM;++i)if(dp[n-1][i]>=0)ans=std::max(ans,i);\n      |                                                                  ~~~~~~~~^~~~~~~",
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 610,
+      "input_tokens": 605,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p01274/sample-4/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p01274/sample-4/solution.cpp:30:50: error: cannot convert \u2018bool\u2019 to \u2018const char*\u2019\n   30 |             spells[i].target = (strcmp(spells[i].target, \"Single\") == 0);\nIn file included from /usr/include/c++/11/cstring:42,\n                 from /scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p01274/sample-4/solution.cpp:2:\n/usr/include/string.h:156:32: note:   initializing argument 1 of \u2018int strcmp(const char*, const char*)\u2019\n  156 | extern int strcmp (const char *__s1, const char *__s2)\n      |                    ~~~~~~~~~~~~^~~~\n",
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 763,
+      "input_tokens": 605,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 194,
+      "weighted_instruction_count": 200.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "135\n",
+          "expected_excerpt": "232\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 681,
+      "input_tokens": 605,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p01274/sample-6/solution.cpp:9:10: error: \u2018string\u2019 in namespace \u2018std\u2019 does not name a type\n    9 |     std::string name;\n      |          ^~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p01274/sample-6/solution.cpp:5:1: note: \u2018std::string\u2019 is defined in header \u2018<string>\u2019; did you forget to \u2018#include <string>\u2019?\n    4 | #include <algorithm>\n  +++ |+#include <string>\n    5 | \n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p01274/sample-6/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p01274/sample-6/solution.cpp:28:45: error: \u2018__gnu_cxx::__alloc_traits<std::allocator<Spell>, Spell>::value_type\u2019 {aka \u2018struct Spell\u2019} has no member named \u2018name\u2019\n   28 |             scanf(\" %s %d %s %d\", spells[i].name.data(), &spells[i].mp, target, &spells[i].damage);\n      |                                             ^~~~\n",
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 683,
+      "input_tokens": 605,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p01274/sample-7/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p01274/sample-7/solution.cpp:63:48: error: cannot convert \u2018bool\u2019 to \u2018const char*\u2019\n   63 |             spell[i].is_all = (strcmp(spell[i].is_all, \"All\") == 0);\n      |                                       ~~~~~~~~~^~~~~~\n      |                                                |\n      |                                                bool\nIn file included from /usr/include/c++/11/cstring:42,\n                 from /scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p01274/sample-7/solution.cpp:2:\n/usr/include/string.h:156:32: note:   initializing argument 1 of \u2018int strcmp(const char*, const char*)\u2019\n  156 | extern int strcmp (const char *__s1, const char *__s2)\n      |                    ~~~~~~~~~~~~^~~~\n",
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 465,
+      "input_tokens": 605,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p01274/sample-8/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p01274/sample-8/solution.cpp:33:46: error: \u2018max\u2019 was not declared in this scope; did you mean \u2018maxn\u2019?\n   33 |                             dp[i][j+mp[k]] = max(dp[i][j+mp[k]], dp[i-1][j] + hp[i+N]*N);\n      |                                              ^~~\n      |                                              maxn\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p01274/sample-8/solution.cpp:38:50: error: \u2018max\u2019 was not declared in this scope; did you mean \u2018maxn\u2019?\n   38 |                                 dp[i][j+mp[k]] = max(dp[i][j+mp[k]], dp[i-1][j] + hp[l]);\n      |                                                  ^~~\n      |                                                  maxn\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p01274/sample-8/solution.cpp:52:23: error: \u2018min\u2019 was not declared in this scope; did you mean \u2018main\u2019?\n   52 |                 ans = min(ans, i);\n      |                       ^~~\n      |                       main\n",
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

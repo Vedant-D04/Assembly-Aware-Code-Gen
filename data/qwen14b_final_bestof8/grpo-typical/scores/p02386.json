@@ -1,0 +1,167 @@
+{
+  "problem_id": "p02386",
+  "seed_count": 329.0,
+  "difftest_ready": true,
+  "assembly": "excerpts_64",
+  "candidates": [
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 828,
+      "input_tokens": 2800,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 629,
+      "weighted_instruction_count": 631.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "runtime_error",
+          "exit_code": -11,
+          "error": ""
+        },
+        {
+          "number": 2,
+          "status": "runtime_error",
+          "exit_code": -6,
+          "error": "munmap_chunk(): invalid pointer\n"
+        }
+      ],
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 895,
+      "input_tokens": 2800,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p02386/sample-1/solution.cpp: In function \u2018void north(int*)\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p02386/sample-1/solution.cpp:18:5: error: \u2018memcpy\u2019 was not declared in this scope\n   18 |     memcpy(faces, tmp, sizeof(tmp));\n      |     ^~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p02386/sample-1/solution.cpp:4:1: note: \u2018memcpy\u2019 is defined in header \u2018<cstring>\u2019; did you forget to \u2018#include <cstring>\u2019?\n    3 | #include <algorithm>\n  +++ |+#include <cstring>\n    4 | using namespace std;\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p02386/sample-1/solution.cpp: In function \u2018void west(int*)\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p02386/sample-1/solution.cpp:29:5: error: \u2018memcpy\u2019 was not declared in this scope\n   29 |     memcpy(faces, tmp, sizeof(tmp));\n      |     ^~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p02386/sample-1/solution.cpp:29:5: note: \u2018memcpy\u2019 is defined in header \u2018<cstring>\u2019; did you forget to \u2018#include <cstring>\u2019?\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p02386/sample-1/solution.cpp: In function \u2018bool check(int*, int*, int)\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p02386/sample-1/solution.cpp:37:21: error: \u2018INT_MAX\u2019 was not declared in this scope\n   37 |     tmp[frontNum] = INT_MAX;\n      |                     ^~~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p02386/sample-1/solution.cpp:4:1: note: \u2018INT_MAX\u2019 is defined in header \u2018<climits>\u2019; did you forget to \u2018#include <climits>\u2019?\n    3 | #include <algorithm>\n  +++ |+#include <climits>\n    4 | using namespace std;\n",
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 806,
+      "input_tokens": 2800,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 286,
+      "weighted_instruction_count": 286.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "timeout"
+        },
+        {
+          "number": 2,
+          "status": "timeout"
+        }
+      ],
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 909,
+      "input_tokens": 2800,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 341.0,
+      "count_reduction_percent": -3.6474164133738602,
+      "arm": "sample",
+      "draw": 3,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 2,
+        "original_total": 2,
+        "generated_passed": 150,
+        "generated_total": 150,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 867,
+      "input_tokens": 2800,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p02386/sample-4/solution.cpp: In function \u2018bool check(int*, int*)\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p02386/sample-4/solution.cpp:26:22: error: \u2018INT_MAX\u2019 was not declared in this scope\n   26 |             tmp[2] = INT_MAX;\n      |                      ^~~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p02386/sample-4/solution.cpp:3:1: note: \u2018INT_MAX\u2019 is defined in header \u2018<climits>\u2019; did you forget to \u2018#include <climits>\u2019?\n    2 | #include <algorithm>\n  +++ |+#include <climits>\n    3 | using namespace std;\n",
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 1011,
+      "input_tokens": 2800,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 297,
+      "weighted_instruction_count": 297.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "Yes\n",
+          "expected_excerpt": "No\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 5.018412,
+          "child_cpu_ms": 2.7299999999979008
+        }
+      ],
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 675,
+      "input_tokens": 2800,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p02386/sample-6/solution.cpp: In function \u2018bool check_dice(const std::vector<int>&, const std::vector<int>&)\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p02386/sample-6/solution.cpp:20:21: error: binding reference of type \u2018std::vector<int>&\u2019 to \u2018const std::vector<int>\u2019 discards qualifiers\n   20 |         rotate_dice(dice1);\n      |                     ^~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p02386/sample-6/solution.cpp:7:31: note:   initializing argument 1 of \u2018void rotate_dice(std::vector<int>&)\u2019\n    7 | void rotate_dice(vector<int>& dice) {\n      |                  ~~~~~~~~~~~~~^~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p02386/sample-6/solution.cpp:23:25: error: binding reference of type \u2018std::vector<int>&\u2019 to \u2018const std::vector<int>\u2019 discards qualifiers\n   23 |             rotate_dice(dice1);\n      |                         ^~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p02386/sample-6/solution.cpp:7:31: note:   initializing argument 1 of \u2018void rotate_dice(std::vector<int>&)\u2019\n    7 | void rotate_dice(vector<int>& dice) {\n      |                  ~~~~~~~~~~~~~^~~~\n",
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 847,
+      "input_tokens": 2800,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 290,
+      "weighted_instruction_count": 290.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "Yes\n",
+          "expected_excerpt": "No\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 5.130631,
+          "child_cpu_ms": 2.77499999999975
+        }
+      ],
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 868,
+      "input_tokens": 2800,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p02386/sample-8/solution.cpp: In function \u2018void north(int*)\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p02386/sample-8/solution.cpp:14:5: error: \u2018memcpy\u2019 was not declared in this scope\n   14 |     memcpy(faces, tmp, sizeof(tmp));\n      |     ^~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p02386/sample-8/solution.cpp:3:1: note: \u2018memcpy\u2019 is defined in header \u2018<cstring>\u2019; did you forget to \u2018#include <cstring>\u2019?\n    2 | #include <algorithm>\n  +++ |+#include <cstring>\n    3 | \n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p02386/sample-8/solution.cpp: In function \u2018void west(int*)\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p02386/sample-8/solution.cpp:25:5: error: \u2018memcpy\u2019 was not declared in this scope\n   25 |     memcpy(faces, tmp, sizeof(tmp));\n      |     ^~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p02386/sample-8/solution.cpp:25:5: note: \u2018memcpy\u2019 is defined in header \u2018<cstring>\u2019; did you forget to \u2018#include <cstring>\u2019?\n",
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

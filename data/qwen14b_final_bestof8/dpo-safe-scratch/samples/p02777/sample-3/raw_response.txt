@@ -1,0 +1,27 @@
+```cpp
+#include <iostream>
+#include <string>
+
+int main() {
+    std::string S, T, U;
+    int A, B;
+
+    // Read input
+    std::cin >> S >> T;
+    std::cin >> A >> B;
+    std::cin >> U;
+
+    // Check which type of ball was thrown away and adjust counts accordingly
+    if (S == U) {
+        A--;
+    } else if (T == U) {
+        B--;
+    }
+
+    // Output the result
+    std::cout << A << " " << B << std::endl;
+
+    return 0;
+}
+```
+This C++ program reads the strings `S`, `T`, and `U`, along with integers `A` and `B` from the standard input. It then checks if the string `U` matches either `S` or `T` and decrements the respective count (`A` or `B`) accordingly. Finally, it prints the updated counts of balls with strings `S` and `T`.

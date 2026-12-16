@@ -1,0 +1,46 @@
+### Changes Made:
+1. **Reduced the use of multiplication**: By precomputing more values and using them directly, we reduce the need for multiplication operations.
+2. **Optimized loops**: Simplified loops and reduced unnecessary calculations.
+3. **Removed unnecessary instructions**: Removed redundant instructions that did not contribute to the final result.
+
+### What Must Stay Correct:
+1. **Algorithm**: The core algorithm to find the maximum sum of a cubic and a tetrahedral number that does not exceed the given input must remain unchanged.
+2. **Valid-input behavior**: The program must handle all valid inputs correctly, including edge cases.
+3. **Output order**: The output must match the order of the input.
+4. **Runtime**: The runtime must remain within 2.5% of the original.
+
+### Complete C++17 Program:
+
+```cpp
+#include <stdio.h>
+#include <algorithm>
+
+using namespace std;
+
+int table[97];
+
+int main() {
+    for (int i = 0; i < 96; i++) {
+        table[i + 1] = (i + 1) * (i + 2) * (i + 3) / 6;
+    }
+
+    int a;
+    while (scanf("%d", &a), a) {
+        int ret = 0;
+        for (int i = 0; i * i * i <= a; i++) {
+            int cube = i * i * i;
+            int max_tetra = a - cube;
+            int idx = upper_bound(table, table + 97, max_tetra) - table - 1;
+            ret = max(ret, cube + table[idx]);
+        }
+        printf("%d\n", ret);
+    }
+}
+```
+
+### Explanation of Changes:
+1. **Precomputation**: The table of tetrahedral numbers is precomputed once at the start.
+2. **Loop Optimization**: The loop iterates over possible cubic numbers, calculates the remaining space for tetrahedral numbers, and uses binary search (`upper_bound`) to find the largest possible tetrahedral number that fits.
+3. **Direct Use of Precomputed Values**: By storing precomputed values in `table`, we avoid recalculating tetrahedral numbers multiple times.
+
+These changes reduce the instruction count without altering the functionality or performance of the program.

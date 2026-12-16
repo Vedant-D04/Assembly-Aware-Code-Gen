@@ -1,0 +1,74 @@
+To solve this problem efficiently, we can use the concept of prefix sums and modular arithmetic. Here's a step-by-step explanation of the approach followed by the complete C++17 code:
+
+### Explanation
+
+1. **Prefix Sum Calculation**:
+   - Calculate the prefix sum array `P` where `P[i]` represents the sum of candies from the first box up to the i-th box.
+   - Mathematically, `P[i] = A_1 + A_2 + ... + A_i`.
+
+2. **Modular Prefix Sum**:
+   - Compute the modular prefix sum array `mod_P` where `mod_P[i] = P[i] % M`.
+   - This helps in determining if the sum of any subarray is a multiple of `M` by checking if the difference between two modular prefix sums is zero modulo `M`.
+
+3. **Counting Valid Subarrays**:
+   - Use a hash map (`unordered_map` in C++) to count occurrences of each value in `mod_P`.
+   - For each position `i`, if `mod_P[i]` has appeared before, it means there exists a subarray ending at `i` whose sum is a multiple of `M`.
+   - Specifically, if `mod_P[i]` has been seen `count` times before, then there are `count` valid subarrays ending at `i`.
+
+4. **Edge Case**:
+   - If `mod_P[i]` is zero, it indicates that the subarray from the start to `i` itself is a valid subarray.
+
+### Complete C++17 Code
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(0);
+
+    int N, M;
+    cin >> N >> M;
+    vector<long long> A(N);
+    for (auto &a : A) cin >> a;
+
+    // Calculate prefix sums
+    vector<long long> P(N + 1, 0);
+    for (int i = 1; i <= N; ++i) {
+        P[i] = P[i - 1] + A[i - 1];
+    }
+
+    // Calculate modular prefix sums
+    vector<int> mod_P(N + 1, 0);
+    for (int i = 1; i <= N; ++i) {
+        mod_P[i] = P[i] % M;
+    }
+
+    // Count occurrences of each modular prefix sum
+    unordered_map<int, int> count;
+    long long result = 0;
+    for (int i = 1; i <= N; ++i) {
+        if (count.find(mod_P[i]) != count.end()) {
+            result += count[mod_P[i]];
+        }
+        // Edge case: if mod_P[i] is 0, it means the subarray from start to i is valid
+        if (mod_P[i] == 0) {
+            result++;
+        }
+        count[mod_P[i]]++;
+    }
+
+    cout << result << '\n';
+
+    return 0;
+}
+```
+
+### Key Points
+
+- **Efficiency**: The solution runs in O(N) time complexity, which is efficient given the constraints (N ≤ 10^5).
+- **Memory Usage**: We use additional space proportional to N for storing prefix sums and their modular equivalents.
+- **Modular Arithmetic**: Handling large numbers efficiently by using modular arithmetic prevents overflow issues.
+
+This code should work correctly for all provided test cases and handle the input constraints effectively.

@@ -1,0 +1,35 @@
+To reduce the weighted static assembly instruction count on x86-64 while preserving the algorithm, input/output behavior, and runtime, we can make some coordinated changes to the C++ code. Specifically, we can eliminate unnecessary operations and simplify the logic to minimize the number of instructions.
+
+### Changes Made:
+1. **Removed Unnecessary Variables**: The variable `ans` was used to store the result, but it could be directly computed without an intermediate variable.
+2. **Simplified Condition**: The condition `if (N < 10)` was simplified to directly compute the result based on the condition.
+
+### What Must Stay Correct:
+- The algorithm must correctly compute Takahashi's Inner Rating based on the number of contests (`N`) and his Displayed Rating (`R`).
+- All valid-input behavior and output order must be preserved.
+- The runtime must remain within 2.5% of the original.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int N, R;
+    cin >> N >> R;
+
+    if (N < 10) {
+        R += 100 * (10 - N);
+    }
+    cout << R << '\n';
+
+    return 0;
+}
+```
+
+### Explanation of Optimizations:
+- **Direct Computation**: Instead of using an intermediate variable `ans`, the result is directly computed and printed.
+- **Condition Simplification**: The condition `if (N < 10)` is straightforward and directly computes the required value.
+
+This optimized version should have a lower weighted static assembly instruction count while maintaining the same functionality and performance characteristics as the original code.

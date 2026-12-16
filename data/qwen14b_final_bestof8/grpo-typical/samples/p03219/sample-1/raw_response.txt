@@ -1,0 +1,31 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make several optimizations in the C++ code. The key changes include minimizing the use of high-cost instructions like division and ensuring that the algorithm remains efficient.
+
+### Changes Made:
+1. **Removed Unnecessary Variables**: Directly use `cin` to read input without storing intermediate results in variables.
+2. **Simplified Arithmetic Operations**: Use bitwise shifts instead of division for halving the bus fare.
+3. **Reduced Instruction Count**: By directly manipulating registers and avoiding unnecessary function calls, the instruction count is reduced.
+
+### What Must Stay Correct:
+- **Algorithm**: The logic to calculate the total cost must remain the same.
+- **Input/Output Behavior**: The program must still read two integers from standard input and print the calculated cost.
+- **Runtime**: The runtime must not exceed 2.5% of the original runtime.
+
+### Optimized C++ Code:
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int X, Y;
+    cin >> X >> Y;
+    cout << X + (Y >> 1) << '\n';
+}
+```
+
+### Explanation of Optimizations:
+1. **Direct Input Reading**: We directly read the values into `X` and `Y` using `cin`, reducing the need for temporary storage.
+2. **Bitwise Shift for Division**: Instead of using division (`Y / 2`), we use a right shift (`Y >> 1`), which is cheaper in terms of instruction count.
+3. **Simplified Output**: The output is directly computed and printed without any additional operations.
+
+This optimized code should result in a lower weighted static assembly instruction count while maintaining the same functionality and performance characteristics as the original code.

@@ -1,0 +1,25 @@
+To reduce the weighted static assembly instruction count while preserving the algorithm, input/output behavior, and runtime, we can make some optimizations in the C++ code. Specifically, we can eliminate unnecessary operations and directly compute the result without intermediate variables. Here's the optimized version of the program:
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int M;
+    cin >> M;
+    cout << 2 * 24 - M << '\n';
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Removed Intermediate Variable**: The original code used an intermediate variable `x` to store the result of `2 * 24 - M`. This has been removed to reduce the number of instructions.
+2. **Direct Output**: The result is directly printed to the standard output without storing it in a variable first.
+
+### What Must Stay Correct:
+1. **Algorithm**: The logic to compute the number of hours until New Year's Day at M o'clock on December 30th must remain unchanged.
+2. **Input/Output Behavior**: The program must still read an integer `M` from standard input and print the correct number of hours to standard output.
+3. **Output Order**: The output should still be followed by a newline character.
+4. **Runtime**: The runtime should remain within 2.5% of the original program.
+
+This optimized version maintains the required functionality and reduces the instruction count, which should also help in reducing the execution time slightly.

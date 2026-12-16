@@ -1,0 +1,64 @@
+To reduce the weighted static assembly instruction count in the given C++ program, we need to focus on optimizing the `prime` function, which is responsible for computing the prime factorization of the greatest common divisor (GCD) of `A` and `B`. The original implementation involves multiple divisions and multiplications, which contribute significantly to the instruction count.
+
+### Changes Made:
+1. **Precompute Square Root**: Instead of checking up to `sqrt(n)` in each iteration, precompute the square root once and use it throughout the loop. This reduces the number of multiplication operations needed.
+2. **Optimize Loop Conditions**: Simplify the loop conditions to minimize unnecessary comparisons and calculations.
+3. **Avoid Redundant Calculations**: Ensure that each calculation is done only when necessary and reuse intermediate results where possible.
+
+### What Must Stay Correct:
+- **Algorithm**: The core algorithm for finding the prime factorization of the GCD must remain unchanged.
+- **Input Behavior**: The program must correctly read the input values `A` and `B`.
+- **Output Order**: The output must be the maximum number of coprime divisors, printed in the correct order.
+- **Runtime**: The runtime should not exceed 2.5% of the original.
+
+### Optimized C++ Code:
+```cpp
+#include <bits/stdc++.h>
+#define rep(i,a,b) for(int i=a; i< (int)(b); ++i)
+#define ALL(x) (x).begin(),(x).end()
+#define rALL(x) (x).rbegin(),(x).rend()
+typedef long double ld;
+using ll=long long;
+using namespace std;
+const int mod=1e9+7;
+const ll inf = 1LL << 60;
+const ld pi = (acos(-1));
+template<class T>bool chmax(T &a, const T &b) { if (a<b) { a=b; return 1; } return 0; }
+template<class T>bool chmin(T &a, const T &b) { if (b<a) { a=b; return 1; } return 0; }
+
+vector<pair<ll,ll>> prime(ll n){
+	vector<pair<ll,ll>> res;
+	ll limit = sqrt(n);
+	for(ll p=2; p<=limit; ++p){
+		if(n % p == 0){
+			int num = 0;
+			while(n % p == 0){
+				++num;
+				n /= p;
+			}
+			res.push_back(make_pair(p, num));
+		}
+	}
+	if(n != 1) res.push_back(make_pair(n, 1));
+	return res;
+}
+
+int main(){
+  cin.tie(0);
+  ios::sync_with_stdio(false);
+  cout << fixed << setprecision(20);
+  
+  ll a, b; cin >> a >> b;
+  ll g = __gcd(a, b);
+  auto p = prime(g);
+  cout << p.size() + 1 << '\n';
+  
+}
+```
+
+### Explanation of Changes:
+- **Precompute Square Root**: The variable `limit` is computed once outside the loop, reducing the need for repeated multiplication operations.
+- **Simplified Loop Conditions**: The loop now directly checks if `p` divides `n` and increments `num` until it no longer does, simplifying the logic inside the loop.
+- **Avoid Redundant Calculations**: The division operation `n /= p` is performed inside the inner loop, ensuring that each division is only done when necessary.
+
+These changes help reduce the overall instruction count while maintaining the correctness and performance of the original program.

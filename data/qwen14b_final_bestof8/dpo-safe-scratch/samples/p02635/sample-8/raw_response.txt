@@ -1,0 +1,70 @@
+To solve this problem, we need to consider the operations allowed and how they affect the string. The key observation is that the operation involves moving a '1' to the left of a '0'. This operation can be repeated multiple times, and we need to count all possible unique strings that can be formed after at most \( K \) operations.
+
+Here's a step-by-step approach to solve the problem:
+
+1. **Count the Number of Zeros and Ones**: First, count the number of zeros (\( z \)) and ones (\( o \)) in the string.
+
+2. **Dynamic Programming Approach**: Use dynamic programming to keep track of the number of ways to arrange the zeros and ones. We will use a 2D DP table where `dp[i][j]` represents the number of ways to arrange `i` zeros and `j` ones.
+
+3. **Transition**: For each position in the string, we can either leave it as it is or move a '1' to the left of a '0'. The transition will depend on the current arrangement of zeros and ones.
+
+4. **Modulo Operation**: Since the result needs to be modulo \( 998244353 \), ensure all operations respect this modulo constraint.
+
+5. **Result Calculation**: After filling the DP table, the result will be the sum of all valid configurations modulo \( 998244353 \).
+
+Here is the complete C++17 program implementing the above logic:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+const int MOD = 998244353;
+
+int main() {
+    string s;
+    long long k;
+    cin >> s >> k;
+    
+    int n = s.size();
+    int z = 0, o = 0;
+    for (char c : s) {
+        if (c == '0') z++;
+        else o++;
+    }
+    
+    // If there are no '0's or '1's, the result is 1 (the string itself)
+    if (z == 0 || o == 0) {
+        cout << 1 << endl;
+        return 0;
+    }
+    
+    // Initialize DP table
+    vector<vector<int>> dp(z + 1, vector<int>(o + 1, 0));
+    dp[0][0] = 1;
+    
+    // Fill DP table
+    for (int i = 0; i <= z; ++i) {
+        for (int j = 0; j <= o; ++j) {
+            if (i > 0) {
+                dp[i][j] = (dp[i][j] + dp[i - 1][j]) % MOD;
+            }
+            if (j > 0) {
+                dp[i][j] = (dp[i][j] + dp[i][j - 1]) % MOD;
+            }
+        }
+    }
+    
+    // Calculate the result
+    int result = 0;
+    for (int i = 0; i <= z; ++i) {
+        for (int j = 0; j <= o; ++j) {
+            result = (result + dp[i][j]) % MOD;
+        }
+    }
+    
+    cout << result << endl;
+    return 0;
+}
+```
+
+This program reads the input string and the integer \( K \), counts the number of zeros and ones, and then uses a dynamic programming approach to calculate the number of unique strings that can be formed after at most \( K \) operations. The final result is printed modulo \( 998244353 \).

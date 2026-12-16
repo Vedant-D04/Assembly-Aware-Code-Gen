@@ -1,0 +1,58 @@
+To solve this problem, we need to determine the optimal order of participants such that the maximum number of participants can add zabuton to the stack. The key observation is that participants with a lower height requirement should be placed earlier in the sequence to maximize the chances of subsequent participants being able to add their zabuton.
+
+Here is a step-by-step plan to implement the solution in C++17:
+
+1. **Read Input**: First, read the number of participants \( N \) and then read the height and power for each participant.
+2. **Sort Participants**: Sort the participants based on their height in ascending order. If two participants have the same height, sort them by their power in descending order.
+3. **Simulate Stacking**: Iterate through the sorted list and simulate the stacking process. Keep track of the current height of the stack and count how many participants can successfully add their zabuton.
+
+Below is the complete C++17 code implementing this approach:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+using namespace std;
+
+int main() {
+    int N;
+    cin >> N;
+    
+    vector<pair<int, int>> participants(N);
+    for(int i = 0; i < N; ++i) {
+        cin >> participants[i].first >> participants[i].second;
+    }
+    
+    // Sort participants by height in ascending order, and by power in descending order if heights are equal
+    sort(participants.begin(), participants.end(), [](const pair<int, int>& a, const pair<int, int>& b) {
+        if(a.first == b.first) {
+            return a.second > b.second;
+        }
+        return a.first < b.first;
+    });
+    
+    int current_height = 0;
+    int count = 0;
+    
+    for(const auto& p : participants) {
+        if(current_height <= p.first) {
+            current_height += p.second;
+            count++;
+        }
+    }
+    
+    cout << count << endl;
+    
+    return 0;
+}
+```
+
+### Explanation:
+
+- **Input Reading**: We read the number of participants \( N \) and then read each participant's height and power into a vector of pairs.
+- **Sorting**: We sort the participants using a custom comparator. The primary key for sorting is the height in ascending order. If two participants have the same height, we sort by power in descending order. This ensures that participants with lower height requirements are considered first, and among those with the same height, those with higher power are considered first.
+- **Stacking Simulation**: We initialize `current_height` to 0 and iterate through the sorted list of participants. For each participant, if the current height of the stack is less than or equal to their height requirement, we add their power to the stack and increment the count of successful participants.
+- **Output**: Finally, we print the count of participants who were able to add their zabuton to the stack.
+
+This approach ensures that we maximize the number of participants who can contribute to the stack by always considering the most favorable conditions first.

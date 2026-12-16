@@ -1,0 +1,190 @@
+{
+  "problem_id": "p00823",
+  "seed_count": 1305.0,
+  "difftest_ready": true,
+  "assembly": "excerpts_32",
+  "candidates": [
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 770,
+      "input_tokens": 2464,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 828.0,
+      "count_reduction_percent": 36.55172413793103,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 0.9953935983044917,
+      "paired_interval_95": [
+        0.9794409380878002,
+        1.0079341880163164
+      ],
+      "arm": "greedy",
+      "draw": 0,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 24,
+        "generated_total": 24,
+        "generated_excluded": 2,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 768,
+      "input_tokens": 2464,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p00823/sample-1/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p00823/sample-1/solution.cpp:52:34: error: binding reference of type \u2018const char*&\u2019 to \u2018char*\u2019 discards qualifiers\n   52 |                 x = parse_number(p);\n      |                                  ^\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p00823/sample-1/solution.cpp:17:38: note:   initializing argument 1 of \u2018int parse_number(const char*&)\u2019\n   17 | inline int parse_number(const char*& p) {\n      |                         ~~~~~~~~~~~~~^\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p00823/sample-1/solution.cpp:59:34: error: binding reference of type \u2018const char*&\u2019 to \u2018char*\u2019 discards qualifiers\n   59 |                 x = parse_number(p);\n      |                                  ^\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p00823/sample-1/solution.cpp:17:38: note:   initializing argument 1 of \u2018int parse_number(const char*&)\u2019\n   17 | inline int parse_number(const char*& p) {\n      |                         ~~~~~~~~~~~~~^\n",
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 769,
+      "input_tokens": 2464,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 831.0,
+      "count_reduction_percent": 36.32183908045977,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 1.0053067155088704,
+      "paired_interval_95": [
+        0.9862622797990167,
+        1.0209594749084452
+      ],
+      "arm": "sample",
+      "draw": 2,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 24,
+        "generated_total": 24,
+        "generated_excluded": 2,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 901,
+      "input_tokens": 2464,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p00823/sample-3/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p00823/sample-3/solution.cpp:57:42: error: binding reference of type \u2018const char*&\u2019 to \u2018char*\u2019 discards qualifiers\n   57 |                 int count = parse_number(p);\n      |                                          ^\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p00823/sample-3/solution.cpp:12:38: note:   initializing argument 1 of \u2018int parse_number(const char*&)\u2019\n   12 | inline int parse_number(const char*& p) {\n      |                         ~~~~~~~~~~~~~^\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p00823/sample-3/solution.cpp:66:42: error: binding reference of type \u2018const char*&\u2019 to \u2018char*\u2019 discards qualifiers\n   66 |                 int count = parse_number(p);\n      |                                          ^\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p00823/sample-3/solution.cpp:12:38: note:   initializing argument 1 of \u2018int parse_number(const char*&)\u2019\n   12 | inline int parse_number(const char*& p) {\n      |                         ~~~~~~~~~~~~~^\n",
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 800,
+      "input_tokens": 2464,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 916.0,
+      "count_reduction_percent": 29.808429118773947,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 0.9934216223318464,
+      "paired_interval_95": [
+        0.971380439421103,
+        1.0169738344704635
+      ],
+      "arm": "sample",
+      "draw": 4,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 24,
+        "generated_total": 24,
+        "generated_excluded": 2,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 758,
+      "input_tokens": 2464,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p00823/sample-5/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p00823/sample-5/solution.cpp:50:47: error: binding reference of type \u2018const char*&\u2019 to \u2018char*\u2019 discards qualifiers\n   50 |                 x = isdigit(*p) ? parseNumber(p) : 1;\n      |                                               ^\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p00823/sample-5/solution.cpp:13:37: note:   initializing argument 1 of \u2018int parseNumber(const char*&)\u2019\n   13 | inline int parseNumber(const char*& p) {\n      |                        ~~~~~~~~~~~~~^\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p00823/sample-5/solution.cpp:59:47: error: binding reference of type \u2018const char*&\u2019 to \u2018char*\u2019 discards qualifiers\n   59 |                 x = isdigit(*p) ? parseNumber(p) : 1;\n      |                                               ^\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p00823/sample-5/solution.cpp:13:37: note:   initializing argument 1 of \u2018int parseNumber(const char*&)\u2019\n   13 | inline int parseNumber(const char*& p) {\n      |                        ~~~~~~~~~~~~~^\n",
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 683,
+      "input_tokens": 2464,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 832.0,
+      "count_reduction_percent": 36.24521072796935,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 0.9931029260953268,
+      "paired_interval_95": [
+        0.9733462116412505,
+        1.006215900380837
+      ],
+      "arm": "sample",
+      "draw": 6,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 24,
+        "generated_total": 24,
+        "generated_excluded": 2,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 701,
+      "input_tokens": 2464,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 557,
+      "weighted_instruction_count": 615.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "UNKNOWN\nUNKNOWN\nUNKNOWN\nUNKNOWN\n",
+          "expected_excerpt": "14\nUNKNOWN\n98\n7426\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 899,
+      "input_tokens": 2464,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 860,
+      "weighted_instruction_count": 936.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "timeout"
+        }
+      ],
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": [
+    "generated-032",
+    "generated-079"
+  ]
+}

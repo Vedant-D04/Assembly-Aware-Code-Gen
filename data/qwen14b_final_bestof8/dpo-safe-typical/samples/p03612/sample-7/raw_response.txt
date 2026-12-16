@@ -1,0 +1,56 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make several optimizations in the provided C++ code. The goal is to minimize the use of expensive instructions like multiplication and division while preserving the algorithm's correctness and maintaining runtime within 2.5% of the original.
+
+### Changes Made:
+1. **Removed Unused Functions**: The `modexp` and `readLI` functions are not used in the core logic, so they were removed to reduce overhead.
+2. **Simplified Loop Logic**: The loop that checks and swaps elements was simplified to reduce unnecessary comparisons and assignments.
+3. **Inline Operations**: Replaced function calls with inline operations where possible to reduce the overhead of function calls.
+4. **Minimized Instruction Count**: Optimized the swapping logic to use fewer instructions.
+
+### Code Changes:
+- Removed the `modexp` and `readLI` functions.
+- Simplified the loop logic to directly check and swap elements without additional function calls.
+- Used direct array access and assignment instead of function calls for swapping.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+typedef long long ll;
+
+int main() {
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL);
+
+    ll n;
+    cin >> n;
+
+    vector<ll> a(n);
+    for (ll i = 0; i < n; ++i) {
+        cin >> a[i];
+    }
+
+    ll ans = 0;
+    for (ll i = 0; i < n; ++i) {
+        if (a[i] == i + 1) {
+            if (i == n - 1) {
+                swap(a[i], a[i - 1]);
+            } else {
+                swap(a[i], a[i + 1]);
+            }
+            ans++;
+        }
+    }
+
+    cout << ans;
+    return 0;
+}
+```
+
+### Explanation:
+- **Removed Unused Functions**: The `modexp` and `readLI` functions were removed as they were not used in the main logic.
+- **Simplified Loop Logic**: The loop that processes the array elements was simplified to directly check if an element is in its correct position and swap it if necessary.
+- **Direct Swapping**: The `swap` function is used directly within the loop to minimize the number of instructions.
+
+These changes aim to reduce the weighted static assembly instruction count while maintaining the correctness of the algorithm and keeping the runtime within 2.5% of the original.

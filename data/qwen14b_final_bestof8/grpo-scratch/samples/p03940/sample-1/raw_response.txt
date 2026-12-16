@@ -1,0 +1,59 @@
+To solve this problem, we need to determine the minimum time required for Shik to give candies to all the bears, collect all the coins, and reach the exit. The key points to consider are:
+
+1. **Giving Candies to Bears**: Shik needs to be at the exact position of each bear to give it a candy.
+2. **Collecting Coins**: After giving a candy to a bear, Shik must wait for \( T \) units of time before he can collect the coin placed at the bear's position.
+3. **Moving**: Shik moves at a speed of 1 unit per time step.
+
+Given the constraints, a direct approach would be computationally expensive, so we need an efficient method. The optimal strategy involves minimizing the waiting time between giving candies and collecting coins.
+
+Here is the C++ implementation that calculates the minimum time required:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+int main() {
+    int N, E, T;
+    std::cin >> N >> E >> T;
+
+    std::vector<int> bears(N);
+    for (int i = 0; i < N; ++i) {
+        std::cin >> bears[i];
+    }
+
+    long long min_time = 0;
+    for (int i = 0; i < N; ++i) {
+        // Time to reach the i-th bear
+        min_time += bears[i];
+
+        // Time to collect the coin after giving the candy
+        min_time += T;
+
+        // Move back to the previous bear's position (or start if i == 0)
+        if (i > 0) {
+            min_time += bears[i] - bears[i - 1];
+        }
+    }
+
+    // Move to the exit after the last bear
+    min_time += E - bears[N - 1];
+
+    std::cout << min_time << std::endl;
+    return 0;
+}
+```
+
+### Explanation:
+
+1. **Reading Input**: We read the number of bears \( N \), the exit position \( E \), and the time delay \( T \). Then, we read the positions of the bears into a vector.
+
+2. **Calculating Minimum Time**:
+   - For each bear, calculate the time to reach the bear (`min_time += bears[i]`).
+   - Add the time delay \( T \) after giving the candy to the bear (`min_time += T`).
+   - If it's not the first bear, add the time to move back to the previous bear's position (`min_time += bears[i] - bears[i - 1]`).
+   - Finally, add the time to move from the last bear's position to the exit (`min_time += E - bears[N - 1]`).
+
+3. **Output**: Print the calculated minimum time.
+
+This approach ensures that we efficiently calculate the minimum time required by considering the optimal sequence of actions: reaching each bear, giving the candy, waiting for the coin, and then moving to the next bear or the exit.

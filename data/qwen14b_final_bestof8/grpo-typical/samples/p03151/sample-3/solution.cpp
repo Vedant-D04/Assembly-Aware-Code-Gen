@@ -1,0 +1,53 @@
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+    vector<int> a(n), b(n);
+    long long asum = 0, bsum = 0;
+    vector<int> need, amari;
+
+    for (int i = 0; i < n; ++i) {
+        cin >> a[i];
+        asum += a[i];
+    }
+    for (int i = 0; i < n; ++i) {
+        cin >> b[i];
+        bsum += b[i];
+        if (a[i] < b[i]) {
+            need.push_back(b[i] - a[i]);
+        } else if (a[i] > b[i]) {
+            amari.push_back(a[i] - b[i]);
+        }
+    }
+
+    if (asum != bsum) {
+        cout << -1 << '\n';
+        return 0;
+    }
+
+    sort(amari.begin(), amari.end(), greater<int>());
+    int ans = need.size();
+    long long needsum = accumulate(need.begin(), need.end(), 0LL);
+
+    for (int i = 0; i < amari.size(); ++i) {
+        if (needsum > 0) {
+            needsum -= amari[i];
+            ++ans;
+        } else {
+            break;
+        }
+    }
+
+    if (needsum > 0) {
+        cout << -1 << '\n';
+    } else {
+        cout << ans << '\n';
+    }
+
+    return 0;
+}

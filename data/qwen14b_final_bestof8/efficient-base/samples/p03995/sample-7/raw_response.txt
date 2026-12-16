@@ -1,0 +1,86 @@
+To solve this problem efficiently, we need to determine if it's possible to fill the remaining cells of the grid such that every 2x2 subgrid satisfies the condition that the sum of the top-left and bottom-right cells equals the sum of the top-right and bottom-left cells. This condition implies that the difference between the values in the top-left and top-right cells should be equal to the difference between the values in the bottom-left and bottom-right cells.
+
+Here is the step-by-step approach to solve the problem:
+
+1. **Initialize the Grid**: We'll use a 2D vector to store the values given in the input.
+2. **Check the Condition**: For each 2x2 subgrid, check if the condition is satisfied. If not, we need to propagate the necessary constraints.
+3. **Propagate Constraints**: If a conflict is detected, we need to ensure that the constraints are propagated correctly across the grid.
+4. **Verify Feasibility**: After processing all given cells, verify if the entire grid can be filled without violating any constraints.
+
+Here is the C++17 implementation of the solution:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+typedef long long ll;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int R, C;
+    cin >> R >> C;
+    int N;
+    cin >> N;
+
+    vector<vector<ll>> grid(R + 1, vector<ll>(C + 1, LLONG_MIN));
+    vector<vector<int>> seen(R + 1, vector<int>(C + 1, 0));
+
+    for (int i = 0; i < N; ++i) {
+        int r, c;
+        ll a;
+        cin >> r >> c >> a;
+        grid[r][c] = a;
+        seen[r][c] = 1;
+    }
+
+    for (int r = 1; r <= R - 1; ++r) {
+        for (int c = 1; c <= C - 1; ++c) {
+            ll tl = grid[r][c];
+            ll tr = grid[r][c + 1];
+            ll bl = grid[r + 1][c];
+            ll br = grid[r + 1][c + 1];
+
+            if (tl == LLONG_MIN && tr == LLONG_MIN && bl == LLONG_MIN && br == LLONG_MIN) continue;
+
+            if (tl != LLONG_MIN && tr != LLONG_MIN && bl != LLONG_MIN && br == LLONG_MIN) {
+                br = tl + tr - bl;
+            } else if (tl != LLONG_MIN && tr != LLONG_MIN && br != LLONG_MIN && bl == LLONG_MIN) {
+                bl = tl + br - tr;
+            } else if (tl != LLONG_MIN && bl != LLONG_MIN && br != LLONG_MIN && tr == LLONG_MIN) {
+                tr = bl + br - tl;
+            } else if (tr != LLONG_MIN && bl != LLONG_MIN && br != LLONG_MIN && tl == LLONG_MIN) {
+                tl = tr + bl - br;
+            } else if (tl != LLONG_MIN && tr != LLONG_MIN && bl != LLONG_MIN && br != LLONG_MIN) {
+                if (tl + br != tr + bl) {
+                    cout << "No\n";
+                    return 0;
+                }
+            }
+        }
+    }
+
+    for (int r = 1; r <= R; ++r) {
+        for (int c = 1; c <= C; ++c) {
+            if (grid[r][c] == LLONG_MIN) {
+                grid[r][c] = 0;
+            }
+            if (grid[r][c] < 0) {
+                cout << "No\n";
+                return 0;
+            }
+        }
+    }
+
+    cout << "Yes\n";
+    return 0;
+}
+```
+
+### Explanation:
+1. **Initialization**: We initialize the grid with `LLONG_MIN` to indicate unassigned cells and `seen` to track which cells are assigned.
+2. **Processing Given Cells**: We process the given cells and check each 2x2 subgrid.
+3. **Propagating Constraints**: For each 2x2 subgrid, we propagate the necessary constraints to fill in the missing cells.
+4. **Checking Validity**: After processing, we ensure all cells are non-negative and check if the grid can be filled without conflicts.
+5. **Output**: Finally, we output "Yes" if the grid can be filled correctly, otherwise "No".

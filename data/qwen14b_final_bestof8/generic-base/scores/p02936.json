@@ -1,0 +1,189 @@
+{
+  "problem_id": "p02936",
+  "seed_count": 657.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 753,
+      "input_tokens": 793,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 1828,
+      "weighted_instruction_count": 1846.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "300 10 111 321\n",
+          "expected_excerpt": "100 110 111 110\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "20 0 0 0 0 0\n",
+          "expected_excerpt": "20 20 20 20 20 20\n"
+        }
+      ],
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 483,
+      "input_tokens": 793,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 575,
+      "weighted_instruction_count": 575.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "-110 10 1 -1\n",
+          "expected_excerpt": "100 110 111 110\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "-20 0 0 0 0 0\n",
+          "expected_excerpt": "20 20 20 20 20 20\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 324,
+      "input_tokens": 793,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 466,
+      "weighted_instruction_count": 466.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "1 2 3 2\n",
+          "expected_excerpt": "100 110 111 110\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "2 2 2 2 2 2\n",
+          "expected_excerpt": "20 20 20 20 20 20\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 684,
+      "input_tokens": 793,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p02936/sample-3/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p02936/sample-3/solution.cpp:74:5: error: \u2018function\u2019 was not declared in this scope\n   74 |     function<void(int, int)> dfs = [&](int u, int p) {\n      |     ^~~~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p02936/sample-3/solution.cpp:3:1: note: \u2018std::function\u2019 is defined in header \u2018<functional>\u2019; did you forget to \u2018#include <functional>\u2019?\n    2 | #include <vector>\n  +++ |+#include <functional>\n    3 | using namespace std;\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p02936/sample-3/solution.cpp:74:27: error: expression list treated as compound expression in functional cast [-fpermissive]\n   74 |     function<void(int, int)> dfs = [&](int u, int p) {\n      |                           ^\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p02936/sample-3/solution.cpp:74:14: error: expected primary-expression before \u2018void\u2019\n   74 |     function<void(int, int)> dfs = [&](int u, int p) {\n      |              ^~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p02936/sample-3/solution.cpp:83:5: error: \u2018dfs\u2019 was not declared in this scope\n   83 |     dfs(1, -1);\n      |     ^~~\n",
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 349,
+      "input_tokens": 793,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 798,
+      "weighted_instruction_count": 798.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "0 0 0 0\n",
+          "expected_excerpt": "100 110 111 110\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "0 0 0 0 0 0\n",
+          "expected_excerpt": "20 20 20 20 20 20\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 320,
+      "input_tokens": 793,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 474,
+      "weighted_instruction_count": 474.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "100 110 111 111\n",
+          "expected_excerpt": "100 110 111 110\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 5.260786,
+          "child_cpu_ms": 3.1119999999997816
+        }
+      ],
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 349,
+      "input_tokens": 793,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 703,
+      "weighted_instruction_count": 703.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "111 110 110 100\n",
+          "expected_excerpt": "100 110 111 110\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.29433,
+          "child_cpu_ms": 2.266999999999797
+        }
+      ],
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 1126,
+      "input_tokens": 793,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p02936/sample-7/solution.cpp: In function \u2018void dfs(int, int, int&)\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p02936/sample-7/solution.cpp:76:19: error: \u2018adj\u2019 was not declared in this scope\n   76 |     for (auto v : adj[u]) {\n      |                   ^~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p02936/sample-7/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p02936/sample-7/solution.cpp:93:5: error: \u2018adj\u2019 was not declared in this scope\n   93 |     adj.resize(N + 1);\n      |     ^~~\n",
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 807,
+      "input_tokens": 793,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "In file included from /usr/include/c++/11/bits/alloc_traits.h:33,\n                 from /usr/include/c++/11/ext/alloc_traits.h:34,\n                 from /usr/include/c++/11/bits/basic_string.h:40,\n                 from /usr/include/c++/11/string:55,\n                 from /usr/include/c++/11/bits/locale_classes.h:40,\n                 from /usr/include/c++/11/bits/ios_base.h:41,\n                 from /usr/include/c++/11/ios:42,\n                 from /usr/include/c++/11/istream:38,\n                 from /usr/include/c++/11/sstream:38,\n                 from /usr/include/c++/11/complex:45,\n                 from /usr/include/c++/11/ccomplex:39,\n                 from /usr/include/c++/11/x86_64-redhat-linux/bits/stdc++.h:54,\n                 from /scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p02936/sample-8/solution.cpp:1:\n/usr/include/c++/11/bits/stl_construct.h: In instantiation of \u2018void std::_Construct(_Tp*, _Args&& ...) [with _Tp = Node; _Args = {}]\u2019:\n/usr/include/c++/11/bits/stl_uninitialized.h:579:18:   required from \u2018static _ForwardIterator std::__uninitialized_default_n_1<_TrivialValueType>::__uninit_default_n(_ForwardIterator, _Size) [with _ForwardIterator = Node*; _Size = long unsigned int; bool _TrivialValueType = false]\u2019\n/usr/include/c++/11/bits/stl_uninitialized.h:640:20:   required from \u2018_ForwardIterator std::__uninitialized_default_n(_ForwardIterator, _Size) [with _ForwardIterator = Node*; _Size = long unsigned int]\u2019\n/usr/include/c++/11/bits/stl_uninitialized.h:704:44:   required from \u2018_ForwardIterator std::__uninitialized_default_n_a(_ForwardIterator, _Size, std::allocator<_Tp>&) [with _ForwardIterator = Node*; _Size = long unsigned int; _Tp = Node]\u2019\n/usr/include/c++/11/bits/vector.tcc:627:35:   required from \u2018void std::vector<_Tp, _Alloc>::_M_default_append(std::vector<_Tp, _Alloc>::size_type) [with _Tp = Node; _Alloc = std::allocator<Node>; std::vector<_Tp, _Alloc>::size_type = long unsigned int]\u2019\n/usr/include/c++/11/bits/stl_vector.h:940:4:   required from \u2018void std::vector<_Tp, _Alloc>::resize(std::vector<_Tp, _Alloc>::size_type) [with _Tp = Node; _Alloc = std::allocator<Node>; std::vector<_Tp, _Alloc>::size_type = long unsigned int]\u2019\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p02936/sample-8/solution.cpp:75:17:   required from here\n/usr/include/c++/11/bits/stl_construct.h:119:7: error: no matching function for call to \u2018Node::Node()\u2019\n  119 |       ::new((void*)__p) _Tp(std::forward<_Args>(__args)...);\n      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p02936/sample-8/solution.cpp:6:5: note: candidate: \u2018Node::Node(int, int, int, int)\u2019\n    6 |     Node(int s, int e, int _l, int _r) : start(s), end(e), l(_l), r(_r) {}\n      |     ^~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p02936/sample-8/solution.cpp:6:5: note:   candidate expects 4 arguments, 0 provided\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p02936/sample-8/solution.cpp:4:8: note: candidate: \u2018constexpr Node::Node(const Node&)\u2019\n    4 | struct Node {\n      |        ^~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p02936/sample-8/solution.cpp:4:8: note:   candidate expects 1 argument, 0 provided\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p02936/sample-8/solution.cpp:4:8: note: candidate: \u2018constexpr Node::Node(Node&&)\u2019\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p02936/sample-8/solution.cpp:4:8: note:   candidate expects 1 argument, 0 provided\n",
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

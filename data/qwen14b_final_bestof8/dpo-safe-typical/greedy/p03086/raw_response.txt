@@ -1,0 +1,37 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can optimize the loop structure and eliminate unnecessary operations. The original code has a loop that iterates over each character in the string and checks if it is one of 'A', 'C', 'G', or 'T'. If it is, it increments a temporary length counter; otherwise, it updates the maximum length found so far and resets the temporary length counter.
+
+Here's the optimized version of the code:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    string s;
+    cin >> s;
+    int ans = 0, tmplength = 0;
+    for (char c : s) {
+        if (c == 'A' || c == 'C' || c == 'G' || c == 'T') {
+            tmplength++;
+        } else {
+            ans = max(ans, tmplength);
+            tmplength = 0;
+        }
+    }
+    ans = max(ans, tmplength);
+    cout << ans << '\n';
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Loop Structure**: Changed the loop from using indices to range-based for loop (`for (char c : s)`). This reduces the number of instructions needed to access each character.
+2. **Inline `max` Function**: Replaced the `CHMAX` macro with the standard `max` function, which is more concise and potentially more efficient.
+3. **Removed Unnecessary Headers**: Removed unnecessary headers that were included in the original code but not used.
+
+### What Must Stay Correct:
+- **Algorithm**: The logic to find the longest contiguous substring of 'A', 'C', 'G', and 'T' characters must remain unchanged.
+- **Input/Output Behavior**: The program must still read a single string from standard input and print the length of the longest ACGT substring.
+- **Runtime**: The runtime should remain within 2.5% of the original.
+
+This optimized version should have fewer instructions and thus a lower weighted static assembly instruction count while maintaining the required functionality.

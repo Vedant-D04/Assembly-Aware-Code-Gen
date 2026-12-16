@@ -1,0 +1,195 @@
+{
+  "problem_id": "p00101",
+  "seed_count": 124.0,
+  "difftest_ready": true,
+  "assembly": "excerpts_64",
+  "candidates": [
+    {
+      "status": "inconclusive_deadline_fallback",
+      "generated_tokens": 545,
+      "input_tokens": 2367,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 119.0,
+      "count_reduction_percent": 4.032258064516129,
+      "runtime_gate": "inconclusive_deadline_fallback",
+      "wall_time_ratio": 1.0124363071590474,
+      "paired_interval_95": [
+        0.9656879064843352,
+        1.0308538961521874
+      ],
+      "arm": "greedy",
+      "draw": 0,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 150,
+        "generated_total": 150,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 644,
+      "input_tokens": 2367,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 198.0,
+      "count_reduction_percent": -59.67741935483871,
+      "arm": "sample",
+      "draw": 1,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 150,
+        "generated_total": 150,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 649,
+      "input_tokens": 2367,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p00101/sample-2/solution.cpp: In function \u2018int main(int, char**)\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p00101/sample-2/solution.cpp:37:26: error: assignment of read-only location \u2018*(str + (((sizetype)j) + 6))\u2019\n   37 |                 str[j+6] = 'a';\n      |                 ~~~~~~~~~^~~~~\n",
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 638,
+      "input_tokens": 2367,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 136.0,
+      "count_reduction_percent": -9.67741935483871,
+      "arm": "sample",
+      "draw": 3,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 150,
+        "generated_total": 150,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 414,
+      "input_tokens": 2367,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 118.0,
+      "count_reduction_percent": 4.838709677419355,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 0.9903321575791799,
+      "paired_interval_95": [
+        0.9752261660597571,
+        1.0215611729426988
+      ],
+      "arm": "sample",
+      "draw": 4,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 150,
+        "generated_total": 150,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 577,
+      "input_tokens": 2367,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 135.0,
+      "count_reduction_percent": -8.870967741935484,
+      "arm": "sample",
+      "draw": 5,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 150,
+        "generated_total": 150,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 538,
+      "input_tokens": 2367,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 190.0,
+      "count_reduction_percent": -53.225806451612904,
+      "arm": "sample",
+      "draw": 6,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 150,
+        "generated_total": 150,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 325,
+      "input_tokens": 2367,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 136.0,
+      "count_reduction_percent": -9.67741935483871,
+      "arm": "sample",
+      "draw": 7,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 150,
+        "generated_total": 150,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 544,
+      "input_tokens": 2367,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p00101/sample-8/solution.cpp: In function \u2018int main(int, char**)\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p00101/sample-8/solution.cpp:36:14: error: \u2018replace\u2019 is not a member of \u2018std\u2019\n   36 |         std::replace(buf.begin(), buf.end(), 'H', 'h');\n      |              ^~~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p00101/sample-8/solution.cpp:37:14: error: \u2018replace\u2019 is not a member of \u2018std\u2019\n   37 |         std::replace(buf.begin(), buf.end(), 'o', 'o');\n      |              ^~~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p00101/sample-8/solution.cpp:38:14: error: \u2018replace\u2019 is not a member of \u2018std\u2019\n   38 |         std::replace(buf.begin(), buf.end(), 's', 's');\n      |              ^~~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p00101/sample-8/solution.cpp:39:14: error: \u2018replace\u2019 is not a member of \u2018std\u2019\n   39 |         std::replace(buf.begin(), buf.end(), 'h', 'i');\n      |              ^~~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p00101/sample-8/solution.cpp:40:14: error: \u2018replace\u2019 is not a member of \u2018std\u2019\n   40 |         std::replace(buf.begin(), buf.end(), 'i', 'n');\n      |              ^~~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p00101/sample-8/solution.cpp:41:14: error: \u2018replace\u2019 is not a member of \u2018std\u2019\n   41 |         std::replace(buf.begin(), buf.end(), 'n', 'a');\n      |              ^~~~~~~\n",
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

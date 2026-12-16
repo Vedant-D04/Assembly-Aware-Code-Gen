@@ -1,0 +1,234 @@
+{
+  "problem_id": "p03151",
+  "seed_count": 670.0,
+  "difftest_ready": true,
+  "assembly": "excerpts_32",
+  "candidates": [
+    {
+      "status": "compile_error",
+      "generated_tokens": 667,
+      "input_tokens": 2873,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/greedy/p03151/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/greedy/p03151/solution.cpp:39:30: error: \u2018accumulate\u2019 is not a member of \u2018std\u2019\n   39 |     long long needsum = std::accumulate(need.begin(), need.end(), 0LL);\n      |                              ^~~~~~~~~~\n",
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 723,
+      "input_tokens": 2873,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 470,
+      "weighted_instruction_count": 470.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "-1\n",
+          "expected_excerpt": "3\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "-1\n",
+          "expected_excerpt": "0\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_pass",
+          "wall_ms": 5.334284,
+          "child_cpu_ms": 2.910999999995667
+        },
+        {
+          "number": 4,
+          "status": "sample_fail",
+          "actual_excerpt": "-1\n",
+          "expected_excerpt": "5\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 593,
+      "input_tokens": 2873,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 1025,
+      "weighted_instruction_count": 1025.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "0\n",
+          "expected_excerpt": "3\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 5.746016,
+          "child_cpu_ms": 3.1180000000006203
+        },
+        {
+          "number": 3,
+          "status": "sample_pass",
+          "wall_ms": 5.387096,
+          "child_cpu_ms": 2.7839999999930143
+        },
+        {
+          "number": 4,
+          "status": "sample_fail",
+          "actual_excerpt": "1\n",
+          "expected_excerpt": "5\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 746,
+      "input_tokens": 2873,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p03151/sample-3/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p03151/sample-3/solution.cpp:47:18: error: \u2018accumulate\u2019 was not declared in this scope\n   47 |     ll needsum = accumulate(need.begin(), need.end(), 0LL);\n      |                  ^~~~~~~~~~\n",
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 640,
+      "input_tokens": 2873,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 200,
+      "weighted_instruction_count": 200.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "-1\n",
+          "expected_excerpt": "3\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "-1\n",
+          "expected_excerpt": "0\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_pass",
+          "wall_ms": 5.191293,
+          "child_cpu_ms": 2.763999999997324
+        },
+        {
+          "number": 4,
+          "status": "sample_fail",
+          "actual_excerpt": "-1\n",
+          "expected_excerpt": "5\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 1474,
+      "input_tokens": 2873,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p03151/sample-5/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p03151/sample-5/solution.cpp:56:10: error: \u2018sort\u2019 is not a member of \u2018std\u2019; did you mean \u2018qsort\u2019?\n   56 |     std::sort(amari, amari + amaricnt, std::greater<int>());\n      |          ^~~~\n      |          qsort\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p03151/sample-5/solution.cpp:29:41: warning: AVX vector return without AVX enabled changes the ABI [-Wpsabi]\n   29 |     __m256i zero = _mm256_setzero_si256();\n      |                                         ^\n",
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 641,
+      "input_tokens": 2873,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p03151/sample-6/solution.cpp:27:9: error: no matching function for call to \u2018sort(std::vector<long long int>::iterator, std::vector<long long int>::reverse_iterator)\u2019\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p03151/sample-6/solution.cpp:29:18: error: \u2018accumulate\u2019 was not declared in this scope\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p03151/sample-6/solution.cpp: In function \u2018int main()\u2019:\n   27 |     sort(amari.begin(), amari.rbegin());\n      |     ~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n      |     ~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n   29 |     ll needsum = accumulate(need.begin(), need.end(), 0LL);\n      |                  ^~~~~~~~~~",
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 612,
+      "input_tokens": 2873,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 725,
+      "weighted_instruction_count": 725.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "1\n",
+          "expected_excerpt": "3\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 5.297078,
+          "child_cpu_ms": 2.8280000000044936
+        },
+        {
+          "number": 3,
+          "status": "sample_pass",
+          "wall_ms": 5.140442,
+          "child_cpu_ms": 2.7290000000004255
+        },
+        {
+          "number": 4,
+          "status": "sample_fail",
+          "actual_excerpt": "2\n",
+          "expected_excerpt": "5\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 719,
+      "input_tokens": 2873,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 222,
+      "weighted_instruction_count": 222.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "2\n",
+          "expected_excerpt": "3\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 5.096376,
+          "child_cpu_ms": 2.7089999999994063
+        },
+        {
+          "number": 3,
+          "status": "sample_pass",
+          "wall_ms": 5.087348,
+          "child_cpu_ms": 2.6089999999996394
+        },
+        {
+          "number": 4,
+          "status": "sample_fail",
+          "actual_excerpt": "17273362\n",
+          "expected_excerpt": "5\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

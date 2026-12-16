@@ -1,0 +1,78 @@
+To solve this problem, we need to find the maximum number of coprime common divisors of two given integers \( A \) and \( B \). The key insight here is that the prime factorization of the greatest common divisor (GCD) of \( A \) and \( B \) will help us determine the number of such divisors.
+
+Here's the step-by-step approach:
+
+1. **Compute the GCD**: First, compute the GCD of \( A \) and \( B \).
+2. **Prime Factorization**: Find the prime factors of the GCD.
+3. **Count Distinct Prime Factors**: The number of distinct prime factors of the GCD is the answer because each distinct prime factor can be chosen independently to form a coprime set of divisors.
+
+The reason this works is that each distinct prime factor of the GCD can appear in at most one of the chosen divisors to ensure they remain coprime.
+
+Below is the C++17 program implementing this logic:
+
+```cpp
+#include <iostream>
+#include <map>
+#include <cmath>
+
+using namespace std;
+
+// Function to compute the GCD of two numbers
+long long gcd(long long a, long long b) {
+    while (b != 0) {
+        long long temp = b;
+        b = a % b;
+        a = temp;
+    }
+    return a;
+}
+
+// Function to get the prime factors of a number
+map<long long, int> prime_factors(long long n) {
+    map<long long, int> factors;
+    // Check for number of 2s
+    while (n % 2 == 0) {
+        factors[2]++;
+        n /= 2;
+    }
+    // Check for odd factors from 3 onwards
+    for (long long i = 3; i <= sqrt(n); i += 2) {
+        while (n % i == 0) {
+            factors[i]++;
+            n /= i;
+        }
+    }
+    // If n is a prime number greater than 2
+    if (n > 2) {
+        factors[n]++;
+    }
+    return factors;
+}
+
+int main() {
+    long long A, B;
+    cin >> A >> B;
+    
+    // Compute the GCD of A and B
+    long long g = gcd(A, B);
+    
+    // Get the prime factors of the GCD
+    map<long long, int> factors = prime_factors(g);
+    
+    // The number of distinct prime factors is the answer
+    cout << factors.size() << endl;
+    
+    return 0;
+}
+```
+
+### Explanation:
+- **gcd function**: Computes the greatest common divisor using the Euclidean algorithm.
+- **prime_factors function**: Finds all prime factors of a given number and stores their counts in a map.
+- **Main function**:
+  - Reads the input values \( A \) and \( B \).
+  - Computes the GCD of \( A \) and \( B \).
+  - Finds the prime factors of the GCD.
+  - Outputs the number of distinct prime factors, which is the maximum number of coprime common divisors.
+
+This solution efficiently handles the constraints provided, even for large values of \( A \) and \( B \).

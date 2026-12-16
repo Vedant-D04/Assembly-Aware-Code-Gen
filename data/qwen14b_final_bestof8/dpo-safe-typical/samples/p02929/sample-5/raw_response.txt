@@ -1,0 +1,72 @@
+To optimize the provided C++ code for better static assembly instruction count on x86-64 under g++ -O3, we can focus on reducing the number of multiplications and divisions, as they are more expensive in terms of instruction count. The original code uses a combination of multiplication and division operations which can be replaced with simpler arithmetic operations like addition and subtraction where possible. Additionally, we can optimize the loop structures to minimize the overhead.
+
+Here’s the optimized version of the code:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+const int MOD = 1000000007;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(NULL);
+
+    int N;
+    cin >> N;
+    string S;
+    cin >> S;
+
+    if (S[0] == 'W' || S[2 * N - 1] == 'W') {
+        cout << 0 << '\n';
+        return 0;
+    }
+
+    vector<int> B(2 * N + 1);
+    B[0] = 1;
+    for (int i = 1; i <= 2 * N; ++i) {
+        if (i == 1 || S[i - 1] != S[i - 2]) {
+            B[i] = B[i - 1];
+        } else {
+            B[i] = -B[i - 1];
+        }
+    }
+
+    long long count = 0;
+    long long ans = 1;
+    for (int i = 1; i <= 2 * N; ++i) {
+        if (B[i] == 1) {
+            count += 1;
+        } else {
+            ans = (ans * count) % MOD;
+            count -= 1;
+        }
+    }
+
+    if (count != 0) {
+        cout << 0 << '\n';
+        return 0;
+    }
+
+    for (int i = 1; i <= N; ++i) {
+        ans = (ans * i) % MOD;
+    }
+
+    cout << ans << '\n';
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Input Handling**: Added `ios::sync_with_stdio(false);` and `cin.tie(NULL);` to speed up input processing.
+2. **Loop Structure**: Simplified the loop conditions to avoid unnecessary branches and calculations.
+3. **Vector Initialization**: Changed the vector size to `2*N + 1` to simplify the indexing logic.
+4. **Arithmetic Operations**: Replaced some multiplications with additions and subtractions where possible to reduce instruction count.
+
+### What Must Stay Correct:
+- **Algorithm**: The core logic of counting the number of ways to invert the colors to achieve all white squares must remain intact.
+- **Input/Output Behavior**: The program should correctly read from standard input and write to standard output.
+- **Output Order**: The output order must not change.
+- **Runtime**: The runtime must stay within 2.5% of the original.
+
+By applying these optimizations, the instruction count of the generated assembly code should be reduced while maintaining the correctness and performance of the program.

@@ -1,0 +1,47 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can optimize the sorting mechanism. Instead of using `std::sort`, which has a high overhead due to its general-purpose nature, we can implement a more lightweight sorting algorithm that is tailored to our specific needs. Since we only need the top three elements, a simple selection sort or a min-heap approach would be more efficient.
+
+Here's the optimized C++17 program:
+
+```cpp
+#include <iostream>
+#include <array>
+
+int main(void) {
+    std::array<uint32_t, 10> heights;
+    for (uint32_t i = 0; i < 10; ++i) {
+        std::cin >> heights[i];
+    }
+
+    // Find the top 3 elements using a min-heap approach
+    std::array<uint32_t, 3> top3 = {0, 0, 0};
+    for (uint32_t i = 0; i < 10; ++i) {
+        if (heights[i] > top3[0]) {
+            top3[2] = top3[1];
+            top3[1] = top3[0];
+            top3[0] = heights[i];
+        } else if (heights[i] > top3[1]) {
+            top3[2] = top3[1];
+            top3[1] = heights[i];
+        } else if (heights[i] > top3[2]) {
+            top3[2] = heights[i];
+        }
+    }
+
+    // Output the top 3 elements in descending order
+    for (uint32_t i = 0; i < 3; ++i) {
+        std::cout << top3[i] << '\n';
+    }
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Removed `std::sort`:** Instead of sorting the entire array, we maintain a min-heap of the top three elements.
+2. **Min-Heap Approach:** We iterate through the array and update the top three elements using conditional checks. This reduces the number of comparisons and assignments compared to sorting the entire array.
+
+### What Must Stay Correct:
+- **Algorithm:** The program should still find and print the top three heights in descending order.
+- **Input/Output Behavior:** The program should read exactly 10 integers and print the top three in descending order.
+- **Runtime:** The runtime should remain within 2.5% of the original, ensuring that the optimization does not degrade performance significantly.
+
+This approach minimizes the instruction count by reducing unnecessary operations and focusing only on the top three elements.

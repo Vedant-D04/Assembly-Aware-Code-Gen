@@ -1,0 +1,53 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can optimize the loop and variable usage. We'll use fewer variables and directly compute the result in the loop without storing intermediate results unnecessarily. This should help in reducing the instruction count while preserving the algorithm's correctness and performance.
+
+### Changes Made:
+1. **Loop Optimization**: Instead of maintaining a separate sum and maximum value, we will compute the final result directly in the loop.
+2. **Variable Reduction**: Removed unnecessary variables to minimize register usage and reduce instruction count.
+3. **Inline Computation**: Directly compute the final result inside the loop to avoid additional arithmetic operations outside the loop.
+
+### What Must Stay Correct:
+- **Algorithm**: The logic to find the maximum price and apply the discount correctly.
+- **Input/Output**: The program must still read `N` followed by `N` prices and output the total amount Mr. Takaha will pay.
+- **Output Order**: The output should be in the correct order and type (integer).
+- **Runtime**: The runtime should remain within 2.5% of the original.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    cin.tie(0);
+    ios::sync_with_stdio(false);
+    
+    int n;
+    cin >> n;
+    
+    int max_price = 0;
+    int total = 0;
+    
+    for(int i = 0; i < n; i++) {
+        int price;
+        cin >> price;
+        if(price > max_price) {
+            total += max_price / 2;
+            max_price = price;
+        } else {
+            total += price;
+        }
+    }
+    
+    total += max_price / 2;
+    cout << total << '\n';
+    
+    return 0;
+}
+```
+
+### Explanation:
+- **Loop**: We iterate through each price, updating the `max_price` and adding the appropriate amount to `total`.
+- **Direct Calculation**: We directly add half of the current `max_price` to the total when a new maximum is found.
+- **Final Adjustment**: After the loop, we add the final discounted `max_price` to the total.
+
+This approach minimizes the number of arithmetic operations and reduces the overall instruction count while ensuring the program behaves correctly.

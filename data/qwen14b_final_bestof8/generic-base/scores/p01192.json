@@ -1,0 +1,178 @@
+{
+  "problem_id": "p01192",
+  "seed_count": 296.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 566,
+      "input_tokens": 726,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 283.0,
+      "count_reduction_percent": 4.391891891891892,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 0.7828532683237952,
+      "paired_interval_95": [
+        0.7818735555195089,
+        0.7862538578208493
+      ],
+      "arm": "greedy",
+      "draw": 0,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 29,
+        "generated_total": 29,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 583,
+      "input_tokens": 726,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 255,
+      "weighted_instruction_count": 255.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "Case #1: Cannot use greedy algorithm\nCase #2: Cannot pay some amount\nCase #3: Cannot use greedy algorithm\n",
+          "expected_excerpt": "Case #1: OK\nCase #2: Cannot pay some amount\nCase #3: Cannot use greedy algorithm\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 570,
+      "input_tokens": 726,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 387,
+      "weighted_instruction_count": 387.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "timeout"
+        }
+      ],
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 386,
+      "input_tokens": 726,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 207,
+      "weighted_instruction_count": 207.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "Case #1: Cannot use greedy algorithm\nCase #2: Cannot pay some amount\nCase #3: Cannot use greedy algorithm\n",
+          "expected_excerpt": "Case #1: OK\nCase #2: Cannot pay some amount\nCase #3: Cannot use greedy algorithm\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 378,
+      "input_tokens": 726,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 260,
+      "weighted_instruction_count": 260.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "Case #1: Cannot use greedy algorithm\nCase #2: Cannot pay some amount\nCase #3: Cannot use greedy algorithm\n",
+          "expected_excerpt": "Case #1: OK\nCase #2: Cannot pay some amount\nCase #3: Cannot use greedy algorithm\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 431,
+      "input_tokens": 726,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 272,
+      "weighted_instruction_count": 290.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "Case #1: Cannot pay some amount\nCase #2: Cannot pay some amount\nCase #3: Cannot pay some amount\n",
+          "expected_excerpt": "Case #1: OK\nCase #2: Cannot pay some amount\nCase #3: Cannot use greedy algorithm\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 535,
+      "input_tokens": 726,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 288,
+      "weighted_instruction_count": 324.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "Case #1: Cannot use greedy algorithm\nCase #2: Cannot pay some amount\nCase #3: Cannot use greedy algorithm\n",
+          "expected_excerpt": "Case #1: OK\nCase #2: Cannot pay some amount\nCase #3: Cannot use greedy algorithm\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 479,
+      "input_tokens": 726,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p01192/sample-7/solution.cpp: In function \u2018bool can_pay_all(const std::vector<int>&)\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p01192/sample-7/solution.cpp:12:26: error: no match for \u2018operator|=\u2019 (operand types are \u2018std::vector<bool>::reference\u2019 and \u2018std::vector<bool>::reference\u2019)\n   12 |             dp[i + coin] |= dp[i];\n      |             ~~~~~~~~~~~~~^~~~~~~~\nIn file included from /usr/include/c++/11/ios:42,\n                 from /usr/include/c++/11/ostream:38,\n                 from /usr/include/c++/11/iostream:39,\n                 from /scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p01192/sample-7/solution.cpp:1:\n/usr/include/c++/11/bits/ios_base.h:99:3: note: candidate: \u2018const std::_Ios_Fmtflags& std::operator|=(std::_Ios_Fmtflags&, std::_Ios_Fmtflags)\u2019\n   99 |   operator|=(_Ios_Fmtflags& __a, _Ios_Fmtflags __b)\n      |   ^~~~~~~~\n/usr/include/c++/11/bits/ios_base.h:99:29: note:   no known conversion for argument 1 from \u2018std::vector<bool>::reference\u2019 to \u2018std::_Ios_Fmtflags&\u2019\n   99 |   operator|=(_Ios_Fmtflags& __a, _Ios_Fmtflags __b)\n      |              ~~~~~~~~~~~~~~~^~~\n/usr/include/c++/11/bits/ios_base.h:141:3: note: candidate: \u2018const std::_Ios_Openmode& std::operator|=(std::_Ios_Openmode&, std::_Ios_Openmode)\u2019\n  141 |   operator|=(_Ios_Openmode& __a, _Ios_Openmode __b)\n      |   ^~~~~~~~\n/usr/include/c++/11/bits/ios_base.h:141:29: note:   no known conversion for argument 1 from \u2018std::vector<bool>::reference\u2019 to \u2018std::_Ios_Openmode&\u2019\n  141 |   operator|=(_Ios_Openmode& __a, _Ios_Openmode __b)\n      |              ~~~~~~~~~~~~~~~^~~\n/usr/include/c++/11/bits/ios_base.h:181:3: note: candidate: \u2018const std::_Ios_Iostate& std::operator|=(std::_Ios_Iostate&, std::_Ios_Iostate)\u2019\n  181 |   operator|=(_Ios_Iostate& __a, _Ios_Iostate __b)\n      |   ^~~~~~~~\n/usr/include/c++/11/bits/ios_base.h:181:28: note:   no known conversion for argument 1 from \u2018std::vector<bool>::reference\u2019 to \u2018std::_Ios_Iostate&\u2019\n  181 |   operator|=(_Ios_Iostate& __a, _Ios_Iostate __b)\n      |              ~~~~~~~~~~~~~~^~~\n",
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 529,
+      "input_tokens": 726,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 485,
+      "weighted_instruction_count": 485.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "Case #1: Cannot use greedy algorithm\nCase #2: Cannot pay some amount\nCase #3: Cannot use greedy algorithm\n",
+          "expected_excerpt": "Case #1: OK\nCase #2: Cannot pay some amount\nCase #3: Cannot use greedy algorithm\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

@@ -1,0 +1,57 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can optimize the loop that generates subsets and avoids unnecessary operations like `pow` and repeated calls to `cout`. Here's the optimized version:
+
+```cpp
+#include <iostream>
+#include <vector>
+
+using namespace std;
+
+int main() {
+    int n, k;
+    cin >> n >> k;
+    vector<int> a(k);
+    for (int i = 0; i < k; ++i) {
+        cin >> a[i];
+    }
+
+    int total_subsets = 1 << k;
+    for (int mask = 0; mask < total_subsets; ++mask) {
+        int subset_sum = 0;
+        bool first = true;
+        cout << mask << ": ";
+        for (int j = 0; j < k; ++j) {
+            if (mask & (1 << j)) {
+                if (!first) {
+                    cout << " ";
+                }
+                cout << a[j];
+                subset_sum += 1 << a[j];
+                first = false;
+            }
+        }
+        cout << endl;
+    }
+
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Removed Unnecessary Operations**: 
+   - Removed the use of `pow` and replaced it with bit manipulation (`1 << b[jj]`).
+   - Replaced `bitset` operations with simpler integer operations.
+   
+2. **Optimized Loop**:
+   - Used a single loop to generate subsets and calculate their sum.
+   - Directly used bitwise operations to check if an element should be included in the subset.
+
+3. **Reduced Memory Usage**:
+   - Removed unnecessary arrays and structures, reducing memory footprint.
+
+### What Must Stay Correct:
+- **Algorithm**: The algorithm must still enumerate all subsets of `T`.
+- **Input/Output**: The input/output format must remain the same.
+- **Order of Output**: Subsets must be printed in the correct order.
+- **Runtime**: The runtime must stay within 2.5% of the original.
+
+This optimized version should have a lower weighted static assembly instruction count while maintaining the required functionality and performance characteristics.

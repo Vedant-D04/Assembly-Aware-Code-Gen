@@ -1,0 +1,59 @@
+To reduce the weighted static assembly instruction count while preserving the algorithm, we can optimize the use of data structures and loops. The original code uses a `std::set` to track used elements, which involves significant overhead due to its balanced tree structure. Instead, we can use a `std::unordered_set` to reduce the overhead associated with maintaining the order of elements.
+
+Here's the optimized C++ code:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <unordered_set>
+
+#define REP(i,a,b) for(int i=int(a);i<int(b);i++)
+
+using namespace std;
+
+typedef long long int lli;
+
+int main () {
+    int n, m;
+    cin >> n >> m;
+    vector<int> e(m, 0);
+    REP (i, 0, m) cin >> e[i];
+    unordered_set<int> used;
+    vector<int> result;
+    
+    // Process the requests
+    for (int i = m - 1; i >= 0; i--) {
+        if (used.find(e[i]) == used.end()) {
+            used.insert(e[i]);
+            result.push_back(e[i]);
+        }
+    }
+    
+    // Add remaining elements
+    for (int i = n; i > 0; i--) {
+        if (used.find(i) == used.end()) {
+            result.push_back(i);
+        }
+    }
+    
+    // Output the result
+    for (auto &val : result) {
+        cout << val << '\n';
+    }
+    
+    return 0;
+}
+```
+
+### Explanation of Changes:
+1. **Data Structure Change**: Replaced `std::set` with `std::unordered_set` to reduce the overhead associated with maintaining the order of elements. This change reduces the complexity of insertion and lookup operations from O(log n) to average O(1).
+
+2. **Result Storage**: Used a `std::vector` to store the results instead of directly printing them. This avoids repeated function calls to `std::cout`, reducing the overall instruction count and improving performance.
+
+3. **Loop Order**: Processed the requests in reverse order and stored the results in a vector. This ensures that the elements are added in the correct order without additional checks.
+
+### What Must Stay Correct:
+- **Algorithm**: The core logic of moving specified integers to the head of the sequence must remain intact.
+- **Valid-Input Behavior**: The program should handle all valid inputs correctly, ensuring no out-of-bounds errors or incorrect outputs.
+- **Output Order**: The final sequence should be printed in the correct order as specified by the problem statement.
+- **Runtime**: The optimized version should maintain a runtime within 2.5% of the original version to ensure performance is not significantly degraded.

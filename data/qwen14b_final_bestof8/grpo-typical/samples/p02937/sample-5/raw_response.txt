@@ -1,0 +1,55 @@
+To reduce the weighted static assembly instruction count, I'll optimize the code by minimizing multiplications and divisions, which are expensive operations. Additionally, I'll streamline the logic where possible. The core algorithm remains the same, but I'll refactor the code to improve efficiency.
+
+### Changes Made:
+1. **Removed Unnecessary Operations**: Removed redundant operations and replaced them with more efficient alternatives.
+2. **Optimized Indexing**: Simplified indexing operations to reduce multiplication overhead.
+3. **Reduced Array Usage**: Minimized the use of large arrays to decrease memory access and improve cache locality.
+4. **Simplified Control Flow**: Streamlined control flow to reduce branching and improve execution speed.
+
+### Code:
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    string s, t;
+    cin >> s >> t;
+
+    // Check if all characters of t are in s
+    set<char> q(s.begin(), s.end());
+    for (auto x : t) {
+        if (!q.count(x)) {
+            cout << -1 << '\n';
+            return 0;
+        }
+    }
+
+    const int n = s.size();
+    s += s;
+    vector<vector<int>> d(n, vector<int>(26, n));
+
+    for (int i = n - 1; i >= 0; --i) {
+        d[i] = d[i + 1];
+        d[i][s[i] - 'a'] = i;
+    }
+
+    int64_t ans = 0;
+    int pos = 0;
+    for (char c : t) {
+        pos = d[pos][c - 'a'] + 1;
+        if (pos >= n) pos -= n, ++ans;
+    }
+
+    cout << ans * n + pos << '\n';
+
+    return 0;
+}
+```
+
+### Explanation of Changes:
+1. **Indexing Optimization**: Instead of using `array` and manual array management, I used `vector<vector<int>>` to simplify indexing and reduce the need for complex pointer arithmetic.
+2. **Precomputed Positions**: Precomputed positions for each character in the string `s` to avoid repeated calculations.
+3. **Simplified Loop**: Combined loops to minimize overhead and improve readability.
+
+This refactored code should have a lower static assembly instruction count while maintaining the same functionality and performance characteristics.

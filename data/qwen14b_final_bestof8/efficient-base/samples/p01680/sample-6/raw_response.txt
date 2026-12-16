@@ -1,0 +1,87 @@
+To solve this problem efficiently, we need to determine the number of essentially different characters in the game "Everlasting -One-". Each character is defined by a set of attributes, where each attribute can be either "light" or "darkness". The job change rules allow us to transform one character into another under specific conditions involving special pairs of attributes.
+
+The key insight is that the problem can be reduced to finding the number of connected components in a graph where each node represents a character and edges represent valid job changes between characters. The number of essentially different characters is then the number of these connected components.
+
+Here's the step-by-step approach to solve the problem:
+
+1. **Graph Construction**: Construct a graph where each node represents an attribute. An edge between two nodes exists if they form a special pair.
+
+2. **Connected Components**: Use Depth-First Search (DFS) or Breadth-First Search (BFS) to find all connected components in the graph. Each connected component corresponds to a set of attributes that can be transformed into each other.
+
+3. **Character Count Calculation**: For each connected component, the number of possible characters is \(2^{(\text{size of component})}\). Sum these values for all components and take the result modulo \(1,000,000,007\).
+
+4. **Efficient I/O**: Use efficient I/O methods like `scanf` and `printf` to handle the large input size.
+
+Here is the complete C++ program implementing the above approach:
+
+```cpp
+#include <cstdio>
+#include <vector>
+#include <stack>
+
+const int MOD = 1000000007;
+
+using namespace std;
+
+// Function to perform DFS and mark visited nodes
+void dfs(int node, const vector<vector<int>> &graph, vector<bool> &visited) {
+    stack<int> s;
+    s.push(node);
+    while (!s.empty()) {
+        int u = s.top();
+        s.pop();
+        if (!visited[u]) {
+            visited[u] = true;
+            for (int v : graph[u]) {
+                if (!visited[v]) {
+                    s.push(v);
+                }
+            }
+        }
+    }
+}
+
+int main() {
+    int N, M;
+    while (true) {
+        scanf("%d %d", &N, &M);
+        if (N == 0 && M == 0) break;
+        
+        vector<vector<int>> graph(N + 1);
+        for (int i = 0; i < M; ++i) {
+            int a, b;
+            scanf("%d %d", &a, &b);
+            graph[a].push_back(b);
+            graph[b].push_back(a);
+        }
+        
+        vector<bool> visited(N + 1, false);
+        int components = 0;
+        
+        // Find all connected components
+        for (int i = 1; i <= N; ++i) {
+            if (!visited[i]) {
+                dfs(i, graph, visited);
+                components++;
+            }
+        }
+        
+        // Calculate the number of essentially different characters
+        long long result = 1;
+        for (int i = 0; i < components; ++i) {
+            result = (result * 2) % MOD;
+        }
+        
+        printf("%lld\n", result);
+    }
+    
+    return 0;
+}
+```
+
+### Explanation:
+- **Graph Construction**: We build an adjacency list representation of the graph using the special pairs provided.
+- **DFS for Connected Components**: We use a stack-based DFS to explore each unvisited node and mark all reachable nodes as visited, effectively identifying a connected component.
+- **Counting Components**: We count the number of connected components.
+- **Character Count Calculation**: For each component, the number of possible characters is \(2^{\text{component size}}\). Since each component is independent, we multiply these values together, taking care to apply the modulo operation to prevent overflow.
+- **Efficient I/O**: The program uses `scanf` and `printf` for efficient input and output operations.

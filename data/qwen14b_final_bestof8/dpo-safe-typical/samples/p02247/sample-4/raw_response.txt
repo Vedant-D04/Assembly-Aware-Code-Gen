@@ -1,0 +1,41 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can optimize the loop that checks for substring matches. Specifically, we can avoid using the `at` method, which involves bounds checking and function calls, and instead use direct array indexing. This will reduce the number of instructions, particularly the expensive multiplication instructions involved in out-of-bounds checks.
+
+Here’s the optimized C++17 program:
+
+```cpp
+#include <iostream>
+#include <string>
+
+int main() {
+    std::string T, P;
+    std::cin >> T >> P;
+    if (T.size() < P.size()) return 0;
+
+    for (size_t i = 0; i <= T.size() - P.size(); ++i) {
+        bool isMatch = true;
+        for (size_t j = 0; j < P.size(); ++j) {
+            if (T[i + j] != P[j]) {
+                isMatch = false;
+                break;
+            }
+        }
+        if (isMatch) {
+            std::cout << i << '\n';
+        }
+    }
+
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Direct Array Indexing**: Replaced `T.at(i + j)` and `P.at(j)` with `T[i + j]` and `P[j]`. This avoids the overhead of bounds checking and function calls.
+2. **Loop Optimization**: Added a `break` statement inside the inner loop to exit early if a mismatch is found. This can potentially reduce the number of iterations in cases where mismatches occur early in the pattern.
+
+### What Must Stay Correct:
+1. **Algorithm**: The core algorithm for finding substring matches remains unchanged.
+2. **Input Behavior**: The program must still correctly read input strings from `std::cin`.
+3. **Output Order**: The indices of matches in the text `T` must be printed in ascending order.
+4. **Runtime**: The runtime must remain within 2.5% of the original.
+
+This optimized version should have fewer instructions and improved performance while maintaining the required functionality.

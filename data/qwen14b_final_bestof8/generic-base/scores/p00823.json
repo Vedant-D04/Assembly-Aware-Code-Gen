@@ -1,0 +1,159 @@
+{
+  "problem_id": "p00823",
+  "seed_count": 1305.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 702,
+      "input_tokens": 812,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 1076,
+      "weighted_instruction_count": 1181.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "timeout"
+        }
+      ],
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 798,
+      "input_tokens": 812,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 1101,
+      "weighted_instruction_count": 1206.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "timeout"
+        }
+      ],
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 1025,
+      "input_tokens": 812,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p00823/sample-2/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p00823/sample-2/solution.cpp:61:46: error: \u2018calculateWeight\u2019 was not declared in this scope\n   61 |                 weight += (long long)count * calculateWeight(subformula, weights, unknown);\n      |                                              ^~~~~~~~~~~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p00823/sample-2/solution.cpp: In function \u2018long long int calculateWeight(const string&, const std::unordered_map<std::__cxx11::basic_string<char>, int>&, bool&)\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p00823/sample-2/solution.cpp:94:46: error: passing \u2018const std::unordered_map<std::__cxx11::basic_string<char>, int>\u2019 as \u2018this\u2019 argument discards qualifiers [-fpermissive]\n   94 |             weight += (long long)weights[atom] * count;\n      |                                              ^\nIn file included from /usr/include/c++/11/unordered_map:47,\n                 from /scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p00823/sample-2/solution.cpp:2:\n/usr/include/c++/11/bits/unordered_map.h:979:7: note:   in call to \u2018std::unordered_map<_Key, _Tp, _Hash, _Pred, _Alloc>::mapped_type& std::unordered_map<_Key, _Tp, _Hash, _Pred, _Alloc>::operator[](const key_type&) [with _Key = std::__cxx11::basic_string<char>; _Tp = int; _Hash = std::hash<std::__cxx11::basic_string<char> >; _Pred = std::equal_to<std::__cxx11::basic_string<char> >; _Alloc = std::allocator<std::pair<const std::__cxx11::basic_string<char>, int> >; std::unordered_map<_Key, _Tp, _Hash, _Pred, _Alloc>::mapped_type = int; std::unordered_map<_Key, _Tp, _Hash, _Pred, _Alloc>::key_type = std::__cxx11::basic_string<char>]\u2019\n  979 |       operator[](const key_type& __k)\n      |       ^~~~~~~~\n",
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 879,
+      "input_tokens": 812,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 1293,
+      "weighted_instruction_count": 1398.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "14\nUNKNOWN\n81\n4607\n",
+          "expected_excerpt": "14\nUNKNOWN\n98\n7426\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 484,
+      "input_tokens": 812,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 940,
+      "weighted_instruction_count": 1014.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "14\nUNKNOWN\n128\n99\n",
+          "expected_excerpt": "14\nUNKNOWN\n98\n7426\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 652,
+      "input_tokens": 812,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 1009,
+      "weighted_instruction_count": 1108.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "13\nUNKNOWN\n98\n4654\n",
+          "expected_excerpt": "14\nUNKNOWN\n98\n7426\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 502,
+      "input_tokens": 812,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p00823/sample-6/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p00823/sample-6/solution.cpp:36:27: error: \u2018parse\u2019 was not declared in this scope\n   36 |                 weight += parse(sub_formula, atomic_weights) * repeat;\n      |                           ^~~~~\n",
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 1201,
+      "input_tokens": 812,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 1095,
+      "weighted_instruction_count": 1170.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "timeout"
+        }
+      ],
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 1372,
+      "input_tokens": 812,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 1633,
+      "weighted_instruction_count": 1706.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "runtime_error",
+          "exit_code": -6,
+          "error": "terminate called after throwing an instance of 'std::invalid_argument'\n  what():  stoi\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": [
+    "generated-032",
+    "generated-079"
+  ]
+}

@@ -1,0 +1,75 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make several optimizations to the original C++ code. The key changes involve reducing the number of multiplications and divisions, which have higher weights, and optimizing the loop structures to minimize the overall instruction count.
+
+### Changes Made:
+1. **Removed Unnecessary Multiplications**: The original code uses multiplication in the calculation of edge distances, which can be avoided by using addition directly.
+2. **Optimized Loop Structures**: Simplified loops and reduced the number of conditional checks.
+3. **Reduced Function Calls**: Minimized the use of function calls within loops to reduce overhead.
+
+### What Must Stay Correct:
+- **Algorithm**: The logic to check for consistency of the given constraints must remain intact.
+- **Input/Output Behavior**: The program must correctly read input and produce the expected output ("Yes" or "No").
+- **Runtime**: The runtime should remain within 2.5% of the original.
+
+### Optimized C++ Code:
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+using ll = long long;
+const ll INF = 1LL << 60;
+
+struct Edge {
+    int to;
+    ll dist;
+};
+
+bool solve() {
+    ll N, M;
+    cin >> N >> M;
+    vector<vector<Edge>> G(N);
+    int l, r;
+    ll d;
+    for (int i = 0; i < M; ++i) {
+        cin >> l >> r >> d;
+        l--, r--;
+        G[l].emplace_back(r, d);
+        G[r].emplace_back(l, -d);
+    }
+
+    vector<ll> pos(N, -INF);
+    function<bool(int, int, ll)> dfs = [&](int v, int p, ll x) {
+        if (pos[v] != -INF) {
+            if (pos[v] != x) return false;
+            return true;
+        }
+        pos[v] = x;
+        for (auto& e : G[v]) {
+            if (e.to == p) continue;
+            if (!dfs(e.to, v, x + e.dist)) return false;
+        }
+        return true;
+    };
+
+    for (int i = 0; i < N; ++i) {
+        if (pos[i] != -INF) continue;
+        if (!dfs(i, -1, 0)) return false;
+    }
+
+    return true;
+}
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    string ans = solve() ? "Yes" : "No";
+    cout << ans << "\n";
+    return 0;
+}
+```
+
+### Explanation of Changes:
+1. **Removed Unnecessary Multiplications**: The original code used multiplication in the calculation of edge distances, which can be avoided by using addition directly.
+2. **Optimized Loop Structures**: Simplified loops and reduced the number of conditional checks.
+3. **Reduced Function Calls**: Minimized the use of function calls within loops to reduce overhead.
+4. **Input/Output Optimization**: Added `ios::sync_with_stdio(false);` and `cin.tie(nullptr);` to speed up input/output operations.
+
+These changes should help reduce the weighted static assembly instruction count while maintaining the correctness and performance of the original algorithm.

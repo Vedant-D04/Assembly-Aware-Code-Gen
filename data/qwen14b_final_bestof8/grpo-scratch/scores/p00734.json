@@ -1,0 +1,120 @@
+{
+  "problem_id": "p00734",
+  "seed_count": 141.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "compile_error",
+      "generated_tokens": 476,
+      "input_tokens": 619,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/greedy/p00734/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/greedy/p00734/solution.cpp:24:24: error: \u2018accumulate\u2019 was not declared in this scope\n   24 |         int sum_taro = accumulate(taro.begin(), taro.end(), 0);\n      |                        ^~~~~~~~~~\n",
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 293,
+      "input_tokens": 619,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p00734/sample-1/solution.cpp:24:24: error: \u2018accumulate\u2019 was not declared in this scope\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p00734/sample-1/solution.cpp:37:64: error: \u2018__gnu_cxx::__alloc_traits<std::allocator<std::pair<int, int> >, std::pair<int, int> >::value_type\u2019 {aka \u2018struct std::pair<int, int>\u2019} has no member named \u2018third\u2019\n/usr/include/c++/11/ext/new_allocator.h:162:11: error: no matching function for call to \u2018std::pair<int, int>::pair(int, int&, int&)\u2019\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p00734/sample-1/solution.cpp:30:39:   required from here\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p00734/sample-1/solution.cpp: In function \u2018int main()\u2019:\n   24 |         int sum_taro = accumulate(taro.begin(), taro.end(), 0);\n      |                        ^~~~~~~~~~\n   37 |             cout << exchanges[0].second << \" \" << exchanges[0].third << \"\\n\";\n      |                                                                ^~~~~\n  162 |         { ::new((void *)__p) _Up(std::forward<_Args>(__args)...); }\n      |           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 547,
+      "input_tokens": 619,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 750,
+      "weighted_instruction_count": 750.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "-1\n3 7\n0 1\n-1\n-1\n",
+          "expected_excerpt": "1 3\n3 5\n-1\n2 2\n-1\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 330,
+      "input_tokens": 619,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 663.0,
+      "count_reduction_percent": -370.21276595744683,
+      "arm": "sample",
+      "draw": 3,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 42,
+        "generated_total": 42,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 491,
+      "input_tokens": 619,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p00734/sample-4/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p00734/sample-4/solution.cpp:25:26: error: \u2018accumulate\u2019 was not declared in this scope\n   25 |         int total_taro = accumulate(taro.begin(), taro.end(), 0);\n      |                          ^~~~~~~~~~\n",
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 534,
+      "input_tokens": 619,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p00734/sample-5/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p00734/sample-5/solution.cpp:20:24: error: \u2018accumulate\u2019 was not declared in this scope\n   20 |         int sum_taro = accumulate(taro.begin(), taro.end(), 0);\n      |                        ^~~~~~~~~~\n",
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 433,
+      "input_tokens": 619,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p00734/sample-6/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p00734/sample-6/solution.cpp:23:24: error: \u2018accumulate\u2019 was not declared in this scope\n   23 |         int sum_taro = accumulate(taro.begin(), taro.end(), 0);\n      |                        ^~~~~~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p00734/sample-6/solution.cpp:37:28: error: \u2018INT_MAX\u2019 was not declared in this scope\n   37 |         int min_pair_sum = INT_MAX;\n      |                            ^~~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p00734/sample-6/solution.cpp:4:1: note: \u2018INT_MAX\u2019 is defined in header \u2018<climits>\u2019; did you forget to \u2018#include <climits>\u2019?\n    3 | #include <algorithm>\n  +++ |+#include <climits>\n    4 | \n",
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 556,
+      "input_tokens": 619,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p00734/sample-7/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p00734/sample-7/solution.cpp:24:24: error: \u2018accumulate\u2019 was not declared in this scope\n   24 |         int sum_taro = accumulate(taro.begin(), taro.end(), 0);\n      |                        ^~~~~~~~~~\n",
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 486,
+      "input_tokens": 619,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p00734/sample-8/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p00734/sample-8/solution.cpp:23:24: error: \u2018accumulate\u2019 was not declared in this scope\n   23 |         int taro_sum = accumulate(taro.begin(), taro.end(), 0);\n      |                        ^~~~~~~~~~\n",
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

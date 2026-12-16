@@ -1,0 +1,69 @@
+To solve this problem, we need to find the minimum cost to sort the array `w` in ascending order. The cost of swapping two elements \(w_i\) and \(w_j\) is \(w_i + w_j\). 
+
+A greedy approach works well here: always swap the smallest available element with the next unsorted position. This ensures that the smallest possible swaps are made, minimizing the total cost.
+
+Here's the step-by-step plan:
+
+1. Read the input values.
+2. Create a vector of pairs where each pair contains the value and its index.
+3. Sort this vector based on the values.
+4. Initialize the total cost to 0.
+5. Iterate through the sorted vector, and for each element, if its current position is not its target position, perform the swap with the element at the target position, add the cost to the total cost, and update the positions accordingly.
+6. Print the total cost.
+
+Let's implement this in C++:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+int main() {
+    int n;
+    std::cin >> n;
+    
+    std::vector<std::pair<int, int>> w(n);
+    for (int i = 0; i < n; ++i) {
+        std::cin >> w[i].first;
+        w[i].second = i;
+    }
+    
+    // Sort the vector based on the values
+    std::sort(w.begin(), w.end());
+    
+    std::vector<bool> visited(n, false);
+    long long total_cost = 0;
+    
+    for (int i = 0; i < n; ++i) {
+        if (visited[i] || w[i].second == i) {
+            continue;
+        }
+        
+        int cycle_size = 0;
+        int x = i;
+        
+        while (!visited[x]) {
+            visited[x] = true;
+            x = w[x].second;
+            ++cycle_size;
+        }
+        
+        if (cycle_size > 0) {
+            total_cost += (cycle_size - 1) * w[i].first;
+        }
+    }
+    
+    std::cout << total_cost << std::endl;
+    return 0;
+}
+```
+
+### Explanation:
+1. **Reading Input**: We read the integer `n` and then the array `w` of size `n`.
+2. **Pairing Values and Indices**: We create a vector of pairs where each pair consists of the value and its original index.
+3. **Sorting**: We sort this vector based on the values.
+4. **Cycle Detection**: We use a `visited` vector to keep track of which elements have been placed in their correct positions. For each unvisited element, we trace the cycle it forms and calculate the cost based on the cycle size.
+5. **Calculating Cost**: For each cycle of length `k`, the cost is `(k-1) * min_value_in_cycle`. We accumulate these costs to get the total cost.
+6. **Output**: Finally, we print the total cost.
+
+This approach ensures that we always make the minimum possible swaps, leading to the minimal total cost.

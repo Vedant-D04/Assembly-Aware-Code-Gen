@@ -1,0 +1,62 @@
+To solve this problem, we need to analyze the structure of the tree and determine the winner based on the optimal moves of Alice and Bob. The key insight is to count the number of subtrees rooted at each node, excluding the subtree rooted at the node itself. If the number of such subtrees is odd for a player's turn, that player will win because they can always force the opponent into a losing position.
+
+Here's the complete C++17 program to solve the problem:
+
+```cpp
+#include <iostream>
+#include <vector>
+
+using namespace std;
+
+vector<vector<int>> adj;
+vector<int> subtreeSizes;
+int n;
+
+void dfs(int u, int p) {
+    subtreeSizes[u] = 1;
+    for (int v : adj[u]) {
+        if (v != p) {
+            dfs(v, u);
+            subtreeSizes[u] += subtreeSizes[v];
+        }
+    }
+}
+
+int main() {
+    cin >> n;
+    adj.resize(n + 1);
+    subtreeSizes.resize(n + 1, 0);
+
+    for (int i = 0; i < n - 1; ++i) {
+        int x, y;
+        cin >> x >> y;
+        adj[x].push_back(y);
+        adj[y].push_back(x);
+    }
+
+    dfs(1, -1);
+
+    int totalSubtreeSize = 0;
+    for (int i = 1; i <= n; ++i) {
+        totalSubtreeSize += subtreeSizes[i];
+    }
+
+    int moves = totalSubtreeSize - 1;
+    if (moves % 2 == 0) {
+        cout << "Bob" << endl;
+    } else {
+        cout << "Alice" << endl;
+    }
+
+    return 0;
+}
+```
+
+### Explanation:
+
+1. **Graph Representation**: We use an adjacency list to represent the tree.
+2. **DFS for Subtree Sizes**: We perform a depth-first search (DFS) starting from vertex 1 to calculate the size of each subtree.
+3. **Counting Moves**: The total number of moves in the game is `totalSubtreeSize - 1`, where `totalSubtreeSize` is the sum of the sizes of all subtrees.
+4. **Determine Winner**: If the number of moves is even, Bob wins; otherwise, Alice wins. This is because each player alternates turns, and the player who makes the last move wins.
+
+This approach ensures that we correctly determine the winner based on the optimal play by both players.

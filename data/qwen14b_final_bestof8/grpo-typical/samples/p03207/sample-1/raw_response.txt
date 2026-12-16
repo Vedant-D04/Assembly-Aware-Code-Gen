@@ -1,0 +1,39 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can optimize the loop and arithmetic operations. Specifically, we can eliminate redundant operations and use more efficient data types where possible.
+
+### Changes Made:
+1. **Removed Unnecessary Variables**: The variable `num` was used to track the maximum value, but it could be directly computed during the loop.
+2. **Simplified Arithmetic**: Combined the addition and subtraction into a single expression to reduce the number of operations.
+3. **Direct Calculation**: Instead of storing the sum and then subtracting half of the maximum, we calculate the final result directly in one step.
+
+### Code:
+```cpp
+#include <iostream>
+#include <algorithm>
+using namespace std;
+
+int main() {
+    cin.tie(0);
+    ios::sync_with_stdio(false);
+    int n;
+    cin >> n;
+    int max_price = 0;
+    int total = 0;
+    for(int i = 0; i < n; i++) {
+        int x;
+        cin >> x;
+        total += x;
+        if(x > max_price) {
+            max_price = x;
+        }
+    }
+    cout << total - max_price / 2 << '\n';
+    return 0;
+}
+```
+
+### Explanation:
+- **Loop Optimization**: The loop now directly updates `total` and checks for the maximum price in a single pass.
+- **Arithmetic Simplification**: The final calculation `total - max_price / 2` is done directly, reducing the need for intermediate variables.
+- **Efficiency**: This approach minimizes the number of instructions and operations, which should lead to better performance under the given constraints.
+
+This optimized version should maintain the same algorithmic behavior and output order while reducing the weighted static assembly instruction count.

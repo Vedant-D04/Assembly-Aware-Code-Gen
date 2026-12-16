@@ -1,0 +1,35 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int main(){
+  ios::sync_with_stdio(false); cin.tie(nullptr); cout.tie(nullptr);
+  set<int> S;
+  int q;
+  cin >> q;
+  while (q--){
+    int t;
+    cin >> t;
+    if (t == 0){
+      int x;
+      cin >> x;
+      S.insert(x);
+      cout << S.size() << '\n';
+    }
+    else if (t == 1){
+      int x;
+      cin >> x;
+      cout << (S.find(x) != S.end()) << '\n';
+    }
+    else if (t == 2){
+      int x;
+      cin >> x;
+      S.erase(x);
+    }
+    else if (t == 3){
+      int L, R;
+      cin >> L >> R;
+      for(auto it = S.lower_bound(L); it != S.end() && *it <= R; ++it)
+        cout << *it << '\n';
+    }
+  }
+}

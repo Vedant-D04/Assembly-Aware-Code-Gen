@@ -1,0 +1,233 @@
+{
+  "problem_id": "p03452",
+  "seed_count": 581.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 261,
+      "input_tokens": 775,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 295,
+      "weighted_instruction_count": 295.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "No\n",
+          "expected_excerpt": "Yes\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.234291,
+          "child_cpu_ms": 2.252000000000365
+        },
+        {
+          "number": 3,
+          "status": "sample_pass",
+          "wall_ms": 4.215057,
+          "child_cpu_ms": 2.216000000000662
+        },
+        {
+          "number": 4,
+          "status": "sample_pass",
+          "wall_ms": 4.15011,
+          "child_cpu_ms": 2.1829999999987137
+        },
+        {
+          "number": 5,
+          "status": "sample_pass",
+          "wall_ms": 4.13643,
+          "child_cpu_ms": 2.1690000000003096
+        }
+      ],
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 282,
+      "input_tokens": 775,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 349,
+      "weighted_instruction_count": 349.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "No",
+          "expected_excerpt": "Yes\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.283787,
+          "child_cpu_ms": 2.2589999999986787
+        },
+        {
+          "number": 3,
+          "status": "sample_pass",
+          "wall_ms": 4.160904,
+          "child_cpu_ms": 2.192999999998335
+        },
+        {
+          "number": 4,
+          "status": "sample_pass",
+          "wall_ms": 4.184451,
+          "child_cpu_ms": 2.211000000000851
+        },
+        {
+          "number": 5,
+          "status": "sample_pass",
+          "wall_ms": 4.131398,
+          "child_cpu_ms": 2.1580000000014365
+        }
+      ],
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 198,
+      "input_tokens": 775,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p03452/sample-2/solution.cpp: In instantiation of \u2018main()::<lambda(auto:23&&, int)> [with auto:23 = main()::<lambda(auto:23&&, int)>&]\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p03452/sample-2/solution.cpp:17:20:   required from here\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p03452/sample-2/solution.cpp:12:47: error: use of \u2018main()::<lambda(auto:23&&, int)> [with auto:23 = main()::<lambda(auto:23&&, int)>&]\u2019 before deduction of \u2018auto\u2019\n   12 |         return parent[v]==v? v: parent[v]=find(find,parent[v]);\n      |                                           ~~~~^~~~~~~~~~~~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p03452/sample-2/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p03452/sample-2/solution.cpp:18:16: error: \u2018pr\u2019 was not declared in this scope; did you mean \u2018pl\u2019?\n   18 |         if(pl==pr){\n      |                ^~\n      |                pl\n",
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 360,
+      "input_tokens": 775,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p03452/sample-3/solution.cpp: In lambda function:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p03452/sample-3/solution.cpp:16:49: error: use of \u2018find\u2019 before deduction of \u2018auto\u2019\n   16 |         return parent[x] == x ? x : parent[x] = find(parent[x]);\n      |                                                 ^~~~\n",
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 519,
+      "input_tokens": 775,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p03452/sample-4/solution.cpp: In lambda function:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p03452/sample-4/solution.cpp:21:24: error: use of \u2018find\u2019 before deduction of \u2018auto\u2019\n   21 |             int root = find(parent[u]);\n      |                        ^~~~\n",
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 375,
+      "input_tokens": 775,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 322,
+      "weighted_instruction_count": 322.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_pass",
+          "wall_ms": 4.62771,
+          "child_cpu_ms": 2.4389999999971934
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "No\nNo\n",
+          "expected_excerpt": "No\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_pass",
+          "wall_ms": 4.158609,
+          "child_cpu_ms": 2.1900000000005804
+        },
+        {
+          "number": 4,
+          "status": "sample_fail",
+          "actual_excerpt": "No\nNo\n",
+          "expected_excerpt": "No\n"
+        },
+        {
+          "number": 5,
+          "status": "sample_pass",
+          "wall_ms": 4.165884,
+          "child_cpu_ms": 2.1780000000006794
+        }
+      ],
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 329,
+      "input_tokens": 775,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p03452/sample-6/solution.cpp: In lambda function:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p03452/sample-6/solution.cpp:17:50: error: use of \u2018find\u2019 before deduction of \u2018auto\u2019\n   17 |         return parent[x] == x ? x : (parent[x] = find(parent[x]));\n      |                                                  ^~~~\n",
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 457,
+      "input_tokens": 775,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p03452/sample-7/solution.cpp: In lambda function:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p03452/sample-7/solution.cpp:15:49: error: use of \u2018find\u2019 before deduction of \u2018auto\u2019\n   15 |         return parent[u] == u ? u : parent[u] = find(parent[u]);\n      |                                                 ^~~~\n",
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 367,
+      "input_tokens": 775,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 626,
+      "weighted_instruction_count": 626.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "runtime_error",
+          "exit_code": -11,
+          "error": ""
+        },
+        {
+          "number": 2,
+          "status": "runtime_error",
+          "exit_code": -11,
+          "error": ""
+        },
+        {
+          "number": 3,
+          "status": "runtime_error",
+          "exit_code": -11,
+          "error": ""
+        },
+        {
+          "number": 4,
+          "status": "runtime_error",
+          "exit_code": -11,
+          "error": ""
+        },
+        {
+          "number": 5,
+          "status": "sample_pass",
+          "wall_ms": 4.793541,
+          "child_cpu_ms": 2.554999999995644
+        }
+      ],
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": [
+    "generated-129"
+  ]
+}

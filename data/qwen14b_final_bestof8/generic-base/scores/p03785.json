@@ -1,0 +1,210 @@
+{
+  "problem_id": "p03785",
+  "seed_count": 452.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 193,
+      "input_tokens": 542,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 455,
+      "weighted_instruction_count": 455.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_pass",
+          "wall_ms": 5.044643,
+          "child_cpu_ms": 2.6869999999927785
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "4\n",
+          "expected_excerpt": "3\n"
+        }
+      ],
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 202,
+      "input_tokens": 542,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 451,
+      "weighted_instruction_count": 451.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "2\n",
+          "expected_excerpt": "3\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.424724,
+          "child_cpu_ms": 2.3319999999991126
+        }
+      ],
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 183,
+      "input_tokens": 542,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 461,
+      "weighted_instruction_count": 461.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "1\n",
+          "expected_excerpt": "3\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "1\n",
+          "expected_excerpt": "3\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "weighted_count_unchanged",
+      "generated_tokens": 218,
+      "input_tokens": 542,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 452.0,
+      "count_reduction_percent": 0.0,
+      "arm": "sample",
+      "draw": 3,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 2,
+        "original_total": 2,
+        "generated_passed": 131,
+        "generated_total": 150,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": false,
+        "first_failure": {
+          "test": "generated-005",
+          "status": "ok",
+          "input_excerpt": "6 3 3\n7\n6\n6\n8\n10\n6\n",
+          "expected_excerpt": "2\n",
+          "actual_excerpt": "3\n"
+        }
+      }
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 196,
+      "input_tokens": 542,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 455,
+      "weighted_instruction_count": 455.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_pass",
+          "wall_ms": 4.53811,
+          "child_cpu_ms": 2.359999999990592
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "4\n",
+          "expected_excerpt": "3\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 144,
+      "input_tokens": 542,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 428.0,
+      "count_reduction_percent": 5.3097345132743365,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 0.9990707336970154,
+      "paired_interval_95": [
+        0.9971120155145407,
+        1.0019529297444556
+      ],
+      "arm": "sample",
+      "draw": 5,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 2,
+        "original_total": 2,
+        "generated_passed": 150,
+        "generated_total": 150,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 182,
+      "input_tokens": 542,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p03785/sample-6/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p03785/sample-6/solution.cpp:20:23: error: \u2018ceil\u2019 is not a member of \u2018std\u2019\n   20 |         buses += std::ceil(static_cast<double>(i - (i - C)) / C);\n      |                       ^~~~\n",
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 192,
+      "input_tokens": 542,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 455,
+      "weighted_instruction_count": 455.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_pass",
+          "wall_ms": 4.608401,
+          "child_cpu_ms": 2.368000000000592
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "4\n",
+          "expected_excerpt": "3\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 165,
+      "input_tokens": 542,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p03785/sample-8/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/generic-base/samples/p03785/sample-8/solution.cpp:22:40: error: \u2018ceil\u2019 is not a member of \u2018std\u2019\n   22 |     std::cout << static_cast<int>(std::ceil(buses)) << std::endl;\n      |                                        ^~~~\n",
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

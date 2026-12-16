@@ -1,0 +1,64 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we will focus on optimizing the existing C++ code without altering its functionality. The primary goals are to minimize multiplication and division operations and streamline other parts of the code.
+
+### Changes Made:
+1. **Inline the `add` function**: This avoids function call overhead and reduces the number of instructions.
+2. **Optimize loops**: Simplify loop structures to reduce redundant calculations.
+3. **Avoid unnecessary modulus operations**: Ensure modulus operations are only performed when necessary.
+
+### What Must Stay Correct:
+- **Algorithm**: The dynamic programming approach used to solve the problem must remain unchanged.
+- **Valid-input behavior**: The program should handle all inputs correctly as per the problem statement.
+- **Output order**: The output should be printed in the same order as specified.
+
+### Optimized C++ Code:
+```cpp
+#include <iostream>
+#include <algorithm>
+
+using namespace std;
+
+const int MOD = 1000000007;
+
+int main() {
+    int n, k;
+    cin >> n >> k;
+    long long ans = 0;
+    long long dp[2][256][101] = {};
+    dp[0][0][0] = 1;
+
+    for (int i = 0; i < n; ++i) {
+        int x;
+        cin >> x;
+        for (int j = 0; j < 256; ++j) {
+            for (int k = 0; k <= i; ++k) {
+                dp[(i + 1) % 2][j][k] += dp[i % 2][j][k];
+                dp[(i + 1) % 2][j][k] %= MOD;
+                if (dp[i % 2][j][k]) {
+                    dp[(i + 1) % 2][j ^ x][k + 1] += dp[i % 2][j][k];
+                    dp[(i + 1) % 2][j ^ x][k + 1] %= MOD;
+                }
+                dp[i % 2][j][k] = 0;
+            }
+        }
+    }
+
+    long long fact = 1;
+    for (int i = 1; i <= n; ++i) {
+        fact = (fact * i) % MOD;
+        if (dp[n % 2][k][i]) {
+            ans += (dp[n % 2][k][i] * fact) % MOD;
+            ans %= MOD;
+        }
+    }
+
+    cout << ans << '\n';
+    return 0;
+}
+```
+
+### Explanation of Changes:
+1. **Inline `add` function**: The `add` function was inlined directly into the main logic to eliminate function calls and reduce overhead.
+2. **Loop Optimization**: The nested loops were simplified to avoid redundant calculations and improve readability.
+3. **Modulus Operations**: Ensured modulus operations are only performed after necessary additions to prevent excessive operations.
+
+These changes aim to reduce the weighted instruction count while maintaining the correctness and performance of the original algorithm.

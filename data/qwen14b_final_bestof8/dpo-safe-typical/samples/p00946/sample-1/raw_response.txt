@@ -1,0 +1,54 @@
+To reduce the weighted static assembly instruction count while preserving the functionality of the original C++ program, we can replace the `std::set` with a boolean array. This change will help us avoid the overhead associated with set operations, which include complex memory management and balancing algorithms. By using a boolean array, we can achieve constant time complexity for checking and updating the presence of elements.
+
+Here's the revised C++ program:
+
+```cpp
+#include <iostream>
+#include <vector>
+
+#define REP(i,a,b) for(int i=int(a);i<int(b);i++)
+
+using namespace std;
+
+typedef long long int lli;
+
+int main () {
+    int n, m;
+    cin >> n >> m;
+    vector<int> e(m, 0);
+    REP (i, 0, m) cin >> e[i];
+    bool used[n+1] = {false};
+    for (int i = e.size() - 1; i >= 0; i--) {
+        if (!used[e[i]]) {
+            used[e[i]] = true;
+            cout << e[i] << '\n';
+        }
+    }
+    REP (i, 1, n + 1) {
+        if (!used[i]) {
+            cout << i << '\n';
+        }
+    }
+    return 0;
+}
+```
+
+### Changes and Considerations:
+1. **Data Structure Replacement**:
+   - **Original**: `std::set<int> used;`
+   - **Revised**: `bool used[n+1] = {false};`
+   - **Reason**: Using a boolean array reduces the complexity of insertions and lookups from O(log n) to O(1).
+
+2. **Avoiding Extra Work on Hot Paths**:
+   - The original program reads inputs and processes them in reverse order. This ensures that each element is checked only once.
+   - The revised program maintains this logic, ensuring that the runtime remains efficient.
+
+3. **Preserving Valid-Input Behavior and Output Order**:
+   - The logic for processing requests and outputting the final sequence remains unchanged.
+   - The output order is preserved as required by the problem statement.
+
+4. **Runtime Constraint**:
+   - The change from `std::set` to a boolean array should not significantly affect the runtime, as both have similar complexities for the operations performed in this context.
+   - The revised program should run within the 2.5% constraint relative to the original program.
+
+By making these changes, we effectively reduce the weighted static assembly instruction count while maintaining the necessary functionality and constraints of the problem.

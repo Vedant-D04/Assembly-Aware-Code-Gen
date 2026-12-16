@@ -1,0 +1,159 @@
+{
+  "problem_id": "p00968",
+  "seed_count": 533.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "compile_error",
+      "generated_tokens": 224,
+      "input_tokens": 800,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/greedy/p00968/solution.cpp: In function \u2018bool cmp(char*, char*)\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/greedy/p00968/solution.cpp:9:20: error: \u2018isdigit\u2019 was not declared in this scope\n    9 |                 if(isdigit(a[i])&&isdigit(b[j])){\n      |                    ^~~~~~~\n",
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 337,
+      "input_tokens": 800,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00968/sample-1/solution.cpp: In function \u2018int comp(char*, char*)\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00968/sample-1/solution.cpp:13:27: error: \u2018len\u2019 was not declared in this scope\n   13 |         for(int i=0,j=0;i<len&&j<l;){\n      |                           ^~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00968/sample-1/solution.cpp:30:18: error: \u2018len\u2019 was not declared in this scope\n   30 |         return -(len-l);\n      |                  ^~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00968/sample-1/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00968/sample-1/solution.cpp:34:9: error: \u2018len\u2019 was not declared in this scope\n   34 |         len=strlen(buf);\n      |         ^~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00968/sample-1/solution.cpp:40:31: error: cannot convert \u2018char (*)[10]\u2019 to \u2018char*\u2019\n   40 |                 flag=comp(buf,s);\n      |                               ^\n      |                               |\n      |                               char (*)[10]\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00968/sample-1/solution.cpp:12:24: note:   initializing argument 2 of \u2018int comp(char*, char*)\u2019\n   12 | int comp(char *s,char *t){\n      |                  ~~~~~~^\n",
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 412,
+      "input_tokens": 800,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 165,
+      "weighted_instruction_count": 165.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "+\n+\n",
+          "expected_excerpt": "+\n-\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "+\n+\n+\n+\n+\n+\n+\n+\n+\n+\n+\n",
+          "expected_excerpt": "-\n-\n-\n+\n+\n-\n-\n+\n+\n-\n+\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 232,
+      "input_tokens": 800,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00968/sample-3/solution.cpp: In function \u2018bool comp(char*, char*)\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00968/sample-3/solution.cpp:14:28: error: \u2018isdigit\u2019 was not declared in this scope\n   14 |                         if(isdigit(a[i])&&isdigit(b[j]))return a[i]<b[j];\n      |                            ^~~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00968/sample-3/solution.cpp:15:33: error: \u2018isdigit\u2019 was not declared in this scope\n   15 |                         return !isdigit(a[i]);\n      |                                 ^~~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00968/sample-3/solution.cpp:17:20: error: \u2018isdigit\u2019 was not declared in this scope\n   17 |                 if(isdigit(a[i])!=isdigit(b[j]))return isdigit(a[i]);\n      |                    ^~~~~~~\n",
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 302,
+      "input_tokens": 800,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00968/sample-4/solution.cpp: In function \u2018int compare(char*, char*)\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00968/sample-4/solution.cpp:12:12: error: \u2018isdigit\u2019 was not declared in this scope\n   12 |         if(isdigit(*s1) && isdigit(*s2)) {\n      |            ^~~~~~~\n",
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 510,
+      "input_tokens": 800,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00968/sample-5/solution.cpp: In function \u2018int f(char*)\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00968/sample-5/solution.cpp:12:27: error: \u2018atoi\u2019 was not declared in this scope\n   12 |             printf(\"%d \", atoi(s + j));\n      |                           ^~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00968/sample-5/solution.cpp:22:1: warning: no return statement in function returning non-void [-Wreturn-type]\n   22 | }\n      | ^\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00968/sample-5/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00968/sample-5/solution.cpp:36:16: error: \u2018isdigit\u2019 was not declared in this scope\n   36 |             if(isdigit(s[n][j]) && isdigit(s[i][j])){\n      |                ^~~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00968/sample-5/solution.cpp:41:25: error: \u2018atoi\u2019 was not declared in this scope\n   41 |                 int x = atoi(s[n] + j), y = atoi(s[i] + j);\n      |                         ^~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00968/sample-5/solution.cpp:42:25: error: \u2018y\u2019 was not declared in this scope\n   42 |                 if(x != y){\n      |                         ^\n",
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 443,
+      "input_tokens": 800,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 504,
+      "weighted_instruction_count": 504.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "-\n+\n",
+          "expected_excerpt": "+\n-\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "+\n+\n+\n+\n-\n+\n+\n-\n-\n+\n-\n",
+          "expected_excerpt": "-\n-\n-\n+\n+\n-\n-\n+\n+\n-\n+\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 349,
+      "input_tokens": 800,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 223,
+      "weighted_instruction_count": 223.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "+-",
+          "expected_excerpt": "+\n-\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "---+-+--+-+",
+          "expected_excerpt": "-\n-\n-\n+\n+\n-\n-\n+\n+\n-\n+\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 363,
+      "input_tokens": 800,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 618,
+      "weighted_instruction_count": 618.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_pass",
+          "wall_ms": 5.043392,
+          "child_cpu_ms": 2.6320000000000787
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "-\n-\n-\n-\n+\n-\n-\n+\n+\n-\n+\n",
+          "expected_excerpt": "-\n-\n-\n+\n+\n-\n-\n+\n+\n-\n+\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

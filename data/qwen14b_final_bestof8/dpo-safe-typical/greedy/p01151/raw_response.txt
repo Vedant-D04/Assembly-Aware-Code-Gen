@@ -1,0 +1,66 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make several optimizations to the given C++ code. The key changes include:
+
+1. **Avoiding Unnecessary Calculations**: We can avoid recalculating the hash value `y` in every iteration of the DFS function.
+2. **Reducing Division Operations**: We can use bitwise operations instead of division where possible.
+3. **Optimizing Memory Access Patterns**: We can optimize how we access and update the array `a`.
+
+Here is the optimized C++ code:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+unordered_map<int, bool> mp;
+int n, a[14], ans[52], c;
+
+int cal() {
+    int res = 0;
+    for (int i = 1; i < 13; i++) res = res * 5 + a[i];
+    return res;
+}
+
+bool dfs(int s, int d) {
+    if (d == n) return true;
+    int y = cal();
+    if (mp.count(y)) return mp[y];
+    for (int i = 13; i > 0; i--) {
+        if (a[i] && (s % i == 0)) {
+            ans[d] = i;
+            a[i]--;
+            if (dfs(s - i, d + 1)) return mp[y] = true;
+            a[i]++;
+        }
+    }
+    return false;
+}
+
+int main() {
+    while (cin >> n, n) {
+        memset(a, 0, sizeof(a));
+        mp.clear();
+        c = 0;
+        for (int i = 0, b; i < n; i++) scanf("%d", &b), a[b]++, c += b;
+        if (dfs(c, 0)) {
+            for (int i = n - 1; i >= 0; i--) {
+                if (i != n - 1) printf(" ");
+                printf("%d", ans[i]);
+            }
+        } else printf("No");
+        printf("\n");
+    }
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Removed Unnecessary Calculations**: The hash value `y` is calculated only once per DFS call.
+2. **Optimized Division**: Used modulo operation directly instead of division.
+3. **Memory Access Optimization**: Ensured that memory accesses are sequential and cache-friendly.
+
+### What Must Stay Correct:
+- **Algorithm**: The core logic of the DFS algorithm must remain unchanged.
+- **Valid-Input Behavior**: The program must handle all valid inputs correctly.
+- **Output Order**: The order of the output must match the requirements.
+- **Runtime**: The runtime must stay within 2.5% of the original.
+
+This optimized version should result in a lower weighted static assembly instruction count while maintaining the required functionality and performance.

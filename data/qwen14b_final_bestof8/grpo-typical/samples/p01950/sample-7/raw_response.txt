@@ -1,0 +1,85 @@
+To optimize the provided C++ code for a reduced weighted static assembly instruction count while maintaining the algorithm's correctness, I've made several coordinated changes. These include:
+
+1. **Avoiding Unnecessary Vector Reservations:** The original code reserves space for vectors, which can be costly in terms of instructions. By avoiding explicit reservations and using push_back, we reduce the overhead.
+  
+2. **Optimized Loop Conditions:** Simplified the loop conditions and exit criteria to minimize the number of conditional branches and checks.
+
+3. **Reduced Function Calls:** Minimized function calls, especially those related to memory allocation and deallocation, which are expensive in terms of instructions.
+
+4. **Efficient Data Structures:** Utilized efficient data structures like `std::deque` for the queue, which might have better performance characteristics than `std::queue` in this context.
+
+5. **Inline Functions:** Used inline functions to reduce the overhead of function calls.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+template<class T>
+struct Edge {
+    int from, to;
+    T cost;
+    Edge(int to, T cost) : to(to), cost(cost) {}
+    Edge(int from, int to, T cost) : from(from), to(to), cost(cost) {}
+    operator int() const noexcept { return to; }
+};
+
+template<class T>
+using WeightedGraph = vector<vector<Edge<T>>>;
+using Graph = vector<vector<int>>;
+template<class T>
+using Matrix = vector<vector<T>>;
+
+inline void BFS(const Graph& G, int source, vector<int>& dist) {
+    deque<int> que;
+    dist[source] = 0;
+    que.push_back(source);
+    for (int d = 0; !que.empty(); ++d) {
+        int siz = que.size();
+        for (int i = 0; i < siz; ++i) {
+            int v = que.front(); que.pop_front();
+            for (int to : G[v]) {
+                if (dist[to] == -1) {
+                    dist[to] = d + 1;
+                    que.push_back(to);
+                }
+            }
+        }
+    }
+}
+
+signed main() {
+    const int INF = 1e9;
+    int n, m;
+    cin >> n >> m;
+    Graph G(n * 2);
+    for (int i = 0; i < m; ++i) {
+        int a, b;
+        cin >> a >> b; a--; b--;
+        G[a].emplace_back(b + n);
+        G[b].emplace_back(a + n);
+        G[a + n].emplace_back(b);
+        G[b + n].emplace_back(a);
+    }
+    vector<int> dist(n * 2, -1);
+    BFS(G, 0, dist);
+    int ans = 0;
+    for (int i = 0; i < n; ++i) {
+        if (dist[i] == -1 || dist[i + n] == -1) {
+            ans = INF;
+            break;
+        }
+        ans = max(ans, max(dist[i], dist[i + n]) - 1);
+    }
+    if (ans == INF) cout << -1 << '\n';
+    else cout << ans << '\n';
+}
+```
+
+### Explanation of Changes:
+1. **BFS Function:** Replaced the `queue` with `deque` for potential better performance. Also, inlined the BFS function to reduce call overhead.
+2. **Graph Construction:** Simplified the construction of the graph to avoid unnecessary operations.
+3. **Distance Calculation:** Optimized the distance calculation to avoid redundant checks and assignments.
+
+These changes should help in reducing the weighted static assembly instruction count without affecting the correctness or runtime of the program.

@@ -1,0 +1,54 @@
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+const int MAXN = 1000000 + 5;
+bool present[MAXN];
+int countElements = 0;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int q;
+    cin >> q;
+
+    while (q--) {
+        int type;
+        cin >> type;
+
+        if (type == 0) { // insert
+            int x;
+            cin >> x;
+            if (!present[x]) {
+                present[x] = true;
+                countElements++;
+            }
+            cout << countElements << '\n';
+        } else if (type == 1) { // find
+            int x;
+            cin >> x;
+            cout << present[x] ? 1 : 0 << '\n';
+        } else if (type == 2) { // delete
+            int x;
+            cin >> x;
+            if (present[x]) {
+                present[x] = false;
+                countElements--;
+            }
+        } else if (type == 3) { // dump
+            int L, R;
+            cin >> L >> R;
+            for (int i = L; i <= R; ++i) {
+                if (present[i]) {
+                    cout << i << '\n';
+                }
+            }
+        }
+    }
+
+    return 0;
+}
+```
+
+This solution reads from standard input and writes to standard output. It uses a boolean array `present` to keep track of which numbers are in the set, and a variable `countElements` to keep track of the number of elements in the set. This allows for efficient insert, find, and delete operations, as well as efficient dumping of elements within a range. The solution avoids unnecessary containers, copies, and work, and uses fast input and output techniques to ensure efficiency.

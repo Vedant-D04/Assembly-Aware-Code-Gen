@@ -1,0 +1,5 @@
+#include <iostream>
+int main(){
+    int M; std::cin >> M;
+    std::cout << (23 - M + 24) % 24 << std::endl;
+}

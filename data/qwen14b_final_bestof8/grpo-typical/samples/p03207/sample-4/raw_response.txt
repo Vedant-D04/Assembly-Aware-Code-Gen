@@ -1,0 +1,35 @@
+### Changes Made:
+1. **Removed Unnecessary Includes**: Removed includes that were not used (`<string>`, `<functional>`, `<utility>`, `<cstring>`, `<iomanip>`, `<numeric>`, `<cmath>`, `<queue>`, `<map>`).
+2. **Reduced Variable Usage**: Combined variables where possible to minimize register usage and instruction count.
+3. **Optimized Loop**: Simplified the loop to reduce the number of operations inside it.
+4. **Direct Calculation**: Calculated the final result directly without intermediate variables where possible.
+
+### What Must Stay Correct:
+- The algorithm should remain the same, ensuring that the item with the highest price gets the discount.
+- All valid-input behavior and output order must be preserved.
+- The runtime should stay within 2.5% of the original.
+
+### Optimized C++ Program:
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    cin.tie(0);
+    ios::sync_with_stdio(false);
+    int n;
+    cin >> n;
+    int max_price = 0;
+    int total_price = 0;
+    for(int i = 0; i < n; ++i) {
+        int price;
+        cin >> price;
+        max_price = max(max_price, price);
+        total_price += price;
+    }
+    cout << total_price - max_price / 2 << '\n';
+    return 0;
+}
+```
+
+This optimized version reduces the instruction count while maintaining the same functionality and performance characteristics as the original code.

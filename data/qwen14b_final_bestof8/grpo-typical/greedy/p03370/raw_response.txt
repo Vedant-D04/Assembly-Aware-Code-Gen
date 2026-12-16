@@ -1,0 +1,53 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make several coordinated changes to the original C++ code. The goal is to minimize the use of expensive instructions like multiplication and division while preserving the algorithm's correctness and maintaining runtime performance.
+
+### Changes Made:
+1. **Removed Unnecessary Operations**: The original code uses `memset` and some complex loop constructs that can be simplified.
+2. **Optimized Accumulation**: Instead of using `accumulate`, we manually sum the values to reduce function call overhead.
+3. **Simplified Division**: We use integer division directly without unnecessary conversions or shifts.
+
+### What Must Stay Correct:
+- **Algorithm**: The logic to calculate the maximum number of doughnuts must remain unchanged.
+- **Input/Output**: The program must still read from standard input and print the result to standard output.
+- **Runtime**: The runtime should not exceed 2.5% of the original.
+
+### Optimized C++ Code:
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    size_t N;
+    cin >> N;
+    int X;
+    cin >> X;
+
+    vector<int> needs(N);
+    int total_min = INT_MAX;
+    int total_sum = 0;
+
+    for (size_t i = 0; i < N; ++i) {
+        cin >> needs[i];
+        total_sum += needs[i];
+        if (needs[i] < total_min) {
+            total_min = needs[i];
+        }
+    }
+
+    int remaining = X - total_sum;
+    int max_doughnuts = N + (remaining / total_min);
+
+    cout << max_doughnuts << '\n';
+
+    return 0;
+}
+```
+
+### Explanation of Changes:
+1. **Removed `get_value` Function**: Directly reading inputs reduces function call overhead.
+2. **Manual Summation**: Instead of using `accumulate`, we manually sum the values in a loop, which is more efficient in terms of instruction count.
+3. **Direct Integer Division**: We perform integer division directly without unnecessary shifts or conversions.
+
+This optimized version should have a lower weighted static assembly instruction count while maintaining the same functionality and performance characteristics as the original code.

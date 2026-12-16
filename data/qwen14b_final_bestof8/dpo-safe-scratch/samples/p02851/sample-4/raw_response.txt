@@ -1,0 +1,56 @@
+To solve this problem, we need to find the number of non-empty contiguous subsequences in a sequence of integers \( A \) such that the sum of the elements in the subsequence modulo \( K \) equals the length of the subsequence. Here's the complete C++17 solution:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <unordered_map>
+
+int main() {
+    long long N, K;
+    std::cin >> N >> K;
+    
+    std::vector<long long> A(N);
+    for(auto &a : A) std::cin >> a;
+
+    long long ans = 0;
+    long long current_sum = 0;
+    std::unordered_map<long long, long long> count;
+    count[0] = 1; // Initialize with prefix sum 0 having one occurrence
+
+    for(long long i = 0; i < N; ++i) {
+        current_sum += A[i];
+        long long needed = current_sum % K - (i + 1) % K;
+        if(needed < 0) needed += K;
+        if(count.find(needed) != count.end()) {
+            ans += count[needed];
+        }
+        count[current_sum % K]++;
+    }
+
+    std::cout << ans << std::endl;
+    return 0;
+}
+```
+
+### Explanation:
+1. **Input Reading**: 
+   - Read the number of elements \( N \) and the modulus \( K \).
+   - Read the sequence of integers \( A \).
+
+2. **Prefix Sum and Modulo Calculation**:
+   - Maintain a running sum (`current_sum`) of the elements as we iterate through the array.
+   - For each element, compute the needed prefix sum modulo \( K \) that would satisfy the condition \( \text{current\_sum} \% K - (\text{i} + 1) \% K \equiv 0 \).
+
+3. **Using a Hash Map**:
+   - Use an unordered map (`count`) to keep track of how many times each prefix sum modulo \( K \) has been seen.
+   - Initialize the map with a prefix sum of 0 having one occurrence (`count[0] = 1`).
+
+4. **Count Valid Subsequences**:
+   - For each element, check if the needed prefix sum modulo \( K \) exists in the map.
+   - If it does, add the count of that prefix sum to the answer (`ans`).
+   - Update the map with the current prefix sum modulo \( K \).
+
+5. **Output**:
+   - Print the total number of valid subsequences.
+
+This solution efficiently counts the number of valid subsequences using a hash map to keep track of prefix sums, ensuring it runs in \( O(N) \) time complexity, which is suitable for the given constraints.

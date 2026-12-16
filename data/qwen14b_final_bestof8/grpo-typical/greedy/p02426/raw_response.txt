@@ -1,0 +1,87 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make several optimizations. The key changes include:
+
+1. **Avoiding repeated calls to `cin` and `cout`:** Instead of calling `cin` and `cout` multiple times, we can read all inputs at once and store them in vectors. This reduces the overhead of function calls and improves cache locality.
+2. **Using bitwise operations more efficiently:** We can optimize the bitwise operations by avoiding unnecessary temporary variables and redundant calculations.
+3. **Reducing the use of `bitset`:** While `bitset` is convenient, it can introduce some overhead. We can use raw `unsigned long long` for the state and masks, which are more efficient for bitwise operations.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <string>
+
+using namespace std;
+
+int main() {
+    unsigned long long state = 0;
+    int n;
+    cin >> n;
+    vector<unsigned long long> mask(n);
+
+    for (int j = 0; j < n; ++j) {
+        int k;
+        cin >> k;
+        unsigned long long m = 0;
+        for (int i = 0; i < k; ++i) {
+            int b;
+            cin >> b;
+            m |= (1ULL << b);
+        }
+        mask[j] = m;
+    }
+
+    int q;
+    cin >> q;
+    vector<pair<int, int>> queries(q);
+    for (int i = 0; i < q; ++i) {
+        cin >> queries[i].first >> queries[i].second;
+    }
+
+    for (const auto& [cmd, i] : queries) {
+        switch (cmd) {
+            case 0: 
+                cout << ((state >> i) & 1) << '\n';
+                break;
+            case 1: 
+                state |= mask[i];
+                break;
+            case 2: 
+                state &= ~mask[i];
+                break;
+            case 3: 
+                state ^= mask[i];
+                break;
+            case 4: 
+                cout << ((state | ~mask[i]) == ~0ULL) << '\n';
+                break;
+            case 5: 
+                cout << ((state & mask[i]) != 0) << '\n';
+                break;
+            case 6: 
+                cout << ((state & mask[i]) == 0) << '\n';
+                break;
+            case 7: 
+                cout << __builtin_popcountll(state & mask[i]) << '\n';
+                break;
+            case 8: 
+                cout << (state & mask[i]) << '\n';
+                break;
+        }
+    }
+
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Input Handling:** All inputs are read at once and stored in vectors, reducing the overhead of repeated I/O operations.
+2. **State and Mask Representation:** The state and masks are represented using `unsigned long long` instead of `bitset<64>`, which is more efficient for bitwise operations.
+3. **Bitwise Operations:** Direct bitwise operations are used without unnecessary temporary variables.
+4. **Counting Set Bits:** The `__builtin_popcountll` intrinsic is used to count the number of set bits, which is more efficient than using `bitset::count`.
+
+### What Must Stay Correct:
+- **Algorithm:** The logic for handling each operation (test, set, clear, flip, all, any, none, count, val) must remain the same.
+- **Valid-Input Behavior:** The program must handle all valid inputs correctly.
+- **Output Order:** The output order must match the order of the queries.
+- **Runtime:** The runtime must remain within 2.5% of the original.

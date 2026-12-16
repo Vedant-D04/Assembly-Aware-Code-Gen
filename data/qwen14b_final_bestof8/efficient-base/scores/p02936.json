@@ -1,0 +1,214 @@
+{
+  "problem_id": "p02936",
+  "seed_count": 657.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "rejected",
+      "generated_tokens": 343,
+      "input_tokens": 835,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 474.0,
+      "count_reduction_percent": 27.85388127853881,
+      "runtime_gate": "rejected",
+      "wall_time_ratio": 1.2497950231954098,
+      "paired_interval_95": [
+        1.2394790678227097,
+        1.2629225973356482
+      ],
+      "arm": "greedy",
+      "draw": 0,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 2,
+        "original_total": 2,
+        "generated_passed": 46,
+        "generated_total": 49,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": false,
+        "first_failure": {
+          "test": "generated-014",
+          "status": "ok",
+          "input_excerpt": "4 3\n1 2\n2 3\n2 4\n2 10\n1 1\n11 3\n",
+          "expected_excerpt": "1 11 11 11\n",
+          "actual_excerpt": "-2 8 8 8\n"
+        }
+      }
+    },
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 1095,
+      "input_tokens": 835,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 1401.0,
+      "count_reduction_percent": -113.2420091324201,
+      "arm": "sample",
+      "draw": 1,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 2,
+        "original_total": 2,
+        "generated_passed": 41,
+        "generated_total": 49,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": false,
+        "first_failure": {
+          "test": "generated-014",
+          "status": "ok",
+          "input_excerpt": "4 3\n1 2\n2 3\n2 4\n2 10\n1 1\n11 3\n",
+          "expected_excerpt": "1 11 11 11\n",
+          "actual_excerpt": "4 11 11 11\n"
+        }
+      }
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 641,
+      "input_tokens": 835,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 480,
+      "weighted_instruction_count": 480.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "100 210 321 431\n",
+          "expected_excerpt": "100 110 111 110\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "20 40 60 80 100 120\n",
+          "expected_excerpt": "20 20 20 20 20 20\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 730,
+      "input_tokens": 835,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p02936/sample-3/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p02936/sample-3/solution.cpp:65:5: error: \u2018function\u2019 was not declared in this scope\n   65 |     function<void(int)> dfs = [&](int v) {\n      |     ^~~~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p02936/sample-3/solution.cpp:3:1: note: \u2018std::function\u2019 is defined in header \u2018<functional>\u2019; did you forget to \u2018#include <functional>\u2019?\n    2 | #include <vector>\n  +++ |+#include <functional>\n    3 | using namespace std;\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p02936/sample-3/solution.cpp:65:14: error: expected primary-expression before \u2018void\u2019\n   65 |     function<void(int)> dfs = [&](int v) {\n      |              ^~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p02936/sample-3/solution.cpp:77:5: error: \u2018dfs\u2019 was not declared in this scope\n   77 |     dfs(1);\n      |     ^~~\n",
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 1200,
+      "input_tokens": 835,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 1761,
+      "weighted_instruction_count": 1761.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "100 210 321 210\n",
+          "expected_excerpt": "100 110 111 110\n"
+        },
+        {
+          "number": 2,
+          "status": "timeout"
+        }
+      ],
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 1116,
+      "input_tokens": 835,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 1189,
+      "weighted_instruction_count": 1207.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "310 110 222 111\n",
+          "expected_excerpt": "100 110 111 110\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "80 20 20 60 20 20\n",
+          "expected_excerpt": "20 20 20 20 20 20\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 812,
+      "input_tokens": 835,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p02936/sample-6/solution.cpp: In function \u2018void dfs(int, int, int&)\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p02936/sample-6/solution.cpp:63:5: error: reference to \u2018ends\u2019 is ambiguous\n   63 |     ends[node] = timer - 1;\n      |     ^~~~\nIn file included from /usr/include/c++/11/istream:39,\n                 from /usr/include/c++/11/sstream:38,\n                 from /usr/include/c++/11/complex:45,\n                 from /usr/include/c++/11/ccomplex:39,\n                 from /usr/include/c++/11/x86_64-redhat-linux/bits/stdc++.h:54,\n                 from /scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p02936/sample-6/solution.cpp:1:\n/usr/include/c++/11/ostream:696:5: note: candidates are: \u2018template<class _CharT, class _Traits> std::basic_ostream<_CharT, _Traits>& std::ends(std::basic_ostream<_CharT, _Traits>&)\u2019\n  696 |     ends(basic_ostream<_CharT, _Traits>& __os)\n      |     ^~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p02936/sample-6/solution.cpp:12:34: note:                 \u2018std::vector<int> ends\u2019\n   12 | vector<int> arr, depths, starts, ends;\n      |                                  ^~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p02936/sample-6/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p02936/sample-6/solution.cpp:83:5: error: reference to \u2018ends\u2019 is ambiguous\n   83 |     ends.assign(n + 1, 0);\n      |     ^~~~\nIn file included from /usr/include/c++/11/istream:39,\n                 from /usr/include/c++/11/sstream:38,\n                 from /usr/include/c++/11/complex:45,\n                 from /usr/include/c++/11/ccomplex:39,\n                 from /usr/include/c++/11/x86_64-redhat-linux/bits/stdc++.h:54,\n                 from /scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p02936/sample-6/solution.cpp:1:\n/usr/include/c++/11/ostream:696:5: note: candidates are: \u2018template<class _CharT, class _Traits> std::basic_ostream<_CharT, _Traits>& std::ends(std::basic_ostream<_CharT, _Traits>&)\u2019\n  696 |     ends(basic_ostream<_CharT, _Traits>& __os)\n      |     ^~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p02936/sample-6/solution.cpp:12:34: note:                 \u2018std::vector<int> ends\u2019\n   12 | vector<int> arr, depths, starts, ends;\n      |                                  ^~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p02936/sample-6/solution.cpp:95:42: error: reference to \u2018ends\u2019 is ambiguous\n   95 |         update_range(1, 1, n, starts[p], ends[p], x);\n      |                                          ^~~~\nIn file included from /usr/include/c++/11/istream:39,\n                 from /usr/include/c++/11/sstream:38,\n                 from /usr/include/c++/11/complex:45,\n                 from /usr/include/c++/11/ccomplex:39,\n                 from /usr/include/c++/11/x86_64-redhat-linux/bits/stdc++.h:54,\n                 from /scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p02936/sample-6/solution.cpp:1:\n/usr/include/c++/11/ostream:696:5: note: candidates are: \u2018template<class _CharT, class _Traits> std::basic_ostream<_CharT, _Traits>& std::ends(std::basic_ostream<_CharT, _Traits>&)\u2019\n  696 |     ends(basic_ostream<_CharT, _Traits>& __os)\n      |     ^~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p02936/sample-6/solution.cpp:12:34: note:                 \u2018std::vector<int> ends\u2019\n   12 | vector<int> arr, depths, starts, ends;\n      |                                  ^~~~\n",
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 314,
+      "input_tokens": 835,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 413,
+      "weighted_instruction_count": 415.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "100 10 1 0\n",
+          "expected_excerpt": "100 110 111 110\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "20 0 0 0 0 0\n",
+          "expected_excerpt": "20 20 20 20 20 20\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 719,
+      "input_tokens": 835,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 1647,
+      "weighted_instruction_count": 1656.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "0 0 0 0\n",
+          "expected_excerpt": "100 110 111 110\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "0 0 0 0 0 0\n",
+          "expected_excerpt": "20 20 20 20 20 20\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

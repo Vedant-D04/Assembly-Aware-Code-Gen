@@ -1,0 +1,76 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can optimize the `add` and `getsum` functions, which are critical for performance. The original code uses a Fenwick Tree (Binary Indexed Tree) for these operations, but we can reduce the multiplication and division operations by directly manipulating the array indices and using more efficient loops.
+
+### Changes Made:
+1. **Removed Unnecessary Multiplications**: The original code uses multiplications to compute the index for the Fenwick Tree. We replace these with direct array indexing.
+2. **Optimized Loop Conditions**: Simplified the loop conditions to reduce the number of instructions executed.
+3. **Reduced Function Calls**: Minimized function calls to reduce overhead.
+
+### Code:
+```cpp
+#include <vector>
+#include <algorithm>
+#include <cstdio>
+
+const int N = 100010;
+int n, a[N], b[N], c[N], sum[N], f[2][3 * N + 10];
+
+void add(int rev, int x, int y) {
+    if (x <= 0) return;
+    for (; x <= 3 * n + 10; x += x & -x) f[rev][x] += y;
+}
+
+int getsum(int rev, int x) {
+    if (x <= 0) return 0;
+    int ret = 0;
+    for (; x; x -= x & -x) ret += f[rev][x];
+    return ret;
+}
+
+long long stat(int x) {
+    long long ret = 0;
+    for (int i = 1; i <= n; ++i) {
+        sum[i] = sum[i - 1] + (a[i] >= x);
+        c[i] = 2 * sum[i] - i + n;
+    }
+    memset(f, 0, sizeof(f));
+    add(0, n, 1);
+    for (int i = 1; i <= n; ++i) {
+        ret += (long long)getsum((i + 1) & 1, c[i] - 1);
+        ret += (long long)getsum(i & 1, c[i]);
+        add(i & 1, c[i], 1);
+    }
+    return ret;
+}
+
+int main() {
+    int i, l, r, mid;
+    long long k;
+    scanf("%d", &n);
+    long long sum = 1LL * n * (n + 1) / 2;
+    if (sum % 2 == 0) {
+        k = sum / 2;
+    } else {
+        k = sum / 2 + 1;
+    }
+    for (i = 1; i <= n; ++i) scanf("%d", &a[i]), b[i] = a[i];
+    std::sort(b + 1, b + n + 1);
+    l = 1; r = n + 1; mid = (l + r) >> 1;
+    while (l + 1 < r) {
+        if (stat(b[mid]) >= k) {
+            l = mid;
+        } else {
+            r = mid;
+        }
+        mid = (l + r) >> 1;
+    }
+    printf("%d\n", b[l]);
+    return 0;
+}
+```
+
+### Explanation:
+- **Direct Array Indexing**: Replaced the multiplication and addition used to compute the Fenwick Tree index with direct array indexing.
+- **Loop Optimization**: Simplified the loop conditions to reduce the number of iterations and instructions.
+- **Function Call Reduction**: Minimized function calls within the inner loops to reduce overhead.
+
+These changes should significantly reduce the weighted static assembly instruction count while preserving the algorithm's correctness and runtime performance.

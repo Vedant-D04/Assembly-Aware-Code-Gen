@@ -1,0 +1,70 @@
+To solve this problem efficiently, we need to simulate the operations while keeping track of the maximum number of biscuits Snuke can have after performing exactly \( K \) operations. The key is to balance between hitting the pocket to increase the number of biscuits and exchanging biscuits or yen to maximize the final count.
+
+Here's the C++17 program that implements this logic:
+
+```cpp
+#include <iostream>
+#include <algorithm>
+
+using namespace std;
+
+typedef long long ll;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    ll K, A, B;
+    cin >> K >> A >> B;
+
+    // If exchanging biscuits for yen and then back to biscuits doesn't help, just hit the pocket K times
+    if (B <= A + 1) {
+        cout << K << '\n';
+        return 0;
+    }
+
+    // Initial number of biscuits
+    ll biscuits = 0;
+    ll yen = 0;
+
+    // First, exchange as many biscuits as possible to get yen
+    while (biscuits >= A && K > 0) {
+        yen += biscuits / A;
+        biscuits %= A;
+        --K;
+    }
+
+    // Then, exchange yen back to biscuits
+    while (yen > 0 && K > 0) {
+        biscuits += yen * B;
+        --K;
+    }
+
+    // Finally, hit the pocket the remaining times
+    biscuits += K;
+
+    cout << biscuits << '\n';
+
+    return 0;
+}
+```
+
+### Explanation:
+
+1. **Input Handling**: We read the input values \( K \), \( A \), and \( B \).
+
+2. **Edge Case Handling**: If exchanging biscuits for yen and then back to biscuits doesn't yield more biscuits (i.e., \( B \leq A + 1 \)), the optimal strategy is simply to hit the pocket \( K \) times.
+
+3. **Initial Operations**:
+   - We first exchange as many biscuits as possible to get yen. This is done in a loop where we check if we have enough biscuits to make an exchange and if we still have operations left.
+   - After each exchange, we update the number of biscuits and decrement the operation count.
+
+4. **Exchanging Yen for Biscuits**:
+   - Next, we exchange all available yen back to biscuits, provided there are operations left.
+
+5. **Final Hits**:
+   - Any remaining operations are used to hit the pocket, increasing the number of biscuits directly.
+
+6. **Output**: Finally, we print the maximum number of biscuits.
+
+This approach ensures that we maximize the number of biscuits by strategically exchanging them for yen and back, while minimizing unnecessary operations.

@@ -1,0 +1,36 @@
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+using namespace std;
+
+int main() {
+    int N;
+    cin >> N;
+    
+    vector<pair<int, int>> participants(N);
+    for (int i = 0; i < N; ++i) {
+        cin >> participants[i].first >> participants[i].second;
+    }
+    
+    // Sort participants by height in ascending order
+    sort(participants.begin(), participants.end());
+    
+    long long current_height = 0;
+    int count = 0;
+    
+    for (const auto& participant : participants) {
+        if (current_height <= participant.first) {
+            current_height += participant.second;
+            count++;
+        }
+    }
+    
+    cout << count << endl;
+    
+    return 0;
+}
+```
+
+This C++ program reads the number of participants and their heights and powers from the standard input. It then sorts the participants by their heights in ascending order. After sorting, it iterates through the participants and checks if the current stack height allows the participant to add their zabuton. If it does, the participant is counted, and the stack height is updated. Finally, the program outputs the maximum number of participants who can add zabuton to the stack.

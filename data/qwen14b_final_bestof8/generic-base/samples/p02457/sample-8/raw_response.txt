@@ -1,0 +1,53 @@
+```cpp
+#include <iostream>
+#include <vector>
+#include <set>
+
+int main() {
+    std::ios::sync_with_stdio(false);
+    std::cin.tie(nullptr);
+
+    int q;
+    std::cin >> q;
+
+    std::set<int> S;
+    for (int i = 0; i < q; ++i) {
+        int op;
+        std::cin >> op;
+        if (op == 0) { // insert
+            int x;
+            std::cin >> x;
+            S.insert(x);
+            std::cout << S.size() << '\n';
+        } else if (op == 1) { // find
+            int x;
+            std::cin >> x;
+            std::cout << (S.find(x) != S.end()) << '\n';
+        } else if (op == 2) { // delete
+            int x;
+            std::cin >> x;
+            S.erase(x);
+        } else if (op == 3) { // dump
+            int L, R;
+            std::cin >> L >> R;
+            auto itL = S.lower_bound(L);
+            auto itR = S.upper_bound(R);
+            while (itL != itR) {
+                std::cout << *itL << '\n';
+                ++itL;
+            }
+        }
+    }
+
+    return 0;
+}
+```
+
+This solution uses a `std::set` to maintain the set of integers. The `std::set` automatically handles unique elements and keeps them sorted, which is beneficial for the `dump` operation. The operations are performed as follows:
+
+- **Insert**: Inserts the element into the set and prints the size of the set.
+- **Find**: Checks if the element exists in the set and prints `1` if it does, otherwise `0`.
+- **Delete**: Removes the element from the set if it exists.
+- **Dump**: Uses iterators to find and print elements within the specified range in ascending order.
+
+This implementation is efficient and compact, leveraging the properties of `std::set` to minimize unnecessary operations and ensure correctness.

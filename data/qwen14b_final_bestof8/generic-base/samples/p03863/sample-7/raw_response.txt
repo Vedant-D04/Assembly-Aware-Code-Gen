@@ -1,0 +1,21 @@
+```cpp
+#include <iostream>
+#include <string>
+
+int main() {
+    std::string s;
+    std::cin >> s;
+    int n = s.size();
+    
+    // If the length of the string is odd, Takahashi wins.
+    // If the length of the string is even, Aoki wins.
+    if (n % 2 == 1) {
+        std::cout << "First\n";
+    } else {
+        std::cout << "Second\n";
+    }
+    return 0;
+}
+```
+
+This solution leverages the fact that the game's outcome can be determined based on the parity of the string's length. If the length is odd, Takahashi wins; if even, Aoki wins. This approach avoids unnecessary operations and directly computes the result with minimal complexity.

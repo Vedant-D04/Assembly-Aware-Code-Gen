@@ -1,0 +1,39 @@
+To optimize the given C++17 program for reduced weighted static assembly instruction count on x86-64 under g++ -O3, we need to focus on minimizing the use of expensive instructions like multiplication and division. The original program already minimizes multiplication and division usage, but we can still make some small adjustments to further optimize the code.
+
+### Changes Made:
+1. **Removed Unnecessary Variables**: The variable `num` was used to track the maximum value, but it can be directly computed in the loop.
+2. **Inline Calculation**: Instead of storing the sum in `ans` and then adjusting it, we can inline the calculation to reduce the number of variables and operations.
+
+### Code After Optimization:
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    cin.tie(0);
+    ios::sync_with_stdio(false);
+    int n;
+    cin >> n;
+    int max_price = 0;
+    int total_cost = 0;
+    for(int i = 0; i < n; ++i) {
+        int x;
+        cin >> x;
+        total_cost += x;
+        if(x > max_price) {
+            max_price = x;
+        }
+    }
+    // Inline calculation: Subtract half of the max_price from total_cost
+    total_cost -= max_price / 2;
+    cout << total_cost << '\n';
+    return 0;
+}
+```
+
+### Explanation:
+- **Removed `num` Variable**: Directly updated `max_price` inside the loop instead of using an additional variable.
+- **Inlined Calculation**: Instead of storing the sum in `ans` and then adjusting it, we perform the subtraction directly in the loop after updating `total_cost`.
+- **Preserved Algorithm and Behavior**: The algorithm remains the same, ensuring that the correct item gets the discount and the total cost is calculated accurately.
+
+This optimized version should have a slightly lower weighted static assembly instruction count while maintaining the same functionality and performance characteristics as the original program.

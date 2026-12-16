@@ -1,0 +1,39 @@
+```cpp
+#include <iostream>
+#include <vector>
+#include <unordered_map>
+
+int main() {
+    int N, M, Q;
+    std::cin >> N >> M >> Q;
+    
+    std::vector<int> operations(Q);
+    for(int i = 0; i < Q; ++i) {
+        std::cin >> operations[i];
+    }
+    
+    // Check if all operations are the same
+    std::unordered_map<int, int> op_count;
+    for(int op : operations) {
+        op_count[op]++;
+    }
+    
+    bool possible = true;
+    for(auto& [op, count] : op_count) {
+        if(count % N != 0) {
+            possible = false;
+            break;
+        }
+    }
+    
+    if(possible) {
+        std::cout << "Yes";
+    } else {
+        std::cout << "No";
+    }
+    
+    return 0;
+}
+```
+
+This C++ program reads the input values for N, M, Q, and the list of operations. It then checks if each operation can be evenly distributed among the N arrays. If all operations can be distributed such that each array undergoes the same sequence of operations, it prints "Yes". Otherwise, it prints "No". The solution leverages an unordered map to count the occurrences of each operation and checks if these counts are divisible by N.

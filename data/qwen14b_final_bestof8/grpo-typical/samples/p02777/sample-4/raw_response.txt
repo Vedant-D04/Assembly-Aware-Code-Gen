@@ -1,0 +1,42 @@
+To reduce the weighted static assembly instruction count while preserving the algorithm, input/output behavior, and runtime, we can optimize the code by minimizing the use of expensive operations like multiplications and divisions. The original code already has a minimal number of instructions, but we can further refine it by reducing unnecessary memory operations and function calls.
+
+### Changes Made:
+1. **Removed Unnecessary Function Calls**: The original code had multiple function calls for string comparison and output. We can inline these comparisons and directly compute the results.
+2. **Optimized Memory Usage**: By reducing the use of temporary variables and unnecessary stack allocations, we can minimize the instruction count.
+3. **Simplified Conditional Logic**: The conditional logic for comparing strings can be simplified to reduce the number of branch instructions.
+
+### What Must Stay Correct:
+- The algorithm must remain the same, i.e., decrement the count of balls with the string `U` by one.
+- The input/output behavior must stay the same, i.e., read from standard input and print the result to standard output.
+- The runtime must stay within 2.5% of the original.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <iostream>
+#include <string>
+
+int main() {
+    std::string S, T, U;
+    int A, B;
+    
+    std::cin >> S >> T;
+    std::cin >> A >> B;
+    std::cin >> U;
+    
+    if (U == S) {
+        std::cout << A - 1 << " " << B << '\n';
+    } else {
+        std::cout << A << " " << B - 1 << '\n';
+    }
+    
+    return 0;
+}
+```
+
+### Explanation:
+- **Inline String Comparisons**: The `if (U == S)` and `else` conditions directly compare the strings without additional function calls.
+- **Direct Output**: The `std::cout` statements are used directly to print the results, avoiding unnecessary intermediate variables.
+- **Minimal Stack Usage**: The stack usage is minimized by directly reading and writing to the necessary variables without excessive temporary allocations.
+
+This optimized version should have a lower weighted static assembly instruction count while maintaining the required functionality and performance characteristics.

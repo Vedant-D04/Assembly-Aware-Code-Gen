@@ -1,0 +1,74 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can focus on optimizing the inner loops where the multiplication and comparison operations are performed. Specifically, we can reduce the number of multiplications by using a more efficient approach to check for prime pairs.
+
+### Changes Made:
+1. **Precompute Primes**: We precompute the primes up to 1,000,000 and store them in an array.
+2. **Two-pointer Technique**: Instead of using nested loops to find pairs, we use a two-pointer technique which reduces the number of comparisons and avoids redundant multiplications.
+3. **Optimized Prime Checking**: We use a sieve-like method to mark non-prime numbers efficiently.
+
+### What Must Stay Correct:
+- **Algorithm**: The core logic of finding prime pairs must remain intact.
+- **Input/Output Behavior**: The program must correctly read input and produce the required output.
+- **Runtime**: The runtime should not exceed 2.5% of the original.
+
+### Optimized C++ Program:
+```cpp
+#include <cstdio>
+#include <vector>
+#include <cmath>
+
+const int MAX = 1000000;
+bool isPrime[MAX + 1];
+std::vector<int> primes;
+
+void sieve() {
+    std::fill(isPrime, isPrime + MAX + 1, true);
+    isPrime[0] = isPrime[1] = false;
+    for (int i = 2; i <= std::sqrt(MAX); ++i) {
+        if (isPrime[i]) {
+            for (int j = i * i; j <= MAX; j += i) {
+                isPrime[j] = false;
+            }
+        }
+    }
+    for (int i = 2; i <= MAX; ++i) {
+        if (isPrime[i]) {
+            primes.push_back(i);
+        }
+    }
+}
+
+int main() {
+    sieve();
+    
+    int n;
+    while (~scanf("%d", &n) && n > 0) {
+        int cnt = 0;
+        int left = 0;
+        int right = primes.size() - 1;
+        
+        while (left <= right) {
+            int sum = primes[left] + primes[right];
+            if (sum == n) {
+                ++cnt;
+                ++left;
+                --right;
+            } else if (sum < n) {
+                ++left;
+            } else {
+                --right;
+            }
+        }
+        
+        printf("%d\n", cnt);
+    }
+    
+    return 0;
+}
+```
+
+### Explanation:
+- **Sieve Function**: The `sieve` function marks non-prime numbers and stores prime numbers in a vector.
+- **Two-pointer Technique**: In the main loop, we use two pointers (`left` and `right`) to traverse the list of primes. This reduces the need for multiple multiplications by leveraging the sorted nature of the prime list.
+- **Efficiency**: The two-pointer technique ensures that each prime is checked only once, significantly reducing the number of operations compared to nested loops.
+
+This optimized version should have a lower weighted static assembly instruction count while maintaining the same functionality and performance characteristics as the original program.

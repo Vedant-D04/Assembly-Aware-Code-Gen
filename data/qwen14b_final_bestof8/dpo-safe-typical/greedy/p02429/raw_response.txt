@@ -1,0 +1,54 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make several optimizations. Specifically, we can eliminate unnecessary calls to `pow` and use bitwise operations instead. This will significantly reduce the multiplication and division counts, which are more expensive in terms of instruction weight.
+
+Here's the optimized C++17 program:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <bitset>
+
+using namespace std;
+
+int main() {
+    int n, k;
+    cin >> n >> k;
+    vector<int> b(k);
+    for (int i = 0; i < k; ++i) {
+        cin >> b[i];
+    }
+
+    for (int mask = 0; mask < (1 << k); ++mask) {
+        int sum = 0;
+        vector<int> subset;
+        for (int j = 0; j < k; ++j) {
+            if (mask & (1 << j)) {
+                sum |= (1 << b[j]);
+                subset.push_back(b[j]);
+            }
+        }
+        cout << sum << ": ";
+        for (size_t j = 0; j < subset.size(); ++j) {
+            cout << subset[j];
+            if (j + 1 < subset.size()) {
+                cout << " ";
+            }
+        }
+        cout << endl;
+    }
+
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Bitwise Operations**: Replaced the use of `pow` with bitwise operations to calculate the subset sums. This reduces the number of multiplications and divisions.
+2. **Vector for Subset**: Used a `vector` to store the elements of each subset, which simplifies the output process.
+3. **Loop Optimization**: Simplified the loop structure to directly compute the bitmask and check each bit.
+
+### What Must Stay Correct:
+- **Algorithm**: The core algorithm for generating subsets remains unchanged.
+- **Input/Output Behavior**: The program must still correctly read the input and print the subsets in the specified format.
+- **Output Order**: The subsets must be printed in ascending order of their decimal integers.
+- **Runtime**: The runtime should remain within 2.5% of the original.
+
+This optimized version should have a lower weighted static assembly instruction count while maintaining the required functionality and performance.

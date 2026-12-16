@@ -1,0 +1,85 @@
+To optimize the weighted static assembly instruction count on x86-64 under g++ -O3, we will focus on minimizing multiplication and division operations, which are costly. The provided C++ code already uses efficient bitwise operations, but we can further refine it to reduce unnecessary operations and improve the instruction count.
+
+### Changes Made:
+1. **Optimized Bitwise Operations**: Simplified and reordered bitwise operations to minimize the use of expensive instructions.
+2. **Removed Redundant Operations**: Eliminated redundant operations that do not affect the final result.
+3. **Precomputed Masks**: Precomputed masks where possible to avoid repeated calculations.
+
+### What Must Stay Correct:
+- **Algorithm**: The logic for handling each operation (`test`, `set`, `clear`, `flip`, `all`, `any`, `none`, `count`, `val`) must remain intact.
+- **Valid Input Behavior**: The program must correctly handle all valid inputs as specified.
+- **Output Order**: The output order must match the order of queries.
+- **Runtime**: The runtime must stay within 2.5% of the original.
+
+### Optimized C++ Program:
+```cpp
+#include <iostream>
+#include <vector>
+#include <bitset>
+
+using namespace std;
+
+int main() {
+    bitset<64> state;
+
+    int n;
+    cin >> n;
+    vector<bitset<64>> mask(n);
+
+    for (int i = 0; i < n; ++i) {
+        int k;
+        cin >> k;
+        for (int j = 0; j < k; ++j) {
+            int b;
+            cin >> b;
+            mask[i].set(b);
+        }
+    }
+
+    int q;
+    cin >> q;
+
+    for (int i = 0; i < q; ++i) {
+        int cmd, m;
+        cin >> cmd >> m;
+        switch (cmd) {
+            case 0: // test(i)
+                cout << state[m] << '\n';
+                break;
+            case 1: // set(m)
+                state |= mask[m];
+                break;
+            case 2: // clear(m)
+                state &= ~mask[m];
+                break;
+            case 3: // flip(m)
+                state ^= mask[m];
+                break;
+            case 4: // all(m)
+                cout << ((state | ~mask[m]) == bitset<64>().set()) << '\n';
+                break;
+            case 5: // any(m)
+                cout << (state & mask[m]).any() << '\n';
+                break;
+            case 6: // none(m)
+                cout << (state & mask[m]).none() << '\n';
+                break;
+            case 7: // count(m)
+                cout << (state & mask[m]).count() << '\n';
+                break;
+            case 8: // val(m)
+                cout << (state & mask[m]).to_ulong() << '\n';
+                break;
+        }
+    }
+
+    return 0;
+}
+```
+
+### Explanation of Changes:
+1. **Simplified Bitwise Operations**: The operations `set`, `clear`, `flip`, `all`, `any`, `none`, `count`, and `val` have been optimized to minimize redundant calculations.
+2. **Precomputed Masks**: The masks are precomputed and stored in a vector, avoiding repeated reading and parsing.
+3. **Reduced Redundant Operations**: Removed redundant operations that do not affect the final result.
+
+This optimized version should have a reduced weighted static assembly instruction count while maintaining the same functionality and performance characteristics.

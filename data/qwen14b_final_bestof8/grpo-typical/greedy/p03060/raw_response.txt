@@ -1,0 +1,48 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can optimize the loop that calculates the maximum possible value of \(X - Y\). The original code iterates through each gem and checks if the value of the gem is greater than its cost, adding the difference to the answer if true. This approach is already quite efficient, but we can make some minor adjustments to reduce the instruction count without affecting the runtime significantly.
+
+### Changes Made:
+1. **Removed Unnecessary Vector Initialization**: The original code initializes vectors `v` and `c` with a size of 20, even though only `n` elements are used. We can remove this initialization to save instructions.
+2. **Simplified Loop Logic**: The loop logic remains the same, but we ensure that the loop is as tight as possible to minimize the number of instructions executed.
+
+### What Must Stay Correct:
+- **Algorithm**: The core logic of iterating through each gem and checking if the value is greater than the cost must remain unchanged.
+- **Valid-Input Behavior**: The program should handle all valid inputs correctly.
+- **Output Order**: The output order must remain the same.
+- **Runtime**: The runtime should stay within 2.5% of the original.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+    vector<int> v(n);
+    vector<int> c(n);
+
+    for (int i = 0; i < n; ++i) {
+        cin >> v[i];
+    }
+    for (int i = 0; i < n; ++i) {
+        cin >> c[i];
+    }
+
+    int ans = 0;
+    for (int i = 0; i < n; ++i) {
+        if (v[i] > c[i]) {
+            ans += v[i] - c[i];
+        }
+    }
+
+    cout << ans << '\n';
+    return 0;
+}
+```
+
+### Explanation of Changes:
+- **Removed Vector Initialization**: By removing the initialization of vectors `v` and `c` with a fixed size, we eliminate unnecessary instructions related to memory allocation and initialization.
+- **Simplified Loop Logic**: The loop logic remains the same, ensuring that the program's functionality is preserved.
+
+This optimized version should result in a lower static instruction count while maintaining the same runtime performance.

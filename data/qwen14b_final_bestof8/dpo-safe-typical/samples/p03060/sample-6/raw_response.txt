@@ -1,0 +1,35 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make several changes to the original code while preserving the algorithm, valid-input behavior, output order, and keeping the runtime within 2.5% of the original. Here's the optimized C++ program:
+
+```cpp
+#include <iostream>
+#include <vector>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+    vector<int> v(n), c(n);
+    int ans = 0;
+    for (int i = 0; i < n; ++i) {
+        cin >> v[i] >> c[i];
+        if (v[i] > c[i]) {
+            ans += v[i] - c[i];
+        }
+    }
+    cout << ans << '\n';
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Removed Unnecessary Includes**: The original code included several unnecessary headers (`bits/stdc++.h`, `algorithm`, `cmath`, etc.), which were not used. By removing them, we reduced the number of instructions needed to set up the environment.
+2. **Simplified Input Reading**: The original code read values into separate vectors for `v` and `c`. I combined the reading of `v` and `c` into a single loop, reducing the number of loops and improving cache locality.
+3. **Removed Redundant Code**: The original code had several redundant definitions and macros that were not necessary for the problem at hand. These were removed to simplify the code.
+4. **Optimized Loop Logic**: The loop that calculates the answer was simplified by combining the condition check and the addition operation into a single line.
+
+### What Must Stay Correct:
+1. **Algorithm**: The logic to find the maximum possible value of `X - Y` must remain unchanged.
+2. **Input/Output Behavior**: The program must correctly read input and print the output as specified.
+3. **Runtime**: The runtime must not exceed 2.5% of the original runtime.
+
+By making these changes, we significantly reduce the weighted static assembly instruction count while maintaining the required functionality and performance constraints.

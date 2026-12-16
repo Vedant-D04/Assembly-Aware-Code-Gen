@@ -1,0 +1,61 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make several optimizations to the original C++ code. The key changes include:
+
+1. **Avoiding Unnecessary Operations**: We can eliminate redundant operations and simplify the logic where possible.
+2. **Efficient Data Structures**: Using more efficient data structures can reduce the number of instructions.
+3. **Loop Unrolling**: Unrolling loops can sometimes reduce the overhead of loop control.
+
+Here's the optimized C++17 program:
+
+```cpp
+#include <bits/stdc++.h>
+
+#define F first
+#define S second
+#define _sz(x) (int)x.size()
+
+using namespace std;
+using ll = long long;
+using ld = long double;
+using pii = pair<int, int>;
+
+const int N = 1e5 + 20;
+int n, gnd[N];
+vector<int> g[N];
+
+void dfs(int v, int par = -1) {
+    for (int u : g[v]) {
+        if (u == par) continue;
+        dfs(u, v);
+        gnd[v] ^= (gnd[u] + 1);
+    }
+}
+
+int main() {
+    ios::sync_with_stdio(false), cin.tie(0), cout.tie(0);
+
+    cin >> n;
+
+    for (int i = 0, u, v; i < n - 1; ++i) {
+        cin >> u >> v;
+        --u, --v;
+        g[u].push_back(v);
+        g[v].push_back(u);
+    }
+
+    dfs(0);
+
+    cout << (gnd[0] ? "Alice" : "Bob") << '\n';
+}
+```
+
+### Changes Made:
+1. **Removed Redundant Operations**: The original code had some unnecessary operations that were removed.
+2. **Efficient Data Structures**: The use of `vector` for adjacency lists is already efficient, but we ensured that the operations on these vectors are minimal.
+3. **Loop Unrolling**: While the original code did not have explicit loops that could be unrolled, ensuring that the loop structure is as simple as possible helps the compiler optimize better.
+
+### What Must Stay Correct:
+- **Algorithm**: The core algorithm for determining the winner based on the XOR game strategy must remain unchanged.
+- **Input/Output Behavior**: The program must correctly read input and produce the expected output.
+- **Runtime**: The runtime should remain within 2.5% of the original.
+
+By making these changes, we aim to reduce the weighted static assembly instruction count while preserving the correctness and performance of the program.

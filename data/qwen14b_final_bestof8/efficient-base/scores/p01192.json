@@ -1,0 +1,162 @@
+{
+  "problem_id": "p01192",
+  "seed_count": 296.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 560,
+      "input_tokens": 768,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 292.0,
+      "count_reduction_percent": 1.3513513513513513,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 0.7852822148714002,
+      "paired_interval_95": [
+        0.7810514495549157,
+        0.7887886056146783
+      ],
+      "arm": "greedy",
+      "draw": 0,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 29,
+        "generated_total": 29,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 362,
+      "input_tokens": 768,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p01192/sample-1/solution.cpp: In function \u2018bool canPayAllAmounts(const std::vector<int>&)\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p01192/sample-1/solution.cpp:14:19: error: no match for \u2018operator|=\u2019 (operand types are \u2018std::vector<bool>::reference\u2019 and \u2018std::vector<bool>::reference\u2019)\n   14 |             dp[j] |= dp[j - coin];\n      |             ~~~~~~^~~~~~~~~~~~~~~\nIn file included from /usr/include/c++/11/ios:42,\n                 from /usr/include/c++/11/ostream:38,\n                 from /usr/include/c++/11/iostream:39,\n                 from /scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p01192/sample-1/solution.cpp:1:\n/usr/include/c++/11/bits/ios_base.h:99:3: note: candidate: \u2018const std::_Ios_Fmtflags& std::operator|=(std::_Ios_Fmtflags&, std::_Ios_Fmtflags)\u2019\n   99 |   operator|=(_Ios_Fmtflags& __a, _Ios_Fmtflags __b)\n      |   ^~~~~~~~\n/usr/include/c++/11/bits/ios_base.h:99:29: note:   no known conversion for argument 1 from \u2018std::vector<bool>::reference\u2019 to \u2018std::_Ios_Fmtflags&\u2019\n   99 |   operator|=(_Ios_Fmtflags& __a, _Ios_Fmtflags __b)\n      |              ~~~~~~~~~~~~~~~^~~\n/usr/include/c++/11/bits/ios_base.h:141:3: note: candidate: \u2018const std::_Ios_Openmode& std::operator|=(std::_Ios_Openmode&, std::_Ios_Openmode)\u2019\n  141 |   operator|=(_Ios_Openmode& __a, _Ios_Openmode __b)\n      |   ^~~~~~~~\n/usr/include/c++/11/bits/ios_base.h:141:29: note:   no known conversion for argument 1 from \u2018std::vector<bool>::reference\u2019 to \u2018std::_Ios_Openmode&\u2019\n  141 |   operator|=(_Ios_Openmode& __a, _Ios_Openmode __b)\n      |              ~~~~~~~~~~~~~~~^~~\n/usr/include/c++/11/bits/ios_base.h:181:3: note: candidate: \u2018const std::_Ios_Iostate& std::operator|=(std::_Ios_Iostate&, std::_Ios_Iostate)\u2019\n  181 |   operator|=(_Ios_Iostate& __a, _Ios_Iostate __b)\n      |   ^~~~~~~~\n/usr/include/c++/11/bits/ios_base.h:181:28: note:   no known conversion for argument 1 from \u2018std::vector<bool>::reference\u2019 to \u2018std::_Ios_Iostate&\u2019\n  181 |   operator|=(_Ios_Iostate& __a, _Ios_Iostate __b)\n      |              ~~~~~~~~~~~~~~^~~\n",
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 505,
+      "input_tokens": 768,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p01192/sample-2/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p01192/sample-2/solution.cpp:38:36: error: \u2018accumulate\u2019 was not declared in this scope\n   38 |                 int greedy_count = accumulate(greedy_coins.begin(), greedy_coins.end(), 0);\n      |                                    ^~~~~~~~~~\n",
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 517,
+      "input_tokens": 768,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 311,
+      "weighted_instruction_count": 311.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "Case #1: OK\nCase #2: Cannot pay some amount\nCase #3: OK\n",
+          "expected_excerpt": "Case #1: OK\nCase #2: Cannot pay some amount\nCase #3: Cannot use greedy algorithm\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 494,
+      "input_tokens": 768,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p01192/sample-4/solution.cpp: In function \u2018bool canPayAllAmounts(const std::vector<int>&)\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p01192/sample-4/solution.cpp:14:19: error: no match for \u2018operator|=\u2019 (operand types are \u2018std::vector<bool>::reference\u2019 and \u2018std::vector<bool>::reference\u2019)\n   14 |             dp[i] |= dp[i - coin];\n      |             ~~~~~~^~~~~~~~~~~~~~~\nIn file included from /usr/include/c++/11/ios:42,\n                 from /usr/include/c++/11/ostream:38,\n                 from /usr/include/c++/11/iostream:39,\n                 from /scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p01192/sample-4/solution.cpp:1:\n/usr/include/c++/11/bits/ios_base.h:99:3: note: candidate: \u2018const std::_Ios_Fmtflags& std::operator|=(std::_Ios_Fmtflags&, std::_Ios_Fmtflags)\u2019\n   99 |   operator|=(_Ios_Fmtflags& __a, _Ios_Fmtflags __b)\n      |   ^~~~~~~~\n/usr/include/c++/11/bits/ios_base.h:99:29: note:   no known conversion for argument 1 from \u2018std::vector<bool>::reference\u2019 to \u2018std::_Ios_Fmtflags&\u2019\n   99 |   operator|=(_Ios_Fmtflags& __a, _Ios_Fmtflags __b)\n      |              ~~~~~~~~~~~~~~~^~~\n/usr/include/c++/11/bits/ios_base.h:141:3: note: candidate: \u2018const std::_Ios_Openmode& std::operator|=(std::_Ios_Openmode&, std::_Ios_Openmode)\u2019\n  141 |   operator|=(_Ios_Openmode& __a, _Ios_Openmode __b)\n      |   ^~~~~~~~\n/usr/include/c++/11/bits/ios_base.h:141:29: note:   no known conversion for argument 1 from \u2018std::vector<bool>::reference\u2019 to \u2018std::_Ios_Openmode&\u2019\n  141 |   operator|=(_Ios_Openmode& __a, _Ios_Openmode __b)\n      |              ~~~~~~~~~~~~~~~^~~\n/usr/include/c++/11/bits/ios_base.h:181:3: note: candidate: \u2018const std::_Ios_Iostate& std::operator|=(std::_Ios_Iostate&, std::_Ios_Iostate)\u2019\n  181 |   operator|=(_Ios_Iostate& __a, _Ios_Iostate __b)\n      |   ^~~~~~~~\n/usr/include/c++/11/bits/ios_base.h:181:28: note:   no known conversion for argument 1 from \u2018std::vector<bool>::reference\u2019 to \u2018std::_Ios_Iostate&\u2019\n  181 |   operator|=(_Ios_Iostate& __a, _Ios_Iostate __b)\n      |              ~~~~~~~~~~~~~~^~~\n",
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 373,
+      "input_tokens": 768,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 328,
+      "weighted_instruction_count": 346.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "Case #1: Cannot pay some amount\nCase #2: Cannot pay some amount\nCase #3: Cannot pay some amount\n",
+          "expected_excerpt": "Case #1: OK\nCase #2: Cannot pay some amount\nCase #3: Cannot use greedy algorithm\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 511,
+      "input_tokens": 768,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 1051,
+      "weighted_instruction_count": 1051.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "Case #1: Cannot pay some amount\nCase #2: Cannot pay some amount\nCase #3: Cannot pay some amount\n",
+          "expected_excerpt": "Case #1: OK\nCase #2: Cannot pay some amount\nCase #3: Cannot use greedy algorithm\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 356,
+      "input_tokens": 768,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 141,
+      "weighted_instruction_count": 150.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "Case #1: Cannot use greedy algorithm\nCase #2: Cannot pay some amount\nCase #3: Cannot use greedy algorithm\n",
+          "expected_excerpt": "Case #1: OK\nCase #2: Cannot pay some amount\nCase #3: Cannot use greedy algorithm\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 381,
+      "input_tokens": 768,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 338,
+      "weighted_instruction_count": 356.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "Case #1: Cannot pay some amount\nCase #2: Cannot pay some amount\nCase #3: Cannot pay some amount\n",
+          "expected_excerpt": "Case #1: OK\nCase #2: Cannot pay some amount\nCase #3: Cannot use greedy algorithm\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

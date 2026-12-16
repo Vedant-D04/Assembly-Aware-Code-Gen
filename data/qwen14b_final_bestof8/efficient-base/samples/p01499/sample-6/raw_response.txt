@@ -1,0 +1,45 @@
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+using namespace std;
+
+const int MOD = 1000000007;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int N, T;
+    cin >> N >> T;
+
+    vector<int> D(N);
+    for (int &d : D) cin >> d;
+
+    vector<int> dp(T + 1, 0);
+    dp[0] = 1;
+
+    for (int i = 1; i <= N; ++i) {
+        for (int j = T; j >= 0; --j) {
+            if (j == 0) {
+                dp[j] = dp[j] * (D[i - 1] >= D[i - 2] ? 1 : 0) % MOD;
+            } else {
+                dp[j] = (dp[j] + dp[j - 1]) % MOD;
+                if (D[i - 1] < D[i - 2]) dp[j] = (dp[j] - dp[T] + MOD) % MOD;
+            }
+        }
+    }
+
+    int result = 0;
+    for (int j = 0; j <= T; ++j) {
+        result = (result + dp[j]) % MOD;
+    }
+
+    cout << result << '\n';
+
+    return 0;
+}
+```
+
+This solution uses dynamic programming to count the number of ways to play the stages while adhering to the given constraints. The `dp` array keeps track of the number of valid ways to play up to a certain point with a specific number of easier stages allowed. The solution efficiently updates the `dp` array in reverse order to avoid overwriting values that are still needed for calculations.

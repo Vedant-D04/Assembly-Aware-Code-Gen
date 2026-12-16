@@ -1,0 +1,38 @@
+To reduce the weighted static assembly instruction count while preserving the algorithm, input behavior, output order, and keeping the runtime within 2.5% of the original, we can make the following changes:
+
+1. **Inline the calculation directly into the conditional jump**: This avoids the need for an additional multiplication instruction when `N >= 10`.
+
+2. **Use a single conditional branch**: This reduces the number of conditional checks.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+typedef long long ll;
+
+int main() {
+  ll N, R;
+  cin >> N >> R;
+
+  ll ans = R;
+  if (N < 10) {
+    ans += 100 * (10 - N);
+  }
+
+  cout << ans << '\n';
+}
+```
+
+### Explanation of Changes:
+1. **Inline Calculation**: The calculation `100 * (10 - N)` is directly used within the conditional block, avoiding any extra instructions before the branch.
+
+2. **Single Conditional Branch**: The program uses a single `if` statement to check if `N < 10`, which is already optimal.
+
+### What Must Stay Correct:
+- **Algorithm**: The logic to calculate the Inner Rating based on the number of contests `N` and the Displayed Rating `R` must remain unchanged.
+- **Input Behavior**: The program should still read two integers from standard input.
+- **Output Order**: The program should still print the calculated Inner Rating followed by a newline character.
+- **Runtime**: The runtime should not exceed 2.5% of the original runtime.
+
+By making these changes, we reduce the instruction count without affecting the correctness or performance of the program.

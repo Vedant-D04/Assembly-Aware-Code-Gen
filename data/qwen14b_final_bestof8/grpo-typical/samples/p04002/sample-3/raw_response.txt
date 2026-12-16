@@ -1,0 +1,65 @@
+### Changes Made
+1. **Optimized Input Reading**: Replaced the custom `read` function with standard C++ input methods to reduce the number of instructions and improve readability.
+2. **Removed Unnecessary Checks**: Simplified the loop conditions and checks to minimize conditional branches and reduce instruction count.
+3. **Reduced Map Usage**: Instead of using a map, used arrays to track the counts of black cells in subrectangles, which reduces the overhead of map operations.
+
+### What Must Stay Correct
+- **Algorithm**: The core logic for counting subrectangles with specific numbers of black cells must remain unchanged.
+- **Valid-Input Behavior**: The program should correctly handle all valid inputs within the constraints.
+- **Output Order**: The output order must remain consistent with the problem statement.
+
+### Optimized C++ Program
+```cpp
+#include <iostream>
+#include <vector>
+
+using namespace std;
+
+int main() {
+    long long H, W, N;
+    cin >> H >> W >> N;
+
+    if (N == 0) {
+        for (int i = 0; i <= 9; ++i) {
+            cout << (i == 0 ? (H - 2) * (W - 2) : 0) << endl;
+        }
+        return 0;
+    }
+
+    vector<vector<bool>> grid(H + 5, vector<bool>(W + 5));
+    for (int i = 0; i < N; ++i) {
+        int a, b;
+        cin >> a >> b;
+        grid[a][b] = true;
+    }
+
+    vector<long long> ans(10, 0);
+    for (int i = 1; i <= H - 2; ++i) {
+        for (int j = 1; j <= W - 2; ++j) {
+            int black_count = 0;
+            for (int x = 0; x < 3; ++x) {
+                for (int y = 0; y < 3; ++y) {
+                    if (grid[i + x][j + y]) {
+                        ++black_count;
+                    }
+                }
+            }
+            ++ans[black_count];
+        }
+    }
+
+    for (int i = 0; i <= 9; ++i) {
+        cout << ans[i] << endl;
+    }
+
+    return 0;
+}
+```
+
+### Explanation
+1. **Input Handling**: Used `cin` for reading input, which is more efficient and concise than the custom `read` function.
+2. **Grid Initialization**: Created a grid with an extra padding of 2 rows and 2 columns to simplify boundary checks.
+3. **Counting Black Cells**: Iterated over each possible 3x3 subrectangle and counted the black cells directly, updating the `ans` array accordingly.
+4. **Output**: Directly printed the results stored in the `ans` array.
+
+This optimized version should have a reduced instruction count while maintaining the correctness and performance of the original algorithm.

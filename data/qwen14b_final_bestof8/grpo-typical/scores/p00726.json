@@ -1,0 +1,193 @@
+{
+  "problem_id": "p00726",
+  "seed_count": 416.0,
+  "difftest_ready": true,
+  "assembly": "excerpts_32",
+  "candidates": [
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 832,
+      "input_tokens": 2520,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 365,
+      "weighted_instruction_count": 367.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "0\nA\n0\n0\n",
+          "expected_excerpt": "0\nA\nC\nM\n"
+        }
+      ],
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 776,
+      "input_tokens": 2520,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 346.0,
+      "count_reduction_percent": 16.826923076923077,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 0.9987200429481915,
+      "paired_interval_95": [
+        0.9899430290105019,
+        1.0032051016529009
+      ],
+      "arm": "sample",
+      "draw": 1,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 150,
+        "generated_total": 150,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 1138,
+      "input_tokens": 2520,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p00726/sample-2/solution.cpp: In function \u2018long long int solve(const string&, long long int, bool&)\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p00726/sample-2/solution.cpp:35:53: error: cannot bind non-const lvalue reference of type \u2018bool&\u2019 to a value of type \u2018int\u2019\n   35 |                 long long A = solve(s, f + 1, l - f - 1, I - cnt, flag);\n      |                                               ~~~~~~^~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p00726/sample-2/solution.cpp:5:60: note: in passing argument 3 of \u2018long long int solve(const string&, long long int, bool&)\u2019\n    5 | inline long long solve(const string &s, long long I, bool &flag) {\n      |                                                      ~~~~~~^~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p00726/sample-2/solution.cpp:37:43: error: cannot bind non-const lvalue reference of type \u2018bool&\u2019 to a value of type \u2018int\u2019\n   37 |                     solve(s, f + 1, l - f - 1, (I - cnt + A - 1) % A + 1, flag);\n      |                                     ~~~~~~^~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p00726/sample-2/solution.cpp:5:60: note: in passing argument 3 of \u2018long long int solve(const string&, long long int, bool&)\u2019\n    5 | inline long long solve(const string &s, long long I, bool &flag) {\n      |                                                      ~~~~~~^~~~\n",
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 765,
+      "input_tokens": 2520,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 330,
+      "weighted_instruction_count": 341.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "timeout"
+        }
+      ],
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 727,
+      "input_tokens": 2520,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 350,
+      "weighted_instruction_count": 361.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "C\nA\nB\nM\n",
+          "expected_excerpt": "0\nA\nC\nM\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 732,
+      "input_tokens": 2520,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 208.0,
+      "count_reduction_percent": 50.0,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 0.9945285120139217,
+      "paired_interval_95": [
+        0.9920838897803702,
+        0.9958936413540713
+      ],
+      "arm": "sample",
+      "draw": 5,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 75,
+        "generated_total": 150,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": false,
+        "first_failure": {
+          "test": "generated-001",
+          "status": "ok",
+          "input_excerpt": "ABC 6\nABC 3\n2(4(AB)3(XY))10C 9\n12(9(12(1000(10(8(NN)))))) 5\n0 0\n",
+          "expected_excerpt": "0\n0\nY\nN\n",
+          "actual_excerpt": "0\n0\nC\nN\n"
+        }
+      }
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 820,
+      "input_tokens": 2520,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p00726/sample-6/solution.cpp: In function \u2018long long int solve(const string&, long long int)\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p00726/sample-6/solution.cpp:48:58: error: invalid initialization of reference of type \u2018const string&\u2019 {aka \u2018const std::__cxx11::basic_string<char>&\u2019} from expression of type \u2018std::basic_string_view<char>\u2019\n   48 |                 long long A = solve(string_view(s).substr(f + 1, l - f - 2), I + 1 - cnt);\n      |                                     ~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p00726/sample-6/solution.cpp:15:38: note: in passing argument 1 of \u2018long long int solve(const string&, long long int)\u2019\n   15 | inline long long solve(const string& s, long long I) {\n      |                        ~~~~~~~~~~~~~~^\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p00726/sample-6/solution.cpp:50:48: error: invalid initialization of reference of type \u2018const string&\u2019 {aka \u2018const std::__cxx11::basic_string<char>&\u2019} from expression of type \u2018std::basic_string_view<char>\u2019\n   50 |                     solve(string_view(s).substr(f + 1, l - f - 2), (I + 1 - cnt + A - 1) % A);\n      |                           ~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p00726/sample-6/solution.cpp:15:38: note: in passing argument 1 of \u2018long long int solve(const string&, long long int)\u2019\n   15 | inline long long solve(const string& s, long long I) {\n      |                        ~~~~~~~~~~~~~~^\n",
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 797,
+      "input_tokens": 2520,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 370,
+      "weighted_instruction_count": 381.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "0\nA\nC\n0\n",
+          "expected_excerpt": "0\nA\nC\nM\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 776,
+      "input_tokens": 2520,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 350.0,
+      "count_reduction_percent": 15.865384615384615,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 1.000194207436471,
+      "paired_interval_95": [
+        0.9949474905465598,
+        1.0039743260967737
+      ],
+      "arm": "sample",
+      "draw": 8,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 150,
+        "generated_total": 150,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

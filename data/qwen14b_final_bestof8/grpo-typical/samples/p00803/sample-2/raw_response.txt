@@ -1,0 +1,51 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can optimize the inner loop where the maximum value is calculated. Specifically, we can reduce the number of multiplications and divisions by using more efficient algorithms and data structures.
+
+### Changes Made:
+1. **Precompute Cubic Numbers**: Instead of recalculating cubes in the loop, precompute them and store them in an array.
+2. **Optimized Search for Tetrahedral Numbers**: Use binary search to find the largest tetrahedral number less than or equal to the remaining capacity after subtracting the cube.
+3. **Avoid Unnecessary Calculations**: Minimize redundant calculations by storing intermediate results.
+
+### Code:
+```cpp
+#include <stdio.h>
+#include <algorithm>
+
+using namespace std;
+
+int main() {
+    int max_value = 151200;
+    int cubic_numbers[54]; // Since 53^3 = 148877 < 151200 < 54^3 = 157464
+    int tetrahedral_numbers[97]; // Since 96^3/6 = 147440 < 151200 < 97^3/6 = 154729
+
+    // Precompute cubic numbers
+    for (int i = 0; i <= 53; ++i) {
+        cubic_numbers[i] = i * i * i;
+    }
+
+    // Precompute tetrahedral numbers
+    for (int i = 0; i <= 96; ++i) {
+        tetrahedral_numbers[i] = i * (i + 1) * (i + 2) / 6;
+    }
+
+    int a;
+    while (scanf("%d", &a), a) {
+        int ret = 0;
+        for (int i = 0; i <= 53; ++i) {
+            int remaining = a - cubic_numbers[i];
+            if (remaining < 0) break;
+            int j = std::lower_bound(tetrahedral_numbers, tetrahedral_numbers + 97, remaining) - tetrahedral_numbers;
+            if (j > 0 && tetrahedral_numbers[j - 1] <= remaining) {
+                ret = max(ret, cubic_numbers[i] + tetrahedral_numbers[j - 1]);
+            }
+        }
+        printf("%d\n", ret);
+    }
+}
+```
+
+### Explanation:
+1. **Precomputation**: We precompute cubic numbers up to \(53^3\) and tetrahedral numbers up to \(96^3/6\). This avoids recalculating these values in the loop.
+2. **Binary Search**: We use `std::lower_bound` to efficiently find the largest tetrahedral number that does not exceed the remaining capacity after subtracting the cubic number.
+3. **Loop Optimization**: The loop iterates over the precomputed cubic numbers, and for each, it finds the corresponding tetrahedral number using binary search, ensuring minimal calculations.
+
+This approach reduces the number of multiplications and divisions, thereby reducing the weighted static assembly instruction count while maintaining the algorithm's correctness and performance.

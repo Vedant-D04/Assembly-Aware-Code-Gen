@@ -1,0 +1,57 @@
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+bool isPrime[65536];
+vector<int> primes;
+
+void sieve() {
+    memset(isPrime, true, sizeof(isPrime));
+    isPrime[0] = isPrime[1] = false;
+    for (int i = 2; i * i <= 65535; ++i) {
+        if (isPrime[i]) {
+            for (int j = i * i; j <= 65535; j += i) {
+                isPrime[j] = false;
+            }
+        }
+    }
+    for (int i = 2; i <= 65535; ++i) {
+        if (isPrime[i]) {
+            primes.push_back(i);
+        }
+    }
+}
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    sieve();
+    int n;
+    while (cin >> n && n != 0) {
+        int count = 0;
+        int left = 0, right = primes.size() - 1;
+        while (left <= right) {
+            if (primes[left] + primes[right] == n) {
+                ++count;
+                ++left;
+                --right;
+            } else if (primes[left] + primes[right] < n) {
+                ++left;
+            } else {
+                --right;
+            }
+        }
+        cout << count << '\n';
+    }
+    return 0;
+}
+```
+
+### Explanation:
+1. **Sieve of Eratosthenes**: This algorithm is used to precompute and mark all prime numbers up to 65535. This is done in the `sieve` function.
+2. **Input Handling**: The program reads integers from the standard input until a `0` is encountered.
+3. **Two-pointer Technique**: For each even number `n`, the program uses a two-pointer technique to find pairs of primes `(p1, p2)` such that `p1 + p2 = n`. The pointers start at the beginning and end of the list of primes, and move towards each other based on the sum of the primes they point to.
+4. **Counting Unique Pairs**: Since the pairs `(p1, p2)` and `(p2, p1)` are considered the same, the program ensures that each pair is counted only once.
+5. **Output**: For each even number, the program outputs the count of such prime pairs.
+
+This approach ensures that the program is both correct and efficient, minimizing unnecessary computations and memory usage.

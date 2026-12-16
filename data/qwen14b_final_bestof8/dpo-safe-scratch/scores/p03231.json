@@ -1,0 +1,246 @@
+{
+  "problem_id": "p03231",
+  "seed_count": 285.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 225,
+      "input_tokens": 470,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 601,
+      "weighted_instruction_count": 630.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "-1",
+          "expected_excerpt": "6\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.887622,
+          "child_cpu_ms": 2.6380000000010284
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "-1",
+          "expected_excerpt": "45\n"
+        }
+      ],
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 427,
+      "input_tokens": 470,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p03231/sample-1/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p03231/sample-1/solution.cpp:15:31: error: \u2018__gcd\u2019 was not declared in this scope; did you mean \u2018std::__detail::__gcd\u2019?\n   15 |     long long lcm = (N * M) / __gcd(N, M);\n      |                               ^~~~~\n      |                               std::__detail::__gcd\nIn file included from /scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p03231/sample-1/solution.cpp:4:\n/usr/include/c++/11/numeric:120:5: note: \u2018std::__detail::__gcd\u2019 declared here\n  120 |     __gcd(_Tp __m, _Tp __n)\n      |     ^~~~~\n",
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 303,
+      "input_tokens": 470,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 345,
+      "weighted_instruction_count": 396.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_pass",
+          "wall_ms": 5.296919,
+          "child_cpu_ms": 2.883000000000635
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.793284,
+          "child_cpu_ms": 2.584999999998061
+        },
+        {
+          "number": 3,
+          "status": "runtime_error",
+          "exit_code": -6,
+          "error": "malloc(): corrupted top size\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 248,
+      "input_tokens": 470,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 418,
+      "weighted_instruction_count": 483.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "-1\n",
+          "expected_excerpt": "6\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.969164,
+          "child_cpu_ms": 2.694999999999226
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "-1\n",
+          "expected_excerpt": "45\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 129,
+      "input_tokens": 470,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 118,
+      "weighted_instruction_count": 156.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "-1",
+          "expected_excerpt": "6\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "6",
+          "expected_excerpt": "-1\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "-1",
+          "expected_excerpt": "45\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 216,
+      "input_tokens": 470,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 131,
+      "weighted_instruction_count": 160.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "-1\n",
+          "expected_excerpt": "6\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 5.021049,
+          "child_cpu_ms": 2.7200000000053848
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "-1\n",
+          "expected_excerpt": "45\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 209,
+      "input_tokens": 470,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 225,
+      "weighted_instruction_count": 240.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "-1\n",
+          "expected_excerpt": "6\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.715945,
+          "child_cpu_ms": 2.5220000000008014
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "-1\n",
+          "expected_excerpt": "45\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 433,
+      "input_tokens": 470,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p03231/sample-7/solution.cpp:14:35: error: no match for \u2018operator=\u2019 (operand types are \u2018__gnu_cxx::__alloc_traits<std::allocator<std::vector<int> >, std::vector<int> >::value_type\u2019 {aka \u2018std::vector<int>\u2019} and \u2018int\u2019)\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p03231/sample-7/solution.cpp:15:35: error: no match for \u2018operator=\u2019 (operand types are \u2018__gnu_cxx::__alloc_traits<std::allocator<std::vector<int> >, std::vector<int> >::value_type\u2019 {aka \u2018std::vector<int>\u2019} and \u2018int\u2019)\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p03231/sample-7/solution.cpp:33:20: error: no match for \u2018operator[]\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018__gnu_cxx::__alloc_traits<std::allocator<std::vector<int> >, std::vector<int> >::value_type\u2019 {aka \u2018std::vector<int>\u2019})\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p03231/sample-7/solution.cpp:34:28: error: no match for \u2018operator[]\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018__gnu_cxx::__alloc_traits<std::allocator<std::vector<int> >, std::vector<int> >::value_type\u2019 {aka \u2018std::vector<int>\u2019})\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p03231/sample-7/solution.cpp: In function \u2018int main()\u2019:\n   14 |         pos1[i] = (i * n / lcm) % n;\n      |                                   ^\n      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~\n   15 |         pos2[i] = (i * m / lcm) % m;\n      |                                   ^\n      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~\n   33 |         if(count1[s[pos1[i]] - 'a'] * lcm / n > 0){\n      |                    ^\n      |                  ~~~~~~~~~~^~~~~\n   34 |             ans.push_back(s[pos1[i]]);\n      |                            ^",
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 184,
+      "input_tokens": 470,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 116,
+      "weighted_instruction_count": 154.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "-1",
+          "expected_excerpt": "6\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "6",
+          "expected_excerpt": "-1\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "-1",
+          "expected_excerpt": "45\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

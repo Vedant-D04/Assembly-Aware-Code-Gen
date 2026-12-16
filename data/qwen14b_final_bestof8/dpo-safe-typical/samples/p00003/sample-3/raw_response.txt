@@ -1,0 +1,44 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make some changes to the existing C++ code. The goal is to minimize the use of expensive instructions like multiplication (which counts as 3) and division (which counts as 10), while maintaining the same functionality and output order.
+
+### Changes Made:
+1. **Avoid Redundant Multiplications**: Instead of calculating `a*a`, `b*b`, and `c*c` multiple times, we store these values in variables once and reuse them.
+2. **Optimize Condition Checks**: We can optimize the condition checks to reduce the number of comparisons and operations.
+
+### Code:
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int N;
+    cin >> N;
+    int a, b, c;
+    for (int i = 0; i < N; ++i) {
+        cin >> a >> b >> c;
+        // Ensure a <= b <= c to avoid redundant calculations
+        if (a > b) swap(a, b);
+        if (b > c) swap(b, c);
+        if (a > b) swap(a, b);
+
+        // Calculate squares once
+        int a2 = a * a;
+        int b2 = b * b;
+        int c2 = c * c;
+
+        // Check if it forms a right triangle
+        if (a + b > c && a2 + b2 == c2) {
+            cout << "YES\n";
+        } else {
+            cout << "NO\n";
+        }
+    }
+    return 0;
+}
+```
+
+### Explanation:
+1. **Sorting Sides**: By ensuring `a <= b <= c`, we avoid redundant calculations and comparisons. This way, we only need to check if `a^2 + b^2 == c^2`.
+2. **Single Multiplication Calculations**: We calculate `a*a`, `b*b`, and `c*c` once and store them in variables `a2`, `b2`, and `c2`. This avoids recalculating these values multiple times.
+3. **Condition Check**: We only need to check if `a + b > c` and `a2 + b2 == c2` to determine if the sides form a right triangle.
+
+This approach reduces the number of multiplications and comparisons, leading to a lower weighted static assembly instruction count while maintaining the same functionality and output order.

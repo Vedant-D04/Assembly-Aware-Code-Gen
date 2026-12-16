@@ -1,0 +1,79 @@
+To solve this problem efficiently, we need to count the number of 3x3 subrectangles containing exactly `j` black cells for `j` from 0 to 9. Given the constraints, a direct approach would be computationally expensive due to the potentially large grid size.
+
+Here's a step-by-step approach to solve the problem:
+
+1. **Identify All Possible 3x3 Subrectangles**: For a grid of size `H x W`, the top-left corner of a 3x3 subrectangle can range from `(1, 1)` to `(H-2, W-2)`.
+
+2. **Count Black Cells in Each 3x3 Subrectangle**: For each subrectangle, count the number of black cells within it.
+
+3. **Count Occurrences of Each Count**: Maintain an array to count how many times each number of black cells (from 0 to 9) appears in any 3x3 subrectangle.
+
+4. **Output the Results**: Print the counts for each possible number of black cells.
+
+Given the constraints, directly iterating over all possible subrectangles is infeasible. Instead, we can leverage the fact that the number of black cells in a 3x3 subrectangle is determined by the positions of the black cells relative to the subrectangle.
+
+Here's the complete C++17 program implementing the above logic:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <unordered_map>
+
+using namespace std;
+
+int main() {
+    long long H, W, N;
+    cin >> H >> W >> N;
+    
+    vector<pair<long long, long long>> black_cells(N);
+    for (int i = 0; i < N; ++i) {
+        cin >> black_cells[i].first >> black_cells[i].second;
+    }
+    
+    // Sort black cells for easier counting
+    sort(black_cells.begin(), black_cells.end());
+    
+    // Initialize the result array
+    vector<long long> result(10, 0);
+    
+    // Iterate over all possible top-left corners of 3x3 subrectangles
+    for (long long i = 1; i <= H - 2; ++i) {
+        for (long long j = 1; j <= W - 2; ++j) {
+            int black_count = 0;
+            
+            // Check the 9 cells in the 3x3 subrectangle
+            for (int di = 0; di < 3; ++di) {
+                for (int dj = 0; dj < 3; ++dj) {
+                    long long ai = i + di;
+                    long long bj = j + dj;
+                    
+                    // Binary search to find if (ai, bj) is a black cell
+                    auto it = lower_bound(black_cells.begin(), black_cells.end(), make_pair(ai, bj));
+                    if (it != black_cells.end() && it->first == ai && it->second == bj) {
+                        ++black_count;
+                    }
+                }
+            }
+            
+            // Increment the count for this black_count
+            ++result[black_count];
+        }
+    }
+    
+    // Output the results
+    for (int j = 0; j < 10; ++j) {
+        cout << result[j] << "\n";
+    }
+    
+    return 0;
+}
+```
+
+### Explanation:
+- **Input Reading**: We read the dimensions of the grid `H` and `W`, and the number of black cells `N`. We then read the coordinates of each black cell.
+- **Sorting**: We sort the black cells to facilitate efficient searching using binary search.
+- **Subrectangle Counting**: For each possible top-left corner of a 3x3 subrectangle, we check the presence of black cells within the subrectangle using binary search.
+- **Result Counting**: We maintain an array `result` to count occurrences of each possible number of black cells in the subrectangles.
+- **Output**: Finally, we print the counts for each number of black cells from 0 to 9.
+
+This approach ensures that we efficiently count the number of black cells in each 3x3 subrectangle, even for large grid sizes.

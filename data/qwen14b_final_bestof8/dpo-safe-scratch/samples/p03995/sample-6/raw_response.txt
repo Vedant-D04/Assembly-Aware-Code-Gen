@@ -1,0 +1,100 @@
+To solve this problem, we need to determine if it's possible to fill the remaining cells in the grid such that the sum of the top-left and bottom-right cells equals the sum of the top-right and bottom-left cells for every 2x2 subgrid. 
+
+Here is a step-by-step approach to solve the problem:
+
+1. **Grid Parity Classification**:
+   - We can classify each cell based on the parity (even or odd) of its row and column indices.
+   - Cells with both even row and column indices are classified as type A.
+   - Cells with even row and odd column indices are classified as type B.
+   - Cells with odd row and even column indices are classified as type C.
+   - Cells with odd row and odd column indices are classified as type D.
+
+2. **Equations Based on 2x2 Subgrids**:
+   - For each 2x2 subgrid, the sum of the top-left and bottom-right cells must equal the sum of the top-right and bottom-left cells.
+   - This results in equations that relate the values of cells in different types.
+
+3. **Consistency Check**:
+   - By solving these equations, we can check if the given constraints can be satisfied.
+
+Here is the implementation of the above approach in C++17:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main(){
+    ios::sync_with_stdio(false);
+    cin.tie(0);
+    int R, C;
+    cin >> R >> C;
+    int N;
+    cin >> N;
+    vector<int> A(R * C, -1);
+    for(int i = 0; i < N; ++i){
+        int r, c;
+        long long a;
+        cin >> r >> c >> a;
+        --r; --c;
+        A[r * C + c] = a;
+    }
+    bool possible = true;
+    for(int i = 0; i < R - 1 && possible; ++i){
+        for(int j = 0; j < C - 1 && possible; ++j){
+            long long tla = A[i * C + j];
+            long long tra = A[i * C + j + 1];
+            long long bla = A[(i + 1) * C + j];
+            long long bra = A[(i + 1) * C + j + 1];
+            if(tla == -1 && tra == -1 && bla == -1 && bra == -1){
+                continue;
+            }else if(tla == -1 && tra == -1){
+                if(bla != -1 && bra != -1){
+                    if(bla + bra != tra + tla){
+                        possible = false;
+                    }
+                }
+            }else if(tla == -1 && bla == -1){
+                if(tra != -1 && bra != -1){
+                    if(tra + bra != tla + bla){
+                        possible = false;
+                    }
+                }
+            }else if(tla == -1 && bra == -1){
+                if(tra != -1 && bla != -1){
+                    if(tra + bla != tla + bra){
+                        possible = false;
+                    }
+                }
+            }else if(tra == -1 && bla == -1){
+                if(tla != -1 && bra != -1){
+                    if(tla + bra != tra + bla){
+                        possible = false;
+                    }
+                }
+            }else if(tra == -1 && bla == -1){
+                if(tla != -1 && bra != -1){
+                    if(tla + bra != tra + bla){
+                        possible = false;
+                    }
+                }
+            }else if(tra == -1 && bra == -1){
+                if(tla != -1 && bla != -1){
+                    if(tla + bla != tra + bra){
+                        possible = false;
+                    }
+                }
+            }else{
+                if(tla + bra != tra + bla){
+                    possible = false;
+                }
+            }
+        }
+    }
+    if(possible){
+        cout << "Yes\n";
+    }else{
+        cout << "No\n";
+    }
+}
+```
+
+This program reads the grid dimensions, the number of filled cells, and their positions and values. It then checks the consistency of the filled cells with the required 2x2 subgrid conditions. If all conditions are satisfied, it outputs "Yes"; otherwise, it outputs "No".

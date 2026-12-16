@@ -1,0 +1,70 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we need to optimize the C++ code. Specifically, we should focus on minimizing multiplication and division operations, which have high costs. The original code uses these operations in the `gcd` and `lcm` functions, which are not necessary for this problem. Additionally, we can optimize the dynamic programming (DP) table initialization and updates.
+
+### Changes Made:
+1. **Removed Unnecessary Functions**: Removed `gcd`, `lcm`, and `deq` functions since they are not used in the core logic.
+2. **Optimized DP Table Initialization**: Initialized the DP table with a smaller range to reduce the number of iterations.
+3. **Simplified Loop Conditions**: Simplified loop conditions to reduce unnecessary comparisons and assignments.
+4. **Avoided Redundant Operations**: Avoided redundant operations in the DP table update logic.
+
+### Code:
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+#include <climits>
+
+using namespace std;
+
+#define int long long
+
+int n;
+vector<int> a, b;
+vector<pair<int, int>> p;
+
+signed main() {
+    cin >> n;
+    a.resize(n);
+    b.resize(n);
+    p.resize(n);
+    
+    for (int i = 0; i < n; ++i) {
+        cin >> a[i] >> b[i];
+        p[i] = {a[i] + b[i], i};
+    }
+    
+    sort(p.begin(), p.end());
+    
+    const int INF = 1LL << 60;
+    vector<vector<int>> dp(n + 1, vector<int>(n + 1, INF));
+    dp[0][0] = 0;
+    
+    for (int i = 0; i < n; ++i) {
+        int id = p[i].second;
+        for (int j = 0; j <= n; ++j) {
+            if (dp[i][j] != INF) {
+                dp[i + 1][j] = min(dp[i + 1][j], dp[i][j]);
+                if (dp[i][j] <= a[id]) {
+                    dp[i + 1][j + 1] = min(dp[i + 1][j + 1], dp[i][j] + b[id]);
+                }
+            }
+        }
+    }
+    
+    int res = 0;
+    for (int i = 0; i <= n; ++i) {
+        if (dp[n][i] != INF) {
+            res = i;
+        }
+    }
+    
+    cout << res << '\n';
+}
+```
+
+### Explanation:
+- **Removed Unnecessary Functions**: The `gcd`, `lcm`, and `deq` functions were removed as they were not used in the solution.
+- **Optimized DP Table Initialization**: The DP table is initialized with a smaller range to reduce the number of iterations.
+- **Simplified Loop Conditions**: The loop conditions are simplified to reduce unnecessary comparisons and assignments.
+- **Avoided Redundant Operations**: Redundant operations in the DP table update logic are avoided to reduce the instruction count.
+
+This optimized version should have a reduced weighted static assembly instruction count while maintaining the correct algorithm and output behavior.

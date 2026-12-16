@@ -1,0 +1,53 @@
+```cpp
+#include <iostream>
+#include <string>
+#include <stack>
+#include <tuple>
+
+std::string expand(const std::string& compressed, int& i) {
+    std::string result;
+    std::stack<std::tuple<int, std::string>> stack;
+    int num = 0;
+    
+    for (size_t j = 0; j < compressed.size(); ++j) {
+        if (isdigit(compressed[j])) {
+            num = num * 10 + (compressed[j] - '0');
+        } else if (compressed[j] == '(') {
+            stack.emplace(num, result);
+            num = 0;
+            result.clear();
+        } else if (compressed[j] == ')') {
+            std::string current = result;
+            result.clear();
+            auto [repeat, prev] = stack.top();
+            stack.pop();
+            for (int k = 0; k < repeat; ++k) {
+                result += current;
+            }
+        } else {
+            result += compressed[j];
+        }
+        
+        if (i < result.size()) {
+            return std::string(1, result[i]);
+        }
+        i -= result.size();
+    }
+    
+    return "0";
+}
+
+int main() {
+    std::string compressed;
+    int i;
+    
+    while (std::cin >> compressed >> i) {
+        if (compressed == "0" && i == 0) break;
+        std::cout << expand(compressed, i) << std::endl;
+    }
+    
+    return 0;
+}
+```
+
+This C++17 program reads compressed genome sequences along with an index `i` from standard input, expands the compressed sequence, and outputs the `i`-th letter of the expanded sequence. If the sequence is too short to have the `i`-th element, it outputs `0`. The program handles nested compressions and processes multiple lines of input until it encounters the termination condition of "0 0".

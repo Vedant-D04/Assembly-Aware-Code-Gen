@@ -1,0 +1,75 @@
+To solve this problem, we need to determine the winner of the game based on the structure of the tree and the rules provided. The key insight here is to understand the concept of "Grundy numbers" or "Nimbers" from combinatorial game theory. In this context, the Grundy number of a node is the minimum excludant (mex) of the Grundy numbers of its children.
+
+Here's the step-by-step approach to solve the problem:
+
+1. **Tree Construction**: First, we need to construct the tree using the given edges.
+2. **Grundy Number Calculation**: We calculate the Grundy number for each node. The Grundy number for a node is the mex of the Grundy numbers of its children plus one.
+3. **Determine the Winner**: If the Grundy number of the root (vertex 1) is non-zero, Alice wins; otherwise, Bob wins.
+
+Let's implement this in C++:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <unordered_map>
+#include <algorithm>
+
+using namespace std;
+
+// Function to calculate the mex of a set of numbers
+int mex(const vector<int>& nums) {
+    unordered_map<int, bool> seen;
+    for (int num : nums) {
+        seen[num] = true;
+    }
+    int mex = 0;
+    while (seen[mex]) {
+        mex++;
+    }
+    return mex;
+}
+
+// Depth-first search to calculate Grundy numbers
+int dfs(int node, int parent, const vector<vector<int>>& tree, vector<int>& grundy) {
+    vector<int> child_grundies;
+    for (int neighbor : tree[node]) {
+        if (neighbor != parent) {
+            child_grundies.push_back(dfs(neighbor, node, tree, grundy));
+        }
+    }
+    grundy[node] = mex(child_grundies) + 1;
+    return grundy[node];
+}
+
+int main() {
+    int N;
+    cin >> N;
+    
+    vector<vector<int>> tree(N + 1);
+    for (int i = 0; i < N - 1; ++i) {
+        int x, y;
+        cin >> x >> y;
+        tree[x].push_back(y);
+        tree[y].push_back(x);
+    }
+    
+    vector<int> grundy(N + 1, 0);
+    dfs(1, -1, tree, grundy);
+    
+    if (grundy[1] > 0) {
+        cout << "Alice" << endl;
+    } else {
+        cout << "Bob" << endl;
+    }
+    
+    return 0;
+}
+```
+
+### Explanation:
+
+1. **Mex Calculation**: The `mex` function computes the smallest non-negative integer not present in the given set of numbers.
+2. **DFS for Grundy Numbers**: The `dfs` function performs a depth-first search to compute the Grundy number for each node. It recursively calculates the Grundy numbers of all children and then computes the mex of these values plus one.
+3. **Winner Determination**: After computing the Grundy number for the root (vertex 1), we check if it is greater than zero. If it is, Alice wins; otherwise, Bob wins.
+
+This solution efficiently computes the Grundy numbers using DFS and determines the winner based on the properties of combinatorial games.

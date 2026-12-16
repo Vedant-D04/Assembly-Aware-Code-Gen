@@ -1,0 +1,25 @@
+To reduce the weighted static assembly instruction count while preserving the algorithm, input/output behavior, and ensuring runtime remains within 2.5% of the original, I'll optimize the C++ code by minimizing the number of arithmetic operations and leveraging more efficient functions.
+
+### Changes Made:
+1. **Removed Unnecessary Multiplication:** The original code uses `2 * 24` which translates to two addition operations in assembly. We can directly use `48` instead.
+2. **Simplified Arithmetic Operations:** Instead of using subtraction and multiplication, we directly compute the result in one step.
+
+### Code:
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+  int M;
+  cin >> M;
+  int x = 48 - M; // Directly compute 2*24 - M as 48 - M
+  cout << x << '\n';
+  return 0;
+}
+```
+
+### Explanation:
+- **Direct Calculation:** Instead of `2 * 24 - M`, we use `48 - M` which reduces the number of instructions.
+- **Single Subtraction:** This change ensures that we only perform one subtraction operation, which is more efficient in terms of both instruction count and execution time.
+
+This optimized version should maintain the same functionality and performance characteristics as the original code while reducing the weighted static assembly instruction count.

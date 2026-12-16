@@ -1,0 +1,40 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can optimize the C++ code by avoiding unnecessary operations and using more efficient data types. The original code uses a `std::string` to store the input, which involves dynamic memory allocation and additional overhead. We can replace this with a simple integer input, which will reduce the number of instructions significantly.
+
+### Changes Made:
+1. **Input Type**: Changed the input type from `std::string` to `int` to avoid dynamic memory allocation and string handling.
+2. **Comparison Logic**: Simplified the comparison logic to directly compare the digits of the integer.
+
+### What Must Stay Correct:
+- The algorithm must correctly determine if the input number is a palindrome.
+- The input constraints (100 ≤ N ≤ 999) must be preserved.
+- The output order and correctness must remain unchanged.
+
+### Optimized C++ Code:
+```cpp
+#include <iostream>
+
+int main() {
+    int n;
+    std::cin >> n;
+    
+    // Extract digits
+    int hundreds = n / 100;
+    int units = n % 10;
+    
+    // Check if the number is a palindrome
+    if (hundreds == units) {
+        std::cout << "Yes\n";
+    } else {
+        std::cout << "No\n";
+    }
+    
+    return 0;
+}
+```
+
+### Explanation:
+- **Input Handling**: The input is now read into an `int`, which is more efficient than using a `std::string`.
+- **Digit Extraction**: The hundreds digit is extracted using integer division (`n / 100`), and the units digit is extracted using the modulus operator (`n % 10`).
+- **Comparison**: The comparison between the hundreds and units digits determines if the number is a palindrome.
+
+This optimized version reduces the number of instructions and avoids unnecessary string operations, leading to a more efficient assembly code.

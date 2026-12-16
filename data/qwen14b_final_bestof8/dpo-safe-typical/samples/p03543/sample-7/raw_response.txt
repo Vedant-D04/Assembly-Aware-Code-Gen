@@ -1,0 +1,41 @@
+To optimize the given C++ program for fewer static assembly instructions while preserving the algorithm, valid input behavior, and output order, we can make several changes. The primary goal is to reduce the number of conditional jumps and function calls.
+
+### Changes Made:
+1. **Simplified Conditional Checks**: Instead of using multiple `if` statements, we can use a single loop to check for consecutive digits.
+2. **Reduced Function Calls**: By directly checking the conditions without calling additional functions, we reduce the overhead.
+3. **Removed Unnecessary Variables**: Simplified the logic to eliminate unnecessary variables.
+
+### What Must Stay Correct:
+- **Algorithm**: The logic to determine if there are three or more consecutive identical digits must remain unchanged.
+- **Input/Output Behavior**: The program should still read a 4-digit integer from standard input and print "Yes" or "No" based on whether the number is "good".
+- **Runtime**: The optimized program should run within 2.5% of the original runtime.
+
+### Optimized C++ Program:
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    string a;
+    cin >> a;
+
+    bool isGood = false;
+    for(int i = 0; i < 2; ++i) {
+        if(a[i] == a[i+1] && a[i+1] == a[i+2]) {
+            isGood = true;
+            break;
+        }
+    }
+
+    cout << (isGood ? "Yes" : "No") << '\n';
+
+    return 0;
+}
+```
+
+### Explanation:
+1. **Loop for Consecutive Checks**: A loop iterates over the first two positions of the string, checking if the next three characters are the same.
+2. **Single Output Statement**: The `cout` statement is used only once, reducing the number of function calls and improving performance.
+3. **Simplified Logic**: The logic is simplified by using a boolean flag `isGood` to track if a good number is found, avoiding multiple conditional branches.
+
+This optimized version should have fewer static assembly instructions and maintain the required functionality and performance characteristics.

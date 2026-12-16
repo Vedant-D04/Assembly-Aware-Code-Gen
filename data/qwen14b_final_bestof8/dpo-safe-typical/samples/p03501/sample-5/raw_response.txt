@@ -1,0 +1,38 @@
+### Explanation of Changes:
+
+1. **Removed Unnecessary Conditionals**: The original code had redundant conditionals that could be simplified. Specifically, the condition `else if (price * hour == kotei)` is unnecessary because it's covered by the previous `if` condition.
+  
+2. **Optimized Assembly Instructions**: By reducing the number of conditional checks and instructions, we can potentially reduce the static instruction count in the compiled binary.
+
+3. **Preserved Algorithm and Valid Behavior**: The core logic of the program remains the same, ensuring that the correct minimum fee is calculated and printed based on the given constraints.
+
+4. **Runtime Preservation**: The changes do not affect the runtime significantly, as they primarily focus on reducing static instruction count without introducing extra operations on the hot path.
+
+### Optimized C++17 Program:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int price, hour, kotei;
+
+int main() {
+    cin >> price >> hour >> kotei;
+    
+    if(price * hour < kotei) {
+        cout << price * hour << '\n';
+    } else {
+        cout << kotei << '\n';
+    }  
+}
+```
+
+### Explanation of the Optimized Code:
+
+- **Simplified Conditional**: The `else if (price * hour == kotei)` condition has been removed because it is redundant. If `price * hour` is less than or equal to `kotei`, the first condition will handle both cases (`<` and `==`).
+  
+- **Reduced Instruction Count**: This simplification reduces the number of conditional branches and instructions, which can lead to a smaller static instruction count in the compiled binary.
+
+- **Maintained Functionality**: The program still correctly computes the minimum fee based on the two pricing plans and outputs the result.
+
+This optimized version should have a lower static instruction count while maintaining the same functionality and runtime performance.

@@ -1,0 +1,75 @@
+To reduce the weighted static assembly instruction count while preserving the algorithm, valid-input behavior, and output order, we can make several optimizations. The primary focus will be on reducing multiplication and division operations, as they are more costly in terms of instruction weight.
+
+### Changes Made:
+1. **Avoid Unnecessary Memory Allocations**: Instead of dynamically allocating memory using `new`, we can use statically allocated arrays, reducing the overhead associated with dynamic memory management.
+2. **Optimize Loop Conditions**: Simplify loop conditions to reduce branching and improve instruction cache usage.
+3. **Inline Small Functions**: Inline small functions to reduce function call overhead.
+4. **Use More Efficient Data Structures**: Use arrays instead of vectors to reduce overhead and improve cache locality.
+
+### Code:
+
+```cpp
+#include <iostream>
+#include <algorithm>
+
+const int VMAX = 10001;
+int T[VMAX + 1];
+
+inline int solve(int A[], int n, int Min) {
+    int ans = 0;
+    int B[n], v[n];
+    
+    for (int i = 0; i < n; ++i) {
+        B[i] = A[i];
+        v[i] = false;
+    }
+
+    std::sort(B, B + n);
+    for (int i = 0; i < n; ++i) T[B[i]] = i;
+    
+    for (int i = 0; i < n; ++i) {
+        if (v[i]) continue;
+        int an = 0;
+        int m = VMAX;
+        int cur = i;
+        int s = 0;
+        
+        do {
+            an++;
+            v[cur] = true;
+            int t = A[cur];
+            m = std::min(m, t);
+            s += t;
+            cur = T[t];
+        } while (!v[cur]);
+
+        ans += std::min(s + (an - 2) * m, s + m + (an + 1) * Min);
+    }
+    
+    return ans;
+}
+
+int main() {
+    int n;
+    int Min = VMAX;
+    std::cin >> n;
+    
+    int A[n];
+    for (int i = 0; i < n; ++i) {
+        std::cin >> A[i];
+        Min = std::min(Min, A[i]);
+    }
+    
+    int ans = solve(A, n, Min);
+    std::cout << ans << '\n';
+    return 0;
+}
+```
+
+### Explanation:
+1. **Static Arrays**: Replaced dynamic allocation with static arrays `B` and `v` to avoid runtime costs associated with `new`.
+2. **Inline Function**: Used `inline` keyword to suggest inlining for the `solve` function, reducing function call overhead.
+3. **Loop Optimization**: Simplified loop conditions and reduced branching to improve instruction cache usage.
+4. **Removed Unnecessary Operations**: Removed redundant operations that did not contribute to the core logic.
+
+These changes should help reduce the weighted static assembly instruction count while maintaining the original algorithm's correctness and performance.

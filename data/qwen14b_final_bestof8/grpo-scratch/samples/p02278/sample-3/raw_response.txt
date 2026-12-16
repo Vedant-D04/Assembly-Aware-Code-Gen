@@ -1,0 +1,57 @@
+To solve this problem, we need to find the minimum cost to sort the array of integers using the given swap operation. The cost of swapping two integers \( w_i \) and \( w_j \) is \( w_i + w_j \). The approach involves using a greedy algorithm where we always try to swap the smallest possible elements to minimize the cost.
+
+Here's the complete C++17 program to achieve this:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+    vector<int> w(n);
+    for (int i = 0; i < n; ++i) {
+        cin >> w[i];
+    }
+
+    // Sort the array to know the target positions
+    vector<int> sorted_w = w;
+    sort(sorted_w.begin(), sorted_w.end());
+
+    // Calculate the minimum cost to sort the array
+    int min_cost = 0;
+    for (int i = 0; i < n; ++i) {
+        if (w[i] != sorted_w[i]) {
+            // Find the position of the element that should be at w[i]
+            int j = i + 1;
+            while (w[j] != sorted_w[i]) {
+                ++j;
+            }
+            // Swap w[i] with w[j]
+            min_cost += w[i] + w[j];
+            swap(w[i], w[j]);
+        }
+    }
+
+    cout << min_cost << endl;
+    return 0;
+}
+```
+
+### Explanation:
+
+1. **Input Reading**: We read the integer \( n \) and the array \( w \) of size \( n \).
+
+2. **Sorting for Target Positions**: We create a sorted copy of the array `sorted_w` to know the target positions of each element.
+
+3. **Calculating Minimum Cost**:
+   - We iterate through the array `w`.
+   - For each element, if it is not in its correct position (compared to `sorted_w`), we find the element that should be at the current position and swap them.
+   - The cost of each swap is added to `min_cost`.
+
+4. **Output**: Finally, we print the minimum cost.
+
+This approach ensures that we always swap the smallest possible elements to minimize the total cost, leading to an efficient solution.

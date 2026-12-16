@@ -1,0 +1,45 @@
+To reduce the weighted static assembly instruction count while preserving the algorithm, all valid-input behavior, output order, and keeping runtime within 2.5% of the original, we can optimize the given C++ program. The main changes involve replacing the `std::set` with a `std::unordered_set`, which is generally faster for insertion and lookup operations, especially when the number of elements is large. Additionally, we can make minor changes to reduce the number of function calls and memory accesses.
+
+Here is the optimized C++ program:
+
+```cpp
+#include <iostream>
+#include <unordered_set>
+
+using namespace std;
+
+int main() {
+    int q;
+    cin >> q;
+
+    unordered_set<int> S;
+
+    int query, x;
+
+    for (int i = 0; i < q; i++) {
+        cin >> query >> x;
+        if (query == 0) {
+            auto result = S.insert(x);
+            cout << S.size() << '\n';
+        } else {
+            cout << (S.count(x) ? 1 : 0) << '\n';
+        }
+    }
+
+    return 0;
+}
+```
+
+### Explanation of Changes:
+1. **Use of `std::unordered_set`:** Replaced `std::set` with `std::unordered_set` to leverage hash-based data structures, which generally provide faster average-case time complexity for insertions and lookups compared to balanced binary trees used by `std::set`.
+
+2. **Insertion with Check:** Used `S.insert(x)` which returns a pair where the second element is a boolean indicating whether the insertion took place (i.e., the element was not already in the set). This avoids an additional lookup for checking if the element was already present before insertion.
+
+3. **Counting Elements:** Used `S.count(x)` to check if an element exists in the set. This is more efficient than using `S.find(x)` followed by checking if the iterator is `S.end()`.
+
+### What Must Stay Correct:
+- **Algorithm:** The core logic of inserting and finding elements in a set must remain intact.
+- **Input/Output Behavior:** The program should continue to read queries and output the results as specified.
+- **Runtime Constraint:** The optimized version should maintain a runtime within 2.5% of the original program.
+
+This optimized version should reduce the weighted static assembly instruction count without compromising on functionality or performance.

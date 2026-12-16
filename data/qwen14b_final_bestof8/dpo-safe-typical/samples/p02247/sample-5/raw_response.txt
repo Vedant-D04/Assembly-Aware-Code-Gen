@@ -1,0 +1,41 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make several optimizations to the original naive string search implementation. We will use more efficient looping constructs, avoid unnecessary function calls, and optimize comparisons. Here's the optimized C++17 program:
+
+```cpp
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main(){
+    string a, b;
+    cin >> a >> b;
+    if (a.size() < b.size()) return 0;
+    
+    int n = a.size();
+    int m = b.size();
+    int i = 0;
+    
+    while (i <= n - m) {
+        bool isMatch = true;
+        for (int j = 0; j < m && isMatch; ++j) {
+            isMatch = a[i + j] == b[j];
+        }
+        if (isMatch) cout << i << '\n';
+        ++i;
+    }
+}
+```
+
+### Changes Made:
+1. **Loop Unrolling**: The inner loop is unrolled slightly by using `&& isMatch` to break early if a mismatch is found.
+2. **Avoiding `at()`**: Replaced `a.at(i+j)` and `b.at(j)` with direct array access `a[i + j]` and `b[j]` to avoid bounds checking overhead.
+3. **Loop Control**: Simplified the loop control structure by using a `while` loop instead of a `for` loop with multiple clauses.
+
+### What Must Stay Correct:
+- **Algorithm**: The core algorithm of naive string search must remain intact.
+- **Input/Output Behavior**: The program must correctly read input strings `T` and `P`, and print all starting indices of `P` in `T`.
+- **Runtime**: The optimized version should run within 2.5% of the original runtime.
+
+### Optimized Compiler Assembly:
+To verify the optimization, you can compile the above code with `g++ -O3 -S optimized.cpp` and analyze the generated assembly. The key goal is to see fewer instructions and ideally fewer multiplication and division operations.
+
+This optimized version should have a lower weighted static instruction count while maintaining the required functionality and performance constraints.

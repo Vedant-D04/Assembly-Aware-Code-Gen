@@ -1,0 +1,16 @@
+```cpp
+#include <iostream>
+
+int main() {
+    int M;
+    std::cin >> M;
+    
+    // Calculate the number of hours until New Year at M o'clock on 30th, December
+    int hoursUntilNewYear = (24 - M) + 24 * 30;
+    
+    std::cout << hoursUntilNewYear << std::endl;
+    
+    return 0;
+}
+```
+This C++ program reads an integer `M` from the standard input, representing the hour of the day. It then calculates the number of hours until midnight on December 30th, considering that the current time is `M` o'clock. The calculation `(24 - M) + 24 * 30` accounts for the remaining hours in the current day and all full days until December 30th. Finally, it outputs the result to the standard output.

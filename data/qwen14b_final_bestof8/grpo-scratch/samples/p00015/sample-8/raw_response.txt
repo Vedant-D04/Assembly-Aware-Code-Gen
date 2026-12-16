@@ -1,0 +1,68 @@
+To solve this problem, we need to handle large integers that exceed the range of standard integer types like `int` or `long long`. The simplest way to do this in C++ is to use the `std::string` class to store and manipulate these numbers as strings. We will implement basic addition for these string representations, ensuring that we handle carries correctly.
+
+Here's the complete C++ program to solve the problem:
+
+```cpp
+#include <iostream>
+#include <string>
+#include <algorithm>
+
+std::string addLargeNumbers(const std::string& num1, const std::string& num2) {
+    std::string result;
+    int carry = 0;
+    int i = num1.size() - 1;
+    int j = num2.size() - 1;
+
+    while (i >= 0 || j >= 0 || carry) {
+        int digit1 = (i >= 0) ? num1[i] - '0' : 0;
+        int digit2 = (j >= 0) ? num2[j] - '0' : 0;
+        int sum = digit1 + digit2 + carry;
+        carry = sum / 10;
+        result.push_back((sum % 10) + '0');
+        i--;
+        j--;
+    }
+
+    std::reverse(result.begin(), result.end());
+    return result;
+}
+
+bool hasMoreThan80Digits(const std::string& num) {
+    return num.size() > 80;
+}
+
+int main() {
+    int N;
+    std::cin >> N;
+    while (N--) {
+        std::string num1, num2;
+        std::cin >> num1 >> num2;
+
+        if (hasMoreThan80Digits(num1) || hasMoreThan80Digits(num2)) {
+            std::cout << "overflow" << std::endl;
+        } else {
+            std::string sum = addLargeNumbers(num1, num2);
+            if (hasMoreThan80Digits(sum)) {
+                std::cout << "overflow" << std::endl;
+            } else {
+                std::cout << sum << std::endl;
+            }
+        }
+    }
+    return 0;
+}
+```
+
+### Explanation:
+
+1. **addLargeNumbers Function**: This function takes two strings representing large numbers and returns their sum as a string. It handles the addition digit by digit, taking care of carries.
+
+2. **hasMoreThan80Digits Function**: This helper function checks if a given string representation of a number has more than 80 digits.
+
+3. **Main Function**:
+   - Reads the number of datasets `N`.
+   - For each dataset, it reads two integers as strings.
+   - Checks if either of the numbers or their sum has more than 80 digits. If so, it prints "overflow".
+   - Otherwise, it computes and prints the sum.
+
+This approach ensures that we can handle very large numbers without overflow, as required by the problem constraints.

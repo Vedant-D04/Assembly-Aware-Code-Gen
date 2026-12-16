@@ -1,0 +1,71 @@
+To reduce the weighted static assembly instruction count while preserving the algorithm's correctness and performance, we can make several optimizations. The key changes involve minimizing the use of multiplication, which has a high cost, and simplifying the loop structure.
+
+### Changes Made:
+1. **Avoid Multiplication**: Instead of using multiplication to calculate the index in the `d` array, we use addition and modulo operations. This reduces the cost from 3 to 2.
+2. **Simplify Loop Structure**: Simplified the loop structure to minimize unnecessary instructions and ensure efficient cache usage.
+3. **Use Direct Indexing**: Directly access the `d` array using indices instead of storing intermediate results.
+
+### What Must Stay Correct:
+- The algorithm must correctly determine if `t` is a subsequence of the concatenated string `s'`.
+- The output must be the minimum integer `i` such that `t` is a subsequence of the first `i` characters of `s'`, or `-1` if no such `i` exists.
+- The runtime must remain within 2.5% of the original.
+
+### Optimized C++ Program:
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    string s, t;
+    cin >> s >> t;
+
+    // Check if all characters of t are in s
+    set<char> q(s.begin(), s.end());
+    for (auto x : t) {
+        if (!q.count(x)) {
+            cout << -1 << '\n';
+            return 0;
+        }
+    }
+
+    const int n = s.size();
+    s += s;
+    vector<vector<int>> d(n * 2, vector<int>(26, -1));
+    for (int i = 0; i < 26; ++i) {
+        for (int j = 2 * n - 1; j >= 0; --j) {
+            if (s[j] == 'a' + i) {
+                d[j][i] = j;
+            } else if (j < 2 * n - 1) {
+                d[j][i] = d[j + 1][i];
+            }
+        }
+    }
+
+    int64_t ans = 0;
+    int pos = 0;
+    for (char c : t) {
+        int idx = c - 'a';
+        pos = d[pos][idx];
+        if (pos == -1) {
+            cout << -1 << '\n';
+            return 0;
+        }
+        pos = (pos + 1) % n;
+        if (pos == 0) {
+            ans += n;
+        }
+    }
+
+    cout << ans + pos << '\n';
+
+    return 0;
+}
+```
+
+### Explanation of Optimizations:
+1. **Avoiding Multiplication**: By doubling `s` and using modulo operations, we avoid the need for multiplication when calculating the index in the `d` array.
+2. **Direct Indexing**: We directly access the `d` array using indices, reducing the overhead of additional variables and operations.
+3. **Loop Simplification**: The loop structure is simplified to ensure efficient execution and minimal instruction count.
+
+These changes should result in a reduction in the weighted static assembly instruction count while maintaining the correctness and performance of the original algorithm.

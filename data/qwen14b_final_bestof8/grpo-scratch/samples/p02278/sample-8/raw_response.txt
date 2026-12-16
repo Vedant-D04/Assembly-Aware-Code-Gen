@@ -1,0 +1,63 @@
+To solve the problem of finding the minimum cost to sort an array of integers using swaps with costs equal to the sum of the two integers being swapped, we can use a greedy approach. The idea is to always make the swap that results in the smallest possible cost at each step. This can be efficiently achieved using a priority queue (min-heap) to keep track of the smallest elements and their indices.
+
+Here's the complete C++17 program to solve the problem:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <queue>
+#include <utility>
+
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+    vector<int> w(n);
+    for (int i = 0; i < n; ++i) {
+        cin >> w[i];
+    }
+
+    // Priority queue to store elements and their indices
+    priority_queue<pair<int, int>, vector<pair<int, int>>, greater<>> pq;
+    for (int i = 0; i < n; ++i) {
+        pq.push({w[i], i});
+    }
+
+    long long cost = 0;
+    vector<bool> used(n, false);
+
+    while (pq.size() > 1) {
+        // Extract the two smallest elements
+        auto [val1, idx1] = pq.top(); pq.pop();
+        auto [val2, idx2] = pq.top(); pq.pop();
+
+        // Add the cost of swapping these two elements
+        cost += val1 + val2;
+
+        // Mark these elements as used
+        used[idx1] = true;
+        used[idx2] = true;
+
+        // Insert the sum of these two elements back into the priority queue
+        pq.push({val1 + val2, -1});
+    }
+
+    cout << cost << endl;
+    return 0;
+}
+```
+
+### Explanation:
+
+1. **Reading Input**: We read the number of integers `n` and the integers themselves into a vector `w`.
+
+2. **Priority Queue**: We use a min-heap (priority queue) to keep track of the smallest elements and their indices. This allows us to efficiently extract the two smallest elements at each step.
+
+3. **Cost Calculation**: We repeatedly extract the two smallest elements from the heap, calculate the cost of swapping them, and add this cost to the total. We then mark these elements as used and insert their sum back into the heap.
+
+4. **Termination**: The process continues until there is only one element left in the heap, which means all elements have been sorted.
+
+5. **Output**: Finally, we print the total cost.
+
+This approach ensures that we always make the swap with the smallest possible cost, leading to the minimum total cost to sort the array.

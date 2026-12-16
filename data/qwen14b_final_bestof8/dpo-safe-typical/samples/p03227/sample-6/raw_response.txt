@@ -1,0 +1,33 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can optimize the C++ code by minimizing the number of operations and conditional checks. The original code has some unnecessary operations and large memory allocations that are not needed for this simple task. Here's the optimized version:
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    string str;
+    cin >> str;
+    if (str.length() == 3) {
+        cout << str[2] << str[1] << str[0];
+    } else {
+        cout << str;
+    }
+    cout << '\n';
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Removed Unnecessary Headers**: Removed headers like `<set>`, `<map>`, `<queue>`, etc., which are not used in the program.
+2. **Simplified Main Function**: The main function is now more concise and focuses only on reading the input string and printing the appropriate output.
+3. **Reduced Memory Allocations**: Removed unused global arrays `a`, `b`, and `dir`, which were allocating unnecessary memory.
+4. **Removed Unnecessary Macros and Definitions**: Removed macros and definitions that were not used in the program.
+5. **Direct String Handling**: Directly handled the string operations without unnecessary intermediate steps.
+
+### What Must Stay Correct:
+1. **Algorithm**: The logic to check the length of the string and print it accordingly must remain unchanged.
+2. **Valid-Input Behavior**: The program should still correctly handle valid inputs as specified.
+3. **Output Order**: The output order must remain the same as specified.
+4. **Runtime**: The runtime should be within 2.5% of the original.
+
+This optimized version should result in fewer instructions and potentially better performance due to reduced overhead.

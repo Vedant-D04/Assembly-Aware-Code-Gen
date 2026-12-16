@@ -1,0 +1,53 @@
+To reduce the weighted static assembly instruction count for the given C++ program, we can avoid using the `std::sort` function, which has a high instruction count due to its complexity. Instead, we can manually implement a more efficient sorting algorithm for the specific case of finding the top three elements. This approach will reduce the number of instructions, particularly those involving multiplication and division, while maintaining the original functionality and performance.
+
+### Changes Made:
+1. **Avoided `std::sort`:** Replaced the use of `std::sort` with a custom implementation that efficiently finds the top three elements.
+2. **Optimized Looping:** Reduced unnecessary operations within loops to minimize instruction count.
+
+### What Must Stay Correct:
+- **Input/Output Behavior:** The program must still read 10 integer inputs and print the top three in descending order.
+- **Runtime Performance:** The runtime should remain within 2.5% of the original program's performance.
+- **Algorithm Correctness:** The logic to find and sort the top three elements must remain intact.
+
+### Optimized C++ Program:
+
+```cpp
+#include <iostream>
+#include <array>
+
+int main(void) {
+    std::array<unsigned int, 10> heights;
+    for (unsigned int i = 0; i < 10; ++i) {
+        std::cin >> heights[i];
+    }
+
+    // Initialize the top three elements
+    unsigned int top1 = 0, top2 = 0, top3 = 0;
+    
+    for (unsigned int i = 0; i < 10; ++i) {
+        if (heights[i] > top1) {
+            top3 = top2;
+            top2 = top1;
+            top1 = heights[i];
+        } else if (heights[i] > top2) {
+            top3 = top2;
+            top2 = heights[i];
+        } else if (heights[i] > top3) {
+            top3 = heights[i];
+        }
+    }
+
+    std::cout << top1 << '\n';
+    std::cout << top2 << '\n';
+    std::cout << top3 << '\n';
+
+    return 0;
+}
+```
+
+### Explanation of the Optimized Code:
+1. **Initialization:** Three variables (`top1`, `top2`, `top3`) are used to store the top three heights.
+2. **Single Pass Comparison:** A single loop iterates through the array of heights, updating the top three variables based on comparisons.
+3. **Conditional Updates:** For each height, it checks if it is greater than the current top values and updates accordingly.
+
+This approach reduces the complexity and instruction count significantly compared to using `std::sort`, especially considering the constraints of the problem (only 10 elements).

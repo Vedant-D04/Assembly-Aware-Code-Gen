@@ -1,0 +1,186 @@
+{
+  "problem_id": "p00946",
+  "seed_count": 393.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 284,
+      "input_tokens": 646,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 522.0,
+      "count_reduction_percent": -32.82442748091603,
+      "arm": "greedy",
+      "draw": 0,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 2,
+        "original_total": 2,
+        "generated_passed": 58,
+        "generated_total": 58,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 295,
+      "input_tokens": 646,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 428,
+      "weighted_instruction_count": 446.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "1\n3\n4\n2\n5\n",
+          "expected_excerpt": "5\n2\n4\n1\n3\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "2\n5\n6\n8\n9\n7\n4\n10\n1\n3\n",
+          "expected_excerpt": "3\n1\n10\n4\n7\n2\n5\n6\n8\n9\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 334,
+      "input_tokens": 646,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 522.0,
+      "count_reduction_percent": -32.82442748091603,
+      "arm": "sample",
+      "draw": 2,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 2,
+        "original_total": 2,
+        "generated_passed": 58,
+        "generated_total": 58,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 228,
+      "input_tokens": 646,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 204,
+      "weighted_instruction_count": 204.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "2\n1\n4\n5\n3\n",
+          "expected_excerpt": "5\n2\n4\n1\n3\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "1\n2\n3\n4\n5\n7\n6\n8\n10\n9\n",
+          "expected_excerpt": "3\n1\n10\n4\n7\n2\n5\n6\n8\n9\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 194,
+      "input_tokens": 646,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p00946/sample-4/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p00946/sample-4/solution.cpp:21:28: error: no matching function for call to \u2018find(std::vector<int>::iterator, std::vector<int>::iterator, int&)\u2019\n   21 |         auto it = std::find(sequence.begin(), sequence.end(), e);\n      |                   ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nIn file included from /usr/include/c++/11/bits/locale_facets.h:48,\n                 from /usr/include/c++/11/bits/basic_ios.h:37,\n                 from /usr/include/c++/11/ios:44,\n                 from /usr/include/c++/11/ostream:38,\n                 from /usr/include/c++/11/iostream:39,\n                 from /scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p00946/sample-4/solution.cpp:1:\n/usr/include/c++/11/bits/streambuf_iterator.h:421:5: note: candidate: \u2018template<class _CharT2> typename __gnu_cxx::__enable_if<std::__is_char<_CharT2>::__value, std::istreambuf_iterator<_CharT, std::char_traits<_CharT> > >::__type std::find(std::istreambuf_iterator<_CharT, std::char_traits<_CharT> >, std::istreambuf_iterator<_CharT, std::char_traits<_CharT> >, const _CharT2&)\u2019\n  421 |     find(istreambuf_iterator<_CharT> __first,\n      |     ^~~~\n/usr/include/c++/11/bits/streambuf_iterator.h:421:5: note:   template argument deduction/substitution failed:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p00946/sample-4/solution.cpp:21:28: note:   \u2018__gnu_cxx::__normal_iterator<int*, std::vector<int> >\u2019 is not derived from \u2018std::istreambuf_iterator<_CharT, std::char_traits<_CharT> >\u2019\n   21 |         auto it = std::find(sequence.begin(), sequence.end(), e);\n      |                   ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n",
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 279,
+      "input_tokens": 646,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p00946/sample-5/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p00946/sample-5/solution.cpp:5:10: error: \u2018std::ios\u2019 has not been declared\n    5 |     std::ios::sync_with_stdio(false);\n      |          ^~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p00946/sample-5/solution.cpp:6:10: error: \u2018cin\u2019 is not a member of \u2018std\u2019\n    6 |     std::cin.tie(nullptr);\n      |          ^~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p00946/sample-5/solution.cpp:3:1: note: \u2018std::cin\u2019 is defined in header \u2018<iostream>\u2019; did you forget to \u2018#include <iostream>\u2019?\n    2 | #include <vector>\n  +++ |+#include <iostream>\n    3 | \n",
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 253,
+      "input_tokens": 646,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 426,
+      "weighted_instruction_count": 471.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "2\n1\n4\n5\n3\n",
+          "expected_excerpt": "5\n2\n4\n1\n3\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "1\n2\n3\n4\n5\n7\n6\n8\n10\n9\n",
+          "expected_excerpt": "3\n1\n10\n4\n7\n2\n5\n6\n8\n9\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 245,
+      "input_tokens": 646,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p00946/sample-7/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p00946/sample-7/solution.cpp:6:10: error: \u2018std::ios\u2019 has not been declared\n    6 |     std::ios::sync_with_stdio(false);\n      |          ^~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p00946/sample-7/solution.cpp:7:10: error: \u2018cin\u2019 is not a member of \u2018std\u2019\n    7 |     std::cin.tie(nullptr);\n      |          ^~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p00946/sample-7/solution.cpp:4:1: note: \u2018std::cin\u2019 is defined in header \u2018<iostream>\u2019; did you forget to \u2018#include <iostream>\u2019?\n    3 | #include <unordered_map>\n  +++ |+#include <iostream>\n    4 | \n",
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 184,
+      "input_tokens": 646,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 284.0,
+      "count_reduction_percent": 27.735368956743002,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 1.0023008363241692,
+      "paired_interval_95": [
+        0.9976250808336762,
+        1.0061360249825437
+      ],
+      "arm": "sample",
+      "draw": 8,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 2,
+        "original_total": 2,
+        "generated_passed": 58,
+        "generated_total": 58,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

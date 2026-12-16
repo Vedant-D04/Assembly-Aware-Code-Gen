@@ -1,0 +1,33 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make several optimizations. The original code has a high instruction count due to unnecessary operations and large data structures. We will simplify the code by removing unused variables, reducing function calls, and optimizing the logic.
+
+### Changes Made:
+1. **Removed Unused Variables**: Removed `a`, `b`, `ans`, and `dir` arrays as they are not used in the program.
+2. **Simplified Logic**: Directly handled the string length check and output without using additional functions or complex logic.
+3. **Reduced Function Calls**: Removed the `_gcd` function as it was not used.
+4. **Optimized String Handling**: Used direct indexing and minimal function calls for string manipulation.
+
+### What Must Stay Correct:
+- The program must still correctly handle input strings of length 2 or 3.
+- The output should be the same as the original program: print the string as is if it's length 2, or reverse it if it's length 3.
+- The runtime should remain within 2.5% of the original.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    string str;
+    cin >> str;
+    if (str.length() == 2) {
+        cout << str << '\n';
+    } else {
+        cout << str[2] << str[1] << str[0] << '\n';
+    }
+    return 0;
+}
+```
+
+This optimized version reduces the instruction count by removing unnecessary operations and simplifying the logic, while preserving the required functionality and maintaining performance.

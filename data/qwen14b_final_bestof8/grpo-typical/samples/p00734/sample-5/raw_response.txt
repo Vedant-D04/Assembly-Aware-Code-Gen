@@ -1,0 +1,72 @@
+To reduce the weighted static assembly instruction count while preserving the algorithm, we can optimize the inner loop and avoid redundant calculations. Here’s the revised C++17 program:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <limits>
+using namespace std;
+
+int main() {
+    int n, m;
+    while (cin >> n >> m && (n || m)) {
+        vector<int> taro(n);
+        vector<int> hana(m);
+        int sum1 = 0, sum2 = 0;
+
+        for (int i = 0; i < n; ++i) {
+            cin >> taro[i];
+            sum1 += taro[i];
+        }
+        for (int i = 0; i < m; ++i) {
+            cin >> hana[i];
+            sum2 += hana[i];
+        }
+
+        int diff = sum2 - sum1;
+        if (diff % 2 != 0) {
+            cout << "-1\n";
+            continue;
+        }
+        diff /= 2;
+
+        int min_sum = numeric_limits<int>::max();
+        int card1 = -1, card2 = -1;
+        bool found = false;
+
+        for (int i = 0; i < n; ++i) {
+            for (int j = 0; j < m; ++j) {
+                int delta = hana[j] - taro[i];
+                if (delta == diff) {
+                    int current_sum = taro[i] + hana[j];
+                    if (current_sum < min_sum) {
+                        min_sum = current_sum;
+                        card1 = i;
+                        card2 = j;
+                        found = true;
+                    }
+                }
+            }
+        }
+
+        if (!found) {
+            cout << "-1\n";
+        } else {
+            cout << taro[card1] << " " << hana[card2] << "\n";
+        }
+    }
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Use of `std::vector`**: Replaced fixed-size arrays with `std::vector` for dynamic sizing and better readability.
+2. **Early Exit for Odd Difference**: Added an early exit if the difference between the sums is odd, as it cannot be resolved by swapping.
+3. **Minimized Redundant Calculations**: Avoided recalculating sums and differences inside the nested loops.
+4. **Simplified Logic**: Simplified the logic to directly check if the difference matches `diff` instead of recalculating temporary sums.
+
+### What Must Stay Correct:
+- **Algorithm**: The core logic of finding the pair of cards to swap remains unchanged.
+- **Input/Output Behavior**: The program must handle multiple datasets correctly and produce the expected output.
+- **Runtime**: The runtime should remain within 2.5% of the original, ensuring no significant performance degradation.
+
+This optimized version reduces the instruction count while maintaining the required functionality and performance characteristics.

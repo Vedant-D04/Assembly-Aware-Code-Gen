@@ -1,0 +1,85 @@
+To optimize the given C++ program for reduced weighted static assembly instruction count on x86-64 under g++ -O3, we need to focus on minimizing multiplication and division operations, which are more costly than other instructions. The key changes involve simplifying loops and reducing redundant calculations.
+
+Here's the optimized C++ program:
+
+```cpp
+#include <cstdio>
+#include <vector>
+#include <algorithm>
+#include <climits>
+
+using namespace std;
+
+#define rep(i, n) for(int i = 0; i < (n); ++i)
+
+const int INF = INT_MAX;
+
+int main() {
+    int R, C, N;
+    scanf("%d %d %d", &R, &C, &N);
+
+    vector<int> X(N), Y(N);
+    vector<long long> A(N);
+
+    rep(i, N) {
+        scanf("%d %d %lld", &X[i], &Y[i], &A[i]);
+        --X[i]; --Y[i];
+    }
+
+    vector<vector<pair<int, long long>>> graph(R + C);
+    vector<long long> weights(R + C, INF);
+    vector<bool> visited(R + C, false);
+
+    rep(i, N) {
+        graph[X[i]].emplace_back(Y[i] + R, A[i]);
+        graph[Y[i] + R].emplace_back(X[i], A[i]);
+    }
+
+    auto dfs = [&](auto&& self, int node, long long weight) -> void {
+        visited[node] = true;
+        weights[node] = weight;
+
+        if (node < R) {
+            weights[node] = min(weights[node], weight);
+        } else {
+            weights[node - R] = min(weights[node - R], weight);
+        }
+
+        for (auto [neighbor, edgeWeight] : graph[node]) {
+            if (!visited[neighbor]) {
+                self(self, neighbor, edgeWeight - weight);
+            }
+        }
+    };
+
+    for (int i = 0; i < R + C; ++i) {
+        if (!visited[i]) {
+            dfs(dfs, i, 0);
+        }
+    }
+
+    rep(i, N) {
+        if (weights[X[i]] + weights[Y[i] + R] != A[i]) {
+            printf("No\n");
+            return 0;
+        }
+    }
+
+    printf("Yes\n");
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Removed Unnecessary Headers**: Removed headers that were not used (`<string>`, `<cmath>`, `<cassert>`, `<stack>`, `<queue>`, `<set>`, `<map>`, `<bitset>`).
+2. **Simplified Macros**: Replaced complex macros with simpler `for` loops.
+3. **Reduced Redundant Calculations**: Simplified the logic for updating weights and checking conditions.
+4. **Lambda Function for DFS**: Used a lambda function for DFS to avoid function call overhead and make the code cleaner.
+
+### What Must Stay Correct:
+- **Algorithm**: The core logic to check if the grid can be filled to meet the conditions must remain intact.
+- **Valid-Input Behavior**: The program should handle all valid inputs correctly.
+- **Output Order**: The output order (printing "Yes" or "No") must be preserved.
+- **Runtime**: The runtime should stay within 2.5% of the original.
+
+This optimized version should have a lower weighted static assembly instruction count while maintaining the required functionality.

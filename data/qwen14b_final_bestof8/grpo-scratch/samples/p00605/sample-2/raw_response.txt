@@ -1,0 +1,53 @@
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+using namespace std;
+
+int main() {
+    int N, K;
+    while (cin >> N >> K) {
+        if (N == 0 && K == 0) break;
+        
+        vector<int> S(K);
+        for (int i = 0; i < K; ++i) {
+            cin >> S[i];
+        }
+        
+        vector<vector<int>> B(N, vector<int>(K));
+        for (int i = 0; i < N; ++i) {
+            for (int j = 0; j < K; ++j) {
+                cin >> B[i][j];
+            }
+        }
+        
+        // Create a copy of S to use during the assignment process
+        vector<int> available(S);
+        
+        // Try to assign blood types to each vampire
+        bool possible = true;
+        for (int i = 0; i < N; ++i) {
+            vector<int> needed(B[i]);
+            // Try to assign blood types in descending order of need
+            sort(needed.begin(), needed.end(), greater<int>());
+            sort(available.begin(), available.end(), greater<int>());
+            
+            for (int j = 0; j < K; ++j) {
+                if (needed[j] > available[j]) {
+                    possible = false;
+                    break;
+                }
+                available[j] -= needed[j];
+            }
+            
+            if (!possible) break;
+        }
+        
+        cout << (possible ? "Yes" : "No") << endl;
+    }
+    return 0;
+}
+```
+
+This program reads multiple datasets from standard input, processes each dataset to determine if it's possible to satisfy the blood requirements of all vampires using the available blood in the fridge, and outputs "Yes" or "No" accordingly. The program handles up to 100 datasets with constraints on the number of vampires (N) and blood types (K), as well as the amounts of blood available and required.

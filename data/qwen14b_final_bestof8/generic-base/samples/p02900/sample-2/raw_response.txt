@@ -1,0 +1,51 @@
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+using namespace std;
+
+typedef long long ll;
+
+ll gcd(ll a, ll b) {
+    while (b) {
+        ll t = b;
+        b = a % b;
+        a = t;
+    }
+    return a;
+}
+
+vector<int> prime_factors(int n) {
+    vector<int> factors;
+    for (int i = 2; i * i <= n; ++i) {
+        if (n % i == 0) {
+            factors.push_back(i);
+            while (n % i == 0) {
+                n /= i;
+            }
+        }
+    }
+    if (n > 1) {
+        factors.push_back(n);
+    }
+    return factors;
+}
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    ll A, B;
+    cin >> A >> B;
+
+    ll g = gcd(A, B);
+    vector<int> pf = prime_factors(g);
+
+    cout << pf.size() << endl;
+
+    return 0;
+}
+```
+
+This solution reads two integers `A` and `B` from the standard input, computes their greatest common divisor (`gcd`), finds all distinct prime factors of this `gcd`, and outputs the count of these prime factors. Each prime factor represents a unique coprime divisor choice, achieving the maximum number of such choices. The use of `gcd` ensures we only consider common divisors of `A` and `B`, and the prime factorization helps in identifying the maximum set of coprime divisors efficiently.

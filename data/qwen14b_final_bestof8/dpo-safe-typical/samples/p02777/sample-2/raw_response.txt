@@ -1,0 +1,36 @@
+To optimize the given C++ code for reduced static assembly instruction count on x86-64 under g++ -O3, we will focus on minimizing the use of complex operations like multiplication and division, while ensuring that the algorithm remains correct and efficient. The primary changes involve simplifying the conditional logic and reducing the number of memory accesses.
+
+### Changes Made:
+1. **Removed Unnecessary Memory Accesses:** Directly manipulate variables without unnecessary loads/stores.
+2. **Simplified Conditional Logic:** Used a ternary operator to reduce the number of branches and simplify the code.
+3. **Minimized Function Calls:** Avoided unnecessary function calls by directly manipulating variables.
+
+### What Must Stay Correct:
+- **Algorithm:** The logic should remain the same; the program must correctly determine whether `U` matches `S` or `T` and adjust `A` or `B` accordingly.
+- **Input/Output:** The program must continue to read input from standard input and print the result in the specified format.
+- **Runtime:** The runtime must stay within 2.5% of the original.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    string S, T, U;
+    int A, B;
+    cin >> S >> T >> A >> B >> U;
+    
+    // Use a ternary operator to minimize branch instructions
+    cout << (U == S ? A - 1 : A) << " " << (U == T ? B - 1 : B) << endl;
+    
+    return 0;
+}
+```
+
+### Explanation:
+- **Input Handling:** We directly read all inputs in a single line to minimize the number of I/O operations.
+- **Conditional Logic:** The ternary operator (`?:`) is used to check if `U` matches `S` or `T` and adjust `A` or `B` accordingly. This reduces the number of branches and makes the code more compact.
+- **Output:** The result is printed directly using the `cout` stream, which is efficient for this task.
+
+This optimized version should have fewer static assembly instructions and maintain the required functionality and performance.

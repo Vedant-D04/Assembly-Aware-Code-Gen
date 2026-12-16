@@ -1,0 +1,31 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can optimize the arithmetic operations and minimize the use of expensive instructions like multiplication and division. In this specific problem, the original code uses a simple arithmetic operation that can be optimized further.
+
+### Changes Made:
+1. **Simplified Arithmetic**: The original code calculates `2 * 24 - M`. This can be simplified to `48 - M` directly, reducing the multiplication operation.
+2. **Removed Unnecessary Operations**: The original code includes some unnecessary operations related to input/output handling that can be streamlined.
+
+### What Must Stay Correct:
+- **Algorithm**: The logic to calculate the hours until New Year's Day at a given hour `M` must remain unchanged.
+- **Valid-Input Behavior**: The program should only accept valid inputs (1 ≤ M ≤ 23).
+- **Output Order**: The output should be printed in the same order as the original code.
+- **Runtime**: The runtime should not exceed 2.5% of the original runtime.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int M;
+    cin >> M;
+    int x = 48 - M; // Simplified calculation
+    cout << x << '\n';
+}
+```
+
+### Explanation:
+- **Simplified Calculation**: By changing `2 * 24 - M` to `48 - M`, we eliminate the multiplication operation, which reduces the instruction count.
+- **Direct I/O Operations**: The input and output operations are kept as they are, ensuring that the program behaves correctly with respect to input and output.
+
+This optimized version should result in fewer assembly instructions and potentially better performance while maintaining the required functionality.

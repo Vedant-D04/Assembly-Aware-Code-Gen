@@ -1,0 +1,64 @@
+To optimize the given C++ program for reduced weighted static assembly instruction count, we can make several changes while preserving the algorithm's correctness and ensuring that the runtime remains within 2.5% of the original. Below are the changes made and the optimized C++ program:
+
+### Changes Made:
+1. **Use `std::unordered_map` instead of `std::map`:** 
+   - `std::unordered_map` generally has better performance for insertion and lookup operations compared to `std::map`, which uses a self-balancing binary search tree (e.g., red-black tree).
+
+2. **Avoid repeated calls to `scanf` and `printf`:**
+   - Use `std::ios::sync_with_stdio(false)` and `std::cin.tie(nullptr)` to disable synchronization between C and C++ standard streams, which can improve I/O performance.
+
+3. **Inline small functions:** 
+   - Although not explicitly done in this snippet, inlining small functions like `scanf` and `printf` can reduce function call overhead.
+
+4. **Use raw arrays instead of `std::vector`:**
+   - Raw arrays have less overhead compared to `std::vector` since they do not manage their own memory and do not have additional member functions.
+
+5. **Optimize loop structure:**
+   - Ensure that loop structures are as tight as possible to reduce the number of iterations and instructions executed per iteration.
+
+### Optimized C++ Program:
+```cpp
+#include <iostream>
+#include <unordered_map>
+#define maxn 100005
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    long long n, m;
+    cin >> n >> m;
+
+    long long a[maxn], remainder[maxn];
+    unordered_map<long long, long long> number_l;
+
+    long long answer = 0;
+    remainder[0] = 0;
+
+    for (int i = 1; i <= n; ++i) {
+        cin >> a[i];
+        remainder[i] = (remainder[i - 1] + a[i]) % m;
+        answer += number_l[remainder[i]];
+        number_l[remainder[i]]++;
+    }
+
+    answer += number_l[0];
+
+    cout << answer << "\n";
+
+    return 0;
+}
+```
+
+### Explanation of Changes:
+1. **Use of `std::unordered_map`:**
+   - This change reduces the overhead associated with maintaining a balanced binary search tree, which `std::map` uses.
+
+2. **Disabling I/O Synchronization:**
+   - By using `std::ios::sync_with_stdio(false)` and `std::cin.tie(nullptr)`, we disable the synchronization between C and C++ I/O streams, which can significantly speed up I/O operations.
+
+3. **Raw Arrays vs. `std::vector`:**
+   - Using raw arrays avoids the overhead of managing dynamic memory and additional member functions provided by `std::vector`.
+
+These changes should help reduce the weighted static assembly instruction count while maintaining the original algorithm's correctness and performance within the specified constraints.

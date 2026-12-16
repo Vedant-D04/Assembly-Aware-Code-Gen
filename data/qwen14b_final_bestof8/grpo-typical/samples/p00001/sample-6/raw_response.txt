@@ -1,0 +1,58 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can modify the algorithm to avoid sorting the entire array. Instead, we can maintain a list of the top three heights encountered during the input phase. This approach reduces the number of operations significantly, especially since sorting an array of 10 elements is overkill when we only need the top three.
+
+### Changes Made:
+1. **Algorithm Change**: Instead of sorting the entire array, we maintain a list of the top three heights encountered during the input phase.
+2. **Data Structure**: Use a simple array to store the top three heights and manually manage inserting new heights into this array if they are greater than the current minimum.
+3. **Loop Optimization**: Simplify the loop to directly manage the top three heights without additional function calls or complex operations.
+
+### What Must Stay Correct:
+- **Algorithm Functionality**: The program must still correctly identify and print the top three heights in descending order.
+- **Input/Output**: The program must continue to read 10 integer inputs and print the top three heights.
+- **Runtime Constraint**: The runtime should remain within 2.5% of the original.
+
+### Complete C++17 Program:
+
+```cpp
+#include <iostream>
+#include <array>
+#include <algorithm>
+
+int main() {
+    std::array<uint32_t, 3> top_three = {0, 0, 0}; // Initialize with zeros
+
+    for (uint32_t i = 0; i < 10; ++i) {
+        uint32_t height;
+        std::cin >> height;
+
+        // Insert the new height into the top three if it's greater than the smallest
+        if (height > top_three[2]) {
+            if (height > top_three[1]) {
+                if (height > top_three[0]) {
+                    top_three[2] = top_three[1];
+                    top_three[1] = top_three[0];
+                    top_three[0] = height;
+                } else {
+                    top_three[2] = top_three[1];
+                    top_three[1] = height;
+                }
+            } else {
+                top_three[2] = height;
+            }
+        }
+    }
+
+    // Print the top three heights in descending order
+    for (uint32_t i = 0; i < 3; ++i) {
+        std::cout << top_three[i] << '\n';
+    }
+
+    return 0;
+}
+```
+
+### Explanation:
+- **Initialization**: We initialize an array `top_three` with zeros to store the top three heights.
+- **Input Loop**: For each height input, we check if it is greater than the smallest of the top three heights (`top_three[2]`). If it is, we update the `top_three` array accordingly.
+- **Output Loop**: Finally, we print the top three heights stored in `top_three` in descending order.
+
+This approach minimizes the number of operations and reduces the weighted static assembly instruction count while maintaining the required functionality and performance constraints.

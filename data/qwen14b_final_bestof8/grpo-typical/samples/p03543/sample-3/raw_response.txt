@@ -1,0 +1,40 @@
+To reduce the weighted static assembly instruction count while maintaining the algorithm's functionality and runtime, we can optimize the logic to minimize comparisons and branching. The original code performs three separate comparisons, which can be consolidated into fewer operations.
+
+Here's the optimized C++17 program:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    // Extract digits
+    int d1 = n / 1000;
+    int d2 = (n / 100) % 10;
+    int d3 = (n / 10) % 10;
+    int d4 = n % 10;
+
+    // Check for consecutive identical digits
+    if (d1 == d2 && d2 == d3 || d2 == d3 && d3 == d4) {
+        cout << "Yes" << '\n';
+    } else {
+        cout << "No" << '\n';
+    }
+
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Digit Extraction**: Instead of reading the input as a string and comparing individual characters, we read the input as an integer and extract each digit using arithmetic operations. This reduces the need for string handling and character comparisons.
+2. **Logical Simplification**: The condition to check for three consecutive identical digits is simplified into a single logical OR operation, reducing the number of branches.
+
+### What Must Stay Correct:
+- **Algorithm**: The program must still correctly identify whether the input number has three or more consecutive identical digits.
+- **Input/Output**: The program must continue to read from standard input and write to standard output.
+- **Constraints**: The program must handle any 4-digit integer within the range [1000, 9999].
+- **Output Order**: The program must output "Yes" or "No" followed by a newline character.
+
+This optimized version should have a reduced weighted static assembly instruction count while preserving the required functionality and performance.

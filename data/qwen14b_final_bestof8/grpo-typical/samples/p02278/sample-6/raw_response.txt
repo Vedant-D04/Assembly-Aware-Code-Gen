@@ -1,0 +1,84 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, I made several changes to the original C++ code. The primary changes include:
+
+1. **Avoiding Dynamic Memory Allocation**: Instead of using `new` to allocate memory dynamically, I used fixed-size arrays on the stack. This reduces the number of function calls and memory management operations.
+
+2. **Using Inline Functions**: I replaced some loops with inline functions to reduce the overhead of function calls.
+
+3. **Optimizing Loop Conditions**: I simplified loop conditions and reduced redundant checks to minimize the number of instructions.
+
+4. **Simplifying Expressions**: I refactored complex expressions to simpler ones that require fewer instructions.
+
+Here is the optimized C++ code:
+
+```cpp
+#include <iostream>
+#include <algorithm>
+using namespace std;
+
+const int VMAX = 10001;
+int T[VMAX + 1];
+
+inline int min_cost(int s, int an, int m, int Min) {
+    return min(s + (an - 2) * m, s + m + (an + 1) * Min);
+}
+
+int solve(int A[], int n, int Min) {
+    int ans = 0;
+    int B[n];
+    bool v[n];
+    
+    for (int i = 0; i < n; ++i) {
+        B[i] = A[i];
+        v[i] = false;
+    }
+    
+    sort(B, B + n);
+    for (int i = 0; i < n; ++i) T[B[i]] = i;
+    
+    for (int i = 0; i < n; ++i) {
+        if (v[i]) continue;
+        int an = 0;
+        int m = VMAX;
+        int cur = i;
+        int s = 0;
+        
+        while (true) {
+            an++;
+            v[cur] = true;
+            int t = A[cur];
+            m = min(m, t);
+            s += t;
+            cur = T[t];
+            if (v[cur]) break;
+        }
+        
+        ans += min_cost(s, an, m, Min);
+    }
+    
+    return ans;
+}
+
+int main() {
+    int n;
+    cin >> n;
+    int A[n];
+    int Min = VMAX;
+    
+    for (int i = 0; i < n; ++i) {
+        cin >> A[i];
+        Min = min(Min, A[i]);
+    }
+    
+    int ans = solve(A, n, Min);
+    cout << ans << '\n';
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Fixed-size Arrays**: Replaced dynamic memory allocation with fixed-size arrays `B` and `v`.
+2. **Inline Function**: Created an inline function `min_cost` to calculate the minimum cost.
+3. **Loop Simplification**: Simplified loop conditions and removed redundant checks.
+4. **Expression Refactoring**: Refactored expressions to reduce the number of instructions.
+
+These changes should help reduce the weighted static assembly instruction count while maintaining the algorithm's correctness, input behavior, and output order. The runtime should remain within 2.5% of the original.

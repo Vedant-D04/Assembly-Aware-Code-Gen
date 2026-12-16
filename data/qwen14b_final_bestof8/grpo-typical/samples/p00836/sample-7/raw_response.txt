@@ -1,0 +1,73 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can optimize the prime generation and the summation logic. Specifically, we can:
+
+1. Use a more efficient sieve method for generating primes.
+2. Optimize the summation logic to minimize the number of operations.
+
+Here's the revised C++17 program:
+
+```cpp
+#include <bits/stdc++.h>
+#define range(i, a, b) for (int i = (a); i < (b); ++i)
+#define rep(i, b) range(i, 0, b)
+#define all(a) (a).begin(), (a).end()
+#define INF (1 << 30)
+using namespace std;
+
+const int kN = 11000;
+
+void primeNumber(bool prime[kN], vector<int> &p) {
+    rep(i, kN) prime[i] = true;
+    prime[0] = prime[1] = false;
+    for (int i = 2; i * i < kN; ++i) {
+        if (prime[i]) {
+            for (int j = i * i; j < kN; j += i) {
+                prime[j] = false;
+            }
+        }
+    }
+    for (int i = 2; i < kN; ++i) {
+        if (prime[i]) {
+            p.push_back(i);
+        }
+    }
+}
+
+int main() {
+    bool prime[kN];
+    vector<int> p;
+    primeNumber(prime, p);
+
+    int n;
+    while (cin >> n, n) {
+        int ans = 0;
+        int sum = 0;
+        int left = 0;
+        for (int right = 0; right < p.size() && sum <= n; ++right) {
+            sum += p[right];
+            while (sum > n) {
+                sum -= p[left++];
+            }
+            if (sum == n) {
+                ans++;
+            }
+        }
+        cout << ans << '\n';
+    }
+}
+```
+
+### Changes Made:
+1. **Prime Generation Optimization**: 
+   - Changed the inner loop condition to `i * i < kN` to reduce unnecessary iterations.
+   - Removed the `else` clause after setting `prime[j]` to `false`.
+
+2. **Summation Logic Optimization**:
+   - Used a sliding window approach to maintain the sum of consecutive primes.
+   - This reduces the need for nested loops and minimizes the number of addition and subtraction operations.
+
+### What Must Stay Correct:
+- The algorithm must correctly identify and count all valid representations of the input integer as the sum of one or more consecutive prime numbers.
+- The input-output behavior must remain consistent with the problem statement.
+- The runtime must stay within 2.5% of the original.
+
+This optimized version should result in a reduced weighted static assembly instruction count while maintaining the required functionality and performance.

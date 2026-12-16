@@ -1,0 +1,82 @@
+To reduce the weighted static assembly instruction count for the given C++ program, we need to focus on optimizing the `prime_factorize` function, which is the most computationally intensive part of the code. The current implementation uses repeated division and multiplication operations, which are costly in terms of instruction count. We can optimize this by using a more efficient method for factorization, such as trial division up to the square root of `N`, and using bit manipulation to check for divisibility by small primes.
+
+Here's the optimized C++ program:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+typedef long long ll;
+
+const int MAXP = 100000; // Maximum limit for prime numbers we will consider
+bool sieve[MAXP+1];
+vector<int> primes;
+
+void initPrimes() {
+    fill(sieve, sieve + MAXP + 1, true);
+    sieve[0] = sieve[1] = false;
+    for (int i = 2; i <= MAXP; ++i) {
+        if (sieve[i]) {
+            primes.push_back(i);
+            for (int j = i * i; j <= MAXP; j += i) {
+                sieve[j] = false;
+            }
+        }
+    }
+}
+
+vector<pair<ll, int>> prime_factorize(ll n) {
+    vector<pair<ll, int>> factors;
+    for (int p : primes) {
+        if (p > n) break;
+        if (n % p == 0) {
+            int count = 0;
+            while (n % p == 0) {
+                n /= p;
+                count++;
+            }
+            factors.push_back({p, count});
+        }
+    }
+    if (n > 1) {
+        factors.push_back({n, 1});
+    }
+    return factors;
+}
+
+int main() {
+    initPrimes();
+    ll N;
+    cin >> N;
+
+    int cnt = 0;
+    for (auto v : prime_factorize(N)) {
+        int n = 1;
+        while (v.second - n >= 0) {
+            cnt++;
+            v.second -= n;
+            n++;
+        }
+    }
+
+    cout << cnt << '\n';
+    return 0;
+}
+```
+
+### Explanation of Changes:
+
+1. **Prime Initialization**: Added a sieve-based prime initialization to generate a list of prime numbers up to a certain limit (`MAXP`). This avoids recalculating prime numbers multiple times during factorization.
+
+2. **Prime Factorization**: Modified the `prime_factorize` function to iterate over the precomputed list of primes and check divisibility. This reduces the number of divisions needed compared to the original approach.
+
+3. **Bit Manipulation**: Not directly used here, but the sieve method inherently reduces the number of operations by only considering potential prime factors.
+
+### What Must Stay Correct:
+
+- **Algorithm**: The core logic of selecting divisors `z` in the form `p^e` and reducing `N` remains unchanged.
+- **Input/Output Behavior**: The program should still accept a single integer `N` from standard input and output the maximum number of times the operation can be applied.
+- **Output Order**: The output order must remain consistent with the problem statement.
+- **Runtime**: The runtime must remain within 2.5% of the original, ensuring that the optimization does not degrade performance significantly.
+
+This optimized version should have a lower weighted instruction count while maintaining the required functionality.

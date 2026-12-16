@@ -1,0 +1,79 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, I will optimize the memory access patterns and data structures used in the program. Specifically, I will use a more compact representation for the adjacency list and optimize the BFS traversal to minimize cache misses.
+
+Here are the changes made:
+1. **Adjacency List Optimization**: Instead of using `vector<vector<int>>`, I will use a flat array to store the adjacency list, which reduces the overhead of nested vectors.
+2. **BFS Traversal Optimization**: I will use a more efficient way to traverse the tree using an array-based stack, which avoids the overhead of `queue` and reduces cache misses.
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+const int MAXN = 2e5 + 5;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int n, q;
+    cin >> n >> q;
+
+    // Adjacency list represented as a flat array
+    int adj[MAXN * 2], adj_size[MAXN];
+    memset(adj_size, 0, sizeof(adj_size));
+
+    int a, b;
+    for (int i = 0; i < n - 1; ++i) {
+        cin >> a >> b;
+        --a; --b;
+        adj[adj_size[a]++] = b;
+        adj[adj_size[b]++] = a;
+    }
+
+    // Increment array
+    int cnt[MAXN] = {0};
+
+    int p, x;
+    for (int i = 0; i < q; ++i) {
+        cin >> p >> x;
+        --p;
+        cnt[p] += x;
+    }
+
+    // BFS traversal using an array-based stack
+    int dist[MAXN], stack[MAXN];
+    memset(dist, -1, sizeof(dist));
+    int top = 0;
+    stack[top++] = 0;
+    dist[0] = 0;
+
+    while (top > 0) {
+        int v = stack[--top];
+        for (int i = 0; i < adj_size[v]; ++i) {
+            int nv = adj[v * 2 + i];
+            if (dist[nv] == -1) {
+                dist[nv] = dist[v] + 1;
+                cnt[nv] += cnt[v];
+                stack[top++] = nv;
+            }
+        }
+    }
+
+    for (int i = 0; i < n; ++i) {
+        cout << cnt[i] << ' ';
+    }
+    cout << '\n';
+
+    return 0;
+}
+```
+
+### Explanation of Changes:
+1. **Adjacency List Representation**:
+   - Instead of using `vector<vector<int>>`, we use a flat array `adj` to store the adjacency list. The size of the adjacency list for each node is stored in `adj_size`.
+   - This reduces the overhead of nested vectors and improves cache locality.
+
+2. **BFS Traversal**:
+   - We use an array-based stack to perform BFS traversal. This avoids the overhead of `queue` and reduces cache misses.
+   - The stack is implemented using an array `stack` and a `top` index to track the current position in the stack.
+
+These changes aim to reduce the number of instructions executed by the CPU, thereby optimizing the performance of the program.

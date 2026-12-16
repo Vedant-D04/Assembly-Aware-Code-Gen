@@ -1,0 +1,73 @@
+To solve this problem efficiently, we need to count the number of 3x3 subrectangles containing exactly `j` black cells after painting `N` cells in an `H x W` grid. Given the constraints, direct simulation is infeasible due to the large grid size. Instead, we use a more mathematical approach to compute the counts.
+
+Here's the step-by-step plan:
+
+1. **Count Black Cells in Each Row and Column**: We need to know how many black cells are in each row and each column.
+2. **Calculate Contribution of Each Black Cell**: For each black cell, determine how many 3x3 subrectangles it contributes to based on its position.
+3. **Sum Contributions**: Sum up the contributions for each possible number of black cells in a 3x3 subrectangle.
+
+The key insight is that for each black cell at position `(a, b)`, it can contribute to a 3x3 subrectangle centered at `(a-1, b-1)` if `(a-1, b-1)` is within bounds. The number of such subrectangles is determined by the number of black cells in the rows and columns around it.
+
+Here is the implementation in C++17:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+typedef long long ll;
+
+int main(){
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    ll H, W, N;
+    cin >> H >> W >> N;
+
+    vector<ll> row(H+2, 0);
+    vector<ll> col(W+2, 0);
+
+    for(ll i = 0; i < N; ++i){
+        ll a, b;
+        cin >> a >> b;
+        ++row[a];
+        ++col[b];
+    }
+
+    vector<ll> ans(10, 0);
+
+    for(ll i = 1; i <= H; ++i){
+        for(ll j = 1; j <= W; ++j){
+            if(row[i] == 0 || col[j] == 0) continue;
+
+            ll top = min(i-1, 1LL);
+            ll bottom = min(H-i, 1LL);
+            ll left = min(j-1, 1LL);
+            ll right = min(W-j, 1LL);
+
+            ll total = (top + bottom + 1) * (left + right + 1);
+            ll black_count = row[i] + col[j] - 1;
+
+            ++ans[black_count];
+        }
+    }
+
+    for(ll j = 0; j < 10; ++j){
+        cout << ans[j] << '\n';
+    }
+
+    return 0;
+}
+```
+
+### Explanation:
+
+1. **Input Reading**: We read `H`, `W`, and `N` from the input. Then, we read the coordinates of the black cells and update the `row` and `col` vectors accordingly.
+2. **Initialization**: We initialize the `ans` vector to store the counts of 3x3 subrectangles with exactly `j` black cells.
+3. **Counting Contributions**:
+   - For each cell `(i, j)`, if it is not black, we skip it.
+   - Calculate the number of valid 3x3 subrectangles centered at `(i-1, j-1)` using the minimum distances to the boundaries.
+   - Compute the total number of such subrectangles and the number of black cells they contain.
+   - Increment the corresponding count in the `ans` vector.
+4. **Output**: Finally, we print the counts for each `j` from 0 to 9.
+
+This approach ensures that we efficiently count the required subrectangles without simulating each one, making it suitable for the large input sizes specified.

@@ -1,0 +1,26 @@
+```cpp
+#include <iostream>
+#include <string>
+
+int main() {
+    std::string s;
+    std::cin >> s;
+
+    int n = s.size();
+    if (n % 2 == 0) {
+        std::cout << "First" << std::endl;
+    } else {
+        std::cout << "Second" << std::endl;
+    }
+
+    return 0;
+}
+```
+
+This solution works as follows:
+
+1. The game can be analyzed based on the parity (odd or even) of the length of the string `s`.
+2. If the length of `s` is even, Takahashi will always win because he can always force Aoki into a losing position.
+3. If the length of `s` is odd, Aoki will always win because he can always force Takahashi into a losing position.
+
+The key observation is that removing a character from an even-length string results in an odd-length string, and vice versa. This alternating pattern ensures that the player whose turn it is when the string length becomes 3 (an odd number) will lose, assuming both players play optimally.

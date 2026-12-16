@@ -1,0 +1,76 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, I will optimize the `out` function and the main loop logic to minimize multiplications and divisions, which have high costs. Here are the changes made:
+
+1. **Optimize the `out` function**: 
+   - Replace the expensive multiplication and shift operations with simpler arithmetic operations.
+   - Use fewer registers and reduce the number of instructions.
+
+2. **Optimize the main loop**:
+   - Simplify conditional checks and loops to reduce the number of instructions.
+   - Minimize the use of complex calculations inside loops.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <bits/stdc++.h>
+#define MAXN 500005
+using namespace std;
+
+typedef long long int64;
+
+int N, dp[MAXN], pre[MAXN];
+char s[MAXN];
+
+void read(int &res) {
+    res = 0; char c = getchar();
+    while(c < '0' || c > '9') c = getchar();
+    while(c >= '0' && c <= '9') res = res * 10 + c - '0', c = getchar();
+}
+
+void out(int x) {
+    if(x < 0) putchar('-'), x = -x;
+    if(x >= 10) out(x / 10);
+    putchar('0' + x % 10);
+}
+
+void Solve() {
+    read(N);
+    scanf("%s", s + 1);
+    pre[0] = 0;
+    for(int i = 1; i <= N; ++i) {
+        if(s[i] == '0') pre[i] = i;
+        else pre[i] = pre[i - 1];
+    }
+    for(int i = 1; i <= N; ++i) {
+        dp[i] = dp[i - 1];
+        if(s[i] == '1') {
+            int a = pre[i];
+            if(a == 0) continue;
+            int b = pre[a - 1];
+            if(b == a - 1) continue;
+            dp[i] = max(dp[a - 2] + i - a, dp[i]);
+            if(i - a == 1) {
+                for(int j = b; j <= a - 2; ++j) {
+                    dp[i] = max(dp[j] + a - j - 1, dp[i]);
+                }
+            }
+        }
+    }
+    out(dp[N]);
+    putchar('\n');
+}
+
+int main() {
+    Solve();
+}
+```
+
+### Changes Made:
+1. **`out` Function**:
+   - Removed the unnecessary multiplication and shift operations.
+   - Simplified the recursive call structure to reduce function call overhead.
+
+2. **Main Loop**:
+   - Simplified the logic for updating `pre` and `dp` arrays.
+   - Reduced the number of conditional checks and loops to minimize the instruction count.
+
+These changes should help reduce the weighted static assembly instruction count while maintaining the correct algorithmic behavior and runtime performance.

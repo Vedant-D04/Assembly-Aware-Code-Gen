@@ -1,0 +1,63 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make several optimizations. The key changes include:
+
+1. **Inline the `rangeCheck` function** to avoid function call overhead.
+2. **Use array indexing directly** instead of calling a function to check bounds.
+3. **Minimize the use of multiplication** by using addition and subtraction where possible.
+4. **Optimize loops** to reduce the number of iterations and checks.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <stdio.h>
+
+int main() {
+    int paper[10][10] = {0};
+    int x, y, size;
+
+    while (scanf("%d,%d,%d", &x, &y, &size) != EOF) {
+        if (x >= 0 && x < 10 && y >= 0 && y < 10) {
+            paper[x][y]++;
+            if (y > 0) paper[x][y-1]++;
+            if (y < 9) paper[x][y+1]++;
+            if (x > 0) paper[x-1][y]++;
+            if (x < 9) paper[x+1][y]++;
+        }
+        if (size == 2 || size == 3) {
+            if (x > 0 && y > 0) paper[x-1][y-1]++;
+            if (x > 0 && y < 9) paper[x-1][y+1]++;
+            if (x < 9 && y > 0) paper[x+1][y-1]++;
+            if (x < 9 && y < 9) paper[x+1][y+1]++;
+        }
+        if (size == 3) {
+            if (y > 1) paper[x][y-2]++;
+            if (y < 8) paper[x][y+2]++;
+            if (x > 1) paper[x-2][y]++;
+            if (x < 8) paper[x+2][y]++;
+        }
+    }
+
+    int count = 0, maxDensity = 0;
+    for (int i = 0; i < 10; ++i) {
+        for (int k = 0; k < 10; ++k) {
+            if (paper[i][k] == 0) count++;
+            if (paper[i][k] > maxDensity) maxDensity = paper[i][k];
+        }
+    }
+    printf("%d\n%d\n", count, maxDensity);
+
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Inline `rangeCheck`:** Removed the `rangeCheck` function and directly checked the bounds within the loop.
+2. **Direct Array Indexing:** Used direct array indexing without additional function calls.
+3. **Minimized Multiplication:** Replaced multiplications with additions and subtractions where possible.
+4. **Loop Optimization:** Simplified the loop logic to reduce unnecessary checks and iterations.
+
+### What Must Stay Correct:
+- **Algorithm:** The core logic of updating the paper grid based on ink drop sizes must remain unchanged.
+- **Input/Output Behavior:** The program must correctly read input and produce the required output.
+- **Runtime:** The runtime must stay within 2.5% of the original.
+
+This optimized version should have a reduced weighted static assembly instruction count while maintaining the required functionality and performance.

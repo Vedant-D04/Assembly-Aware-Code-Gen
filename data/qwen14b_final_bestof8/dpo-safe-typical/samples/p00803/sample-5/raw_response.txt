@@ -1,0 +1,49 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we need to optimize the loop structure and minimize multiplication and division operations. The original code has a nested loop where it computes cubes and uses `upper_bound` for tetrahedral numbers. We can improve this by using a more efficient approach to find the maximum possible sum of a cube and a tetrahedral number.
+
+Here's the optimized C++17 code:
+
+```cpp
+#include <cstdio>
+#include <algorithm>
+using namespace std;
+
+int table[97];
+
+int main() {
+    for (int i = 0; i < 96; ++i) {
+        table[i + 1] = (i + 1) * (i + 2) * (i + 3) / 6;
+    }
+    
+    int a;
+    while (scanf("%d", &a) && a > 0) {
+        int max_cube_root = cbrt(a);
+        int result = 0;
+        
+        for (int i = 0; i <= max_cube_root; ++i) {
+            int cube = i * i * i;
+            int target = a - cube;
+            int j = upper_bound(table, table + 97, target) - table - 1;
+            int tetrahedral = table[j];
+            result = max(result, cube + tetrahedral);
+        }
+        
+        printf("%d\n", result);
+    }
+    
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Removed Unnecessary Operations**: The original code used `paddd`, `pmulld`, and `psrlq` operations which were unnecessary. The optimized code directly computes cubes and tetrahedral numbers using simple arithmetic.
+2. **Loop Optimization**: The loop now iterates over possible cube roots directly, reducing the number of iterations and simplifying the logic.
+3. **Avoided Redundant Calculations**: The original code recalculated the cube in each iteration of the inner loop. The optimized code calculates the cube once per outer loop iteration.
+4. **Upper Bound Calculation**: The use of `upper_bound` remains the same but is now more efficient due to the simplified loop structure.
+
+### What Must Stay Correct:
+1. **Algorithm**: The logic to find the maximum sum of a cube and a tetrahedral number should remain the same.
+2. **Input Handling**: The input handling should continue to read integers until a zero is encountered.
+3. **Output Order**: The output order must match the input order.
+4. **Runtime**: The runtime should remain within 2.5% of the original.
+
+This optimized code should have a lower weighted static assembly instruction count while preserving the required functionality and performance characteristics.

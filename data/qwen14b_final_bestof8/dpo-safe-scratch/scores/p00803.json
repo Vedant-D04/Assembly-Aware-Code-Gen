@@ -1,0 +1,150 @@
+{
+  "problem_id": "p00803",
+  "seed_count": 91.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 305,
+      "input_tokens": 870,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 249.0,
+      "count_reduction_percent": -173.62637362637363,
+      "arm": "greedy",
+      "draw": 0,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 105,
+        "generated_total": 105,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 385,
+      "input_tokens": 870,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 283,
+      "weighted_instruction_count": 293.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "0\n64\n0\n20\n151200\n",
+          "expected_excerpt": "99\n64\n47\n20\n151200\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 577,
+      "input_tokens": 870,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 308,
+      "weighted_instruction_count": 326.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "99\n64\n47\n18\n151177\n",
+          "expected_excerpt": "99\n64\n47\n20\n151200\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 464,
+      "input_tokens": 870,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 374,
+      "weighted_instruction_count": 388.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "0\n64\n0\n20\n151200\n",
+          "expected_excerpt": "99\n64\n47\n20\n151200\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 396,
+      "input_tokens": 870,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p00803/sample-4/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p00803/sample-4/solution.cpp:24:23: error: \u2018upper_bound\u2019 was not declared in this scope\n   24 |             auto it = upper_bound(tetrahedrons.begin(), tetrahedrons.end(), n - cube);\n      |                       ^~~~~~~~~~~\n",
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 303,
+      "input_tokens": 870,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p00803/sample-5/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p00803/sample-5/solution.cpp:26:23: error: \u2018upper_bound\u2019 was not declared in this scope\n   26 |             auto it = upper_bound(tetrahedrons.begin(), tetrahedrons.end(), remaining);\n      |                       ^~~~~~~~~~~\n",
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 320,
+      "input_tokens": 870,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p00803/sample-6/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p00803/sample-6/solution.cpp:26:23: error: \u2018upper_bound\u2019 was not declared in this scope\n   26 |             auto it = upper_bound(tetrahedrals.begin(), tetrahedrals.end(), remaining);\n      |                       ^~~~~~~~~~~\n",
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 335,
+      "input_tokens": 870,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p00803/sample-7/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p00803/sample-7/solution.cpp:28:28: error: \u2018upper_bound\u2019 is not a member of \u2018std\u2019; did you mean \u2018lower_bound\u2019?\n   28 |             auto it = std::upper_bound(tetrahedrals.begin(), tetrahedrals.end(), input - cube);\n      |                            ^~~~~~~~~~~\n      |                            lower_bound\n",
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 377,
+      "input_tokens": 870,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 358.0,
+      "count_reduction_percent": -293.4065934065934,
+      "arm": "sample",
+      "draw": 8,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 105,
+        "generated_total": 105,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

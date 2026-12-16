@@ -1,0 +1,60 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can optimize the code by minimizing multiplication and division operations. The key changes involve optimizing the loop where we check pairs of numbers to see if they are both prime. Additionally, we'll streamline the initialization of the `is_prime` array and the prime-checking logic.
+
+### Changes Made:
+1. **Initialization Optimization**: Instead of using a loop to initialize the `is_prime` array, we use memset which is faster and more efficient in terms of instruction count.
+2. **Prime Check Optimization**: We use a more compact loop structure to check for prime numbers and their corresponding pairs.
+3. **Avoid Unnecessary Operations**: Reduced unnecessary memory accesses and operations inside the loops.
+
+### What Must Stay Correct:
+- **Algorithm**: The logic to determine pairs of prime numbers must remain unchanged.
+- **Valid Input Behavior**: The program should handle all valid inputs correctly.
+- **Output Order**: The output order should remain consistent with the input order.
+- **Runtime**: The runtime must stay within 2.5% of the original.
+
+Here's the optimized C++17 program:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+const int PrimeMax = 100001;
+bool is_prime[PrimeMax];
+
+void Eratosthenes(int N) {
+    memset(is_prime, 1, sizeof(is_prime));
+    is_prime[0] = is_prime[1] = 0;
+    for(int i = 2; i * i <= N; ++i) {
+        if(is_prime[i]) {
+            for(int j = i * i; j <= N; j += i) {
+                is_prime[j] = 0;
+            }
+        }
+    }
+}
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(0);
+    
+    Eratosthenes(PrimeMax);
+    
+    int N;
+    while(cin >> N) {
+        int ans = 0;
+        for(int i = 1; i <= N / 2; ++i) {
+            if(is_prime[i] && is_prime[N - i + 1]) {
+                ++ans;
+            }
+        }
+        cout << ans << '\n';
+    }
+    return 0;
+}
+```
+
+### Explanation of Changes:
+1. **memset**: This function initializes the `is_prime` array quickly, reducing the number of instructions compared to a loop.
+2. **Loop Structure**: The loop for checking prime pairs has been simplified and uses fewer iterations by iterating only up to `N / 2`.
+3. **Efficient Indexing**: Direct indexing and arithmetic operations are used instead of more complex calculations, reducing the overall instruction count.
+
+These changes help reduce the weighted static assembly instruction count without compromising the correctness or performance of the program.

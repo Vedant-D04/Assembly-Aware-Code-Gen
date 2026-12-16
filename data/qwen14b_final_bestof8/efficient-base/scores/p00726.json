@@ -1,0 +1,171 @@
+{
+  "problem_id": "p00726",
+  "seed_count": 416.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 396,
+      "input_tokens": 874,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 252,
+      "weighted_instruction_count": 263.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "0\nA\n(\n0\n",
+          "expected_excerpt": "0\nA\nC\nM\n"
+        }
+      ],
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 415,
+      "input_tokens": 874,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 141,
+      "weighted_instruction_count": 152.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "0\nA\n0\n0\n",
+          "expected_excerpt": "0\nA\nC\nM\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 624,
+      "input_tokens": 874,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p00726/sample-2/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p00726/sample-2/solution.cpp:90:19: error: \u2018strlen\u2019 was not declared in this scope\n   90 |         int len = strlen(str);\n      |                   ^~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p00726/sample-2/solution.cpp:4:1: note: \u2018strlen\u2019 is defined in header \u2018<cstring>\u2019; did you forget to \u2018#include <cstring>\u2019?\n    3 | #include <vector>\n  +++ |+#include <cstring>\n    4 | \n",
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 382,
+      "input_tokens": 874,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 625,
+      "weighted_instruction_count": 638.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "runtime_error",
+          "exit_code": -11,
+          "error": ""
+        }
+      ],
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 812,
+      "input_tokens": 874,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 294,
+      "weighted_instruction_count": 309.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "0\n0\n0\n0\n",
+          "expected_excerpt": "0\nA\nC\nM\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 387,
+      "input_tokens": 874,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 374,
+      "weighted_instruction_count": 387.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "runtime_error",
+          "exit_code": -6,
+          "error": "terminate called after throwing an instance of 'std::bad_alloc'\n  what():  std::bad_alloc\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 663,
+      "input_tokens": 874,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 594,
+      "weighted_instruction_count": 596.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "runtime_error",
+          "exit_code": -11,
+          "error": ""
+        }
+      ],
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 450,
+      "input_tokens": 874,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 344,
+      "weighted_instruction_count": 346.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "0\nA\n0\n0\n",
+          "expected_excerpt": "0\nA\nC\nM\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 626,
+      "input_tokens": 874,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 293,
+      "weighted_instruction_count": 315.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "0\n0\n67\n0\n",
+          "expected_excerpt": "0\nA\nC\nM\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

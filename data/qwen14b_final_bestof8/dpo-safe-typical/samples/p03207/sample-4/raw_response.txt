@@ -1,0 +1,39 @@
+### Changes Made:
+1. **Removed Unnecessary Includes**: Removed includes that were not used (`<string>`, `<functional>`, `<utility>`, `<cstring>`, `<iomanip>`, `<numeric>`, `<cmath>`, `<queue>`, `<map>`).
+2. **Reduced Variable Usage**: Used fewer variables and removed unnecessary initialization.
+3. **Optimized Loops**: Simplified the loop structure and reduced redundant operations.
+4. **Simplified Arithmetic Operations**: Used simpler arithmetic operations to reduce instruction count.
+
+### What Must Stay Correct:
+1. **Algorithm**: The logic to find the maximum price and calculate the total amount must remain the same.
+2. **Input/Output Behavior**: The input and output behavior must stay consistent with the problem statement.
+3. **Output Order**: The output order must remain the same.
+4. **Runtime**: The runtime must remain within 2.5% of the original.
+
+### Complete C++17 Program:
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    cin.tie(0);
+    ios::sync_with_stdio(false);
+    int n, x, max_price = 0, total_price = 0;
+    cin >> n;
+    while (n--) {
+        cin >> x;
+        total_price += x;
+        if (x > max_price) max_price = x;
+    }
+    cout << total_price - max_price / 2 << '\n';
+    return 0;
+}
+```
+
+### Explanation of Changes:
+1. **Removed Unnecessary Includes**: This reduces the size of the compiled binary and potentially improves compilation speed.
+2. **Reduced Variable Usage**: By using `max_price` and `total_price` directly, we avoid unnecessary variable assignments.
+3. **Optimized Loops**: The loop now directly updates `total_price` and checks for `max_price` in the same iteration, reducing the number of iterations and operations.
+4. **Simplified Arithmetic Operations**: Directly subtracting `max_price / 2` from `total_price` reduces the number of instructions needed for the final calculation.
+
+This optimized version should have a lower static instruction count while maintaining the required functionality and performance.

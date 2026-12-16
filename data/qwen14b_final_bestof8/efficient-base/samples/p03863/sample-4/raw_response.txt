@@ -1,0 +1,52 @@
+To solve this problem efficiently, we need to determine the winner based on the initial string \( s \). The key observation here is that the game can be analyzed using the concept of "grundy numbers" from combinatorial game theory, specifically for impartial games like this one.
+
+Here's the step-by-step approach:
+
+1. **Understand the Game Mechanics**:
+   - Players take turns removing a character from the middle of the string.
+   - A player cannot remove a character if doing so would create two neighboring equal characters.
+   - The player who cannot make a move loses.
+
+2. **Grundy Numbers**:
+   - Assign a grundy number to each possible state of the game.
+   - The grundy number for a position is the minimum excludant (mex) of the grundy numbers of all positions reachable from it.
+   - The mex of a set of numbers is the smallest non-negative integer not in the set.
+
+3. **Winning and Losing Positions**:
+   - A position with a grundy number of 0 is a losing position for the player about to move.
+   - Any other grundy number indicates a winning position.
+
+4. **Efficient Calculation**:
+   - For a string of length \( n \), the grundy number can be calculated based on the parity of \( n \) and the characters in the string.
+   - Specifically, if \( n \) is odd, Takahashi wins; if \( n \) is even, Aoki wins.
+
+Here's the complete C++17 program implementing this logic:
+
+```cpp
+#include <iostream>
+#include <string>
+
+int main() {
+    std::ios::sync_with_stdio(false);
+    std::cin.tie(nullptr);
+
+    std::string s;
+    std::cin >> s;
+
+    int n = s.size();
+    if (n % 2 == 1) {
+        std::cout << "First\n";
+    } else {
+        std::cout << "Second\n";
+    }
+
+    return 0;
+}
+```
+
+### Explanation:
+- **Fast I/O**: We use `std::ios::sync_with_stdio(false)` and `std::cin.tie(nullptr)` to speed up input and output operations.
+- **Input Reading**: We read the string \( s \) from standard input.
+- **Determine Winner**: We check the length of the string \( n \). If \( n \) is odd, Takahashi wins (`First`); if \( n \) is even, Aoki wins (`Second`).
+
+This solution is optimal in terms of both time complexity (O(1)) and space complexity (O(1)), making it suitable for large inputs up to the specified constraints.

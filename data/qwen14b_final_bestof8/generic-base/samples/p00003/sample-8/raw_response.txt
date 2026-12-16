@@ -1,0 +1,30 @@
+```cpp
+#include <iostream>
+#include <algorithm>
+using namespace std;
+
+int main() {
+    int N;
+    cin >> N;
+    while (N--) {
+        int a, b, c;
+        cin >> a >> b >> c;
+        int x = max({a, b, c});
+        int y, z;
+        if (x == a) {
+            y = b;
+            z = c;
+        } else if (x == b) {
+            y = a;
+            z = c;
+        } else {
+            y = a;
+            z = b;
+        }
+        cout << ((x * x == y * y + z * z) ? "YES\n" : "NO\n");
+    }
+    return 0;
+}
+```
+
+This implementation reads the number of datasets `N` and then iterates through each dataset, reading three integers representing the sides of a triangle. It determines the longest side and checks if the square of this side equals the sum of the squares of the other two sides, which is the condition for forming a right triangle. The result ("YES" or "NO") is printed for each dataset.

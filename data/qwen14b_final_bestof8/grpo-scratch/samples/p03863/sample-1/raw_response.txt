@@ -1,0 +1,37 @@
+```cpp
+#include <iostream>
+#include <string>
+
+int main() {
+    std::string s;
+    std::cin >> s;
+
+    int n = s.length();
+    bool canRemove = false;
+
+    // Check if there is any character that can be removed
+    for (int i = 1; i < n - 1; ++i) {
+        if (s[i] != s[i - 1] && s[i] != s[i + 1]) {
+            canRemove = true;
+            break;
+        }
+    }
+
+    // If no character can be removed, the first player loses
+    if (!canRemove) {
+        std::cout << "Second" << std::endl;
+    } else {
+        // If the length of the string is even, the second player wins
+        // Otherwise, the first player wins
+        if (n % 2 == 0) {
+            std::cout << "Second" << std::endl;
+        } else {
+            std::cout << "First" << std::endl;
+        }
+    }
+
+    return 0;
+}
+```
+
+This solution checks if there is any character in the string `s` that can be removed without creating two neighboring equal characters. If no such character exists, the first player (Takahashi) loses. If there is at least one character that can be removed, the outcome depends on the length of the string: if the length is even, the second player (Aoki) wins; otherwise, the first player wins.

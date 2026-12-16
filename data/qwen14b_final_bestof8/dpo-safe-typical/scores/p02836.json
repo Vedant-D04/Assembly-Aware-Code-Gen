@@ -1,0 +1,210 @@
+{
+  "problem_id": "p02836",
+  "seed_count": 269.0,
+  "difftest_ready": true,
+  "assembly": "excerpts_64",
+  "candidates": [
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 499,
+      "input_tokens": 1974,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 85.0,
+      "count_reduction_percent": 68.40148698884758,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 0.9945819772245017,
+      "paired_interval_95": [
+        0.9858047655930972,
+        1.0052050676389432
+      ],
+      "arm": "greedy",
+      "draw": 0,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 3,
+        "original_total": 3,
+        "generated_passed": 150,
+        "generated_total": 150,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 438,
+      "input_tokens": 1974,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 282.0,
+      "count_reduction_percent": -4.83271375464684,
+      "arm": "sample",
+      "draw": 1,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 3,
+        "original_total": 3,
+        "generated_passed": 150,
+        "generated_total": 150,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 699,
+      "input_tokens": 1974,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 290.0,
+      "count_reduction_percent": -7.806691449814126,
+      "arm": "sample",
+      "draw": 2,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 3,
+        "original_total": 3,
+        "generated_passed": 150,
+        "generated_total": 150,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 490,
+      "input_tokens": 1974,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 81,
+      "weighted_instruction_count": 81.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "0\n",
+          "expected_excerpt": "1\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 5.63098,
+          "child_cpu_ms": 3.0509999999992488
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "4\n",
+          "expected_excerpt": "2\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 333,
+      "input_tokens": 1974,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 282.0,
+      "count_reduction_percent": -4.83271375464684,
+      "arm": "sample",
+      "draw": 4,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 3,
+        "original_total": 3,
+        "generated_passed": 150,
+        "generated_total": 150,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 559,
+      "input_tokens": 1974,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 82.0,
+      "count_reduction_percent": 69.51672862453532,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 1.004709977303613,
+      "paired_interval_95": [
+        0.991807176151033,
+        1.0152050789335654
+      ],
+      "arm": "sample",
+      "draw": 5,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 3,
+        "original_total": 3,
+        "generated_passed": 150,
+        "generated_total": 150,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 609,
+      "input_tokens": 1974,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/usr/lib/gcc/x86_64-redhat-linux/11/include/avx2intrin.h:433:1: error: inlining failed in call to \u2018always_inline\u2019 \u2018int _mm256_movemask_epi8(__m256i)\u2019: target specific option mismatch\n/usr/lib/gcc/x86_64-redhat-linux/11/include/avx2intrin.h:913:1: error: inlining failed in call to \u2018always_inline\u2019 \u2018__m256i _mm256_xor_si256(__m256i, __m256i)\u2019: target specific option mismatch\n/usr/lib/gcc/x86_64-redhat-linux/11/include/avxintrin.h:1340:1: error: inlining failed in call to \u2018always_inline\u2019 \u2018__m256i _mm256_set1_epi8(char)\u2019: target specific option mismatch\n/usr/lib/gcc/x86_64-redhat-linux/11/include/avx2intrin.h:231:1: error: inlining failed in call to \u2018always_inline\u2019 \u2018__m256i _mm256_cmpeq_epi8(__m256i, __m256i)\u2019: target specific option mismatch\n                 from /scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p02836/sample-6/solution.cpp:2:\n  433 | _mm256_movemask_epi8 (__m256i __A)\n      | ^~~~~~~~~~~~~~~~~~~~\n                 from /scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p02836/sample-6/solution.cpp:2:\n  913 | _mm256_xor_si256 (__m256i __A, __m256i __B)\n      | ^~~~~~~~~~~~~~~~\n                 from /scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p02836/sample-6/solution.cpp:2:\n 1340 | _mm256_set1_epi8 (char __A)\n      | ^~~~~~~~~~~~~~~~\n                 from /scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p02836/sample-6/solution.cpp:2:\n  231 | _mm256_cmpeq_epi8 (__m256i __A, __m256i __B)\n      | ^~~~~~~~~~~~~~~~~",
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 661,
+      "input_tokens": 1974,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p02836/sample-7/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p02836/sample-7/solution.cpp:12:5: error: \u2018asm\u2019 operand has impossible constraints\n   12 |     __asm__ volatile (\n      |     ^~~~~~~\n",
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 420,
+      "input_tokens": 1974,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 255.0,
+      "count_reduction_percent": 5.204460966542751,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 0.9968619112468136,
+      "paired_interval_95": [
+        0.9798719297241106,
+        1.0154584899705268
+      ],
+      "arm": "sample",
+      "draw": 8,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 3,
+        "original_total": 3,
+        "generated_passed": 150,
+        "generated_total": 150,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

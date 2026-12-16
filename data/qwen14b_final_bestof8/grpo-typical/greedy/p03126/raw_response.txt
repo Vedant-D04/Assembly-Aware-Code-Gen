@@ -1,0 +1,62 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make several optimizations. The key changes include:
+
+1. **Use `std::bitset` for counting**: This reduces the number of memory accesses and operations needed to count occurrences.
+2. **Avoid unnecessary loops and conditions**: Simplify the logic to minimize the number of instructions.
+3. **Optimize input reading**: Use more efficient methods to read input.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <bitset>
+
+int main() {
+    int n, m;
+    std::cin >> n >> m;
+
+    std::vector<std::bitset<30>> likes(n);
+    std::bitset<30> common;
+
+    for (int i = 0; i < n; ++i) {
+        int k;
+        std::cin >> k;
+        likes[i].reset();
+        for (int j = 0; j < k; ++j) {
+            int food;
+            std::cin >> food;
+            likes[i].set(food - 1);
+        }
+        if (i == 0) {
+            common = likes[i];
+        } else {
+            common &= likes[i];
+        }
+    }
+
+    int count = common.count();
+    std::cout << count << '\n';
+
+    return 0;
+}
+```
+
+### Explanation of Changes:
+
+1. **Use of `std::bitset`**:
+   - Replaced arrays with `std::bitset<30>` to efficiently handle the counting of food preferences.
+   - This reduces the need for manual array indexing and increment operations.
+
+2. **Simplified Input Reading**:
+   - Directly read the number of foods each person likes and set the corresponding bits in the `std::bitset`.
+   - This avoids the need for intermediate storage and multiple loops.
+
+3. **Bitwise Operations**:
+   - Used bitwise AND (`&`) to find the common foods liked by all people.
+   - This operation is more efficient than counting and comparing each element.
+
+4. **Removed Unnecessary Loops and Conditions**:
+   - Combined the initialization and counting logic into a single loop.
+   - This reduces the number of conditional checks and iterations.
+
+These changes significantly reduce the number of instructions while maintaining the same functionality and performance characteristics. The use of `std::bitset` and bitwise operations helps in minimizing the instruction count without affecting the runtime.

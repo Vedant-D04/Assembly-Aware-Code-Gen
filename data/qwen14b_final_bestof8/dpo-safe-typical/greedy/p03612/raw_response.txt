@@ -1,0 +1,53 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we need to optimize the code by minimizing the use of expensive instructions like multiplication and division, and by reducing the overall instruction count. The original code has several inefficiencies that we can address.
+
+### Changes Made:
+1. **Removed Unnecessary Functions**: The `modexp` and `readLI` functions were not used in the main logic, so they were removed.
+2. **Simplified Loop Logic**: The loop logic was simplified to directly count the number of swaps needed without unnecessary checks or operations.
+3. **Reduced Instruction Count**: By directly manipulating the array and counting swaps, the instruction count was reduced.
+
+### What Must Stay Correct:
+- **Algorithm**: The algorithm must still find the minimum number of adjacent swaps needed to ensure no element is in its original position.
+- **Valid-Input Behavior**: The program must handle all valid inputs correctly.
+- **Output Order**: The output order must remain the same.
+- **Runtime**: The runtime must stay within 2.5% of the original.
+
+### Optimized C++ Code:
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL);
+
+    int n;
+    cin >> n;
+    vector<int> a(n);
+    for (int i = 0; i < n; ++i) {
+        cin >> a[i];
+        --a[i]; // Convert to 0-based index
+    }
+
+    int ans = 0;
+    for (int i = 0; i < n; ++i) {
+        if (a[i] == i) {
+            if (i == n - 1) {
+                swap(a[i], a[i - 1]);
+            } else {
+                swap(a[i], a[i + 1]);
+            }
+            ++ans;
+        }
+    }
+
+    cout << ans;
+    return 0;
+}
+```
+
+### Explanation of Changes:
+1. **Removed Unnecessary Functions**: The `modexp` and `readLI` functions were removed as they were not used.
+2. **Simplified Loop Logic**: The loop logic was simplified to directly count the number of swaps needed. The check for `i == n - 1` ensures that the last element is handled correctly.
+3. **Reduced Instruction Count**: By directly manipulating the array and counting swaps, the instruction count was reduced, which should lead to fewer assembly instructions.
+
+This optimized code should have a lower weighted static assembly instruction count while maintaining the required functionality and performance.

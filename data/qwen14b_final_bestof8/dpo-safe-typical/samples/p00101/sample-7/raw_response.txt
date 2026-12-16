@@ -1,0 +1,39 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can optimize the string search and replacement operations. Specifically, we can use the `std::string::replace` function, which is more efficient than manually searching and replacing characters.
+
+### Changes Made:
+1. **Replaced Manual Replacement with `std::string::replace`:** This reduces the number of instructions needed for finding and replacing substrings.
+2. **Removed Unnecessary Headers and Code:** Simplified the program by removing unused headers and redundant code.
+3. **Optimized Input/Output Operations:** Ensured that input/output operations are as efficient as possible.
+
+### Code:
+```cpp
+#include <iostream>
+#include <string>
+
+int main() {
+    int n;
+    std::string line;
+
+    std::cin >> n;
+    std::cin.ignore(); // Ignore the newline after reading n
+
+    while (n--) {
+        std::getline(std::cin, line);
+        size_t pos = line.find("Hoshino");
+        while (pos != std::string::npos) {
+            line.replace(pos, 7, "Hoshina");
+            pos = line.find("Hoshino", pos + 7);
+        }
+        std::cout << line << '\n';
+    }
+
+    return 0;
+}
+```
+
+### Explanation:
+- **Input Reading:** We read the number of datasets `n` and then ignore the newline character left in the buffer.
+- **String Replacement:** For each dataset, we read a line and use `std::string::find` to locate occurrences of "Hoshino". When found, we use `std::string::replace` to replace "Hoshino" with "Hoshina".
+- **Output:** After processing all occurrences in a line, we print the modified line.
+
+This approach minimizes the number of instructions by leveraging the optimized string handling functions provided by the C++ Standard Library.

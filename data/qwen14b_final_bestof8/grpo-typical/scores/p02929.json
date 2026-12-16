@@ -1,0 +1,201 @@
+{
+  "problem_id": "p02929",
+  "seed_count": 215.0,
+  "difftest_ready": true,
+  "assembly": "excerpts_64",
+  "candidates": [
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 590,
+      "input_tokens": 2874,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 209.0,
+      "count_reduction_percent": 2.7906976744186047,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 1.0004610080111154,
+      "paired_interval_95": [
+        0.9943244685572229,
+        1.0040644689521692
+      ],
+      "arm": "greedy",
+      "draw": 0,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 3,
+        "original_total": 3,
+        "generated_passed": 121,
+        "generated_total": 121,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 609,
+      "input_tokens": 2874,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 229.0,
+      "count_reduction_percent": -6.511627906976744,
+      "arm": "sample",
+      "draw": 1,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 3,
+        "original_total": 3,
+        "generated_passed": 121,
+        "generated_total": 121,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 581,
+      "input_tokens": 2874,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 195.0,
+      "count_reduction_percent": 9.30232558139535,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 1.0060737286236812,
+      "paired_interval_95": [
+        1.0008790588397602,
+        1.0106665430237887
+      ],
+      "arm": "sample",
+      "draw": 2,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 3,
+        "original_total": 3,
+        "generated_passed": 121,
+        "generated_total": 121,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 583,
+      "input_tokens": 2874,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p02929/sample-3/solution.cpp:8:19: error: no matching function for call to \u2018std::__cxx11::basic_string<char>::basic_string(int)\u2019\n/usr/include/c++/11/type_traits:2579:11: error: no type named \u2018type\u2019 in \u2018struct std::enable_if<false, void>\u2019\n/usr/include/c++/11/bits/basic_string.h:662:30:   required from here\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p02929/sample-3/solution.cpp: In function \u2018int main()\u2019:\n    8 |     string A(2 * N);\n      |                   ^\n 2579 |     using enable_if_t = typename enable_if<_Cond, _Tp>::type;\n      |           ^~~~~~~~~~~",
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 617,
+      "input_tokens": 2874,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p02929/sample-4/solution.cpp:8:19: error: no matching function for call to \u2018std::__cxx11::basic_string<char>::basic_string(int)\u2019\n/usr/include/c++/11/type_traits:2579:11: error: no type named \u2018type\u2019 in \u2018struct std::enable_if<false, void>\u2019\n/usr/include/c++/11/bits/basic_string.h:662:30:   required from here\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p02929/sample-4/solution.cpp: In function \u2018int main()\u2019:\n    8 |     string S(2 * N);\n      |                   ^\n 2579 |     using enable_if_t = typename enable_if<_Cond, _Tp>::type;\n      |           ^~~~~~~~~~~",
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 603,
+      "input_tokens": 2874,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p02929/sample-5/solution.cpp:8:19: error: no matching function for call to \u2018std::__cxx11::basic_string<char>::basic_string(int)\u2019\n/usr/include/c++/11/type_traits:2579:11: error: no type named \u2018type\u2019 in \u2018struct std::enable_if<false, void>\u2019\n/usr/include/c++/11/bits/basic_string.h:662:30:   required from here\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p02929/sample-5/solution.cpp: In function \u2018int main()\u2019:\n    8 |     string S(2 * N);\n      |                   ^\n 2579 |     using enable_if_t = typename enable_if<_Cond, _Tp>::type;\n      |           ^~~~~~~~~~~",
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 659,
+      "input_tokens": 2874,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 209.0,
+      "count_reduction_percent": 2.7906976744186047,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 1.0020181557406354,
+      "paired_interval_95": [
+        0.997500820104367,
+        1.004611877818003
+      ],
+      "arm": "sample",
+      "draw": 6,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 3,
+        "original_total": 3,
+        "generated_passed": 121,
+        "generated_total": 121,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 585,
+      "input_tokens": 2874,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 208.0,
+      "count_reduction_percent": 3.255813953488372,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 1.0028614590821516,
+      "paired_interval_95": [
+        0.9979686249669703,
+        1.0093906474265277
+      ],
+      "arm": "sample",
+      "draw": 7,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 3,
+        "original_total": 3,
+        "generated_passed": 121,
+        "generated_total": 121,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 716,
+      "input_tokens": 2874,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 157.0,
+      "count_reduction_percent": 26.976744186046513,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 0.9974997266080162,
+      "paired_interval_95": [
+        0.9924899787218818,
+        1.0022783054498774
+      ],
+      "arm": "sample",
+      "draw": 8,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 3,
+        "original_total": 3,
+        "generated_passed": 121,
+        "generated_total": 121,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

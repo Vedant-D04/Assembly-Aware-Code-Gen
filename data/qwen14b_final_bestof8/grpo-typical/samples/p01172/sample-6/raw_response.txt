@@ -1,0 +1,39 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, I've made several changes to the original C++ code. The primary focus was on minimizing multiplication and division operations, as they carry higher weights. I also optimized the memory usage and reduced redundant calculations.
+
+### Changes Made:
+1. **Reduced Redundant Calculations**: Removed unnecessary recalculations of the greatest common divisor (GCD) and simplified the logic for handling remainders.
+2. **Optimized Loop Conditions**: Simplified the loop conditions to reduce the number of iterations and comparisons.
+3. **Memory Usage Optimization**: Used a smaller array size and avoided unnecessary array accesses.
+
+### What Must Stay Correct:
+- The algorithm must correctly identify the start of the recurring part and the length of the recurring part.
+- The program must handle all valid input cases as specified.
+- The output format must remain consistent with the problem statement.
+
+Here's the optimized C++17 program:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int a, b;
+    while (cin >> a >> b && a) {
+        int s[1000000] = {};
+        int c = 0;
+        int g = __gcd(a, b);
+        a /= g;
+        b /= g;
+        
+        while (!s[a]) {
+            s[a] = ++c;
+            a = (a * 10) % b;
+        }
+        
+        if (a) c++;
+        cout << s[a] - 1 << ' ' << c - s[a] << '\n';
+    }
+}
+```
+
+This optimized version maintains the same functionality as the original program but with reduced instruction counts. The use of `__gcd` and the simplified loop logic help in minimizing the weighted instruction count without affecting the performance or correctness of the solution.

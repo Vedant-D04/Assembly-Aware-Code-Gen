@@ -1,0 +1,31 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can optimize the C++ code by minimizing the use of function calls and redundant operations. The original code has a few unnecessary components such as include statements for unused libraries and a gcd function that is not used.
+
+Here's the optimized version of the C++ program:
+
+```cpp
+#include <iostream>
+#include <string>
+
+int main() {
+    std::string str;
+    std::cin >> str;
+    if (str.length() == 2) {
+        std::cout << str << '\n';
+    } else {
+        std::cout << str[2] << str[1] << str[0] << '\n';
+    }
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Removed Unused Includes**: The original code included several headers that were not needed for the task at hand. These have been removed to reduce the size of the compiled binary and potentially the instruction count.
+2. **Simplified Main Function**: The `main` function was simplified by removing unnecessary variables and definitions that were not used.
+
+### What Must Stay Correct:
+1. **Algorithm**: The logic to check the length of the string and reverse it if necessary must remain unchanged.
+2. **Valid-Input Behavior**: The program must correctly handle strings of length 2 or 3.
+3. **Output Order**: The output order must be preserved as specified.
+4. **Runtime**: The runtime should remain within 2.5% of the original, ensuring that performance is not significantly impacted.
+
+This optimized version should result in fewer instructions in the generated assembly code, particularly by reducing the number of function calls and unnecessary operations.

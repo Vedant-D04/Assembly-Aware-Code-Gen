@@ -1,0 +1,38 @@
+```cpp
+#include <iostream>
+#include <vector>
+#include <unordered_map>
+#include <algorithm>
+
+using namespace std;
+
+int main() {
+    int N;
+    cin >> N;
+    vector<int> a(N);
+    for (int &x : a) {
+        cin >> x;
+    }
+
+    unordered_map<int, int> freq;
+    for (int i = 0; i < N; ++i) {
+        // Increment frequency for a[i]
+        freq[a[i] + 1]++;
+        // Decrement frequency for a[i]
+        freq[a[i] - 1]++;
+        // Do nothing for a[i]
+        freq[a[i]]++;
+    }
+
+    int max_count = 0;
+    for (const auto &pair : freq) {
+        max_count = max(max_count, pair.second);
+    }
+
+    cout << max_count / 2 << endl;
+
+    return 0;
+}
+```
+
+This C++ program reads an integer sequence from standard input, performs the allowed operations on each element to maximize the count of any integer \( X \) in the sequence, and then outputs the maximum possible count. The solution uses a hash map to keep track of the frequency of potential values after performing the operations, and then determines the maximum count. The final result is divided by 2 because each operation is counted twice in the frequency map.

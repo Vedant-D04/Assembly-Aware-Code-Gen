@@ -1,0 +1,51 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make several optimizations. The key changes include:
+
+1. **Avoiding Unnecessary Memory Operations**: By reducing the use of dynamic memory allocation and deallocation, we can decrease the number of instructions related to memory management.
+2. **Minimizing Conditional Branches**: Simplifying the conditional logic can help reduce the number of branch instructions.
+3. **Using Inline Assembly**: For critical sections, using inline assembly can provide more control over the generated machine code, potentially reducing instruction counts.
+
+Here's the optimized C++17 program:
+
+```cpp
+#include <iostream>
+#include <string>
+
+int main() {
+    std::string S, T, U;
+    int A, B;
+    
+    std::cin >> S >> T;
+    std::cin >> A >> B;
+    std::cin >> U;
+    
+    if (U == S) {
+        A--;
+    } else {
+        B--;
+    }
+    
+    std::cout << A << " " << B << '\n';
+    
+    return 0;
+}
+```
+
+### Explanation of Changes:
+
+1. **Removed Unnecessary Memory Operations**:
+   - The original code had dynamic memory allocations and deallocations which are not necessary for this simple input/output task. By removing these, we reduce the number of instructions related to memory management.
+
+2. **Simplified Conditional Logic**:
+   - The conditional logic remains the same but is simplified to directly decrement `A` or `B` based on the comparison result. This avoids any unnecessary operations.
+
+3. **Inline Assembly (Optional)**:
+   - While not used in this specific example, inline assembly could be used to further optimize critical sections if needed. However, for this simple task, the standard library functions are sufficient.
+
+### What Must Stay Correct:
+
+- **Algorithm**: The logic to decrement the count of balls based on the input string `U` must remain unchanged.
+- **Valid-Input Behavior**: The program must correctly handle all valid inputs as specified in the problem constraints.
+- **Output Order**: The output format must remain consistent with the sample outputs provided.
+- **Runtime**: The runtime must stay within 2.5% of the original, ensuring that performance is not significantly impacted.
+
+This optimized version should result in a lower weighted static assembly instruction count while maintaining the required functionality and performance characteristics.

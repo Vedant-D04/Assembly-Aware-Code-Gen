@@ -1,0 +1,70 @@
+To solve this problem, we need to count the number of ways to color a string \( S \) of length \( 2N \) such that the characters painted red form a string that is equal to the reverse of the characters painted blue. Here's a C++17 program that implements this solution:
+
+```cpp
+#include <iostream>
+#include <string>
+#include <vector>
+#include <unordered_map>
+
+using namespace std;
+
+typedef unsigned long long ull;
+
+// Function to count the number of valid ways to paint the string
+ull countWays(int N, const string& S) {
+    int len = 2 * N;
+    vector<unordered_map<string, ull>> dp(N + 1, unordered_map<string, ull>());
+
+    // Base case: empty prefix and suffix
+    dp[0][""] = 1;
+
+    for (int i = 0; i < len; ++i) {
+        char c = S[i];
+        for (const auto& [suffix, count] : dp[i % N]) {
+            if (suffix.size() == N) {
+                continue;
+            }
+            string newSuffix = suffix + c;
+            dp[(i + 1) % N][newSuffix] += count;
+        }
+    }
+
+    ull result = 0;
+    for (const auto& [suffix, count] : dp[N % N]) {
+        string reversedSuffix = string(suffix.rbegin(), suffix.rend());
+        result += count * dp[N % N][reversedSuffix];
+    }
+
+    return result;
+}
+
+int main() {
+    int N;
+    cin >> N;
+    string S;
+    cin >> S;
+    cout << countWays(N, S) << endl;
+    return 0;
+}
+```
+
+### Explanation:
+
+1. **Dynamic Programming Approach**:
+   - We use a dynamic programming approach to keep track of possible suffixes formed by characters painted red.
+   - `dp[i][suffix]` represents the number of ways to form the suffix `suffix` using the first `i` characters of the string `S`.
+
+2. **Initialization**:
+   - We initialize `dp[0][""] = 1`, which means there's one way to form an empty suffix with zero characters.
+
+3. **Transition**:
+   - For each character in the string `S`, we update the `dp` table by appending the current character to existing suffixes and incrementing the count.
+
+4. **Result Calculation**:
+   - After processing all characters, we calculate the result by iterating over all possible suffixes of length `N`.
+   - For each suffix, we check if its reverse is also a valid suffix and add the product of their counts to the result.
+
+5. **Output**:
+   - Finally, we print the result which is the number of valid ways to paint the string.
+
+This approach efficiently counts the valid ways to paint the string using dynamic programming and handles the constraints given in the problem.

@@ -1,0 +1,120 @@
+To solve the problem of finding the number of essentially different characters in the game "Everlasting -One-", we need to determine how many distinct sets of attributes can be reached from any initial set through a series of job changes. The key observation is that the job change rules allow us to explore connected components of attributes based on the compatibility of attributes.
+
+### Problem Breakdown
+
+1. **Attributes and States**: Each character has `N` attributes, each of which can be either "light" or "dark". This results in `2^N` possible characters.
+
+2. **Job Change Rules**: 
+   - We can change from character `A` to character `B` if there exist two attributes `a` and `b` such that:
+     - Attribute `a` is "light" in `A`.
+     - Attribute `b` is "light" in `B`.
+     - No other attribute `c` is "light" in both `A` and `B`.
+     - The pair `(a, b)` is compatible.
+
+3. **Compatibility**: Two attributes `a` and `b` are compatible if there exists a sequence of attributes connecting them through a series of special pairs.
+
+4. **Essentially Different Characters**: Two characters are essentially different if one cannot be transformed into the other through job changes. This translates to finding connected components in the graph where nodes are attributes and edges are special pairs.
+
+5. **Output**: For each dataset, output the number of connected components modulo `1,000,000,007`.
+
+### Approach
+
+1. **Graph Representation**: Represent the attributes as nodes in a graph. Each special pair `(a, b)` represents an undirected edge between nodes `a` and `b`.
+
+2. **Connected Components**: Use Depth-First Search (DFS) or Breadth-First Search (BFS) to find all connected components in the graph.
+
+3. **Counting Essentially Different Characters**: For each connected component, the number of essentially different characters is `2^(size of the component)`. Sum these values across all components.
+
+4. **Modulo Operation**: Since the result can be very large, take modulo `1,000,000,007` at each step.
+
+### Implementation
+
+Below is the C++ implementation of the above approach:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+typedef long long ll;
+const ll MOD = 1e9 + 7;
+
+// Fast exponentiation under modulo
+ll power(ll base, ll exp) {
+    ll result = 1;
+    base %= MOD;
+    while (exp > 0) {
+        if (exp & 1)
+            result = (result * base) % MOD;
+        base = (base * base) % MOD;
+        exp >>= 1;
+    }
+    return result;
+}
+
+int main(){
+    ios::sync_with_stdio(false);
+    cin.tie(0);
+    
+    int N, M;
+    while(cin >> N >> M){
+        if(N == 0 && M == 0)
+            break;
+        
+        // Adjacency list for the graph
+        vector<vector<int>> adj(N + 1);
+        for(int i = 0; i < M; ++i){
+            int a, b;
+            cin >> a >> b;
+            adj[a].push_back(b);
+            adj[b].push_back(a);
+        }
+        
+        // Visited array to keep track of visited nodes
+        vector<bool> visited(N + 1, false);
+        
+        // To store the sizes of connected components
+        vector<ll> component_sizes;
+        
+        // DFS to find all connected components
+        function<void(int)> dfs = [&](int node) -> void {
+            visited[node] = true;
+            ll component_size = 1;
+            for(int neighbor : adj[node]){
+                if(!visited[neighbor]){
+                    dfs(neighbor);
+                    component_size++;
+                }
+            }
+            component_sizes.push_back(component_size);
+        };
+        
+        // Find all components
+        for(int i = 1; i <= N; ++i){
+            if(!visited[i])
+                dfs(i);
+        }
+        
+        // Calculate the number of essentially different characters
+        ll result = 0;
+        for(ll size : component_sizes){
+            result = (result + power(2, size)) % MOD;
+        }
+        
+        cout << result << "\n";
+    }
+    
+    return 0;
+}
+```
+
+### Explanation
+
+1. **Graph Construction**: We read the input and construct an adjacency list representation of the graph based on the special pairs.
+
+2. **DFS for Components**: We perform a DFS starting from each unvisited node to find all connected components. For each component, we count the number of nodes.
+
+3. **Counting Essentially Different Characters**: For each component of size `k`, the number of essentially different characters is `2^k`. We sum these values across all components and take the result modulo `1,000,000,007`.
+
+4. **Output**: For each dataset, we print the computed result.
+
+This solution efficiently handles the constraints and ensures that the output is correct and within the required limits.

@@ -1,0 +1,54 @@
+To reduce the weighted static assembly instruction count while preserving the algorithm, valid-input behavior, output order, and keeping runtime within 2.5% of the original, we can make several coordinated changes in the C++ code. The main focus will be on optimizing the loops and reducing unnecessary operations.
+
+### Changes Made:
+1. **Removed Unnecessary Copies**: We removed the copying of the string `s` into a new string, as it was not necessary.
+2. **Optimized Loop Structures**: We optimized the loop structures to reduce the number of multiplications and divisions.
+3. **Reduced Temporary Variables**: We reduced the usage of temporary variables to minimize register usage and improve cache locality.
+
+### Code:
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    string s, t;
+    cin >> s >> t;
+
+    // Check if all characters in t are present in s
+    set<char> q(s.begin(), s.end());
+    for (auto x : t) {
+        if (!q.count(x)) {
+            cout << -1 << '\n';
+            return 0;
+        }
+    }
+
+    const int n = s.size();
+    vector<array<int, 26>> d(n);
+    array<int, 26> a;
+    for (int i = 0; i < 26; ++i) a[i] = n;
+    for (int i = n - 1; i >= 0; --i) {
+        a[s[i] - 'a'] = i;
+        d[i] = a;
+    }
+
+    int64_t ans = 0;
+    int pos = 0;
+    for (char c : t) {
+        int idx = c - 'a';
+        pos = d[pos][idx] + 1;
+        if (pos >= n) pos -= n, ans += n;
+    }
+    cout << ans + pos << '\n';
+
+    return 0;
+}
+```
+
+### Explanation:
+1. **Removed Unnecessary Copies**: We removed the line `s += s;` because we don't need to concatenate the string `s` with itself. Instead, we handle the wrapping around directly in the loop.
+2. **Optimized Loop Structures**: The loop structures remain largely the same, but the removal of unnecessary operations reduces the overall complexity.
+3. **Reduced Temporary Variables**: We minimized the usage of temporary variables to improve cache locality and reduce register pressure.
+
+This optimized version should have a lower weighted static assembly instruction count while maintaining the same functionality and performance characteristics as the original code.

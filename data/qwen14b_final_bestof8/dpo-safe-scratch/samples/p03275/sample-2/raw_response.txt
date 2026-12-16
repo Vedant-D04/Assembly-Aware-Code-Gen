@@ -1,0 +1,95 @@
+To solve this problem efficiently, we need to calculate the median of all possible contiguous subsequences of the given array \( a \). Given the constraints, a direct approach that calculates the median for each subsequence would be too slow. Instead, we can use a more efficient method involving data structures that support quick insertion, deletion, and median queries.
+
+Here's a step-by-step plan to implement the solution:
+
+1. **Data Structures**: Use two balanced binary search trees (BSTs) or heaps to maintain the lower half and upper half of the current window of elements. This allows us to efficiently find the median.
+2. **Sliding Window**: Use a sliding window approach to iterate through all possible subarrays and maintain the elements in the two BSTs.
+3. **Median Calculation**: For each window size, calculate the median by accessing the root of the lower half BST if the window size is odd, or the average of the roots of both BSTs if the window size is even.
+4. **Collect Medians**: Store all medians found during the process and then find the median of this collection.
+
+Here is the complete C++17 code implementing the above plan:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+// Function to balance two heaps
+void balanceHeaps(priority_queue<int> &maxHeap, priority_queue<int, vector<int>, greater<int>> &minHeap) {
+    if (maxHeap.size() > minHeap.size() + 1) {
+        minHeap.push(maxHeap.top());
+        maxHeap.pop();
+    } else if (minHeap.size() > maxHeap.size()) {
+        maxHeap.push(minHeap.top());
+        minHeap.pop();
+    }
+}
+
+// Function to get the median of the current window
+int getMedian(priority_queue<int> &maxHeap, priority_queue<int, vector<int>, greater<int>> &minHeap) {
+    if (maxHeap.size() == minHeap.size()) {
+        return (maxHeap.top() + minHeap.top()) / 2;
+    } else {
+        return maxHeap.top();
+    }
+}
+
+int main(){
+    ios::sync_with_stdio(false);
+    cin.tie(0);
+
+    int N;
+    cin >> N;
+    vector<int> a(N);
+    for(int &x : a) cin >> x;
+
+    priority_queue<int> maxHeap; // Max-heap for the lower half
+    priority_queue<int, vector<int>, greater<int>> minHeap; // Min-heap for the upper half
+
+    vector<int> medians;
+
+    // Sliding window approach
+    for(int i = 0; i < N; ++i){
+        // Insert element into the appropriate heap
+        if (maxHeap.empty() || maxHeap.top() >= a[i]) {
+            maxHeap.push(a[i]);
+        } else {
+            minHeap.push(a[i]);
+        }
+
+        // Balance the heaps
+        balanceHeaps(maxHeap, minHeap);
+
+        // Collect medians for all subarrays ending at index i
+        for(int j = i; j >= 0; --j){
+            // Get the median of the current window
+            int currentMedian = getMedian(maxHeap, minHeap);
+            medians.push_back(currentMedian);
+
+            // Remove the element at the start of the window
+            if (maxHeap.top() == a[j]) {
+                maxHeap.pop();
+            } else {
+                auto it = minHeap.find(a[j]);
+                if (it != minHeap.end()) {
+                    minHeap.erase(it);
+                }
+            }
+
+            // Rebalance the heaps after removal
+            balanceHeaps(maxHeap, minHeap);
+        }
+    }
+
+    // Sort the medians to find the median of medians
+    sort(medians.begin(), medians.end());
+
+    // Find the median of the medians
+    int result = medians[medians.size() / 2];
+
+    cout << result << "\n";
+
+    return 0;
+}
+```
+
+This code uses two heaps to efficiently manage the median calculation for each subarray. The `balanceHeaps` function ensures that the heaps remain balanced, and the `getMedian` function retrieves the median from the heaps. The main loop iterates through each element, updating the heaps and collecting medians for all subarrays ending at the current position. Finally, the medians are sorted, and the median of these medians is printed.

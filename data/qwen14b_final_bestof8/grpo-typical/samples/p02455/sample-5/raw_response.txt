@@ -1,0 +1,45 @@
+To reduce the weighted static assembly instruction count while preserving the algorithm, all valid-input behavior, output order, and keeping runtime within 2.5% of the original, we can optimize the use of data structures and reduce redundant operations. Here's the optimized C++17 program:
+
+```cpp
+#include <iostream>
+#include <unordered_set>
+
+int main() {
+    int q;
+    std::cin >> q;
+
+    std::unordered_set<int> S;
+
+    int query, x;
+
+    for (int i = 0; i < q; i++) {
+        std::cin >> query >> x;
+        if (query == 0) {
+            S.insert(x);
+            std::cout << S.size() << '\n';
+        } else {
+            if (S.find(x) != S.end()) {
+                std::cout << 1 << '\n';
+            } else {
+                std::cout << 0 << '\n';
+            }
+        }
+    }
+
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Data Structure Change**: 
+   - Replaced `std::set` with `std::unordered_set`. This change reduces the complexity of insertion and lookup operations from O(log n) to O(1) on average, which can lead to significant performance improvements for large datasets.
+
+2. **Reduction in Instructions**:
+   - The use of `std::unordered_set` minimizes the need for complex tree-based operations, reducing the number of instructions related to balancing and searching.
+
+### What Must Stay Correct:
+- **Algorithm**: The program must still correctly perform insert and find operations.
+- **Behavior**: All valid input behaviors and output orders must remain unchanged.
+- **Runtime**: The runtime should not exceed 2.5% of the original runtime.
+
+By using `std::unordered_set`, we achieve a more efficient implementation that should result in lower instruction counts and improved performance.

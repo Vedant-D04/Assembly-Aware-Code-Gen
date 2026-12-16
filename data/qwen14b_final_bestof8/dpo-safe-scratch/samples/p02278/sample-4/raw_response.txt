@@ -1,0 +1,78 @@
+To solve the "Minimum Cost Sort" problem, we need to sort the array in ascending order while minimizing the total cost of swaps. The cost of swapping two elements \(w_i\) and \(w_j\) is \(w_i + w_j\).
+
+### Approach
+1. **Sorting**: First, sort the array to determine the correct positions of the elements.
+2. **Greedy Strategy**: To minimize the cost, we should always swap the smallest available element that needs to be moved. This is because swapping smaller elements will contribute less to the total cost compared to swapping larger elements.
+
+### Steps
+1. **Input Reading**: Read the number of elements \(n\) and the array \(w\).
+2. **Sorting**: Sort the array to get the target positions of each element.
+3. **Simulation**: Use a greedy approach to simulate the sorting process:
+   - For each element in the original array, if it is not in the correct position, find the smallest element in the unsorted portion that can be swapped to place the current element in its correct position.
+   - Update the total cost accordingly.
+4. **Output**: Print the total cost.
+
+Here is the complete C++17 program implementing the above approach:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+    vector<int> w(n);
+    for (int i = 0; i < n; ++i) {
+        cin >> w[i];
+    }
+
+    // Create a sorted copy of the array
+    vector<int> sorted_w = w;
+    sort(sorted_w.begin(), sorted_w.end());
+
+    // Create a mapping from value to its index in the sorted array
+    vector<int> index_map(10001, -1); // Since 0 <= w_i <= 10^4
+    for (int i = 0; i < n; ++i) {
+        index_map[sorted_w[i]] = i;
+    }
+
+    long long total_cost = 0;
+
+    // Iterate over the array and make swaps to sort it
+    for (int i = 0; i < n; ++i) {
+        if (w[i] != sorted_w[i]) {
+            // Find the smallest element that needs to be swapped
+            int min_value = 10001;
+            int min_index = -1;
+            for (int j = i; j < n; ++j) {
+                if (index_map[w[j]] < index_map[w[i]] && w[j] < min_value) {
+                    min_value = w[j];
+                    min_index = j;
+                }
+            }
+
+            // Swap the found element with the current element
+            swap(w[i], w[min_index]);
+            // Update the cost
+            total_cost += w[i] + w[min_index];
+        }
+    }
+
+    cout << total_cost << endl;
+
+    return 0;
+}
+```
+
+### Explanation
+1. **Input Reading**: We read the number of elements \(n\) and the array \(w\).
+2. **Sorting**: We create a sorted version of the array `sorted_w` and map each element to its index in the sorted array using `index_map`.
+3. **Simulation**:
+   - For each element in the original array, if it is not in the correct position, we find the smallest element in the unsorted portion that can be swapped to place the current element in its correct position.
+   - We update the total cost by adding the sum of the two elements being swapped.
+4. **Output**: Finally, we print the total cost.
+
+This approach ensures that we always make the most cost-effective swaps, leading to the minimum total cost for sorting the array.

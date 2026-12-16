@@ -1,0 +1,40 @@
+```cpp
+#include <iostream>
+#include <string>
+#include <cmath>
+
+int convertToDecimal(const std::string& str, int base) {
+    int result = 0;
+    for (char ch : str) {
+        if ('0' <= ch && ch <= '9') {
+            result = result * base + (ch - '0');
+        } else {
+            result = result * base + (ch - 'A' + 10);
+        }
+    }
+    return result;
+}
+
+int countTrailingZeros(int n, int m) {
+    int count = 0;
+    for (int i = n; i <= m; i *= n) {
+        count += m / i;
+    }
+    return count;
+}
+
+int main() {
+    int n, m;
+    std::string mStr;
+    while (std::cin >> n >> mStr) {
+        if (n == 0 && mStr == "0") {
+            break;
+        }
+        m = convertToDecimal(mStr, n);
+        std::cout << countTrailingZeros(n, m) << std::endl;
+    }
+    return 0;
+}
+```
+
+This C++ program reads multiple data sets from the standard input, where each data set consists of a base \( N \) and a number \( M \) represented in base \( N \). The program converts \( M \) from base \( N \) to a decimal number and then calculates the number of trailing zeros in the factorial of \( M \) when represented in base \( N \). The result is printed for each data set until a line with two zeros is encountered, which signifies the end of the input.

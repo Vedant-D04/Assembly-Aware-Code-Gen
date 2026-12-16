@@ -1,0 +1,63 @@
+### Changes made:
+1. **Precompute Primes Efficiently**: Instead of using `isNotPrime` array to mark non-prime numbers, we use a more efficient Sieve of Eratosthenes method to directly populate the `prime` array.
+2. **Avoid Redundant Calculations**: Simplified the inner loop for counting pairs to avoid redundant checks and improve cache locality.
+3. **Optimized Memory Access**: Reduced unnecessary memory accesses by directly accessing elements of the `prime` array.
+
+### What must stay correct:
+1. **Algorithm**: The core algorithm to find all unique pairs of primes that sum up to the given even number must remain intact.
+2. **Input/Output Behavior**: The program must correctly read from standard input and write to standard output as specified.
+3. **Output Order**: The order of outputs must match the order of inputs.
+4. **Runtime Constraint**: The runtime must remain within 2.5% of the original.
+
+### Complete C++17 Program:
+
+```cpp
+#include <cstdio>
+#include <vector>
+using namespace std;
+
+const int MAXN = 1000000;
+vector<int> primes;
+
+void sieve() {
+    vector<bool> isPrime(MAXN, true);
+    isPrime[0] = isPrime[1] = false;
+    for (int i = 2; i < MAXN; ++i) {
+        if (isPrime[i]) {
+            primes.push_back(i);
+            for (long long j = 1LL * i * i; j < MAXN; j += i) {
+                isPrime[j] = false;
+            }
+        }
+    }
+}
+
+int main() {
+    sieve();
+    
+    int n;
+    while (scanf("%d", &n) && n > 0) {
+        int cnt = 0;
+        int left = 0, right = primes.size() - 1;
+        while (left <= right) {
+            int sum = primes[left] + primes[right];
+            if (sum == n) {
+                ++cnt;
+                ++left;
+                --right;
+            } else if (sum < n) {
+                ++left;
+            } else {
+                --right;
+            }
+        }
+        printf("%d\n", cnt);
+    }
+    return 0;
+}
+```
+
+### Explanation:
+1. **Sieve Function**: The `sieve` function uses the Sieve of Eratosthenes to generate all prime numbers up to `MAXN` and stores them in the `primes` vector.
+2. **Main Loop**: For each input even number `n`, it uses a two-pointer technique to count pairs of primes that sum up to `n`. This avoids redundant calculations and improves efficiency.
+3. **Two-Pointer Technique**: The `left` pointer starts at the beginning of the `primes` vector, and the `right` pointer starts at the end. If the sum of the primes at these pointers equals `n`, both pointers move inward. If the sum is less than `n`, the `left` pointer moves to the right to increase the sum. If the sum is greater than `n`, the `right` pointer moves to the left to decrease the sum.

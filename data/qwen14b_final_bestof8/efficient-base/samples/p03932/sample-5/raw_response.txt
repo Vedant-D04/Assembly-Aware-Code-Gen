@@ -1,0 +1,46 @@
+To solve this problem efficiently, we need to calculate the maximum number of souvenirs Sigma and Sugim can collect given their movement constraints. The key observation here is that they can only make \(H + W - 2\) moves, which means they will visit every cell in the grid exactly once. Therefore, the problem reduces to finding the sum of all the souvenirs in the grid.
+
+Here's the C++17 program to achieve this:
+
+```cpp
+#include <iostream>
+#include <vector>
+
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int H, W;
+    cin >> H >> W;
+
+    long long totalSouvenirs = 0;
+    for (int i = 0; i < H; ++i) {
+        for (int j = 0; j < W; ++j) {
+            int a;
+            cin >> a;
+            totalSouvenirs += a;
+        }
+    }
+
+    cout << totalSouvenirs << '\n';
+
+    return 0;
+}
+```
+
+### Explanation:
+
+1. **Input Handling**:
+   - We read the dimensions \(H\) and \(W\) of the grid.
+   - We then read each cell value \(a_{i, j}\) and accumulate it into `totalSouvenirs`.
+
+2. **Efficiency Considerations**:
+   - We use `ios::sync_with_stdio(false)` and `cin.tie(nullptr)` to speed up input/output operations.
+   - We avoid unnecessary containers and copies by directly reading and accumulating the values.
+
+3. **Output**:
+   - Finally, we print the accumulated `totalSouvenirs` which represents the maximum number of souvenirs they can collect.
+
+This approach ensures that we are reading and processing the input in the most efficient manner possible, adhering to the constraints provided.

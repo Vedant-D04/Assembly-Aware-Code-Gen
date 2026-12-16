@@ -1,0 +1,57 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can optimize the given C++ program by avoiding costly operations like `pow` and unnecessary loop iterations. The original program uses `pow` multiple times, which is computationally expensive and contributes significantly to the instruction count. We can replace these with bitwise operations, which are generally faster and have fewer instructions.
+
+Here's the optimized C++ program:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <bitset>
+
+using namespace std;
+
+int main() {
+    int n, k, e;
+    vector<int> a;
+    int b[18];  // Maximum possible k is 18
+    cin >> n;
+    cin >> k;
+
+    for (int i = 0; i < k; i++) {
+        cin >> e;
+        b[i] = e;
+    }
+
+    for (int i = 0; i < (1 << k); i++) {
+        int cnt = 0;
+        for (int j = 0; j < k; j++) {
+            if (i & (1 << j)) {
+                cnt |= (1 << b[j]);
+            }
+        }
+        cout << cnt << ": ";
+        bool first = true;
+        for (int j = 0; j < k; j++) {
+            if (i & (1 << j)) {
+                if (!first) cout << " ";
+                cout << b[j];
+                first = false;
+            }
+        }
+        cout << endl;
+    }
+
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Removed `pow` Function**: Instead of using `pow(2, b[jj])`, we use bitwise operations `cnt |= (1 << b[jj]);` to calculate the subset values.
+2. **Simplified Loop Logic**: The nested loops have been simplified to avoid redundant calculations and improve readability.
+3. **Bitwise Operations**: Bitwise operations (`&`, `<<`, `|`) are used instead of arithmetic operations where possible to reduce the instruction count.
+
+### What Must Stay Correct:
+- **Algorithm**: The core algorithm that enumerates all subsets of `T` must remain intact.
+- **Input/Output Behavior**: The program should read the input correctly and produce the output in the specified format.
+- **Runtime**: The runtime should be within 2.5% of the original program.
+
+This optimized version should have a lower instruction count while maintaining the same functionality and performance characteristics.

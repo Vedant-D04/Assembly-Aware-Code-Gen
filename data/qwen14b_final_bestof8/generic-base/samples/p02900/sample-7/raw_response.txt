@@ -1,0 +1,59 @@
+To solve this problem efficiently, we need to find the maximum number of coprime divisors of two given numbers \( A \) and \( B \). The key insight is that the number of such divisors is equal to the number of distinct prime factors of the greatest common divisor (GCD) of \( A \) and \( B \).
+
+Here's the step-by-step approach:
+
+1. **Compute the GCD**: Calculate the greatest common divisor of \( A \) and \( B \).
+2. **Prime Factorization**: Determine the distinct prime factors of the GCD.
+3. **Count Distinct Primes**: The number of distinct prime factors is the answer.
+
+Given the constraints (\( A, B \leq 10^{12} \)), efficient computation of the GCD and prime factorization is crucial. We'll use the Euclidean algorithm for GCD and trial division for prime factorization up to the square root of the GCD.
+
+Here's the complete C++ implementation:
+
+```cpp
+#include <iostream>
+#include <cmath>
+
+long long gcd(long long a, long long b) {
+    while (b != 0) {
+        long long t = b;
+        b = a % b;
+        a = t;
+    }
+    return a;
+}
+
+int countDistinctPrimes(long long n) {
+    int count = 0;
+    if (n % 2 == 0) {
+        count++;
+        while (n % 2 == 0) n /= 2;
+    }
+    for (long long i = 3; i <= std::sqrt(n); i += 2) {
+        if (n % i == 0) {
+            count++;
+            while (n % i == 0) n /= i;
+        }
+    }
+    if (n > 2) count++;
+    return count;
+}
+
+int main() {
+    long long A, B;
+    std::cin >> A >> B;
+    
+    long long g = gcd(A, B);
+    std::cout << countDistinctPrimes(g) << std::endl;
+    
+    return 0;
+}
+```
+
+### Explanation:
+
+- **GCD Calculation**: The `gcd` function uses the Euclidean algorithm, which is efficient and works well within the given constraints.
+- **Prime Factorization**: The `countDistinctPrimes` function first checks for the smallest prime factor (2) and then iterates over odd numbers up to the square root of \( n \) to find other prime factors. If \( n \) is still greater than 2 after the loop, it means \( n \) itself is a prime number.
+- **Efficiency**: This approach ensures minimal operations and avoids unnecessary computations, making it suitable for large inputs.
+
+This solution should compile to a low-weight static assembly instruction count with GCC -O3, as it minimizes complex operations and branches.

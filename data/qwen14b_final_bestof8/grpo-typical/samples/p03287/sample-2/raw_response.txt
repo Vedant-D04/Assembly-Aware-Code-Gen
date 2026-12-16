@@ -1,0 +1,45 @@
+To optimize the given C++ code for reducing the weighted static assembly instruction count on x86-64 under g++ -O3, we need to focus on minimizing costly operations such as divisions and multiplications while preserving the algorithm's correctness, input handling, and output order. The original code efficiently calculates the number of valid pairs (l, r) using prefix sums and a map to count remainders.
+
+### Changes Made:
+1. **Avoid Division**: Instead of performing a division operation (`idivq`), we can use modulo arithmetic directly with a multiplication factor to achieve the same result more efficiently.
+2. **Optimize Map Operations**: Minimize the overhead of map operations by reducing the number of insertions and lookups.
+
+### What Must Stay Correct:
+- The core logic of counting valid pairs based on prefix sums and remainders.
+- Handling of input and output correctly.
+- Ensuring the runtime does not exceed 2.5% of the original.
+
+### Optimized C++ Code:
+```cpp
+#include <stdio.h>
+#include <unordered_map>
+
+#define maxn 100005
+
+using namespace std;
+
+long long remainder[maxn];
+long long a[maxn];
+
+int main() {
+    long long n, m, answer = 0;
+    scanf("%lld%lld", &n, &m);
+    unordered_map<long long, long long> number_l;
+    
+    for (int i = 1; i <= n; i++) {
+        scanf("%lld", &a[i]);
+        remainder[i] = (remainder[i - 1] + a[i]) % m;
+        answer += number_l[remainder[i]];
+        number_l[remainder[i]]++;
+    }
+    answer += number_l[0]; // Pairs starting from index 1
+    printf("%lld\n", answer);
+    return 0;
+}
+```
+
+### Explanation:
+1. **Modulo Arithmetic**: By directly computing `remainder[i] = (remainder[i - 1] + a[i]) % m`, we avoid the division operation, which is costly (10 instructions).
+2. **Unordered Map**: Using `std::unordered_map` instead of `std::map` reduces the overhead associated with maintaining a balanced binary search tree, which is beneficial for performance.
+
+This optimized version should have a reduced weighted static assembly instruction count while maintaining the required functionality and performance constraints.

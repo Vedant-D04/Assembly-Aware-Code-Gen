@@ -1,0 +1,52 @@
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int q;
+    cin >> q;
+
+    set<int> S;
+
+    while (q--) {
+        int op;
+        cin >> op;
+        if (op == 0) {
+            int x;
+            cin >> x;
+            S.insert(x);
+            cout << S.size() << '\n';
+        } else if (op == 1) {
+            int x;
+            cin >> x;
+            cout << (S.count(x) ? 1 : 0) << '\n';
+        } else if (op == 2) {
+            int x;
+            cin >> x;
+            S.erase(x);
+        } else if (op == 3) {
+            int L, R;
+            cin >> L >> R;
+            auto it1 = S.lower_bound(L);
+            auto it2 = S.upper_bound(R);
+            for (auto it = it1; it != it2; ++it) {
+                cout << *it << '\n';
+            }
+        }
+    }
+
+    return 0;
+}
+```
+
+This program reads a sequence of operations from standard input and performs them on a set of integers `S`. It uses the `set` data structure from the C++ Standard Library to efficiently manage the set of integers and handle the operations:
+
+1. **Insert Operation**: Inserts an integer into the set and prints the size of the set.
+2. **Find Operation**: Checks if an integer is in the set and prints `1` if it is, otherwise `0`.
+3. **Delete Operation**: Removes an integer from the set.
+4. **Dump Operation**: Prints all integers in the set within a specified range `[L, R]` in ascending order.
+
+The program uses `ios::sync_with_stdio(false)` and `cin.tie(nullptr)` for faster input/output operations. It also uses `'\n'` instead of `endl` to avoid unnecessary flushing of the output buffer. The `set` data structure provides logarithmic time complexity for insertion, deletion, and search operations, making it suitable for handling up to 200,000 operations efficiently.

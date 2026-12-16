@@ -1,0 +1,30 @@
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+bool isRightTriangle(int a, int b, int c) {
+    std::vector<int> sides = {a, b, c};
+    std::sort(sides.begin(), sides.end());
+    return (sides[0] * sides[0] + sides[1] * sides[1] == sides[2] * sides[2]);
+}
+
+int main() {
+    int N;
+    std::cin >> N;
+    
+    for (int i = 0; i < N; ++i) {
+        int a, b, c;
+        std::cin >> a >> b >> c;
+        if (isRightTriangle(a, b, c)) {
+            std::cout << "YES\n";
+        } else {
+            std::cout << "NO\n";
+        }
+    }
+    
+    return 0;
+}
+```
+
+This C++17 program reads the number of data sets and then processes each data set to determine if the given sides form a right triangle. It uses the Pythagorean theorem to check if the square of the longest side is equal to the sum of the squares of the other two sides. If this condition is met, it prints "YES"; otherwise, it prints "NO".

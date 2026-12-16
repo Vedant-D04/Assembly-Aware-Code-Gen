@@ -1,0 +1,34 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can optimize the string search and replacement logic. Specifically, we can use `std::string::replace` instead of manually iterating and modifying the string, which should lead to fewer instructions.
+
+Changes made:
+1. Replaced the manual search and replace logic with `std::string::replace`.
+2. Removed unnecessary headers and variables.
+
+Here's the optimized C++17 program:
+
+```cpp
+#include <iostream>
+#include <string>
+
+int main() {
+    int n;
+    std::string buf;
+
+    std::cin >> n;
+    std::getline(std::cin, buf); // Read the newline left after reading the integer
+
+    for(int i = 0; i < n; ++i) {
+        std::getline(std::cin, buf);
+        size_t pos = buf.find("Hoshino");
+        while(pos != std::string::npos) {
+            buf.replace(pos, 7, "Hoshina");
+            pos = buf.find("Hoshino", pos + 7);
+        }
+        std::cout << buf << '\n';
+    }
+
+    return 0;
+}
+```
+
+This version of the program should have fewer instructions in the generated assembly, particularly due to the use of `std::string::replace`, which is likely implemented more efficiently in terms of instruction count compared to manual iteration and character replacement. The algorithm, valid-input behavior, and output order are preserved, and the runtime should remain within 2.5% of the original.

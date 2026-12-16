@@ -1,0 +1,43 @@
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+using namespace std;
+
+const int MOD = 1e9 + 7;
+
+int main() {
+    long long N, A, B;
+    cin >> N >> A >> B;
+    vector<long long> S(N);
+    for (long long &s : S) {
+        cin >> s;
+    }
+
+    long long count = 0;
+    for (int i = 0; i <= N; ++i) {
+        bool valid = true;
+        for (int j = 0; j < i; ++j) {
+            if (S[j] + A > S[i]) {
+                valid = false;
+                break;
+            }
+        }
+        for (int j = i + 1; j < N; ++j) {
+            if (S[j] - B < S[i]) {
+                valid = false;
+                break;
+            }
+        }
+        if (valid) {
+            count = (count + 1) % MOD;
+        }
+    }
+
+    cout << count << endl;
+    return 0;
+}
+```
+
+This C++17 program reads the input values for \( N \), \( A \), \( B \), and the sorted list of integers \( S \). It then iterates over all possible ways to split the set into two subsets \( X \) and \( Y \) and checks if the conditions on the absolute differences are satisfied. If they are, it increments the count of valid splits. Finally, it outputs the count modulo \( 10^9 + 7 \).

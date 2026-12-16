@@ -1,0 +1,79 @@
+To solve this problem, we need to determine the number of ways to invert the colors of the squares such that all squares become white. The key observation is that each inversion affects a range of squares, and we need to ensure that each square is inverted exactly once over the course of N operations.
+
+Here's a step-by-step approach to solve the problem:
+
+1. **Understand the Inversion Operation**: 
+   - When you invert the colors of squares between two indices \(i\) and \(j\), each square in the range \([i, j]\) changes its color.
+   - Each square must be involved in exactly one inversion operation.
+
+2. **Count the Number of Black Squares**:
+   - For all squares to become white, the total number of inversions must be even because each black square needs to be flipped an odd number of times to become white.
+
+3. **Dynamic Programming Approach**:
+   - Use dynamic programming to count the number of valid ways to perform the inversions.
+   - Let `dp[i][j]` represent the number of ways to make the first `i` squares white using `j` inversions.
+   - Transition between states based on whether the current square is black or white.
+
+4. **Modulo Arithmetic**:
+   - Since the result can be very large, use modulo \(10^9 + 7\) to keep the numbers manageable.
+
+Here is the complete C++ program implementing the above logic:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <string>
+
+using namespace std;
+
+const int MOD = 1e9 + 7;
+
+int main() {
+    int N;
+    cin >> N;
+    string S;
+    cin >> S;
+
+    // Count the number of black squares
+    int black_count = 0;
+    for (char c : S) {
+        if (c == 'B') {
+            black_count++;
+        }
+    }
+
+    // If the number of black squares is odd, it's impossible to make all squares white
+    if (black_count % 2 != 0) {
+        cout << 0 << endl;
+        return 0;
+    }
+
+    // Initialize dp table
+    vector<vector<int>> dp(2 * N + 1, vector<int>(N + 1, 0));
+    dp[0][0] = 1; // Base case: 1 way to have 0 black squares with 0 inversions
+
+    // Fill the dp table
+    for (int i = 1; i <= 2 * N; ++i) {
+        for (int j = 0; j <= min(i / 2, N); ++j) {
+            dp[i][j] = dp[i - 1][j];
+            if (i >= 2 && j > 0) {
+                dp[i][j] = (dp[i][j] + dp[i - 2][j - 1]) % MOD;
+            }
+        }
+    }
+
+    // The answer is the number of ways to make all squares white with exactly N/2 inversions
+    cout << dp[2 * N][N / 2] << endl;
+
+    return 0;
+}
+```
+
+### Explanation:
+- **Base Case**: `dp[0][0] = 1` means there's one way to have zero black squares with zero inversions.
+- **Transition**: For each position `i`, we consider two cases:
+  - Not inverting the current square: `dp[i][j] = dp[i - 1][j]`.
+  - Inverting the current square (if possible): `dp[i][j] = (dp[i][j] + dp[i - 2][j - 1]) % MOD`.
+- **Final Answer**: The result is stored in `dp[2 * N][N / 2]`, which represents the number of ways to make all squares white using exactly `N` inversions.
+
+This approach efficiently calculates the number of valid ways to invert the colors of the squares using dynamic programming, ensuring that the solution is computed within the constraints.

@@ -1,0 +1,44 @@
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+using namespace std;
+
+const int MOD = 1e9 + 7;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(0);
+
+    int N, T;
+    cin >> N >> T;
+
+    vector<int> D(N);
+    for (int i = 0; i < N; ++i) {
+        cin >> D[i];
+    }
+
+    // Sort the difficulties
+    sort(D.begin(), D.end());
+
+    // DP array to store the number of ways to reach each stage
+    vector<int> dp(N, 0);
+    dp[0] = 1;
+
+    for (int i = 1; i < N; ++i) {
+        for (int j = 0; j <= T && i - j >= 0; ++j) {
+            if (D[i - j] <= D[i]) {
+                break;
+            }
+            dp[i] = (dp[i] + dp[i - j - 1]) % MOD;
+        }
+    }
+
+    cout << dp[N - 1] << '\n';
+
+    return 0;
+}
+```
+
+This program reads the input values, sorts the difficulty levels, and uses dynamic programming to calculate the number of valid ways to play all stages while adhering to the given constraints. The result is printed modulo \(1,000,000,007\).

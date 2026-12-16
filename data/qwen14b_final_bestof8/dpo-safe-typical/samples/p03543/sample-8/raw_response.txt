@@ -1,0 +1,42 @@
+To optimize the given C++ program for better performance on x86-64 architecture using g++ -O3, we need to focus on reducing the number of instructions without changing the logic or introducing any extra work on the hot paths. The original code already performs well, but let's see if we can further optimize it.
+
+### Changes Made:
+1. **Removed Unnecessary Operations**: The original code uses `string` for input, which involves additional operations compared to directly reading into an integer.
+2. **Direct Integer Comparison**: By reading the input directly into an integer, we avoid the overhead of string manipulation and comparison operations.
+3. **Simplified Logic**: The logic remains the same, but the direct integer handling should result in fewer instructions.
+
+### What Must Stay Correct:
+- **Algorithm**: The logic to check if there are three or more consecutive identical digits must remain unchanged.
+- **Input/Output Behavior**: The program must correctly read a 4-digit integer and print "Yes" if the integer is good, otherwise "No".
+- **Runtime**: The runtime must stay within 2.5% of the original.
+
+### Optimized C++ Program:
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    int d1 = n / 1000;
+    int d2 = (n / 100) % 10;
+    int d3 = (n / 10) % 10;
+    int d4 = n % 10;
+
+    if (d1 == d2 && d2 == d3 || d2 == d3 && d3 == d4) {
+        cout << "Yes" << '\n';
+    } else {
+        cout << "No" << '\n';
+    }
+
+    return 0;
+}
+```
+
+### Explanation:
+- **Input Handling**: The input is now directly read into an integer `n`, avoiding the use of `string`.
+- **Digit Extraction**: The digits are extracted using integer division and modulo operations, which are more efficient than string indexing.
+- **Comparison Logic**: The comparison logic remains the same, checking for three consecutive identical digits.
+
+This optimized version should have a lower static instruction count while maintaining the same functionality and performance characteristics.

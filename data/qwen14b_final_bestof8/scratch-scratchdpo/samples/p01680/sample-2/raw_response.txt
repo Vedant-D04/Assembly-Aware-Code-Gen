@@ -1,0 +1,71 @@
+To solve the problem of finding the number of essentially different characters in the game "Everlasting -One-", we need to understand the concept of connected components in graph theory. Each character can be represented as a node in a graph, and there is an edge between two nodes if one character can be transformed into the other using a job change. The number of essentially different characters is equal to the number of connected components in this graph.
+
+Here's the step-by-step approach to solve the problem:
+
+1. **Graph Representation**: Represent the attributes and their relationships using a graph. Each attribute is a node, and each special pair \((a, b)\) is an undirected edge between nodes \(a\) and \(b\).
+
+2. **Connected Components**: Use Depth-First Search (DFS) to find all connected components in the graph. Each connected component represents a set of attributes that can be transformed into each other.
+
+3. **Counting Characters**: For each connected component, calculate the number of possible characters. If a connected component has \(k\) nodes, then there are \(2^k\) possible characters (since each attribute can be either light or dark).
+
+4. **Modulo Operation**: Since the result can be very large, take the result modulo \(1,000,000,007\).
+
+Here is the complete C++ program to implement the above solution:
+
+```cpp
+#include <cstdio>
+#include <vector>
+
+using namespace std;
+
+const int MOD = 1000000007;
+
+void dfs(int u, vector<vector<int>> &adj, vector<bool> &visited) {
+    visited[u] = true;
+    for (int v : adj[u]) {
+        if (!visited[v]) {
+            dfs(v, adj, visited);
+        }
+    }
+}
+
+int main() {
+    int N, M;
+    while (scanf("%d %d", &N, &M) == 2 && N != 0 && M != 0) {
+        vector<vector<int>> adj(N + 1);
+        for (int i = 0; i < M; ++i) {
+            int a, b;
+            scanf("%d %d", &a, &b);
+            adj[a].push_back(b);
+            adj[b].push_back(a);
+        }
+
+        vector<bool> visited(N + 1, false);
+        int components = 0;
+        for (int i = 1; i <= N; ++i) {
+            if (!visited[i]) {
+                dfs(i, adj, visited);
+                components++;
+            }
+        }
+
+        long long result = 1;
+        for (int i = 0; i < components; ++i) {
+            result = (result * 2) % MOD;
+        }
+
+        printf("%lld\n", result);
+    }
+    return 0;
+}
+```
+
+### Explanation:
+
+- **Graph Construction**: We construct an adjacency list `adj` to represent the graph where each attribute is a node and each special pair is an edge.
+  
+- **DFS for Connected Components**: We use DFS to traverse the graph and mark all nodes in a connected component as visited. Each time we start a DFS from an unvisited node, we increment the count of connected components.
+
+- **Calculating the Result**: For each connected component, we multiply the current result by 2 (since each attribute can be either light or dark) and take the result modulo \(1,000,000,007\).
+
+- **Input/Output**: The program reads multiple datasets until it encounters two zeroes, processes each dataset, and prints the result for each dataset.

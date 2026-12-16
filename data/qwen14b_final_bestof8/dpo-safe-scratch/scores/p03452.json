@@ -1,0 +1,302 @@
+{
+  "problem_id": "p03452",
+  "seed_count": 581.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 205,
+      "input_tokens": 728,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 253.0,
+      "count_reduction_percent": 56.454388984509464,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 1.0026426472748118,
+      "paired_interval_95": [
+        0.9977929513948912,
+        1.0084703118959528
+      ],
+      "arm": "greedy",
+      "draw": 0,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 5,
+        "original_total": 5,
+        "generated_passed": 66,
+        "generated_total": 74,
+        "generated_excluded": 1,
+        "passes_originals": true,
+        "passes_generated": false,
+        "first_failure": {
+          "test": "generated-003",
+          "status": "ok",
+          "input_excerpt": "4 3\n2 1 1\n3 3 5\n2 4 2\n",
+          "expected_excerpt": "No\n",
+          "actual_excerpt": "Yes\n"
+        }
+      }
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 357,
+      "input_tokens": 728,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 760,
+      "weighted_instruction_count": 841.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "No\n",
+          "expected_excerpt": "Yes\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.285331,
+          "child_cpu_ms": 2.2459999999924207
+        },
+        {
+          "number": 3,
+          "status": "sample_pass",
+          "wall_ms": 4.217563,
+          "child_cpu_ms": 2.226999999999535
+        },
+        {
+          "number": 4,
+          "status": "sample_fail",
+          "actual_excerpt": "Yes\n",
+          "expected_excerpt": "No\n"
+        },
+        {
+          "number": 5,
+          "status": "sample_pass",
+          "wall_ms": 4.257225,
+          "child_cpu_ms": 2.231999999990464
+        }
+      ],
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 276,
+      "input_tokens": 728,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p03452/sample-2/solution.cpp: In lambda function:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p03452/sample-2/solution.cpp:12:38: error: use of \u2018find\u2019 before deduction of \u2018auto\u2019\n   12 |         return root[x]==x?x:(root[x]=find(root[x]));\n      |                                      ^~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p03452/sample-2/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p03452/sample-2/solution.cpp:18:29: error: \u2018rootr\u2019 was not declared in this scope; did you mean \u2018rootl\u2019?\n   18 |         if(rank[rootl]>rank[rootr]){\n      |                             ^~~~~\n      |                             rootl\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p03452/sample-2/solution.cpp:25:19: error: \u2018rootr\u2019 was not declared in this scope; did you mean \u2018rootl\u2019?\n   25 |         if(rootl==rootr){\n      |                   ^~~~~\n      |                   rootl\n",
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 343,
+      "input_tokens": 728,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 1103,
+      "weighted_instruction_count": 1103.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_pass",
+          "wall_ms": 5.031209,
+          "child_cpu_ms": 2.6849999999996044
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "Yes",
+          "expected_excerpt": "No\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_pass",
+          "wall_ms": 4.54875,
+          "child_cpu_ms": 2.4249999999987892
+        },
+        {
+          "number": 4,
+          "status": "sample_pass",
+          "wall_ms": 4.929775,
+          "child_cpu_ms": 2.6230000000033726
+        },
+        {
+          "number": 5,
+          "status": "sample_fail",
+          "actual_excerpt": "No",
+          "expected_excerpt": "Yes\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 262,
+      "input_tokens": 728,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 783.0,
+      "count_reduction_percent": -34.76764199655766,
+      "arm": "sample",
+      "draw": 4,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 5,
+        "original_total": 5,
+        "generated_passed": 74,
+        "generated_total": 74,
+        "generated_excluded": 1,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 412,
+      "input_tokens": 728,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 607,
+      "weighted_instruction_count": 607.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_pass",
+          "wall_ms": 4.808761,
+          "child_cpu_ms": 2.537999999999485
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "Yes\n",
+          "expected_excerpt": "No\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_pass",
+          "wall_ms": 4.171378,
+          "child_cpu_ms": 2.2049999999893544
+        },
+        {
+          "number": 4,
+          "status": "sample_pass",
+          "wall_ms": 4.154329,
+          "child_cpu_ms": 2.170000000008443
+        },
+        {
+          "number": 5,
+          "status": "sample_pass",
+          "wall_ms": 4.106635,
+          "child_cpu_ms": 2.152000000000598
+        }
+      ],
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 786,
+      "input_tokens": 728,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 358,
+      "weighted_instruction_count": 360.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_pass",
+          "wall_ms": 4.882907,
+          "child_cpu_ms": 2.5830000000066633
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.394787,
+          "child_cpu_ms": 2.317000000001457
+        },
+        {
+          "number": 3,
+          "status": "sample_pass",
+          "wall_ms": 4.227884,
+          "child_cpu_ms": 2.242999999994666
+        },
+        {
+          "number": 4,
+          "status": "sample_fail",
+          "actual_excerpt": "Yes\n",
+          "expected_excerpt": "No\n"
+        },
+        {
+          "number": 5,
+          "status": "sample_pass",
+          "wall_ms": 4.292748,
+          "child_cpu_ms": 2.2949999999983817
+        }
+      ],
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 275,
+      "input_tokens": 728,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p03452/sample-7/solution.cpp: In lambda function:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p03452/sample-7/solution.cpp:18:28: error: use of \u2018find\u2019 before deduction of \u2018auto\u2019\n   18 |         return parent[u] = find(parent[u]);\n      |                            ^~~~\n",
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 253,
+      "input_tokens": 728,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 416,
+      "weighted_instruction_count": 416.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "No\n",
+          "expected_excerpt": "Yes\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.32376,
+          "child_cpu_ms": 2.287000000009698
+        },
+        {
+          "number": 3,
+          "status": "sample_pass",
+          "wall_ms": 4.193589,
+          "child_cpu_ms": 2.248000000001582
+        },
+        {
+          "number": 4,
+          "status": "sample_pass",
+          "wall_ms": 4.296843,
+          "child_cpu_ms": 2.3330000000001405
+        },
+        {
+          "number": 5,
+          "status": "sample_pass",
+          "wall_ms": 4.2226,
+          "child_cpu_ms": 2.273999999994558
+        }
+      ],
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": [
+    "generated-129"
+  ]
+}

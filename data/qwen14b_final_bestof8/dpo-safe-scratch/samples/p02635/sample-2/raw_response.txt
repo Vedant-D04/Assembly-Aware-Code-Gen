@@ -1,0 +1,76 @@
+To solve this problem, we need to consider the possible transformations of the string `S` by repeatedly applying the specified operation. The key observation is that each transformation involves moving a '1' to the left of a '0'. This operation can be modeled as a combinatorial problem where we count the number of distinct sequences that can be formed by these operations.
+
+Here's a step-by-step breakdown of the approach:
+
+1. **Count the number of '0's and '1's**: Let `n0` be the number of '0's and `n1` be the number of '1's in the string `S`.
+
+2. **Understand the operation**: The operation allows us to move any '1' to the left of any '0'. This means that after `K` operations, the final string will have all '0's followed by all '1's. However, the order of '0's and '1's within their respective groups can be permuted.
+
+3. **Calculate permutations**: For each possible number of operations `k` (from 0 to `K`), we need to calculate the number of ways to arrange the '0's and '1's. This is given by the binomial coefficient `C(n0 + k, n0)` which represents choosing `n0` positions out of `n0 + k` for the '0's.
+
+4. **Sum the results**: Sum the results of the binomial coefficients for all valid `k` from 0 to `K`, and take the result modulo `998244353`.
+
+5. **Modular arithmetic**: Since the numbers can be large, we need to perform all calculations under modulo `998244353`.
+
+Here's the complete C++ program implementing this approach:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+typedef long long ll;
+const ll MOD = 998244353;
+
+ll modInverse(ll a, ll m) {
+    ll m0 = m, t, q;
+    ll x0 = 0, x1 = 1;
+    if (m == 1) return 0;
+    while (a > 1) {
+        q = a / m;
+        t = m;
+        m = a % m, a = t;
+        t = x0;
+        x0 = x1 - q * x0;
+        x1 = t;
+    }
+    if (x1 < 0) x1 += m0;
+    return x1;
+}
+
+ll nCrMod(ll n, ll r, ll p) {
+    if (r > n - r) r = n - r;
+    ll C[r + 1];
+    memset(C, 0, sizeof(C));
+    C[0] = 1;
+    for (ll i = 1; i <= n; i++) {
+        for (ll j = min(i, r); j > 0; j--)
+            C[j] = (C[j] + C[j - 1]) % p;
+    }
+    return C[r];
+}
+
+int main() {
+    string S;
+    ll K;
+    cin >> S >> K;
+    
+    ll n0 = 0, n1 = 0;
+    for (char c : S) {
+        if (c == '0') n0++;
+        else n1++;
+    }
+    
+    ll result = 0;
+    for (ll k = 0; k <= K; k++) {
+        result = (result + nCrMod(n0 + k, n0, MOD)) % MOD;
+    }
+    
+    cout << result << endl;
+    return 0;
+}
+```
+
+### Explanation:
+- **modInverse**: Computes the modular inverse using the Extended Euclidean Algorithm.
+- **nCrMod**: Computes the binomial coefficient `C(n, r) % p` using dynamic programming.
+- **Main function**: Reads the input string `S` and integer `K`, counts the number of '0's and '1's, and then calculates the sum of binomial coefficients for each `k` from 0 to `K`, taking the result modulo `998244353`.

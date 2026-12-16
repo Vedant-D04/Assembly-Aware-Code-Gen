@@ -1,0 +1,174 @@
+{
+  "problem_id": "p00609",
+  "seed_count": 715.0,
+  "difftest_ready": true,
+  "assembly": "excerpts_32",
+  "candidates": [
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 591,
+      "input_tokens": 2466,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 719,
+      "weighted_instruction_count": 719.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "3\n",
+          "expected_excerpt": "2\n"
+        }
+      ],
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "weighted_count_unchanged",
+      "generated_tokens": 873,
+      "input_tokens": 2466,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 715.0,
+      "count_reduction_percent": 0.0,
+      "arm": "sample",
+      "draw": 1,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 126,
+        "generated_total": 126,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 763,
+      "input_tokens": 2466,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p00609/sample-2/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p00609/sample-2/solution.cpp:40:82: error: \u2018INT_MIN\u2019 was not declared in this scope\n   40 |             auto it1 = lower_bound(energy.begin(), energy.end(), make_pair(minX, INT_MIN));\n      |                                                                                  ^~~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p00609/sample-2/solution.cpp:5:1: note: \u2018INT_MIN\u2019 is defined in header \u2018<climits>\u2019; did you forget to \u2018#include <climits>\u2019?\n    4 | #include <algorithm>\n  +++ |+#include <climits>\n    5 | \n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p00609/sample-2/solution.cpp:41:82: error: \u2018INT_MAX\u2019 was not declared in this scope\n   41 |             auto it2 = upper_bound(energy.begin(), energy.end(), make_pair(maxX, INT_MAX));\n      |                                                                                  ^~~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p00609/sample-2/solution.cpp:41:82: note: \u2018INT_MAX\u2019 is defined in header \u2018<climits>\u2019; did you forget to \u2018#include <climits>\u2019?\n",
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 877,
+      "input_tokens": 2466,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 734.0,
+      "count_reduction_percent": -2.6573426573426575,
+      "arm": "sample",
+      "draw": 3,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 105,
+        "generated_total": 126,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": false,
+        "first_failure": {
+          "test": "generated-002",
+          "status": "ok",
+          "input_excerpt": "2 2 1\n0 0\n0 5\n2 2\n2 9\n0 0 0\n",
+          "expected_excerpt": "2\n",
+          "actual_excerpt": "1\n"
+        }
+      }
+    },
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 794,
+      "input_tokens": 2466,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 714.0,
+      "count_reduction_percent": 0.13986013986013987,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 1.0022746340390396,
+      "paired_interval_95": [
+        0.9946228074623654,
+        1.0118095104760645
+      ],
+      "arm": "sample",
+      "draw": 4,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 126,
+        "generated_total": 126,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 875,
+      "input_tokens": 2466,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 718,
+      "weighted_instruction_count": 724.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "0\n",
+          "expected_excerpt": "2\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 716,
+      "input_tokens": 2466,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p00609/sample-6/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p00609/sample-6/solution.cpp:25:13: error: \u2018sort\u2019 was not declared in this scope; did you mean \u2018sqrt\u2019?\n   25 |             sort(value.begin(), value.end());\n      |             ^~~~\n      |             sqrt\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p00609/sample-6/solution.cpp:37:28: error: \u2018upper_bound\u2019 was not declared in this scope\n   37 |                 auto it2 = upper_bound(energy[j].begin(), energy[j].end(), ovlimit);\n      |                            ^~~~~~~~~~~\n",
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 670,
+      "input_tokens": 2466,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 817,
+      "weighted_instruction_count": 821.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "4\n",
+          "expected_excerpt": "2\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 724,
+      "input_tokens": 2466,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p00609/sample-8/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p00609/sample-8/solution.cpp:25:9: error: \u2018sort\u2019 was not declared in this scope; did you mean \u2018sqrt\u2019?\n   25 |         sort(energy.begin(), energy.end());\n      |         ^~~~\n      |         sqrt\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p00609/sample-8/solution.cpp:35:24: error: \u2018upper_bound\u2019 was not declared in this scope\n   35 |             auto it2 = upper_bound(energy.begin(), energy.end(), make_pair(maxX, maxY));\n      |                        ^~~~~~~~~~~\n",
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

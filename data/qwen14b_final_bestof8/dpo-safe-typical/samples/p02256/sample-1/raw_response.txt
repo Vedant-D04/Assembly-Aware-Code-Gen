@@ -1,0 +1,39 @@
+To reduce the weighted static assembly instruction count for the given C++ program calculating the greatest common divisor (GCD), we need to optimize the existing code. The goal is to minimize the number of instructions, especially focusing on reducing the multiplication and division operations, while ensuring the algorithm remains correct and performs within the runtime constraint.
+
+### Changes Made:
+1. **Removed Unnecessary Headers**: Headers like `<stdio.h>`, `<string>`, `<cmath>`, and `<math.h>` were not used and thus removed.
+2. **Inline `std::swap`**: Instead of using `std::swap`, which involves function calls and temporary variables, we manually swap the values to reduce the number of instructions.
+3. **Simplified Loop Condition**: Changed the loop condition to directly check if `y` is zero, which simplifies the logic and reduces instructions.
+
+### What Must Stay Correct:
+- The algorithm for finding the GCD using the Euclidean algorithm.
+- The input and output format.
+- The correctness of the GCD calculation for any valid inputs within the constraints (1 ≤ a, b ≤ 10^9).
+
+### Optimized C++ Program:
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int x, y; cin >> x >> y;
+    if (x < y) { int t = x; x = y; y = t; }
+    while (y > 0) {
+        int r = x % y;
+        x = y;
+        y = r;
+    }
+    cout << x << '\n';
+}
+```
+
+### Explanation of Optimizations:
+1. **Removed Unused Headers**: This reduces the size of the binary and compile time.
+2. **Manual Swap**: Instead of calling `std::swap`, which involves an additional function call and temporary variable, we directly swap the values using a temporary variable `t`. This reduces the number of instructions and function calls.
+3. **Simplified Loop Condition**: The loop now directly checks if `y` is zero, eliminating the need for an additional comparison (`x >= y`).
+
+### Assembly Impact:
+- The manual swap reduces function call overhead.
+- Simplifying the loop condition reduces the number of comparisons and branch instructions.
+
+This optimized version should have a lower weighted static assembly instruction count while maintaining the required functionality and performance.

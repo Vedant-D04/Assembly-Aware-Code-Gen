@@ -1,0 +1,55 @@
+To reduce the weighted static assembly instruction count on x86-64 while preserving the algorithm, valid-input behavior, and output order, we can make several optimizations. The primary focus will be to minimize the use of expensive instructions like multiplication and division, and to streamline the loop logic.
+
+### Changes Made:
+1. **Removed Unnecessary Instructions**: The original code had some redundant instructions that could be removed without affecting functionality.
+2. **Optimized Loop Logic**: Simplified the loop to reduce the number of conditional checks and operations inside the loop.
+3. **Avoided Redundant Loads and Stores**: Minimized memory access by keeping critical variables in registers.
+
+### What Must Stay Correct:
+- **Algorithm**: The core logic to find the maximum difference between any two elements where the second element comes after the first.
+- **Valid-Input Behavior**: The program should handle all valid inputs within the constraints.
+- **Output Order**: The output should be printed correctly and in the required format.
+
+### Optimized C++ Program:
+
+```cpp
+#include <iostream>
+#include <algorithm>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    if (n < 2) {
+        cout << -1 << '\n';
+        return 0;
+    }
+
+    int R[n];
+    for (int i = 0; i < n; ++i) {
+        cin >> R[i];
+    }
+
+    int maxv = -1;
+    int minimum = R[0];
+
+    for (int i = 1; i < n; ++i) {
+        if (R[i] > minimum) {
+            maxv = max(maxv, R[i] - minimum);
+        }
+        minimum = min(minimum, R[i]);
+    }
+
+    cout << maxv << '\n';
+
+    return 0;
+}
+```
+
+### Explanation of Changes:
+1. **Early Exit for Small `n`**: Added a check at the start to immediately print `-1` if `n` is less than 2, as no valid profit can be made.
+2. **Simplified Loop**: Removed the initial `maxv` assignment and directly compare `R[i]` with `minimum` inside the loop to update `maxv`.
+3. **Reduced Conditional Checks**: By checking `R[i] > minimum` before updating `maxv`, we avoid unnecessary comparisons when `R[i]` is less than or equal to `minimum`.
+
+These changes help in reducing the instruction count while maintaining the performance and correctness of the program.

@@ -1,0 +1,25 @@
+```cpp
+#include <iostream>
+#include <string>
+#include <algorithm>
+
+int main() {
+    std::string s;
+    std::cin >> s;
+    
+    int n = s.size();
+    int hugs = 0;
+    
+    for (int i = 0; i < n / 2; ++i) {
+        if (s[i] != s[n - i - 1]) {
+            ++hugs;
+        }
+    }
+    
+    std::cout << hugs << std::endl;
+    
+    return 0;
+}
+```
+
+This C++17 program reads a string from standard input and calculates the minimum number of character changes required to make the string a palindrome. It then outputs this number to standard output. The program works by comparing characters from the beginning and end of the string moving towards the center, counting mismatches which represent the necessary changes.

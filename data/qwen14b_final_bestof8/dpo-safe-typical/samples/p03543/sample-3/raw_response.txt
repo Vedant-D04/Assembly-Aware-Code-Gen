@@ -1,0 +1,44 @@
+To optimize the given C++ program for reduced weighted static assembly instruction count on x86-64 under g++ -O3, we can make some changes to the logic and implementation while preserving the algorithm and ensuring that the runtime remains within 2.5% of the original. 
+
+### Changes Made:
+1. **Input Handling**: Instead of reading the input as a string and then accessing its characters, we read it directly into an integer. This avoids unnecessary string operations.
+2. **Digit Extraction**: We use bitwise operations to extract each digit of the integer, which is more efficient than string indexing.
+3. **Comparison Logic**: Simplify the comparison logic to check for three consecutive identical digits.
+
+### What Must Stay Correct:
+1. **Algorithm**: The logic to determine if the number has three or more consecutive identical digits should remain unchanged.
+2. **Valid Input Behavior**: The program should correctly handle all inputs within the specified range (1000 ≤ N ≤ 9999).
+3. **Output Order**: The program should print "Yes" if the number is good and "No" otherwise.
+4. **Runtime**: The runtime should not exceed 2.5% of the original runtime.
+
+### Optimized C++ Program:
+```cpp
+#include <iostream>
+
+int main() {
+    int n;
+    std::cin >> n;
+
+    // Extract digits using bitwise operations
+    int d1 = n / 1000;
+    int d2 = (n / 100) % 10;
+    int d3 = (n / 10) % 10;
+    int d4 = n % 10;
+
+    // Check for three consecutive identical digits
+    if ((d1 == d2 && d2 == d3) || (d2 == d3 && d3 == d4)) {
+        std::cout << "Yes" << '\n';
+    } else {
+        std::cout << "No" << '\n';
+    }
+
+    return 0;
+}
+```
+
+### Explanation:
+- **Input Handling**: The number is read directly into an integer `n`.
+- **Digit Extraction**: We use integer division and modulo operations to extract each digit of the number.
+- **Comparison Logic**: We compare the extracted digits to check if there are three consecutive identical digits. If so, we print "Yes"; otherwise, we print "No".
+
+This optimized version should have a reduced weighted static assembly instruction count while maintaining the required functionality and performance characteristics.

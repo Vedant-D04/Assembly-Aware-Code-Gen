@@ -1,0 +1,90 @@
+To solve this problem efficiently, we need to understand the behavior of the function \( f(S) \) when applied repeatedly. Given that \( S \) is an even string, we can deduce that \( f(S) \) will eventually stabilize into a repeating pattern after a few applications.
+
+Here's the step-by-step approach to solve the problem:
+
+1. **Identify the repeating pattern**: Since \( S \) is even, \( f(S) \) will be \( S + S \). Applying \( f \) again will result in \( S + S + S + S \), and so on. After a few applications, the pattern will repeat.
+
+2. **Determine the period of repetition**: The period of repetition can be found by checking when the string starts repeating itself.
+
+3. **Calculate the required substring**: Once we know the period, we can determine the substring from the \( l \)-th to the \( r \)-th character in the repeated string.
+
+4. **Count the occurrences of each letter**: Finally, we count the occurrences of each letter in the required substring.
+
+Here's the C++ implementation of the above approach:
+
+```cpp
+#include <iostream>
+#include <string>
+#include <vector>
+
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    string S;
+    long long l, r;
+    cin >> S >> l >> r;
+
+    int n = S.size();
+    string doubled_S = S + S;
+    int period = 0;
+
+    // Find the period of repetition
+    for (int i = 1; i <= n; ++i) {
+        if (doubled_S.substr(0, n) == doubled_S.substr(i, n)) {
+            period = i;
+            break;
+        }
+    }
+
+    // If no period is found, the entire string repeats
+    if (period == 0) {
+        period = n;
+    }
+
+    // Calculate the effective range within one period
+    long long start = (l - 1) % period;
+    long long end = (r - 1) % period;
+    long long full_periods = (r - l + 1) / period;
+    long long extra_chars = (r - l + 1) % period;
+
+    // Count occurrences in one period
+    vector<int> count(26, 0);
+    for (int i = 0; i < period; ++i) {
+        count[doubled_S[i] - 'a']++;
+    }
+
+    // Calculate total occurrences
+    vector<int> result(26, 0);
+    for (int i = 0; i < 26; ++i) {
+        result[i] = count[i] * full_periods;
+    }
+
+    // Add occurrences from the extra characters
+    for (int i = 0; i < extra_chars; ++i) {
+        result[doubled_S[start + i] - 'a']++;
+    }
+
+    // Output the result
+    for (int i = 0; i < 26; ++i) {
+        cout << result[i];
+        if (i < 25) {
+            cout << " ";
+        }
+    }
+    cout << "\n";
+
+    return 0;
+}
+```
+
+### Explanation:
+1. **Input Reading**: We read the string \( S \) and the range \( [l, r] \).
+2. **Determine Period**: We check for the smallest period where the string repeats.
+3. **Effective Range Calculation**: We calculate the effective range within one period and the number of full periods and extra characters.
+4. **Count Occurrences**: We count the occurrences of each letter in one period and then scale it up for the full periods. We add the occurrences for the extra characters.
+5. **Output**: Finally, we print the counts of each letter in the required format.
+
+This approach ensures that we handle large ranges efficiently by leveraging the periodic nature of the string after a few applications of \( f \).

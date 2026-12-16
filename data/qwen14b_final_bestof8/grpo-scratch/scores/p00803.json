@@ -1,0 +1,171 @@
+{
+  "problem_id": "p00803",
+  "seed_count": 91.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 423,
+      "input_tokens": 870,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 355.0,
+      "count_reduction_percent": -290.1098901098901,
+      "arm": "greedy",
+      "draw": 0,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 105,
+        "generated_total": 105,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 467,
+      "input_tokens": 870,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 382.0,
+      "count_reduction_percent": -319.7802197802198,
+      "arm": "sample",
+      "draw": 1,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 105,
+        "generated_total": 105,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 288,
+      "input_tokens": 870,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 249.0,
+      "count_reduction_percent": -173.62637362637363,
+      "arm": "sample",
+      "draw": 2,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 105,
+        "generated_total": 105,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 447,
+      "input_tokens": 870,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 355.0,
+      "count_reduction_percent": -290.1098901098901,
+      "arm": "sample",
+      "draw": 3,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 105,
+        "generated_total": 105,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 428,
+      "input_tokens": 870,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p00803/sample-4/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p00803/sample-4/solution.cpp:25:28: error: \u2018upper_bound\u2019 is not a member of \u2018std\u2019; did you mean \u2018lower_bound\u2019?\n   25 |             auto it = std::upper_bound(tetrahedrals.begin(), tetrahedrals.end(), remaining);\n      |                            ^~~~~~~~~~~\n      |                            lower_bound\n",
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 450,
+      "input_tokens": 870,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 353.0,
+      "count_reduction_percent": -287.9120879120879,
+      "arm": "sample",
+      "draw": 5,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 105,
+        "generated_total": 105,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 472,
+      "input_tokens": 870,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p00803/sample-6/solution.cpp: In function \u2018int maxSumOfCubicAndTetrahedral(int, const std::vector<int>&, const std::vector<int>&)\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p00803/sample-6/solution.cpp:28:24: error: \u2018upper_bound\u2019 is not a member of \u2018std\u2019; did you mean \u2018lower_bound\u2019?\n   28 |         auto it = std::upper_bound(tetrahedrals.begin(), tetrahedrals.end(), target - cubic);\n      |                        ^~~~~~~~~~~\n      |                        lower_bound\n",
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 324,
+      "input_tokens": 870,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p00803/sample-7/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p00803/sample-7/solution.cpp:24:28: error: \u2018upper_bound\u2019 is not a member of \u2018std\u2019; did you mean \u2018lower_bound\u2019?\n   24 |             auto it = std::upper_bound(tetrahedrals.begin(), tetrahedrals.end(), number - cube);\n      |                            ^~~~~~~~~~~\n      |                            lower_bound\n",
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 494,
+      "input_tokens": 870,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 383.0,
+      "count_reduction_percent": -320.8791208791209,
+      "arm": "sample",
+      "draw": 8,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 105,
+        "generated_total": 105,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

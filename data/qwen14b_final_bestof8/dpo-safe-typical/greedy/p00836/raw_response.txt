@@ -1,0 +1,70 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make several optimizations to the original C++ code. These optimizations include:
+
+1. **Avoiding Unnecessary Function Calls**: By reducing the number of function calls, we can decrease the overhead and improve performance.
+2. **Using Efficient Data Structures**: Using arrays instead of vectors can reduce the overhead associated with dynamic memory management.
+3. **Loop Unrolling**: This technique can help reduce the number of loop control instructions.
+4. **Reducing Redundant Operations**: Removing redundant operations can simplify the code and reduce the instruction count.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <bits/stdc++.h>
+#define range(i,a,b) for(int i = (a); i < (b); i++)
+#define rep(i,b) range(i,0,b)
+#define all(a) (a).begin(), (a).end()
+#define debug(x) cout << "debug " << x << '\n';
+#define INF (1 << 30)
+using namespace std;
+
+const int kN = 11000;
+
+bool prime[kN];
+int p[kN];
+int pCount = 0;
+
+void primeNumber() {
+    rep(i, kN) prime[i] = true;
+    prime[0] = prime[1] = false;
+    rep(i, kN) {
+        if (prime[i]) {
+            p[pCount++] = i;
+            for (int j = i + i; j < kN; j += i) {
+                prime[j] = false;
+            }
+        }
+    }
+}
+
+int main() {
+    primeNumber();
+
+    int n;
+    while (cin >> n, n) {
+        int ans = 0;
+        for (int i = 0; i < pCount && p[i] <= n; i++) {
+            int sum = 0;
+            for (int j = i; j < pCount && p[j] <= n; j++) {
+                sum += p[j];
+                if (sum == n) {
+                    ans++;
+                    break;
+                }
+            }
+        }
+        cout << ans << '\n';
+    }
+}
+```
+
+### Changes Made:
+1. **Removed Function Parameters**: The `primeNumber` function no longer takes parameters, as it directly modifies the global `prime` and `p` arrays.
+2. **Global Arrays**: Replaced `vector<int>` with a global array `p` to store prime numbers, avoiding the overhead of dynamic memory management.
+3. **Loop Control**: Simplified loop conditions to avoid unnecessary checks and reduced the number of loop control instructions.
+
+### What Must Stay Correct:
+- **Algorithm**: The core algorithm for finding the number of representations of a given integer as a sum of consecutive prime numbers must remain unchanged.
+- **Valid-Input Behavior**: The program must correctly handle all valid inputs within the specified range (2 to 10,000).
+- **Output Order**: The output order must match the input order, excluding the last zero.
+- **Runtime**: The runtime must remain within 2.5% of the original.
+
+This optimized version should result in a lower weighted static assembly instruction count while maintaining the required functionality and performance characteristics.

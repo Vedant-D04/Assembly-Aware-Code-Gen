@@ -1,0 +1,37 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can optimize the arithmetic operations and avoid unnecessary branches. Specifically, we can eliminate the conditional branch by using a mathematical trick to handle both cases (N < 10 and N >= 10) in a single expression.
+
+### Changes Made:
+1. **Eliminate Branch**: Instead of using an `if` statement, we use a mathematical expression to compute the adjustment directly.
+2. **Simplify Arithmetic**: Use direct arithmetic operations to minimize the number of instructions.
+
+### What Must Stay Correct:
+- The algorithm must correctly compute the Inner Rating based on the given formula.
+- The input-output behavior must remain the same.
+- The runtime should not exceed 2.5% of the original runtime.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+typedef long long ll;
+
+int main() {
+    ll N, R;
+    cin >> N >> R;
+
+    // Compute the adjustment factor directly
+    ll adjustment = max(0LL, 100 * (10 - N));
+    
+    // Calculate the Inner Rating
+    ll inner_rating = R + adjustment;
+    
+    cout << inner_rating << '\n';
+}
+```
+
+### Explanation:
+- **Adjustment Calculation**: We use `max(0LL, 100 * (10 - N))` to ensure that if `N >= 10`, the adjustment is zero, and if `N < 10`, it computes the correct adjustment.
+- **Single Expression**: This approach avoids the need for a conditional branch, reducing the instruction count and potentially improving performance.
+
+This optimized version should have fewer instructions and maintain the required functionality and performance characteristics.

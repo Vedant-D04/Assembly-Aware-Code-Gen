@@ -1,0 +1,53 @@
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main(){
+    ios::sync_with_stdio(false);
+    cin.tie(0);
+    
+    int n;
+    cin >> n;
+    string s;
+    cin >> s;
+    
+    // Check for the possibility of having a valid configuration
+    for(int i=0;i<n;++i){
+        if(s[i]==s[(i+1)%n] && s[i]==s[(i+n-1)%n]){
+            cout << "-1\n";
+            return 0;
+        }
+    }
+    
+    // Assign the first animal as a sheep
+    string ans(n,'S');
+    
+    // Assign the rest based on the responses
+    for(int i=1;i<n;++i){
+        if(s[i-1]=='o'){
+            ans[i]=ans[i-1];
+        }else{
+            ans[i]=(ans[i-1]=='S'?'W':'S');
+        }
+    }
+    
+    // Check the last and first animal's response to ensure consistency
+    if(s[n-1]=='o'){
+        if(ans[0]!=ans[n-1]){
+            cout << "-1\n";
+            return 0;
+        }
+    }else{
+        if(ans[0]==ans[n-1]){
+            cout << "-1\n";
+            return 0;
+        }
+    }
+    
+    cout << ans << "\n";
+}
+```
+
+This solution reads the number of animals `N` and the string `s` from the input. It first checks for any immediate contradictions in the responses that would make it impossible to assign species to the animals. If such contradictions are found, it outputs `-1`.
+
+If no contradictions are found, it proceeds to assign the first animal as a sheep and then assigns the rest of the animals based on their responses. Finally, it checks if the assignment is consistent with the first and last animal's response and outputs the resulting assignment. If at any point the assignment becomes inconsistent, it outputs `-1`.

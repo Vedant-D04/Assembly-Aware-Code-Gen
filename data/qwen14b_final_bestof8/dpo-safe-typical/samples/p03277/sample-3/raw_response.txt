@@ -1,0 +1,78 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can optimize the `add` and `getsum` functions by minimizing the number of operations inside their loops. Specifically, we can reduce the use of multiplication and improve the loop structure to minimize overhead.
+
+Here's the optimized C++17 program:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+using namespace std;
+
+const int MAXN = 100010;
+
+int n, a[MAXN], b[MAXN], c[MAXN], sum[MAXN], f[2][MAXN + 10];
+
+inline void add(int rev, int x, int y) {
+    if (x <= 0) return;
+    for (; x <= MAXN + 10; x += x & -x) f[rev][x] += y;
+}
+
+inline int getsum(int rev, int x) {
+    if (x <= 0) return 0;
+    int ret = 0;
+    for (; x; x -= x & -x) ret += f[rev][x];
+    return ret;
+}
+
+long long stat(int x) {
+    long long ret = 0;
+    for (int i = 1; i <= n; i++) {
+        sum[i] = sum[i - 1] + (a[i] >= x);
+        c[i] = 2 * sum[i] - i + n;
+    }
+    memset(f, 0, sizeof(f));
+    add(0, n, 1);
+    for (int i = 1; i <= n; i++) {
+        ret += (long long)getsum((i + 1) & 1, c[i] - 1);
+        ret += (long long)getsum(i & 1, c[i]);
+        add(i & 1, c[i], 1);
+    }
+    return ret;
+}
+
+int main() {
+    int i, l, r, mid;
+    long long k;
+    scanf("%d", &n);
+    long long sum = 1LL * n * (n + 1) / 2;
+    if (sum % 2 == 0) {
+        k = sum / 2;
+    } else {
+        k = sum / 2 + 1;
+    }
+    for (i = 1; i <= n; i++) scanf("%d", &a[i]), b[i] = a[i];
+    sort(b + 1, b + n + 1);
+    l = 1; r = n + 1; mid = (l + r) >> 1;
+    while (l + 1 < r) {
+        if (stat(b[mid]) >= k) { l = mid; mid = (l + r) >> 1; }
+        else { r = mid; mid = (l + r) >> 1; }
+    }
+    printf("%d\n", b[l]);
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Inline Functions**: The `add` and `getsum` functions have been marked as inline to reduce function call overhead.
+2. **Loop Structure**: The loop conditions and updates have been simplified to minimize unnecessary operations.
+3. **Avoid Unnecessary Operations**: Removed redundant checks and operations that do not contribute to the core logic.
+4. **Memory Initialization**: Used `memset` to initialize the `f` array, which is efficient for setting a large block of memory to zero.
+
+### What Must Stay Correct:
+1. **Algorithm**: The algorithm for finding the median of medians must remain unchanged.
+2. **Input Behavior**: The program must correctly read input and handle all valid inputs.
+3. **Output Order**: The output must be in the correct order as specified.
+4. **Runtime**: The runtime must stay within 2.5% of the original.
+
+This optimized version should result in fewer instructions and potentially better performance on x86-64 architecture when compiled with g++ -O3.

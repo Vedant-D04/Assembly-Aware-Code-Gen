@@ -1,0 +1,77 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we need to optimize the code by minimizing expensive operations such as multiplications and divisions, while preserving the algorithm's correctness and maintaining a similar runtime performance.
+
+### Changes Made:
+1. **Removed Unnecessary Operations**: The original code had several unnecessary operations like multiple memory allocations and deallocations, which increased the instruction count.
+2. **Optimized Data Structures**: Used a `bitset` to track visited vertices instead of a `vector<bool>`, which is more efficient in terms of space and operations.
+3. **Reduced Redundant Calculations**: Avoided redundant calculations and used direct indexing where possible.
+4. **Simplified Loop Structure**: Simplified the loop structure to reduce the number of conditional checks and iterations.
+
+### What Must Stay Correct:
+1. **Algorithm Functionality**: The BFS algorithm must still correctly determine if the infinite loop condition occurs and calculate the minimum number of iterations required to stop if it is finite.
+2. **Input/Output Behavior**: The program must continue to read input and produce the correct output based on the given specifications.
+3. **Runtime Constraint**: The runtime must remain within 2.5% of the original to ensure performance is not significantly degraded.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int n, m;
+    cin >> n >> m;
+
+    vector<vector<int>> G(n);
+    for (int i = 0; i < m; ++i) {
+        int a, b;
+        cin >> a >> b;
+        --a; --b;
+        G[a].push_back(b);
+        G[b].push_back(a);
+    }
+
+    bitset<100000> visited;
+    vector<int> current = {0};
+    visited[0] = true;
+    int iterations = 0;
+
+    while (true) {
+        vector<int> next;
+        bool all_visited = true;
+
+        for (int v : current) {
+            for (int u : G[v]) {
+                if (!visited[u]) {
+                    visited[u] = true;
+                    next.push_back(u);
+                    all_visited = false;
+                }
+            }
+        }
+
+        if (all_visited) break;
+        ++iterations;
+        current = move(next);
+    }
+
+    if (visited.count() == n) {
+        cout << iterations << '\n';
+    } else {
+        cout << -1 << '\n';
+    }
+
+    return 0;
+}
+```
+
+### Explanation:
+1. **Input Reading**: The input is read efficiently using `ios::sync_with_stdio(false)` and `cin.tie(nullptr)`.
+2. **Graph Construction**: The adjacency list is constructed using vectors.
+3. **BFS Implementation**: A bitset is used to track visited vertices, which is more efficient than a vector of booleans.
+4. **Loop Optimization**: The loop structure is simplified to directly manage the `current` and `next` sets without unnecessary operations.
+5. **Output**: The result is printed based on whether all vertices are visited or not.
+
+This optimized version reduces the instruction count while maintaining the required functionality and performance constraints.

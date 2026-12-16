@@ -1,0 +1,45 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can optimize the sorting algorithm used in the program. Instead of using `std::sort`, which has a high instruction count due to its introsort implementation, we can use a simpler and more efficient sorting algorithm like insertion sort or selection sort for small datasets. Since the dataset size is fixed at 10 elements, these algorithms will be more efficient in terms of instruction count.
+
+Here's the optimized C++17 program:
+
+```cpp
+#include <iostream>
+#include <array>
+
+int main(void) {
+    std::array<unsigned int, 10> heights;
+    for (unsigned int i = 0; i < 10; ++i) {
+        std::cin >> heights[i];
+    }
+
+    // Selection sort to find the top 3 elements
+    for (unsigned int i = 0; i < 3; ++i) {
+        unsigned int max_index = i;
+        for (unsigned int j = i + 1; j < 10; ++j) {
+            if (heights[j] > heights[max_index]) {
+                max_index = j;
+            }
+        }
+        // Swap the found maximum element with the first element
+        unsigned int temp = heights[i];
+        heights[i] = heights[max_index];
+        heights[max_index] = temp;
+    }
+
+    for (unsigned int i = 0; i < 3; ++i) {
+        std::cout << heights[i] << '\n';
+    }
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Sorting Algorithm**: Replaced `std::sort` with a simple selection sort to find the top 3 elements. This reduces the number of instructions because selection sort is more efficient for small datasets.
+2. **Loop Structure**: Adjusted the loop structure to directly find and swap the top 3 elements without sorting the entire array.
+
+### What Must Stay Correct:
+1. **Algorithm**: The program must still correctly identify and print the top 3 heights in descending order.
+2. **Input/Output Behavior**: The program must continue to read 10 heights from standard input and print the top 3 heights in descending order.
+3. **Runtime**: The runtime should remain within 2.5% of the original program.
+
+This optimized version should have a lower weighted static assembly instruction count while maintaining the required functionality and performance constraints.

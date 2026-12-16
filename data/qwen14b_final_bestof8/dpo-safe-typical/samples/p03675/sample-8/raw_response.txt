@@ -1,0 +1,55 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can optimize the given C++ code. Specifically, we aim to minimize the use of expensive operations like multiplication (counting as 3) and division (counting as 10), while preserving the algorithm, valid-input behavior, output order, and keeping the runtime within 2.5% of the original.
+
+### Changes Made:
+1. **Single Vector Usage**: Instead of using two separate vectors `a` and `b`, we use a single vector and perform the reversal in-place. This reduces the number of memory allocations and deallocations.
+2. **In-Place Reversal**: We implement a custom in-place reversal function to avoid the overhead of repeatedly appending and reversing the sequence.
+
+### What Must Stay Correct:
+1. **Algorithm**: The logic for appending elements and reversing the sequence must remain intact.
+2. **Input/Output Behavior**: The program must read from standard input and print the final sequence correctly.
+3. **Runtime**: The performance should not degrade more than 2.5% compared to the original implementation.
+
+### Optimized C++ Program:
+
+```cpp
+#include <cstdio>
+#include <vector>
+
+using namespace std;
+
+int n;
+vector<int> a;
+
+void reverse(vector<int>& v, int start, int end) {
+    while (start < end) {
+        swap(v[start], v[end]);
+        ++start;
+        --end;
+    }
+}
+
+int main() {
+    scanf("%d", &n);
+    a.resize(n);
+    for (int i = 0; i < n; ++i) {
+        scanf("%d", &a[i]);
+        if (i % 2 == 1) {
+            reverse(a, 0, i);
+        }
+    }
+    if (n % 2 == 1) {
+        reverse(a, 0, n - 1);
+    }
+    for (int i = 0; i < n; ++i) {
+        printf("%d ", a[i]);
+    }
+    return 0;
+}
+```
+
+### Explanation of Changes:
+1. **Single Vector `a`**: We use a single vector `a` to store all elements. This simplifies memory management and reduces the number of operations.
+2. **Custom In-Place Reverse Function**: The `reverse` function swaps elements in-place, which is more efficient than repeatedly appending and reversing.
+3. **Loop Logic**: The loop now appends each element directly to the vector and performs a partial reverse if necessary. After the loop, a final reverse is performed if `n` is odd.
+
+This optimized version should have fewer instructions and potentially better performance due to reduced memory operations and simpler control flow.

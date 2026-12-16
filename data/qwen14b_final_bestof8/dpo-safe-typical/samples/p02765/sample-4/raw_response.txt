@@ -1,0 +1,32 @@
+To reduce the weighted static assembly instruction count for the given C++17 program, we can make some optimizations while preserving the algorithm, ensuring all valid-input behavior, maintaining output order, and keeping the runtime within 2.5% of the original. Here is the optimized version of the program:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    long long N, R;
+    cin >> N >> R;
+
+    if (N < 10) {
+        R += 100 * (10 - N);
+    }
+    cout << R << '\n';
+}
+```
+
+### Changes and Explanations:
+1. **Removed Redundant Variable `ans`:** The original program used an intermediate variable `ans` to store the result. This introduced unnecessary instructions. By directly modifying `R`, we reduce the number of instructions needed to store and manipulate the result.
+
+2. **Simplified Comparison:** The comparison `if (N < 10)` remains the same, but the reduction in the number of variables leads to fewer overall instructions.
+
+3. **Direct Output:** The final value of `R` is directly printed without storing it in another variable, which reduces the instruction count.
+
+### What Must Stay Correct:
+- **Algorithm:** The logic determining the Inner Rating based on the number of contests (`N`) and the Displayed Rating (`R`) must remain unchanged.
+- **Input/Output Behavior:** The program must continue to read from standard input and write to standard output correctly.
+- **Output Order:** The output should still be the Inner Rating followed by a newline character.
+- **Runtime:** The runtime should not exceed 2.5% of the original program's runtime.
+
+### Assembly Instructions Count:
+After applying the above changes, the new assembly code will have fewer instructions, particularly in the arithmetic operations and variable manipulations, leading to a reduction in the weighted static assembly instruction count.

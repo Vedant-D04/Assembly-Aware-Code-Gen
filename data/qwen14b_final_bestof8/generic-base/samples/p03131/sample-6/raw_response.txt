@@ -1,0 +1,64 @@
+To solve this problem efficiently, we need to consider the optimal sequence of operations to maximize the number of biscuits. The key insight is to use the exchange operations strategically to maximize the gain in biscuits.
+
+Here's the plan:
+1. **Initial Setup**: Start with 1 biscuit and 0 yen.
+2. **Optimal Strategy**: 
+   - Use the exchange operations to get as many biscuits as possible.
+   - Balance between hitting the pocket and exchanging to maximize the final count.
+
+The strategy involves:
+- Hitting the pocket to increase biscuits.
+- Exchanging biscuits for yen and then using those yen to get more biscuits.
+
+Given the constraints, a direct simulation would be too slow. Instead, we can derive a mathematical formula to compute the maximum biscuits.
+
+### Mathematical Insight
+- Let `x` be the number of times we exchange biscuits for yen.
+- Let `y` be the number of times we exchange yen back to biscuits.
+- The number of biscuits after `K` operations can be expressed as:
+  \[
+  \text{biscuits} = 1 + (K - x - y) + x \cdot \left(\frac{B}{A} - 1\right)
+  \]
+- We need to maximize this expression under the constraint \(x + y \leq K\).
+
+### Implementation
+We can implement this logic in C++ to compute the maximum number of biscuits efficiently.
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    long long K, A, B;
+    cin >> K >> A >> B;
+
+    // If exchanging biscuits for yen and back doesn't increase biscuits, just hit the pocket K times
+    if (B <= A) {
+        cout << 1 + K << endl;
+        return 0;
+    }
+
+    // Calculate the maximum number of biscuits
+    long long max_biscuits = 1;
+    long long x = 0;
+    while (x <= K) {
+        long long y = K - x;
+        long long biscuits = 1 + (K - x - y) + x * (B / A);
+        if (biscuits > max_biscuits) {
+            max_biscuits = biscuits;
+        }
+        x++;
+    }
+
+    cout << max_biscuits << endl;
+    return 0;
+}
+```
+
+### Explanation
+- We iterate over possible values of `x` (number of exchanges from biscuits to yen).
+- For each `x`, we calculate the corresponding `y` (number of exchanges from yen to biscuits).
+- We compute the total number of biscuits and keep track of the maximum.
+- Finally, we print the maximum number of biscuits.
+
+This approach ensures that we explore all possible strategies and find the optimal solution efficiently.

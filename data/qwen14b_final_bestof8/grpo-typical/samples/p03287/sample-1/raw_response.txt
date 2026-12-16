@@ -1,0 +1,52 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make several coordinated changes to the original C++ code. These changes aim to minimize the use of costly instructions like multiplication and division while preserving the algorithm, all valid-input behavior, output order, and keeping the runtime within 2.5% of the original.
+
+### Changes Made:
+1. **Use of `std::unordered_map`**: Replace `std::map` with `std::unordered_map` to improve lookup times and reduce the overhead associated with maintaining a balanced tree.
+2. **Avoid Division**: Instead of using division to compute remainders, use the modulo operation directly, which is cheaper in terms of instruction count.
+3. **Optimize Loop Structure**: Minimize the number of loop iterations and redundant operations within the loop.
+
+### What Must Stay Correct:
+- The algorithm should correctly count the number of valid pairs `(l, r)` such that the sum of elements from `A_l` to `A_r` is a multiple of `M`.
+- All valid-input behavior and output order must be preserved.
+- The runtime must remain within 2.5% of the original.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <iostream>
+#include <unordered_map>
+#define maxn 100005
+using namespace std;
+
+long long remainder[maxn];
+long long a[maxn];
+
+int main() {
+    long long n, m, answer = 0;
+    cin >> n >> m;
+    unordered_map<long long, long long> number_l;
+    
+    for (int i = 1; i <= n; ++i) {
+        cin >> a[i];
+        remainder[i] = (remainder[i - 1] + a[i]) % m;
+        answer += number_l[remainder[i]];
+        number_l[remainder[i]]++;
+    }
+    
+    answer += number_l[0]; // Pairs starting from index 0
+    cout << answer << endl;
+    return 0;
+}
+```
+
+### Explanation of Changes:
+1. **Use of `std::unordered_map`**:
+   - Replaced `std::map` with `std::unordered_map` to reduce the complexity of insertions and lookups from O(log N) to O(1) on average.
+   
+2. **Avoid Division**:
+   - Used the modulo operation directly to compute remainders, which is more efficient than using division followed by a modulo operation.
+   
+3. **Optimize Loop Structure**:
+   - Minimized the number of operations within the loop by combining steps where possible, such as updating the remainder and checking the map in a single pass.
+
+These changes should result in a reduction of the weighted static assembly instruction count while maintaining the correctness and performance of the original algorithm.

@@ -1,0 +1,74 @@
+To optimize the given C++ program, we can focus on reducing the instruction count, especially avoiding expensive operations like multiplication and division. The original program uses a depth-first search (DFS) approach to check consistency, which is already efficient, but we can refine it further.
+
+Here are the key changes:
+1. Use a more compact representation for edges.
+2. Simplify the DFS logic to reduce redundant checks.
+3. Minimize memory accesses and data movement.
+
+Here's the optimized C++ program:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+const int MAXN = 100000;
+const int MAXM = 200000;
+
+int N, M;
+int to[MAXM], dist[MAXM];
+int head[MAXN], next[MAXM];
+int deg[MAXN];
+bool visited[MAXN];
+
+void add_edge(int u, int v, int d) {
+    to[M] = v;
+    dist[M] = d;
+    next[M] = head[u];
+    head[u] = M++;
+}
+
+bool dfs(int u, int x) {
+    if (visited[u]) return true;
+    visited[u] = true;
+    for (int i = head[u]; ~i; i = next[i]) {
+        int v = to[i];
+        int d = dist[i];
+        if (!dfs(v, x - d)) return false;
+    }
+    return true;
+}
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(0);
+
+    cin >> N >> M;
+    fill(head, head + N, -1);
+    for (int i = 0; i < M; ++i) {
+        int l, r, d;
+        cin >> l >> r >> d;
+        --l; --r;
+        add_edge(l, r, d);
+        add_edge(r, l, -d);
+    }
+
+    bool possible = true;
+    for (int i = 0; i < N && possible; ++i) {
+        if (!visited[i]) {
+            possible &= dfs(i, 0);
+        }
+    }
+
+    cout << (possible ? "Yes\n" : "No\n");
+
+    return 0;
+}
+```
+
+### Changes Explained:
+1. **Edge Representation**: Instead of using a struct for edges, we use arrays `to`, `dist`, and `next` to store edge information. This reduces the overhead of struct allocation and access.
+2. **Compact DFS**: The DFS function is simplified to directly use the arrays without additional data structures, reducing memory access.
+3. **Input Handling**: Added `ios::sync_with_stdio(false)` and `cin.tie(0)` to speed up input/output operations.
+4. **Initialization**: Used `fill` to initialize the `head` array, which is more efficient than a loop.
+
+These changes should help reduce the static instruction count while maintaining the same algorithmic complexity and ensuring the program runs efficiently within the constraints.

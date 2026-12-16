@@ -1,0 +1,108 @@
+To solve the problem of finding the number of essentially different characters in "Everlasting -One-", we need to determine the number of connected components in a graph where each node represents a character and edges represent possible job changes between characters. The key challenge is efficiently handling the constraints given, especially the large values of \( N \) and \( M \).
+
+Here's the step-by-step approach to solve the problem:
+
+1. **Graph Representation**: 
+   - Each character can be represented as a bitmask of length \( N \), where each bit indicates whether the corresponding attribute is in the "light" state.
+   - We need to build a graph where each character is a node, and there is an edge between two nodes if a job change is possible between the corresponding characters.
+
+2. **Job Change Rule**:
+   - For a job change to be possible from character \( A \) to character \( B \), there must exist two attributes \( a \) and \( b \) such that:
+     - Attribute \( a \) is "light" in \( A \).
+     - Attribute \( b \) is "light" in \( B \).
+     - Attributes \( a \) and \( b \) are connected through a sequence of special pairs.
+   - This implies that the special pairs form a connectivity graph among the attributes.
+
+3. **Connected Components**:
+   - The number of essentially different characters corresponds to the number of connected components in the graph formed by the special pairs.
+   - Each connected component in this graph will represent a group of attributes that can be transformed into each other through job changes.
+
+4. **Union-Find Data Structure**:
+   - To efficiently manage and merge these connected components, we use a Union-Find (Disjoint Set Union, DSU) data structure.
+   - For each special pair \((a, b)\), we union the sets containing \( a \) and \( b \).
+
+5. **Counting Essentially Different Characters**:
+   - After processing all special pairs, the number of unique sets (or connected components) gives us the number of essentially different characters.
+   - Since the number of essentially different characters is \( 2^k \) where \( k \) is the number of unique sets, we compute this value modulo \( 1,000,000,007 \).
+
+Here is the complete C++17 program implementing the above approach:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+const int MOD = 1e9 + 7;
+
+struct UnionFind {
+    vector<int> parent;
+    vector<int> rank;
+
+    UnionFind(int n) : parent(n), rank(n, 0) {
+        for (int i = 0; i < n; ++i) {
+            parent[i] = i;
+        }
+    }
+
+    int find(int x) {
+        if (parent[x] != x) {
+            parent[x] = find(parent[x]);
+        }
+        return parent[x];
+    }
+
+    void unite(int x, int y) {
+        int rootX = find(x);
+        int rootY = find(y);
+        if (rootX != rootY) {
+            if (rank[rootX] > rank[rootY]) {
+                parent[rootY] = rootX;
+            } else if (rank[rootX] < rank[rootY]) {
+                parent[rootX] = rootY;
+            } else {
+                parent[rootY] = rootX;
+                rank[rootX]++;
+            }
+        }
+    }
+};
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    while (true) {
+        int N, M;
+        cin >> N >> M;
+        if (N == 0 && M == 0) break;
+
+        UnionFind uf(N);
+        for (int i = 0; i < M; ++i) {
+            int a, b;
+            cin >> a >> b;
+            uf.unite(a - 1, b - 1);
+        }
+
+        unordered_set<int> unique_roots;
+        for (int i = 0; i < N; ++i) {
+            unique_roots.insert(uf.find(i));
+        }
+
+        int num_components = unique_roots.size();
+        long long result = 1;
+        for (int i = 0; i < num_components; ++i) {
+            result = (result * 2) % MOD;
+        }
+
+        cout << result << '\n';
+    }
+
+    return 0;
+}
+```
+
+### Explanation:
+- **Union-Find**: The `UnionFind` class manages the connected components using path compression and union by rank.
+- **Reading Input**: The program reads multiple datasets until it encounters `0 0`.
+- **Processing Special Pairs**: For each special pair \((a, b)\), it unites the sets containing \( a \) and \( b \).
+- **Counting Components**: After processing all pairs, it counts the number of unique roots (connected components) and calculates \( 2^k \mod 1,000,000,007 \) for each dataset.
+- **Output**: The result is printed for each dataset.

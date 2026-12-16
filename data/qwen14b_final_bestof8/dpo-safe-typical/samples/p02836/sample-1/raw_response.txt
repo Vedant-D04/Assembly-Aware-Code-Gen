@@ -1,0 +1,38 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3 while preserving the algorithm, valid-input behavior, output order, and keeping runtime within 2.5% of the original, we can make several optimizations. The key changes include reducing the number of operations inside the loop and minimizing the use of complex instructions.
+
+Here's the optimized C++ program:
+
+```cpp
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    string S;
+    cin >> S;
+    
+    int hug = 0;
+    int ssize = S.size();
+    
+    for (int i = 0; i < ssize / 2; ++i) {
+        hug += (S[i] != S[ssize - 1 - i]);
+    }
+    
+    cout << hug << '\n';
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Loop Initialization**: Simplified the initialization of the loop counter to `int i = 0;` and incremented it using `++i`.
+2. **Comparison and Increment**: Combined the comparison and increment operation into a single line: `hug += (S[i] != S[ssize - 1 - i]);`. This reduces the number of instructions needed inside the loop.
+
+### What Must Stay Correct:
+1. **Algorithm**: The logic to count mismatches between characters at symmetric positions in the string must remain intact.
+2. **Input/Output Behavior**: The program must still read from standard input and print the result to standard output.
+3. **Runtime Constraint**: The optimized version should not exceed a 2.5% increase in runtime compared to the original version.
+
+### Explanation of Assembly Optimization:
+By reducing the complexity inside the loop, we minimize the use of complex instructions like `pcmpeqb`, `pandn`, `pmovsxbw`, etc., which are costly in terms of static instruction count. The simplified comparison and increment operation results in fewer instructions, leading to a reduction in the overall static instruction count.
+
+This optimized version should provide a good balance between performance and static instruction count, meeting the problem's constraints.

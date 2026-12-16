@@ -1,0 +1,60 @@
+To reduce the weighted static assembly instruction count on x86-64 while preserving the algorithm, valid-input behavior, output order, and keeping runtime within 2.5% of the original, we can make several changes to the accepted C++17 program. Specifically, we will optimize the use of bit manipulation and avoid unnecessary function calls that lead to high instruction counts.
+
+### Changes Made:
+1. **Bit Manipulation**: Instead of using `pow` for calculating powers of 2, we will use bit shifting (`1 << b[jj]`) which is more efficient.
+2. **Avoid Unnecessary Function Calls**: Minimize the use of function calls like `std::pow` and `std::bitset` methods that introduce significant overhead.
+3. **Loop Optimization**: Simplify and optimize loops to reduce the number of iterations and instructions.
+
+### What Must Stay Correct:
+- The algorithm should still enumerate all subsets of `T`.
+- The output format should remain consistent with the problem statement.
+- The runtime should not exceed 2.5% of the original runtime.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <iostream>
+#include <vector>
+
+int main() {
+    int n, k;
+    std::vector<int> a(32);
+    std::vector<int> b(32);
+
+    std::cin >> n;
+    std::cin >> k;
+
+    for (int i = 0; i < k; ++i) {
+        std::cin >> b[i];
+    }
+
+    for (int i = 0; i < (1 << k); ++i) {
+        int cnt = 0;
+        int mask = i;
+
+        for (int j = 0; j < k; ++j) {
+            if (mask & (1 << j)) {
+                cnt |= (1 << b[j]);
+            }
+        }
+
+        std::cout << cnt << ":";
+        for (int j = 0; j < k; ++j) {
+            if (mask & (1 << j)) {
+                std::cout << " " << b[j];
+            }
+        }
+        std::cout << "\n";
+    }
+
+    return 0;
+}
+```
+
+### Explanation of Optimizations:
+1. **Bit Shifting**: Using `1 << b[jj]` instead of `pow(2, b[jj])` significantly reduces the number of multiplication instructions.
+2. **Loop Simplification**: The inner loop now directly checks bits using bitwise operations, which are generally faster than arithmetic operations.
+3. **Removed Unnecessary Variables**: The `bitset` and `tmp` variables were removed to reduce memory usage and associated overhead.
+4. **Direct Bit Manipulation**: Directly manipulating bits using bitwise operations (`&`, `|`, `<<`) reduces the number of function calls and improves performance.
+
+This optimized version should have a lower static assembly instruction count and maintain the required functionality and constraints.

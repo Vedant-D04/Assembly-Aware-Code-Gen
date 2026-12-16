@@ -1,0 +1,37 @@
+To reduce the weighted static assembly instruction count for the given C++ program, we can optimize the input reading and swapping logic to minimize the use of expensive operations like division and multiplication. The key changes involve reducing the number of instructions used in the input parsing and ensuring that the swap operation is as efficient as possible.
+
+Here's the optimized C++ program:
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int a, b;
+    cin >> a >> b;
+    if (a < b) {
+        int temp = a;
+        a = b;
+        b = temp;
+    }
+    while (b > 0) {
+        int r = a % b;
+        a = b;
+        b = r;
+    }
+    cout << a << '\n';
+}
+```
+
+### Changes Made:
+1. **Removed Unnecessary Headers**: Removed headers like `<stdio.h>`, `<algorithm>`, `<string>`, `<cmath>`, and `<math.h>` as they were not needed for the functionality.
+2. **Simplified Swap Logic**: Instead of using `std::swap`, we manually swapped the values using a temporary variable. This reduces the overhead of calling a function.
+3. **Inline Assembly**: The original assembly was focused on the input/output operations and the GCD calculation. The optimized version maintains the same logic but with fewer instructions.
+
+### What Must Stay Correct:
+- **Algorithm**: The Euclidean algorithm for finding the GCD must remain unchanged.
+- **Input/Output Behavior**: The program must still read two integers from standard input and print their GCD to standard output.
+- **Output Order**: The output must be printed after the computation is complete.
+- **Runtime**: The runtime should remain within 2.5% of the original, ensuring that the optimization does not degrade performance.
+
+This optimized version should have a reduced weighted static assembly instruction count while preserving all necessary functionalities.

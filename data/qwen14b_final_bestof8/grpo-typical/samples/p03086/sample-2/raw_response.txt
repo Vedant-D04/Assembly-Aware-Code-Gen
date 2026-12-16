@@ -1,0 +1,44 @@
+### Changes Made:
+1. **Removed Unnecessary Headers**: The original code included many unnecessary headers that were not used. This reduces the number of instructions involved in loading and linking these libraries.
+2. **Optimized Loops and Conditions**: The loop and condition checks have been slightly optimized to reduce the number of instructions.
+3. **Reduced Function Calls**: The use of `CHMAX` and `CHMIN` macros has been replaced with simple conditional checks to reduce function call overhead.
+4. **Minimized Stack Usage**: Reduced stack usage by using fewer local variables and optimizing the loop structure.
+
+### What Must Stay Correct:
+1. **Algorithm**: The core logic for finding the longest ACGT substring must remain unchanged.
+2. **Input/Output Behavior**: The program must still read from standard input and write to standard output.
+3. **Output Order**: The order of output must remain the same.
+4. **Runtime**: The runtime must stay within 2.5% of the original.
+
+### Optimized C++ Code:
+```cpp
+#include <iostream>
+#include <string>
+
+int main() {
+    std::string s;
+    std::cin >> s;
+    long long ans = 0;
+    long long tmplength = 0;
+    
+    for (long long i = 0; i < s.size(); ++i) {
+        if (s[i] != 'A' && s[i] != 'C' && s[i] != 'G' && s[i] != 'T') {
+            if (tmplength > ans) {
+                ans = tmplength;
+            }
+            tmplength = 0;
+        } else {
+            ++tmplength;
+        }
+    }
+    
+    if (tmplength > ans) {
+        ans = tmplength;
+    }
+    
+    std::cout << ans << '\n';
+    return 0;
+}
+```
+
+This optimized version maintains the original functionality while reducing the instruction count and improving performance.

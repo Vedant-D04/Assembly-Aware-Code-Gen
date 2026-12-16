@@ -1,0 +1,30 @@
+To reduce the weighted static assembly instruction count while preserving the algorithm, valid-input behavior, output order, and keeping runtime within 2.5% of the original, we can make some modifications to the given C++ code. Specifically, we can eliminate the use of `std::string::at()` and instead use direct array indexing. This will reduce the number of function calls and potentially lower the instruction count.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    char s[20];
+    cin.getline(s, 20);
+    s[5] = ' ';
+    s[13] = ' ';
+    cout << s << '\n';
+}
+```
+
+### Changes Made:
+1. **Direct Array Indexing**: Instead of using `std::string::at()`, which involves function calls and checks, we use direct array indexing (`s[5]` and `s[13]`) to replace the commas with spaces. This reduces the instruction count significantly.
+
+2. **Use of `cin.getline()`**: We use `cin.getline(s, 20)` to read the entire line at once, which simplifies the input handling and avoids potential issues with whitespace consumption by `cin >>`.
+
+### What Must Stay Correct:
+- **Algorithm**: The program must still correctly replace the commas in the specific positions with spaces.
+- **Valid-Input Behavior**: The program should handle any valid input string of length 19 with commas at the 6th and 14th positions.
+- **Output Order**: The output should remain the same, with the commas replaced by spaces.
+- **Runtime**: The runtime should not exceed 2.5% of the original runtime.
+
+This optimized version should have a lower instruction count and maintain the required functionality and performance characteristics.

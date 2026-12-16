@@ -1,0 +1,58 @@
+To solve this problem, we need to calculate the number of ways to paint a grid such that every remaining square is painted either red or blue, and for all adjacent squares in the grid, there are exactly two red and two blue squares among the four adjacent squares.
+
+Here's the complete C++17 program to solve the problem:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <numeric>
+
+using namespace std;
+
+const int MOD = 1e9 + 7;
+
+int main() {
+    int N;
+    cin >> N;
+    vector<int> h(N);
+    for (int i = 0; i < N; ++i) {
+        cin >> h[i];
+    }
+
+    vector<vector<long long>> dp(N, vector<long long>(101, 0));
+    dp[0][0] = 1;
+    dp[0][1] = 1;
+
+    for (int i = 1; i < N; ++i) {
+        int max_h = min(h[i], h[i - 1]) - 1;
+        for (int j = 0; j <= max_h; ++j) {
+            dp[i][j] = (dp[i][j] + dp[i - 1][j]) % MOD;
+            if (j > 0) {
+                dp[i][j] = (dp[i][j] + dp[i - 1][j - 1]) % MOD;
+            }
+        }
+    }
+
+    long long result = 0;
+    for (int j = 0; j <= min(h[N - 1], h[N - 2]) - 1; ++j) {
+        result = (result + dp[N - 1][j]) % MOD;
+    }
+
+    cout << result << endl;
+    return 0;
+}
+```
+
+### Explanation:
+
+1. **Input Reading**: We first read the number of columns `N` and the heights `h` of the remaining squares in each column.
+
+2. **Dynamic Programming Table Initialization**: We initialize a DP table `dp` where `dp[i][j]` represents the number of ways to paint the first `i` columns such that the last column has `j` red squares at the top.
+
+3. **DP Table Filling**:
+   - For each column `i`, we calculate the maximum height `max_h` which is the minimum of the heights of the current and previous columns minus one.
+   - We update the DP table based on the number of ways to reach the current state from the previous state.
+
+4. **Result Calculation**: The final result is the sum of all valid configurations for the last column, modulo `10^9 + 7`.
+
+This approach ensures that we efficiently compute the number of valid ways to paint the grid while adhering to the given constraints.

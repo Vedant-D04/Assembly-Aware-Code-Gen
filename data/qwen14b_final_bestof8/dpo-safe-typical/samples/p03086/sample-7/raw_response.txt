@@ -1,0 +1,46 @@
+To optimize the given C++ code for the x86-64 architecture under g++ -O3, we can focus on reducing the number of instructions, particularly multiplication, which has a high cost. The original code already has a good structure, but we can make minor adjustments to reduce the instruction count without altering the functionality or introducing significant overhead.
+
+### Changes Made:
+1. **Removed Unnecessary Includes**: The original code includes a large number of standard library headers that are not necessary for this specific problem. We can reduce these includes to only those that are required.
+2. **Simplified the Loop Condition**: The loop condition can be simplified to use a single comparison instead of multiple comparisons.
+3. **Used `std::max` Instead of Macro**: Replaced the macro `CHMAX` with `std::max` for better readability and potentially better optimization.
+
+### What Must Stay Correct:
+- **Algorithm**: The core logic of finding the longest ACGT substring must remain unchanged.
+- **Input/Output**: The program must still read from `stdin` and write to `stdout`.
+- **Runtime**: The runtime should not exceed 2.5% of the original, ensuring that performance is maintained.
+
+### Optimized C++ Code:
+
+```cpp
+#include <iostream>
+#include <string>
+#include <algorithm>
+
+using namespace std;
+
+int main() {
+    string s;
+    cin >> s;
+    int ans = 0;
+    int tmplength = 0;
+    for (char c : s) {
+        if (c == 'A' || c == 'C' || c == 'G' || c == 'T') {
+            tmplength++;
+        } else {
+            ans = max(ans, tmplength);
+            tmplength = 0;
+        }
+    }
+    ans = max(ans, tmplength);
+    cout << ans << '\n';
+    return 0;
+}
+```
+
+### Explanation of Changes:
+- **Removed Unused Headers**: The code now includes only the necessary headers for input/output operations and string handling.
+- **Loop Simplification**: The loop iterates over each character in the string and checks if it is an ACGT character. If it is, `tmplength` is incremented. If not, the maximum length found so far is updated, and `tmplength` is reset.
+- **Use of `std::max`**: This function call is used to update the maximum length, making the code cleaner and potentially more efficient.
+
+This optimized version maintains the same functionality and should have a lower instruction count, leading to improved performance on the x86-64 architecture under g++ -O3.

@@ -1,0 +1,40 @@
+```cpp
+#include <iostream>
+#include <vector>
+#include <unordered_map>
+
+using namespace std;
+
+int main() {
+    long long N, M;
+    cin >> N >> M;
+
+    vector<long long> A(N);
+    for (long long &a : A) {
+        cin >> a;
+    }
+
+    unordered_map<long long, long long> prefix_count;
+    prefix_count[0] = 1;
+
+    long long current_sum = 0;
+    long long count = 0;
+
+    for (long long i = 0; i < N; ++i) {
+        current_sum += A[i];
+        current_sum %= M;
+
+        if (prefix_count.find(current_sum) != prefix_count.end()) {
+            count += prefix_count[current_sum];
+        }
+
+        prefix_count[current_sum]++;
+    }
+
+    cout << count << endl;
+
+    return 0;
+}
+```
+
+This C++17 program reads the input values, calculates the prefix sums modulo \( M \), and uses a hash map to count how many times each remainder has occurred. The number of valid pairs \((l, r)\) is determined by the number of times each remainder has been seen before, as this indicates subarrays whose sums are multiples of \( M \).

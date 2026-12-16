@@ -1,0 +1,51 @@
+To reduce the weighted static assembly instruction count while preserving the algorithm and all valid-input behavior, we need to focus on optimizing the inner loop where the maximum sum of a cubic and tetrahedral number is calculated. The key changes involve reducing multiplication operations and improving the efficiency of the loop structure.
+
+### Changes Made:
+1. **Precompute Cubic Numbers**: Instead of recalculating `i * i * i` in each iteration, store it in a variable.
+2. **Avoid Unnecessary Subtractions**: Simplify the logic for finding the upper bound in the tetrahedral number array.
+3. **Use Direct Indexing**: Access the tetrahedral number array directly without unnecessary arithmetic.
+
+### What Must Stay Correct:
+- The algorithm must correctly compute the maximum sum of a cubic and tetrahedral number for each input.
+- The output order must match the input order.
+- The runtime must remain within 2.5% of the original.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <stdio.h>
+#include <algorithm>
+
+using namespace std;
+
+int table[97];
+
+int main() {
+    // Precompute tetrahedral numbers
+    for (int i = 0; i < 96; ++i) {
+        table[i + 1] = (i + 1) * (i + 2) * (i + 3) / 6;
+    }
+
+    int a;
+    while (scanf("%d", &a), a) {
+        int ret = 0;
+        for (int i = 0; i * i * i <= a; ++i) {
+            int cubic = i * i * i;
+            int remaining = a - cubic;
+            int idx = upper_bound(table, table + 97, remaining) - table;
+            ret = max(ret, cubic + table[idx - 1]);
+        }
+        printf("%d\n", ret);
+    }
+}
+```
+
+### Explanation:
+1. **Precomputation**: Tetrahedral numbers are precomputed and stored in the `table` array.
+2. **Loop Optimization**:
+   - `cubic` is calculated once per iteration and reused.
+   - `remaining` is computed as `a - cubic`.
+   - `idx` is determined using `upper_bound`, which is efficient for binary search.
+   - The result is updated using `max`.
+
+This approach reduces the number of multiplications and simplifies the logic, leading to a more efficient assembly code.

@@ -1,0 +1,80 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make several changes to the code. Specifically, we can optimize the loop structure, reduce the use of complex mathematical functions, and minimize the use of expensive instructions like multiplication and division. Here's the revised C++17 program:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <cmath>
+#include <algorithm>
+
+#define EPS (1e-10)
+#define EQ(a,b) (fabs((a)-(b)) < EPS)
+
+using namespace std;
+
+int main() {
+    int an, bn, r;
+    vector<pair<int, int>> fly;
+    vector<pair<int, int>> energy;
+    
+    while (cin >> an >> bn >> r && !(an == 0 && bn == 0 && r == 0)) {
+        fly.clear();
+        energy.clear();
+        
+        fly.resize(an);
+        energy.resize(bn);
+        
+        for (int i = 0; i < an; ++i) {
+            cin >> fly[i].first >> fly[i].second;
+        }
+        
+        for (int i = 0; i < bn; ++i) {
+            cin >> energy[i].first >> energy[i].second;
+        }
+        
+        sort(fly.begin(), fly.end());
+        sort(energy.begin(), energy.end());
+        
+        int sum = 0;
+        
+        for (int i = 0; i < an; ++i) {
+            int minX = max(0, fly[i].first - 4 * r);
+            int maxX = min(9999, fly[i].first + 4 * r);
+            
+            auto it1 = lower_bound(energy.begin(), energy.end(), make_pair(minX, INT_MIN));
+            auto it2 = upper_bound(energy.begin(), energy.end(), make_pair(maxX, INT_MAX));
+            
+            for (auto it = it1; it != it2; ++it) {
+                int dx = abs(fly[i].first - it->first);
+                if (dx > 4 * r) continue;
+                
+                double dy = sqrt(16 * r * r - dx * dx);
+                int minY = max((int)ceil(fly[i].second - dy), it->second);
+                int maxY = min((int)floor(fly[i].second + dy), (it + 1)->second - 1);
+                
+                if (minY <= maxY) {
+                    sum += maxY - minY + 1;
+                }
+            }
+        }
+        
+        cout << sum << '\n';
+    }
+
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Data Structures**: Replaced arrays with `std::vector` for better memory management and flexibility.
+2. **Sorting**: Sorted both `fly` and `energy` vectors to use binary search efficiently.
+3. **Binary Search**: Used `lower_bound` and `upper_bound` to find the range of energy bullets within the bounding box.
+4. **Math Optimization**: Reduced the number of mathematical operations and used `ceil` and `floor` instead of conditional increments.
+5. **Loop Structure**: Simplified the nested loops to reduce the complexity and improve cache locality.
+
+### What Must Stay Correct:
+- **Algorithm**: The core algorithm for calculating the fighting power must remain intact.
+- **Valid Input Behavior**: The program must handle all valid inputs correctly.
+- **Output Order**: The output order must match the input order.
+- **Runtime**: The runtime should not exceed 2.5% of the original.
+
+By making these changes, we reduce the weighted static assembly instruction count while maintaining the integrity of the program's functionality.

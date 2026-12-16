@@ -1,0 +1,36 @@
+```cpp
+#include <iostream>
+#include <vector>
+#include <unordered_map>
+
+using namespace std;
+
+int main() {
+    int N, M, Q;
+    cin >> N >> M >> Q;
+    
+    vector<int> operations(Q);
+    for (int i = 0; i < Q; ++i) {
+        cin >> operations[i];
+    }
+    
+    // Count occurrences of each element in the operations list
+    unordered_map<int, int> countMap;
+    for (int a : operations) {
+        countMap[a]++;
+    }
+    
+    // Check if all elements have counts that are multiples of N
+    for (const auto& [element, count] : countMap) {
+        if (count % N != 0) {
+            cout << "No";
+            return 0;
+        }
+    }
+    
+    cout << "Yes";
+    return 0;
+}
+```
+
+This C++ program reads the input values for `N`, `M`, and `Q`, followed by a list of `Q` operations. It then checks if it's possible to make all `N` arrays exactly the same by performing the operations. The solution works by counting the occurrences of each element in the operations list and checking if these counts are multiples of `N`. If they are, it prints "Yes"; otherwise, it prints "No".

@@ -1,0 +1,152 @@
+{
+  "problem_id": "p02386",
+  "seed_count": 329.0,
+  "difftest_ready": true,
+  "assembly": "excerpts_64",
+  "candidates": [
+    {
+      "status": "compile_error",
+      "generated_tokens": 642,
+      "input_tokens": 2800,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/greedy/p02386/solution.cpp: In function \u2018bool checkDice(const std::vector<int>&, const std::vector<int>&)\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/greedy/p02386/solution.cpp:27:25: error: binding reference of type \u2018std::vector<int>&\u2019 to \u2018const std::vector<int>\u2019 discards qualifiers\n   27 |             rotateNorth(dice2);\n      |                         ^~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/greedy/p02386/solution.cpp:7:31: note:   initializing argument 1 of \u2018void rotateNorth(std::vector<int>&)\u2019\n    7 | void rotateNorth(vector<int>& faces) {\n      |                  ~~~~~~~~~~~~~^~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/greedy/p02386/solution.cpp:29:20: error: binding reference of type \u2018std::vector<int>&\u2019 to \u2018const std::vector<int>\u2019 discards qualifiers\n   29 |         rotateWest(dice2);\n      |                    ^~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/greedy/p02386/solution.cpp:15:30: note:   initializing argument 1 of \u2018void rotateWest(std::vector<int>&)\u2019\n   15 | void rotateWest(vector<int>& faces) {\n      |                 ~~~~~~~~~~~~~^~~~~\n",
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 998,
+      "input_tokens": 2800,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p02386/sample-1/solution.cpp: In function \u2018bool check(int*, int*, int)\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p02386/sample-1/solution.cpp:29:21: error: \u2018INT_MAX\u2019 was not declared in this scope\n   29 |     tmp[frontNum] = INT_MAX;\n      |                     ^~~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p02386/sample-1/solution.cpp:2:1: note: \u2018INT_MAX\u2019 is defined in header \u2018<climits>\u2019; did you forget to \u2018#include <climits>\u2019?\n    1 | #include <iostream>\n  +++ |+#include <climits>\n    2 | using namespace std;\n",
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 887,
+      "input_tokens": 2800,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p02386/sample-2/solution.cpp: In function \u2018bool check(int*, int*, int)\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p02386/sample-2/solution.cpp:23:23: error: \u2018INT_MAX\u2019 was not declared in this scope\n   23 |     faces[frontNum] = INT_MAX;\n      |                       ^~~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p02386/sample-2/solution.cpp:2:1: note: \u2018INT_MAX\u2019 is defined in header \u2018<climits>\u2019; did you forget to \u2018#include <climits>\u2019?\n    1 | #include <iostream>\n  +++ |+#include <climits>\n    2 | using namespace std;\n",
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 752,
+      "input_tokens": 2800,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 349,
+      "weighted_instruction_count": 349.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "Yes\n",
+          "expected_excerpt": "No\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 5.432151,
+          "child_cpu_ms": 2.899000000001095
+        }
+      ],
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 917,
+      "input_tokens": 2800,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p02386/sample-4/solution.cpp: In function \u2018bool check(const std::vector<int>&, const std::vector<int>&)\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p02386/sample-4/solution.cpp:19:14: error: \u2018INT_MAX\u2019 was not declared in this scope\n   19 |     tmp[0] = INT_MAX; // Mark the current front face\n      |              ^~~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p02386/sample-4/solution.cpp:3:1: note: \u2018INT_MAX\u2019 is defined in header \u2018<climits>\u2019; did you forget to \u2018#include <climits>\u2019?\n    2 | #include <vector>\n  +++ |+#include <climits>\n    3 | using namespace std;\n",
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 861,
+      "input_tokens": 2800,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 342.0,
+      "count_reduction_percent": -3.951367781155015,
+      "arm": "sample",
+      "draw": 5,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 2,
+        "original_total": 2,
+        "generated_passed": 150,
+        "generated_total": 150,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 825,
+      "input_tokens": 2800,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 448,
+      "weighted_instruction_count": 448.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "timeout"
+        },
+        {
+          "number": 2,
+          "status": "timeout"
+        }
+      ],
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 766,
+      "input_tokens": 2800,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p02386/sample-7/solution.cpp: In function \u2018void rotateNorth(int*)\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p02386/sample-7/solution.cpp:13:5: error: \u2018memcpy\u2019 was not declared in this scope\n   13 |     memcpy(faces, tmp, sizeof(tmp));\n      |     ^~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p02386/sample-7/solution.cpp:2:1: note: \u2018memcpy\u2019 is defined in header \u2018<cstring>\u2019; did you forget to \u2018#include <cstring>\u2019?\n    1 | #include <iostream>\n  +++ |+#include <cstring>\n    2 | using namespace std;\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p02386/sample-7/solution.cpp: In function \u2018void rotateWest(int*)\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p02386/sample-7/solution.cpp:25:5: error: \u2018memcpy\u2019 was not declared in this scope\n   25 |     memcpy(faces, tmp, sizeof(tmp));\n      |     ^~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p02386/sample-7/solution.cpp:25:5: note: \u2018memcpy\u2019 is defined in header \u2018<cstring>\u2019; did you forget to \u2018#include <cstring>\u2019?\n",
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 585,
+      "input_tokens": 2800,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 688,
+      "weighted_instruction_count": 708.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "Yes\n",
+          "expected_excerpt": "No\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 5.550645,
+          "child_cpu_ms": 3.0499999999964444
+        }
+      ],
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

@@ -1,0 +1,54 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can optimize the C++ code by avoiding unnecessary function calls and using more efficient data structures and algorithms. Specifically, we can use binary search to find elements in the second set, which will reduce the number of comparisons and improve performance.
+
+Here's the optimized C++ code:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+using namespace std;
+
+int main() {
+    ios_base::sync_with_stdio(false);
+    cin.tie(0);
+
+    int n;
+    cin >> n;
+    vector<int> a(n);
+    for (int i = 0; i < n; ++i) cin >> a[i];
+
+    int m;
+    cin >> m;
+    vector<int> b(m);
+    for (int i = 0; i < m; ++i) cin >> b[i];
+
+    vector<int> res;
+    res.reserve(n); // Reserve space to avoid reallocations
+
+    for (int x : a) {
+        if (!binary_search(b.begin(), b.end(), x)) {
+            res.push_back(x);
+        }
+    }
+
+    for (int x : res) cout << x << '\n';
+
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Removed Unnecessary Headers**: Removed `#include <bits/stdc++.h>` and only included necessary headers (`<iostream>`, `<vector>`, `<algorithm>`).
+2. **Optimized Input/Output**: Used `ios_base::sync_with_stdio(false)` and `cin.tie(0)` to speed up I/O operations.
+3. **Reserved Space in Vector**: Used `res.reserve(n)` to reserve space in the result vector, reducing the need for reallocations.
+4. **Binary Search for Set Difference**: Replaced `set_difference` with a manual loop that uses `binary_search` to check if an element is in the second set. This reduces the number of function calls and comparisons.
+
+### What Must Stay Correct:
+1. **Algorithm**: The algorithm must still compute the set difference \( A - B \).
+2. **Input/Output**: The input and output format must remain the same.
+3. **Valid-Input Behavior**: The program must handle all valid inputs correctly.
+4. **Output Order**: The output must be in ascending order.
+5. **Runtime**: The runtime must stay within 2.5% of the original.
+
+This optimized version should have a lower weighted static assembly instruction count while maintaining the required functionality and performance.

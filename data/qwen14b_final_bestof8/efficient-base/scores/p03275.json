@@ -1,0 +1,222 @@
+{
+  "problem_id": "p03275",
+  "seed_count": 552.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 315,
+      "input_tokens": 698,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 834,
+      "weighted_instruction_count": 843.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "20\n",
+          "expected_excerpt": "30\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.657815,
+          "child_cpu_ms": 2.4700000000006384
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "5\n",
+          "expected_excerpt": "8\n"
+        }
+      ],
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 682,
+      "input_tokens": 698,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p03275/sample-1/solution.cpp: In member function \u2018FastIO& FastIO::operator<<(char)\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p03275/sample-1/solution.cpp:41:50: error: invalid initialization of non-const reference of type \u2018FastIO&\u2019 from an rvalue of type \u2018void\u2019\n   41 |     inline FastIO &operator<<(char x) { return pc(x); }\n      |                                                ~~^~~\n",
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 483,
+      "input_tokens": 698,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 2698,
+      "weighted_instruction_count": 2716.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "20\n",
+          "expected_excerpt": "30\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.716203,
+          "child_cpu_ms": 2.5510000000039668
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "3\n",
+          "expected_excerpt": "8\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 343,
+      "input_tokens": 698,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/tmp/ccWAC0mf.o: in function `main':\nsolution.cpp:(.text.startup+0xd4): relocation truncated to fit: R_X86_64_32S against symbol `a' defined in .bss section in /tmp/ccWAC0mf.o\ncollect2: error: ld returned 1 exit status\n",
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 787,
+      "input_tokens": 698,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 825,
+      "weighted_instruction_count": 852.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "20\n",
+          "expected_excerpt": "30\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.341623,
+          "child_cpu_ms": 2.304000000002304
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "5\n",
+          "expected_excerpt": "8\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 375,
+      "input_tokens": 698,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 1143.0,
+      "count_reduction_percent": -107.06521739130434,
+      "arm": "sample",
+      "draw": 5,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 3,
+        "original_total": 3,
+        "generated_passed": 115,
+        "generated_total": 150,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": false,
+        "first_failure": {
+          "test": "generated-007",
+          "status": "ok",
+          "input_excerpt": "10\n11 10 5 1 7 8 2 10 11 9\n",
+          "expected_excerpt": "8\n",
+          "actual_excerpt": "9\n"
+        }
+      }
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 208,
+      "input_tokens": 698,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p03275/sample-6/solution.cpp:10:12: warning: integer overflow in expression of type \u2018int\u2019 results in \u20181411065433\u2019 [-Woverflow]\n   10 | int m[MAXN * MAXN];\n      |       ~~~~~^~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p03275/sample-6/solution.cpp:10:12: error: size of array \u2018m\u2019 exceeds maximum object size \u20189223372036854775807\u2019\n",
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 354,
+      "input_tokens": 698,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 687,
+      "weighted_instruction_count": 696.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "20\n",
+          "expected_excerpt": "30\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.484832,
+          "child_cpu_ms": 2.384999999998527
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "5\n",
+          "expected_excerpt": "8\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 237,
+      "input_tokens": 698,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 587,
+      "weighted_instruction_count": 587.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "20\n",
+          "expected_excerpt": "30\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.583825,
+          "child_cpu_ms": 2.390999999999366
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "5\n",
+          "expected_excerpt": "8\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

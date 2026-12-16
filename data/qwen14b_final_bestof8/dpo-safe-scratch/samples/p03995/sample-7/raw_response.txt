@@ -1,0 +1,84 @@
+To solve this problem, we need to ensure that the grid satisfies the given conditions after filling in the remaining cells. Specifically, for any 2x2 subgrid, the sum of the top-left and bottom-right cells should be equal to the sum of the top-right and bottom-left cells.
+
+Here's the step-by-step approach to solve the problem:
+
+1. **Initialize Variables**: We'll use arrays to store the values of the filled cells and to check consistency across 2x2 subgrids.
+
+2. **Parse Input**: Read the grid dimensions, the number of filled cells, and their coordinates and values.
+
+3. **Check Consistency**: For each filled cell, update the consistency checks for the 2x2 subgrids it belongs to.
+
+4. **Determine Feasibility**: After processing all filled cells, determine if the grid can be completed while satisfying the conditions.
+
+Here's the complete C++17 program implementing the above logic:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main(){
+    ios::sync_with_stdio(false);
+    cin.tie(0);
+    
+    int R, C;
+    cin >> R >> C;
+    int N;
+    cin >> N;
+    
+    vector<vector<int>> grid(R+1, vector<int>(C+1, -1));
+    
+    vector<long long> row_diff(R+1, 0);
+    vector<long long> col_diff(C+1, 0);
+    
+    for(int i=0; i<N; ++i){
+        int r, c;
+        long long a;
+        cin >> r >> c >> a;
+        grid[r][c] = a;
+        
+        if(r-1 >= 1 && grid[r-1][c] != -1){
+            row_diff[r] += a - grid[r-1][c];
+        }
+        if(c-1 >= 1 && grid[r][c-1] != -1){
+            col_diff[c] += a - grid[r][c-1];
+        }
+        if(r+1 <= R && grid[r+1][c] != -1){
+            row_diff[r+1] -= a - grid[r+1][c];
+        }
+        if(c+1 <= C && grid[r][c+1] != -1){
+            col_diff[c+1] -= a - grid[r][c+1];
+        }
+    }
+    
+    for(int r=1; r<=R; ++r){
+        for(int c=1; c<=C; ++c){
+            if(grid[r][c] == -1){
+                if(row_diff[r] + col_diff[c] != 0){
+                    cout << "No\n";
+                    return 0;
+                }
+            } else {
+                if(row_diff[r] != 0 || col_diff[c] != 0){
+                    cout << "No\n";
+                    return 0;
+                }
+            }
+        }
+    }
+    
+    cout << "Yes\n";
+    return 0;
+}
+```
+
+### Explanation:
+
+1. **Grid Initialization**: We initialize a grid with dimensions `(R+1) x (C+1)` to handle 1-based indexing easily.
+
+2. **Row and Column Differences**: We maintain two vectors `row_diff` and `col_diff` to keep track of the differences required to satisfy the 2x2 subgrid condition.
+
+3. **Processing Filled Cells**: For each filled cell `(r, c)`, we update the differences for the corresponding rows and columns.
+
+4. **Checking Feasibility**: After processing all filled cells, we check if the remaining cells can be filled such that the conditions are met. If any inconsistency is found, we output "No". Otherwise, we output "Yes".
+
+This approach ensures that we efficiently check the feasibility of completing the grid while satisfying the given conditions.

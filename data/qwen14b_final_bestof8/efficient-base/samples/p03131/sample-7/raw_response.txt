@@ -1,0 +1,79 @@
+To solve this problem efficiently, we need to maximize the number of biscuits after performing exactly \( K \) operations. The operations allowed are:
+
+1. **Hit his pocket**: Increase the number of biscuits by 1.
+2. **Exchange \( A \) biscuits for 1 yen**.
+3. **Exchange 1 yen for \( B \) biscuits**.
+
+The goal is to determine the optimal sequence of these operations to maximize the final number of biscuits. 
+
+### Approach:
+
+1. **Initial Observations**:
+   - If \( B > A \), exchanging yen for biscuits is beneficial.
+   - If \( A > B \), exchanging biscuits for yen is beneficial.
+   - If \( A = B \), both exchanges are equivalent.
+
+2. **Optimal Strategy**:
+   - If \( B > A \), we should exchange biscuits for yen whenever possible because converting yen back to biscuits gives us more biscuits.
+   - If \( A > B \), we should hit the pocket to accumulate biscuits first and then convert them to yen when we have enough biscuits.
+   - If \( A = B \), hitting the pocket and exchanging immediately yield the same result.
+
+3. **Implementation Details**:
+   - We will hit the pocket until we have at least \( A \) biscuits.
+   - Once we have \( A \) biscuits, we will exchange them for yen.
+   - We will then convert the yen back to biscuits using the exchange rate \( B \).
+   - This process is repeated until all \( K \) operations are used.
+
+4. **Edge Cases**:
+   - When \( K \) is very small, hitting the pocket multiple times might be the best strategy.
+   - When \( K \) is large, we might need to balance between hitting the pocket and exchanging.
+
+Here is the C++ implementation of the above approach:
+
+```cpp
+#include <iostream>
+#include <algorithm>
+
+using namespace std;
+
+int main() {
+    long long K, A, B;
+    cin >> K >> A >> B;
+
+    // Fast I/O settings
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    long long biscuits = 0;
+    long long yen = 0;
+
+    while (K > 0) {
+        if (yen == 0 && biscuits < A) {
+            // Hit the pocket
+            biscuits++;
+            K--;
+        } else if (yen > 0 && biscuits >= A) {
+            // Exchange yen for biscuits
+            long long exchange_biscuits = min(B * yen, K);
+            biscuits += exchange_biscuits / B;
+            yen -= exchange_biscuits / B;
+            K -= exchange_biscuits / B;
+        } else if (biscuits >= A) {
+            // Exchange biscuits for yen
+            long long exchange_yen = min(biscuits / A, K);
+            biscuits -= exchange_yen * A;
+            yen += exchange_yen;
+            K -= exchange_yen;
+        } else {
+            // Hit the pocket
+            biscuits++;
+            K--;
+        }
+    }
+
+    cout << biscuits << '\n';
+    return 0;
+}
+```
+
+This code efficiently handles the constraints and ensures that the operations are performed optimally to maximize the number of biscuits. The use of `long long` ensures that we can handle the large values specified in the problem constraints.

@@ -1,0 +1,189 @@
+{
+  "problem_id": "p00015",
+  "seed_count": 399.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 318,
+      "input_tokens": 846,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 492.0,
+      "count_reduction_percent": -23.30827067669173,
+      "arm": "greedy",
+      "draw": 0,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 118,
+        "generated_total": 118,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 317,
+      "input_tokens": 846,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 410.0,
+      "count_reduction_percent": -2.756892230576441,
+      "arm": "sample",
+      "draw": 1,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 118,
+        "generated_total": 118,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 406,
+      "input_tokens": 846,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p00015/sample-2/solution.cpp: In function \u2018std::string addLargeNumbers(const string&, const string&)\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p00015/sample-2/solution.cpp:30:5: error: \u2018reverse\u2019 was not declared in this scope\n   30 |     reverse(result.begin(), result.end());\n      |     ^~~~~~~\n",
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 346,
+      "input_tokens": 846,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 821.0,
+      "count_reduction_percent": -105.76441102756893,
+      "arm": "sample",
+      "draw": 3,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 118,
+        "generated_total": 118,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 315,
+      "input_tokens": 846,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p00015/sample-4/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p00015/sample-4/solution.cpp:39:13: error: \u2018reverse\u2019 was not declared in this scope\n   39 |             reverse(result.begin(), result.end());\n      |             ^~~~~~~\n",
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 430,
+      "input_tokens": 846,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 407.0,
+      "count_reduction_percent": -2.0050125313283207,
+      "arm": "sample",
+      "draw": 5,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 118,
+        "generated_total": 118,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 465,
+      "input_tokens": 846,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 948.0,
+      "count_reduction_percent": -137.593984962406,
+      "arm": "sample",
+      "draw": 6,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 118,
+        "generated_total": 118,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 321,
+      "input_tokens": 846,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 466.0,
+      "count_reduction_percent": -16.791979949874687,
+      "arm": "sample",
+      "draw": 7,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 118,
+        "generated_total": 118,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 682,
+      "input_tokens": 846,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 368.0,
+      "count_reduction_percent": 7.769423558897243,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 0.9976282943765785,
+      "paired_interval_95": [
+        0.9918098688220345,
+        1.0035885455437794
+      ],
+      "arm": "sample",
+      "draw": 8,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 118,
+        "generated_total": 118,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

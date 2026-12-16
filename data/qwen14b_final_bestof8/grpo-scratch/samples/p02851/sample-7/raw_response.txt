@@ -1,0 +1,57 @@
+To solve this problem, we need to count the number of non-empty contiguous subsequences in the array \( A \) such that the sum of the subsequence modulo \( K \) is equal to the length of the subsequence. Here's how we can approach this problem efficiently using a prefix sum and hash map:
+
+1. **Prefix Sum Array**: Maintain a prefix sum array where `prefix[i]` represents the sum of the first `i` elements of the array \( A \).
+2. **Hash Map for Remainders**: Use a hash map to keep track of the remainders of the prefix sums modulo \( K \). The key will be the remainder, and the value will be the frequency of that remainder.
+3. **Count Valid Subsequences**: For each position \( i \) in the array, calculate the current prefix sum modulo \( K \). Then, check how many times the remainder `(current_prefix_sum % K - i - 1 + K) % K` has appeared before. This gives the number of valid subsequences ending at position \( i \).
+
+Here is the complete C++17 code to solve the problem:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <unordered_map>
+
+int main() {
+    std::ios::sync_with_stdio(false);
+    std::cin.tie(nullptr);
+
+    long long N, K;
+    std::cin >> N >> K;
+
+    std::vector<long long> A(N);
+    for (long long i = 0; i < N; ++i) {
+        std::cin >> A[i];
+    }
+
+    std::unordered_map<long long, long long> remainder_count;
+    remainder_count[0] = 1; // Base case for prefix sum 0
+
+    long long current_sum = 0;
+    long long result = 0;
+
+    for (long long i = 0; i < N; ++i) {
+        current_sum += A[i];
+        long long current_remainder = current_sum % K;
+        long long target_remainder = (current_remainder - i - 1 + K) % K;
+        
+        if (remainder_count.find(target_remainder) != remainder_count.end()) {
+            result += remainder_count[target_remainder];
+        }
+        
+        remainder_count[current_remainder]++;
+    }
+
+    std::cout << result << std::endl;
+
+    return 0;
+}
+```
+
+### Explanation:
+- **Input Handling**: We read the input values \( N \) and \( K \), followed by the array \( A \).
+- **Prefix Sum Calculation**: As we iterate through the array, we maintain a running sum (`current_sum`) and compute its remainder modulo \( K \).
+- **Remainder Mapping**: We use a hash map (`remainder_count`) to store the frequency of each remainder encountered so far.
+- **Valid Subsequence Counting**: For each element, we calculate the `target_remainder` which should match the condition. If this remainder has been seen before, it indicates valid subsequences ending at the current position.
+- **Output**: Finally, we print the total count of valid subsequences.
+
+This approach ensures that we efficiently count the valid subsequences in \( O(N) \) time complexity, which is suitable given the constraints.

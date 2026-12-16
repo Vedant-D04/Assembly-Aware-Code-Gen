@@ -1,0 +1,51 @@
+To solve this problem, we need to maximize the number of biscuits Snuke can have after performing exactly \( K \) operations. The operations are:
+
+1. Hit his pocket, which increases the number of biscuits by one.
+2. Exchange \( A \) biscuits for 1 yen.
+3. Exchange 1 yen for \( B \) biscuits.
+
+The key insight is to determine when it is optimal to use the exchange operations versus just hitting his pocket. Specifically, we should use the exchange operations when they provide more biscuits than hitting the pocket directly.
+
+Here's a step-by-step approach to solving the problem:
+
+1. **Calculate the effective gain from exchanging biscuits for yen and back**: If \( B > A \), then exchanging \( A \) biscuits for 1 yen and then exchanging that yen back for \( B \) biscuits results in a net gain of \( B - A \) biscuits.
+2. **Determine the optimal strategy**: If \( B > A \), we should prioritize using the exchange operations to maximize the gain. Otherwise, hitting the pocket is the best strategy.
+3. **Implement the strategy**: Based on the comparison of \( A \) and \( B \), decide how many times to perform each type of operation.
+
+Here's the complete C++17 program implementing this logic:
+
+```cpp
+#include <iostream>
+#include <algorithm>
+
+int main() {
+    long long K, A, B;
+    std::cin >> K >> A >> B;
+
+    if (B <= A) {
+        // If B <= A, it's always better to just hit the pocket
+        std::cout << K + 1 << std::endl;
+    } else {
+        // Calculate the number of exchanges needed
+        long long exchanges = K / (A + 1);
+        long long remaining_operations = K % (A + 1);
+
+        // Calculate the maximum number of biscuits
+        long long biscuits = remaining_operations + 1 + (exchanges * (B - A));
+        std::cout << biscuits << std::endl;
+    }
+
+    return 0;
+}
+```
+
+### Explanation:
+
+- **Input Reading**: We read the values of \( K \), \( A \), and \( B \) from the standard input.
+- **Case 1 (\( B \leq A \))**: If exchanging biscuits for yen does not provide a net gain (i.e., \( B \leq A \)), the best strategy is simply to hit the pocket \( K \) times, resulting in \( K + 1 \) biscuits.
+- **Case 2 (\( B > A \))**: 
+  - We calculate how many full cycles of "exchange biscuits for yen and back" can be performed (`exchanges = K / (A + 1)`).
+  - We also calculate how many operations are left after these full cycles (`remaining_operations = K % (A + 1)`).
+  - The total number of biscuits is then calculated as the number of biscuits from the remaining operations plus one (initial biscuit) plus the gain from the exchanges (`biscuits = remaining_operations + 1 + (exchanges * (B - A))`).
+
+This solution efficiently handles the constraints and ensures that the maximum number of biscuits is achieved after \( K \) operations.

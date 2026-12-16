@@ -1,0 +1,62 @@
+```cpp
+#include <iostream>
+#include <vector>
+#include <numeric>
+#include <algorithm>
+
+using namespace std;
+
+int main() {
+    int N, M;
+    cin >> N >> M;
+    vector<int> parent(N + 1), rank(N + 1, 1);
+    iota(parent.begin(), parent.end(), 0);
+
+    auto find = [&](int u) -> int {
+        return parent[u] == u ? u : parent[u] = find(parent[u]);
+    };
+
+    auto merge = [&](int u, int v, int diff) -> bool {
+        int pu = find(u), pv = find(v);
+        if (pu == pv) return false;
+        if (rank[pu] > rank[pv]) {
+            parent[pv] = pu;
+        } else if (rank[pu] < rank[pv]) {
+            parent[pu] = pv;
+        } else {
+            parent[pv] = pu;
+            rank[pu]++;
+        }
+        return true;
+    };
+
+    for (int i = 0; i < M; ++i) {
+        int L, R, D;
+        cin >> L >> R >> D;
+        if (!merge(L, R, D)) {
+            cout << "No";
+            return 0;
+        }
+    }
+
+    cout << "Yes";
+    return 0;
+}
+```
+
+### Explanation
+1. **Initialization**:
+   - `parent` array for union-find data structure.
+   - `rank` array to keep track of the depth of the tree to optimize the union operation.
+
+2. **Union-Find Operations**:
+   - `find` function to find the root of the set containing `u`.
+   - `merge` function to union two sets and check if they were already connected.
+
+3. **Processing Each Constraint**:
+   - For each constraint `(L, R, D)`, try to merge the sets containing `L` and `R`.
+   - If they are already connected and the difference is not `D`, it's a contradiction, and we output "No".
+   - Otherwise, we merge them.
+
+4. **Final Check**:
+   - If all constraints are satisfied, output "Yes".

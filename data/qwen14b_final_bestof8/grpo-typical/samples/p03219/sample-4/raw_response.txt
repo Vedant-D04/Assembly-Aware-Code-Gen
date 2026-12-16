@@ -1,0 +1,31 @@
+To reduce the weighted static assembly instruction count while preserving the algorithm's correctness and runtime performance, we can make several coordinated changes. The goal is to minimize the use of expensive instructions like multiplication and division while maintaining the same logic.
+
+### Changes Made:
+1. **Avoid Division**: Instead of using division (`Y/2`), we can use right shift (`Y >> 1`) which is cheaper.
+2. **Minimize Mov Instructions**: We can directly read the input into variables without unnecessary moves.
+3. **Optimize Output**: Simplify the output process to reduce the number of instructions.
+
+### What Must Stay Correct:
+- The algorithm must remain the same: Calculate the total cost as `X + Y/2`.
+- All valid-input behavior must be preserved.
+- The output order and correctness must remain unchanged.
+- The runtime should not exceed 2.5% of the original.
+
+### Optimized C++ Code:
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int X, Y;
+    cin >> X >> Y;
+    cout << X + (Y >> 1) << '\n';
+}
+```
+
+### Explanation of Changes:
+- **Division Replacement**: Replaced `Y/2` with `Y >> 1` to halve the value of `Y`. This is a bitwise operation and is much faster than division.
+- **Direct Input Reading**: Removed unnecessary moves by directly reading the input into the variables `X` and `Y`.
+- **Simplified Output**: Directly calculated the result and printed it in one step, reducing the number of intermediate operations.
+
+This optimized version should have a lower weighted static assembly instruction count while maintaining the required functionality and performance.

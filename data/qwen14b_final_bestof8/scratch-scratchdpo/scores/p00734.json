@@ -1,0 +1,171 @@
+{
+  "problem_id": "p00734",
+  "seed_count": 141.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 315,
+      "input_tokens": 619,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 621,
+      "weighted_instruction_count": 621.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "5 3\n9 5\n10 9\n2 2\n-1\n",
+          "expected_excerpt": "1 3\n3 5\n-1\n2 2\n-1\n"
+        }
+      ],
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 332,
+      "input_tokens": 619,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 864,
+      "weighted_instruction_count": 864.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "5 7\n5 7\n-1\n-1\n-1\n",
+          "expected_excerpt": "1 3\n3 5\n-1\n2 2\n-1\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 239,
+      "input_tokens": 619,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 138.0,
+      "count_reduction_percent": 2.127659574468085,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 0.9908864310791837,
+      "paired_interval_95": [
+        0.9851824711020228,
+        1.0079444486858888
+      ],
+      "arm": "sample",
+      "draw": 2,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 42,
+        "generated_total": 42,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 357,
+      "input_tokens": 619,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 130.0,
+      "count_reduction_percent": 7.801418439716312,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 0.9894819602795029,
+      "paired_interval_95": [
+        0.9778884415435397,
+        1.0060127569154018
+      ],
+      "arm": "sample",
+      "draw": 3,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 42,
+        "generated_total": 42,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 201,
+      "input_tokens": 619,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00734/sample-4/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00734/sample-4/solution.cpp:13:48: error: \u2018q\u2019 was not declared in this scope\n   13 |                     if(p==-1||t[i]+h[j]<t[p]+h[q]) p=i,q=j;\n      |                                                ^\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00734/sample-4/solution.cpp:16:38: error: \u2018q\u2019 was not declared in this scope\n   16 |         else printf(\"%d %d\\n\",t[p],h[q]);\n      |                                      ^\n",
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 196,
+      "input_tokens": 619,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 93,
+      "weighted_instruction_count": 93.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "1 3\n5 7\n3 5\n5 7\n3 5\n3 5\n-1\n2 2\n2 2\n4 4\n-1\n",
+          "expected_excerpt": "1 3\n3 5\n-1\n2 2\n-1\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 233,
+      "input_tokens": 619,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 103,
+      "weighted_instruction_count": 103.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "-1\n2 3\n0 0\n2 2\n1 2\n",
+          "expected_excerpt": "1 3\n3 5\n-1\n2 2\n-1\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 243,
+      "input_tokens": 619,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00734/sample-7/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00734/sample-7/solution.cpp:19:52: error: \u2018i\u2019 was not declared in this scope\n   19 |                 if(ans<10000)printf(\"%d %d\\n\",Taro[i],Hanako[j]);\n      |                                                    ^\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00734/sample-7/solution.cpp:19:62: error: \u2018j\u2019 was not declared in this scope\n   19 |                 if(ans<10000)printf(\"%d %d\\n\",Taro[i],Hanako[j]);\n      |                                                              ^\n",
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 274,
+      "input_tokens": 619,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00734/sample-8/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00734/sample-8/solution.cpp:22:21: error: \u2018abs\u2019 was not declared in this scope\n   22 |                 x = abs((ts-t[i]+h[j])-(hs-h[j]+t[i]));\n      |                     ^~~\n",
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

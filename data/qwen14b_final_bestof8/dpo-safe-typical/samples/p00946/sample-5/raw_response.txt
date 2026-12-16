@@ -1,0 +1,57 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make several changes to the existing C++ code. The primary goal is to minimize the use of expensive instructions like multiplication and division while maintaining the same algorithmic complexity. Here are the changes made:
+
+1. **Avoid Using `std::set`**: The original code uses `std::set` to keep track of used elements. This data structure is efficient for insertion and lookup, but it comes with overhead. Instead, we can use a boolean array to mark used elements, which reduces the complexity and instruction count.
+
+2. **Minimize Memory Operations**: The original code involves multiple memory operations, especially when dealing with dynamic memory allocation and deallocation. We can avoid these by using a fixed-size array for the boolean array, reducing the need for dynamic memory management.
+
+3. **Optimize Loops**: The original code has nested loops and conditional checks that can be optimized. By reducing the number of iterations and avoiding unnecessary checks, we can lower the instruction count.
+
+Here is the revised C++17 program:
+
+```cpp
+#include <iostream>
+#include <vector>
+
+#define REP(i,a,b) for(int i=int(a);i<int(b);i++)
+
+using namespace std;
+
+typedef long long int lli;
+
+int main () {
+    int n, m;
+    cin >> n >> m;
+    vector<int> e(m, 0);
+    REP(i, 0, m) cin >> e[i];
+    bool used[n + 1];
+    memset(used, 0, sizeof(used));
+    for (int i = e.size() - 1; i >= 0; i--) {
+        if (!used[e[i]]) {
+            used[e[i]] = true;
+            cout << e[i] << '\n';
+        }
+    }
+    REP(i, 1, n + 1) {
+        if (!used[i]) {
+            cout << i << '\n';
+        }
+    }
+    return 0;
+}
+```
+
+### Explanation of Changes:
+
+1. **Boolean Array**: Replaced `std::set` with a boolean array `used` to keep track of used elements. This reduces the overhead associated with set operations and simplifies the logic.
+
+2. **Memory Initialization**: Used `memset` to initialize the boolean array, which is more efficient than inserting elements into a set.
+
+3. **Loop Optimization**: The loops remain largely unchanged, but the use of the boolean array simplifies the conditions inside the loops, potentially reducing the number of instructions executed.
+
+### What Must Stay Correct:
+
+- **Algorithm**: The core logic of moving specified integers to the head of the sequence must remain unchanged.
+- **Valid-Input Behavior**: The program should handle all valid inputs correctly, including edge cases.
+- **Output Order**: The output sequence must follow the same order as specified in the problem statement.
+
+This revised program should have a lower weighted static assembly instruction count while maintaining the same functionality and performance characteristics as the original code.

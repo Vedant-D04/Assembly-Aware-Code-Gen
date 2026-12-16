@@ -1,0 +1,19 @@
+```cpp
+#include <iostream>
+#include <string>
+
+int main() {
+    std::string s;
+    std::cin >> s;
+
+    int n = s.size();
+    if (n % 2 == 0) {
+        std::cout << "Second" << std::endl;
+    } else {
+        std::cout << "First" << std::endl;
+    }
+
+    return 0;
+}
+```
+This solution determines the winner based on the parity of the length of the string `s`. If the length of the string is even, Aoki will win; otherwise, Takahashi will win. This conclusion comes from the observation that each move effectively reduces the size of the string by 1, and since no two neighboring characters are equal, the game can always proceed until the string length becomes 2, at which point the current player cannot make a move and loses.

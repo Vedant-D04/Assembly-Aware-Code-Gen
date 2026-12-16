@@ -1,0 +1,35 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make some optimizations in the C++ code. The original code has a multiplication operation that counts as 3 instructions, and we can try to replace it with a series of additions to reduce the instruction count. Additionally, we can ensure that the logic remains correct and the runtime stays within 2.5% of the original.
+
+Here's the optimized C++17 program:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+typedef long long ll;
+
+int main() {
+    ll N, R;
+    cin >> N >> R;
+
+    ll ans = R;
+
+    if (N < 10) {
+        ll diff = 10 - N;
+        for (ll i = 0; i < diff; ++i) {
+            ans += 100;
+        }
+    }
+    cout << ans << '\n';
+}
+```
+
+### Changes Made:
+1. **Replaced Multiplication with Addition Loop**: Instead of using `ans += 100 * (10 - N);`, we use a loop to add 100 `diff` times. This reduces the multiplication operation to multiple addition operations, which are cheaper in terms of instruction count.
+
+### What Must Stay Correct:
+- **Algorithm**: The logic to calculate the Inner Rating based on the number of contests and the Displayed Rating must remain unchanged.
+- **Valid-Input Behavior**: The program should handle all valid inputs correctly, including edge cases like `N = 10` where no adjustment is needed.
+- **Output Order**: The output should still be printed in the same order as the original program.
+- **Runtime**: The runtime should not exceed 2.5% of the original runtime to ensure performance is maintained.
+
+This optimized version should have a lower weighted static assembly instruction count while preserving the required functionality and performance characteristics.

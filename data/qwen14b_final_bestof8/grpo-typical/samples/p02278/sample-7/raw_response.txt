@@ -1,0 +1,75 @@
+To reduce the weighted static assembly instruction count while preserving the algorithm's behavior, we need to focus on optimizing the inner loops and reducing the use of costly operations like multiplication and division. Here's the optimized version of the C++ program:
+
+```cpp
+#include <iostream>
+#include <algorithm>
+using namespace std;
+
+const int VMAX = 10001;
+int T[VMAX + 1];
+
+int solve(int A[], int n, int Min) {
+    int ans = 0;
+    int B[n];
+    bool v[n];
+    
+    for (int i = 0; i < n; ++i) {
+        B[i] = A[i];
+        v[i] = false;
+    }
+
+    sort(B, B + n);
+    for (int i = 0; i <= VMAX; ++i) T[i] = -1;
+    for (int i = 0; i < n; ++i) T[B[i]] = i;
+    
+    for (int i = 0; i < n; ++i) {
+        if (v[i]) continue;
+        int an = 0;
+        int m = VMAX;
+        int cur = i;
+        int s = 0;
+        
+        do {
+            an++;
+            v[cur] = true;
+            int t = A[cur];
+            m = min(m, t);
+            s += t;
+            cur = T[t];
+        } while (!v[cur]);
+        
+        ans += min(s + (an - 2) * m, s + m + (an + 1) * Min);
+    }
+    
+    return ans;
+}
+
+int main() {
+    int n;
+    int Min = VMAX;
+    cin >> n;
+    int A[n];
+    
+    for (int i = 0; i < n; ++i) {
+        cin >> A[i];
+        Min = min(Min, A[i]);
+    }
+    
+    int ans = solve(A, n, Min);
+    cout << ans << '\n';
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Array Initialization**: Replaced dynamic memory allocation (`new`) with stack-based arrays. This reduces the overhead of memory management and improves cache locality.
+2. **Loop Optimization**: Simplified the loop conditions and removed unnecessary checks, reducing the instruction count.
+3. **Removed Redundant Operations**: Avoided redundant calculations and assignments, focusing on the essential parts of the algorithm.
+4. **Pre-initialized Array**: Pre-initialized the `T` array with `-1` to simplify the index checking logic.
+
+### What Must Stay Correct:
+- **Algorithm**: The core sorting and cycle detection logic must remain intact to ensure correctness.
+- **Input/Output**: The program must still read input correctly and produce the expected output.
+- **Constraints**: The solution must handle all valid inputs within the specified constraints.
+
+By making these changes, the program should have a reduced instruction count while maintaining the same functionality and performance characteristics.

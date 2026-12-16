@@ -1,0 +1,73 @@
+To solve this problem efficiently, we need to consider the constraints and the nature of the operation allowed. The operation allows us to move a '1' to the left of a '0'. Given the large value of \( K \) (up to \( 10^9 \)), we need to find a way to count the possible permutations without explicitly generating them.
+
+Here's a step-by-step approach to solve the problem:
+
+1. **Count the Number of '0's and '1's**: First, count the number of '0's (\( z \)) and '1's (\( o \)) in the string \( S \).
+
+2. **Calculate the Number of Possible Permutations**: The number of ways to arrange \( z \) '0's and \( o \) '1's is given by the binomial coefficient \( C(z + o, o) \). This represents the total number of permutations of the string.
+
+3. **Modulo Operation**: Since the result needs to be modulo \( 998244353 \), all calculations should be performed under this modulus.
+
+4. **Efficient Computation of Binomial Coefficient**: To compute the binomial coefficient efficiently, we can use precomputed factorials and their modular inverses.
+
+Here's the complete C++17 program implementing the above logic:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+typedef long long ll;
+const int MOD = 998244353;
+
+ll power(ll x, ll y) {
+    ll res = 1;
+    x = x % MOD;
+    while (y > 0) {
+        if (y & 1)
+            res = (res * x) % MOD;
+        y = y >> 1;
+        x = (x * x) % MOD;
+    }
+    return res;
+}
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    string S;
+    ll K;
+    cin >> S >> K;
+
+    int n = S.size();
+    int zeros = 0, ones = 0;
+    for (char c : S) {
+        if (c == '0') zeros++;
+        else ones++;
+    }
+
+    // Calculate binomial coefficient C(zeros + ones, ones)
+    vector<ll> fact(n + 1, 1);
+    for (int i = 2; i <= n; ++i) {
+        fact[i] = fact[i - 1] * i % MOD;
+    }
+
+    vector<ll> inv_fact(n + 1, 1);
+    inv_fact[n] = power(fact[n], MOD - 2);
+    for (int i = n - 1; i >= 1; --i) {
+        inv_fact[i] = inv_fact[i + 1] * (i + 1) % MOD;
+    }
+
+    ll result = fact[zeros + ones] * inv_fact[zeros] % MOD * inv_fact[ones] % MOD;
+    cout << result << '\n';
+
+    return 0;
+}
+```
+
+### Explanation:
+- **Factorials and Inverses**: We precompute factorials up to \( n \) and their modular inverses using Fermat's Little Theorem.
+- **Binomial Coefficient Calculation**: The binomial coefficient \( C(z + o, o) \) is calculated using the precomputed factorials and their inverses.
+- **Efficiency**: The use of precomputed values ensures that the computation of the binomial coefficient is efficient, even for large \( n \).
+
+This solution efficiently computes the number of possible permutations of the string under the given constraints.

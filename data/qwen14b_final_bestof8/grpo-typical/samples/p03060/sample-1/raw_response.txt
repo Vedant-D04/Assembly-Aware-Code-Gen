@@ -1,0 +1,43 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3 while preserving the algorithm, valid-input behavior, and output order, we can optimize the input reading and processing parts of the code. Specifically, we can use more efficient loops and data structures to minimize the number of instructions.
+
+Here's the optimized C++ program:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+    vector<int> v(n), c(n);
+    
+    for (int i = 0; i < n; ++i) {
+        cin >> v[i];
+    }
+    for (int i = 0; i < n; ++i) {
+        cin >> c[i];
+    }
+    
+    int ans = 0;
+    for (int i = 0; i < n; ++i) {
+        if (v[i] > c[i]) {
+            ans += v[i] - c[i];
+        }
+    }
+    
+    cout << ans << '\n';
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Loop Initialization**: Replaced `rep(i, n)` with a standard `for` loop to avoid function call overhead.
+2. **Vector Initialization**: Directly initialized vectors `v` and `c` with size `n` to avoid unnecessary memory allocation and initialization steps.
+3. **Removed Unused Macros and Typedefs**: Removed unused macros and typedefs to simplify the code and reduce instruction count.
+
+### What Must Stay Correct:
+- **Algorithm**: The logic to calculate the maximum possible value of \( X - Y \) must remain unchanged.
+- **Input/Output Behavior**: The program must correctly read input and print the result as specified.
+- **Runtime**: The runtime should not exceed 2.5% of the original runtime.
+
+This optimized version should result in fewer instructions and potentially better performance due to reduced overhead in loop handling and memory management.

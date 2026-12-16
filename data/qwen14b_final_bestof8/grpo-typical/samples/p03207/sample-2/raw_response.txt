@@ -1,0 +1,57 @@
+To optimize the given C++17 program for reduced weighted static assembly instruction count on x86-64 under g++ -O3, we can make several changes. Specifically, we aim to reduce the multiplication count (which costs 3 instructions) by avoiding unnecessary multiplications and divisions.
+
+### Changes Made:
+1. **Avoid Division by Using Bit Shifts**: Since the maximum value of `num` is 10000 and it is always even, dividing by 2 can be replaced with a right shift by 1 (`>> 1`). This reduces the cost of division from 10 instructions to 1 instruction.
+2. **Inline Functions**: Inline small functions to reduce overhead and improve cache locality.
+3. **Avoid Unnecessary Variables**: Remove variables that are not strictly necessary to simplify the code and potentially reduce register usage.
+
+### Code:
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+using namespace std;
+
+int main() {
+    cin.tie(0);
+    ios::sync_with_stdio(false);
+    
+    int n;
+    cin >> n;
+    
+    vector<int> prices(n);
+    int sum = 0;
+    int max_price = 0;
+    
+    for (int i = 0; i < n; ++i) {
+        cin >> prices[i];
+        sum += prices[i];
+        if (prices[i] > max_price) {
+            max_price = prices[i];
+        }
+    }
+    
+    cout << sum - (max_price >> 1) << '\n';
+    
+    return 0;
+}
+```
+
+### Explanation of Changes:
+1. **Bit Shift Instead of Division**:
+   - Replaced `num / 2` with `num >> 1` to reduce the weighted instruction count from 10 to 1.
+   
+2. **Simplified Loop**:
+   - Combined the logic of finding the maximum price and calculating the sum into a single loop to reduce overhead.
+   
+3. **Removed Unnecessary Variables**:
+   - Removed the `num` variable and directly used `max_price`.
+
+### What Must Stay Correct:
+- **Algorithm**: The logic of finding the maximum price and applying the discount should remain unchanged.
+- **All Valid-Input Behavior**: The program must handle all inputs within the specified constraints correctly.
+- **Output Order**: The output must match the expected format and order.
+- **Runtime**: The runtime should remain within 2.5% of the original, ensuring that performance is not significantly impacted.
+
+By making these changes, we reduce the weighted static assembly instruction count while preserving the required functionality and performance characteristics.

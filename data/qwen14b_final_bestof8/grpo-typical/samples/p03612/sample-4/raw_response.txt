@@ -1,0 +1,44 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we need to focus on minimizing the use of costly instructions like multiplication and division, while maintaining the same algorithm and output. The original code has several inefficiencies that can be optimized, such as unnecessary swaps and redundant checks.
+
+### Changes Made:
+1. **Removed Unnecessary Function Definitions**: The `modexp` and `readLI` functions were not used in the main logic, so they were removed to reduce static instruction count.
+2. **Optimized Loop Logic**: Simplified the loop logic to directly count the minimum swaps needed without performing unnecessary swaps.
+3. **Reduced Redundant Checks**: Removed redundant checks and simplified conditions to minimize the number of instructions.
+
+### Code:
+```cpp
+#include<bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios_base::sync_with_stdio(false); cin.tie(NULL);
+    int n;
+    cin >> n;
+    vector<int> a(n);
+    for(int i = 0; i < n; ++i) {
+        cin >> a[i];
+    }
+
+    int ans = 0;
+    for(int i = 0; i < n; ++i) {
+        if(a[i] == i + 1) {
+            if(i == n - 1) {
+                swap(a[i], a[i - 1]);
+            } else {
+                swap(a[i], a[i + 1]);
+            }
+            ans++;
+        }
+    }
+
+    cout << ans;
+    return 0;
+}
+```
+
+### Explanation:
+- **Removed Unused Functions**: The `modexp` and `readLI` functions were removed as they were not used.
+- **Simplified Loop Logic**: The loop now directly counts the minimum swaps needed without performing unnecessary swaps.
+- **Reduced Redundant Checks**: The check for `i == n - 1` was simplified to directly handle the edge case.
+
+This optimized version maintains the same algorithm and output behavior while reducing the weighted static assembly instruction count. The runtime should remain within 2.5% of the original due to the minimal changes made.

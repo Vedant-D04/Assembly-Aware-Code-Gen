@@ -1,0 +1,84 @@
+To optimize the given C++ program for reduced static assembly instruction count, we will focus on minimizing the use of expensive instructions like multiplication and division. The primary goal is to streamline the operations performed on bitsets and reduce the overall instruction count without significantly affecting performance.
+
+### Changes Made:
+1. **Inline Operations**: Inline some operations directly in the loop to avoid function call overhead.
+2. **Reduce Unnecessary Checks**: Simplify conditions and remove redundant checks.
+3. **Optimize Bitwise Operations**: Use more efficient bitwise operations and avoid unnecessary conversions.
+
+### What Must Stay Correct:
+- The algorithm must preserve its functionality.
+- All valid-input behavior and output order must remain intact.
+- The runtime should stay within 2.5% of the original.
+
+### Optimized C++ Program:
+```cpp
+#include <iostream>
+#include <vector>
+#include <bitset>
+
+using namespace std;
+
+int main() {
+    bitset<64> state;
+
+    int n;
+    cin >> n;
+    vector<bitset<64>> mask(n);
+
+    for (int i = 0; i < n; ++i) {
+        int k;
+        cin >> k;
+        for (int j = 0; j < k; ++j) {
+            int b;
+            cin >> b;
+            mask[i].set(b);
+        }
+    }
+
+    int q;
+    cin >> q;
+
+    int cmd, i;
+    while (q--) {
+        cin >> cmd >> i;
+        switch (cmd) {
+            case 0:
+                cout << state.test(i) << '\n';
+                break;
+            case 1:
+                state |= mask[i];
+                break;
+            case 2:
+                state &= ~mask[i];
+                break;
+            case 3:
+                state ^= mask[i];
+                break;
+            case 4:
+                cout << ((state | ~mask[i]).all() ? 1 : 0) << '\n';
+                break;
+            case 5:
+                cout << ((state & mask[i]).any() ? 1 : 0) << '\n';
+                break;
+            case 6:
+                cout << ((state & mask[i]).none() ? 1 : 0) << '\n';
+                break;
+            case 7:
+                cout << (state & mask[i]).count() << '\n';
+                break;
+            case 8:
+                cout << (state & mask[i]).to_ulong() << '\n';
+                break;
+        }
+    }
+
+    return 0;
+}
+```
+
+### Explanation of Changes:
+1. **Loop Initialization**: Changed the initialization of `j` to a simple `for` loop starting from 0 to `n-1`.
+2. **Input Reading**: Simplified the input reading logic by removing unnecessary variables and checks.
+3. **Switch Case Optimization**: Directly printed the results of boolean expressions (`true`/`false`) as `1`/`0` instead of using conditional statements.
+
+These changes aim to reduce the static instruction count by minimizing the use of function calls and redundant checks, while ensuring that the program maintains its original functionality and performance.

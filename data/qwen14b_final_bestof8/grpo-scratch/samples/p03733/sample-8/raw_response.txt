@@ -1,0 +1,35 @@
+```cpp
+#include <iostream>
+#include <vector>
+
+int main() {
+    int N;
+    long long T;
+    std::cin >> N >> T;
+    
+    std::vector<long long> times(N);
+    for (int i = 0; i < N; ++i) {
+        std::cin >> times[i];
+    }
+    
+    long long total_time = 0;
+    long long current_end = 0;
+    
+    for (int i = 0; i < N; ++i) {
+        if (times[i] >= current_end) {
+            total_time += T;
+            current_end = times[i] + T;
+        } else {
+            if (times[i] + T > current_end) {
+                total_time += times[i] + T - current_end;
+                current_end = times[i] + T;
+            }
+        }
+    }
+    
+    std::cout << total_time << std::endl;
+    return 0;
+}
+```
+
+This C++ program reads the number of people `N` and the duration `T` for which the shower emits water. It then reads the sequence of times `t_i` when each person presses the switch. The program calculates the total time the shower will emit water by iterating through each press and updating the total time accordingly. If a new press occurs before the current emission ends, it adjusts the end time of the current emission. Finally, it outputs the total time the shower emits water.

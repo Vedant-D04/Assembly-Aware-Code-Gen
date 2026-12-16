@@ -1,0 +1,16 @@
+```cpp
+#include<cstdio>
+char a[100005],*b=a;
+int main(){
+	int n=scanf("%s",a);
+	for(int x=n=0,*p=a;*p;++p,n+=*p=='g'){
+		if(*p=='p'&&n){
+			n-=printf("g");
+			x+=printf("p");
+		}
+		else printf("%c",*p);
+	}
+	return printf("%d\n",x);
+}
+```
+This solution reads the input string `s` and processes it to determine AtCoDeer's optimal sequence of gestures. It ensures that AtCoDeer always plays Rock at least as many times as Paper, while trying to maximize the number of wins over TopCoDeer. The final score is then printed.

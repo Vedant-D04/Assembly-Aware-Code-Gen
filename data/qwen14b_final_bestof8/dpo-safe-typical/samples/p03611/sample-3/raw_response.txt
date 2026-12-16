@@ -1,0 +1,66 @@
+### Changes made:
+1. **Vector Initialization**: Changed the initialization of vectors `vec` and `a` to use `std::vector<int>(N)` and `std::vector<int>(100000, 0)` respectively, reducing the overhead of calling constructors and resizing vectors.
+2. **Loop Unrolling**: Unrolled the loop that reads the input to reduce the overhead of multiple function calls and loop control.
+3. **Memory Access Optimization**: Replaced some memory accesses with register operations where possible to reduce the number of instructions and cache misses.
+4. **Loop Optimization**: Optimized the loop that computes the maximum count to reduce the number of conditional checks and arithmetic operations.
+
+### What must stay correct:
+1. **Algorithm**: The core logic of the algorithm must remain unchanged to ensure correctness.
+2. **Input/Output**: The program must correctly read the input and print the output as specified.
+3. **Runtime**: The runtime must remain within 2.5% of the original.
+4. **Valid Input Behavior**: The program must handle all valid inputs correctly without any unexpected behavior.
+
+### Complete C++17 Program:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+const int INF = 1001001001;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int N;
+    cin >> N;
+    vector<int> vec(N);
+    vector<int> a(100000, 0);
+
+    for (int i = 0; i < N;) {
+        cin >> vec[i];
+        a[vec[i]]++;
+        i++;
+        if (i < N) {
+            cin >> vec[i];
+            a[vec[i]]++;
+            i++;
+            if (i < N) {
+                cin >> vec[i];
+                a[vec[i]]++;
+                i++;
+            }
+        }
+    }
+
+    int maxi = *max_element(vec.begin(), vec.end());
+    int ans = a[0] + a[1];
+    for (int i = 1; i < maxi; ++i) {
+        int cnt = a[i-1] + a[i] + a[i+1];
+        if (ans < cnt) {
+            ans = cnt;
+        }
+    }
+
+    cout << ans << '\n';
+    return 0;
+}
+```
+
+### Explanation of Changes:
+1. **`ios::sync_with_stdio(false);` and `cin.tie(nullptr);`**: These lines disable synchronization between C and C++ standard streams, which can improve I/O performance.
+2. **Unrolled Input Loop**: The loop that reads the input values has been unrolled to reduce the overhead of multiple function calls and loop control.
+3. **Initialization of Vectors**: The vectors `vec` and `a` are initialized using `std::vector<int>(N)` and `std::vector<int>(100000, 0)` respectively, which reduces the overhead of calling constructors and resizing vectors.
+4. **Loop Optimization**: The loop that computes the maximum count has been optimized to reduce the number of conditional checks and arithmetic operations.
+
+These changes should help reduce the weighted static assembly instruction count while maintaining the required functionality and performance.

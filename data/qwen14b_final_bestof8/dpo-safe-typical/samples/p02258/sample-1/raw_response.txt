@@ -1,0 +1,56 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make some minor changes to the existing code. The main goal is to optimize the loop where we compute the maximum profit. Specifically, we can try to use more efficient instructions and avoid unnecessary operations.
+
+Here's what we'll do:
+1. Replace the `max` and `min` functions with direct comparisons and assignments to reduce function call overhead.
+2. Use a single variable to track both the current minimum and the maximum profit.
+3. Ensure that the loop remains tight and avoids extra branches or operations.
+
+Here's the optimized C++17 program:
+
+```cpp
+#include <iostream>
+#include <algorithm>
+using namespace std;
+static const int MAX = 200000;
+
+int main(int argc, char const *argv[])
+{
+    int R[MAX], n;
+    
+    cin >> n;
+    for (int i = 0; i < n; i++) { 
+        cin >> R[i]; 
+    }
+
+    int max_profit = -2000000000;
+    int current_min = R[0];
+    
+    for(int i = 1; i < n; i++)
+    {
+        int profit = R[i] - current_min;
+        if (profit > max_profit) {
+            max_profit = profit;
+        }
+        if (R[i] < current_min) {
+            current_min = R[i];
+        }
+    }
+
+    cout << max_profit << '\n';
+
+    return 0;
+}
+```
+
+### Explanation of Changes:
+1. **Direct Comparison and Assignment**: Instead of using `max` and `min` functions, we directly compare and assign values. This reduces the overhead of function calls.
+2. **Single Loop**: We maintain a single loop that computes both the current minimum and the maximum profit. This avoids the need for additional loops or conditionals.
+3. **Efficient Instructions**: By using direct comparisons and assignments, we ensure that the loop remains efficient and uses fewer instructions.
+
+### What Must Stay Correct:
+- **Algorithm**: The core algorithm of finding the maximum profit by iterating through the list of currency values must remain unchanged.
+- **Valid-Input Behavior**: The program must correctly handle all valid inputs within the specified constraints.
+- **Output Order**: The output should be printed in the correct order.
+- **Runtime**: The runtime should remain within 2.5% of the original, ensuring that the optimization does not significantly degrade performance.
+
+This optimized version should result in a lower weighted static assembly instruction count while maintaining the required functionality and performance characteristics.

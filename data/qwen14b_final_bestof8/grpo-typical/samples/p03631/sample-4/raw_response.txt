@@ -1,0 +1,38 @@
+To reduce the weighted static assembly instruction count while preserving the algorithm, input/output behavior, and runtime, we can eliminate the use of strings and directly handle the integer input. This approach avoids the overhead associated with string operations and reduces the instruction count.
+
+Changes made:
+1. Directly read the integer input instead of reading it as a string.
+2. Perform the palindrome check using integer arithmetic.
+3. Avoid unnecessary memory allocations and deallocations.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <iostream>
+
+int main() {
+    int n;
+    std::cin >> n;
+    
+    // Extract digits
+    int hundreds = n / 100;
+    int ones = n % 10;
+    
+    // Check if the number is a palindrome
+    if (hundreds == ones) {
+        std::cout << "Yes\n";
+    } else {
+        std::cout << "No\n";
+    }
+    
+    return 0;
+}
+```
+
+Explanation of changes:
+1. **Direct Integer Input**: We read the input directly into an integer `n` using `std::cin >> n;`.
+2. **Digit Extraction**: We extract the hundreds and units place digits using integer division and modulus operations.
+3. **Palindrome Check**: We compare the extracted hundreds and units digits to determine if the number is a palindrome.
+4. **Output**: Based on the comparison, we print "Yes" or "No".
+
+This optimized version maintains the same functionality as the original but with fewer instructions and reduced overhead. The runtime remains within 2.5% of the original due to the efficient use of integer arithmetic and direct I/O operations.

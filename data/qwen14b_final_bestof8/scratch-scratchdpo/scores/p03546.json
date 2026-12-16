@@ -1,0 +1,204 @@
+{
+  "problem_id": "p03546",
+  "seed_count": 417.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 163,
+      "input_tokens": 1414,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 83,
+      "weighted_instruction_count": 83.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "18\n",
+          "expected_excerpt": "12\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.665208,
+          "child_cpu_ms": 2.4439999999996687
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "77\n",
+          "expected_excerpt": "47\n"
+        }
+      ],
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 161,
+      "input_tokens": 1414,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 83,
+      "weighted_instruction_count": 83.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "18\n",
+          "expected_excerpt": "12\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.773693,
+          "child_cpu_ms": 2.464999999997275
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "77\n",
+          "expected_excerpt": "47\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 377,
+      "input_tokens": 1414,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03546/sample-2/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03546/sample-2/solution.cpp:25:53: error: \u2018k\u2019 was not declared in this scope\n   25 |                                         for(ans=1e9,k=0;k<10;++k)\n      |                                                     ^\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03546/sample-2/solution.cpp:32:37: error: \u2018k\u2019 was not declared in this scope\n   32 |                                 for(k=0;k<10;++k)\n      |                                     ^\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03546/sample-2/solution.cpp:33:49: error: \u2018min\u2019 was not declared in this scope; did you mean \u2018main\u2019?\n   33 |                                         f[i][k]=min(f[i][k],f[i][k]);\n      |                                                 ^~~\n      |                                                 main\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03546/sample-2/solution.cpp:35:13: warning: overflow in conversion from \u2018double\u2019 to \u2018int\u2019 changes value from \u20181.0e+18\u2019 to \u20182147483647\u2019 [-Woverflow]\n   35 |         ans=1e18;\n      |             ^~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03546/sample-2/solution.cpp:37:21: error: \u2018min\u2019 was not declared in this scope; did you mean \u2018main\u2019?\n   37 |                 ans=min(ans,f[(1<<(n*m))-1][i]);\n      |                     ^~~\n      |                     main\n",
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 154,
+      "input_tokens": 1414,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 73,
+      "weighted_instruction_count": 75.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "18\n",
+          "expected_excerpt": "12\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.659931,
+          "child_cpu_ms": 2.417999999999587
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "77\n",
+          "expected_excerpt": "47\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 194,
+      "input_tokens": 1414,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03546/sample-4/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03546/sample-4/solution.cpp:17:3: error: \u2018min\u2019 was not declared in this scope; did you mean \u2018main\u2019?\n   17 | b=min(f[k]+a,k==j?0:a);\n      |   ^~~\n      |   main\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03546/sample-4/solution.cpp:23:5: error: \u2018min\u2019 was not declared in this scope; did you mean \u2018main\u2019?\n   23 | ans=min(ans,f[1]);\n      |     ^~~\n      |     main\n",
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 149,
+      "input_tokens": 1414,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 74,
+      "weighted_instruction_count": 74.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "18\n",
+          "expected_excerpt": "12\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.702106,
+          "child_cpu_ms": 2.476000000001477
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "77\n",
+          "expected_excerpt": "47\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 209,
+      "input_tokens": 1414,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03546/sample-6/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03546/sample-6/solution.cpp:20:49: error: \u2018min\u2019 was not declared in this scope; did you mean \u2018main\u2019?\n   20 |                                         a[i][j]=min(a[i][j],c[t][k]+c[k][1]);\n      |                                                 ^~~\n      |                                                 main\n",
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 139,
+      "input_tokens": 1414,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 65,
+      "weighted_instruction_count": 65.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "18\n",
+          "expected_excerpt": "12\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.707078,
+          "child_cpu_ms": 2.4479999999975632
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "77\n",
+          "expected_excerpt": "47\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 396,
+      "input_tokens": 1414,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03546/sample-8/solution.cpp: In function \u2018void addedge(int, int, int)\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03546/sample-8/solution.cpp:8:36: error: invalid types \u2018int[int]\u2019 for array subscript\n    8 |     nx[++n]=hd[u];hd[u]=n;to[n]=v;v[n]=w;\n      |                                    ^\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03546/sample-8/solution.cpp: In function \u2018void spfa()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03546/sample-8/solution.cpp:11:34: error: \u2018queue\u2019 was not declared in this scope\n   11 |     memset(dis,0x3f,sizeof(dis));queue<int> q;\n      |                                  ^~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03546/sample-8/solution.cpp:4:1: note: \u2018std::queue\u2019 is defined in header \u2018<queue>\u2019; did you forget to \u2018#include <queue>\u2019?\n    3 | #include <algorithm>\n  +++ |+#include <queue>\n    4 | using namespace std;\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03546/sample-8/solution.cpp:11:40: error: expected primary-expression before \u2018int\u2019\n   11 |     memset(dis,0x3f,sizeof(dis));queue<int> q;\n      |                                        ^~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03546/sample-8/solution.cpp:12:5: error: \u2018q\u2019 was not declared in this scope\n   12 |     q.push(s);dis[s]=0;\n      |     ^\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03546/sample-8/solution.cpp:16:28: error: invalid types \u2018int[int]\u2019 for array subscript\n   16 |             int v=to[i],w=v[i];\n      |                            ^\n",
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

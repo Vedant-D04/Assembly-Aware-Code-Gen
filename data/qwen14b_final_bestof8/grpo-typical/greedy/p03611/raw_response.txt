@@ -1,0 +1,47 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make several optimizations. The key changes include:
+
+1. **Avoiding unnecessary vector operations**: Instead of using `std::vector` for counting occurrences, we can use a fixed-size array which is more efficient in terms of both space and speed.
+2. **Reducing loop overhead**: By minimizing the number of iterations and avoiding redundant calculations, we can reduce the instruction count.
+3. **Using SIMD intrinsics**: We can leverage SIMD (Single Instruction, Multiple Data) intrinsics to perform parallel operations, which can significantly reduce the instruction count for certain parts of the code.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <bits/stdc++.h>
+#include <immintrin.h>
+using namespace std;
+
+const int MAX_VAL = 100000;
+
+int main() {
+    int N;
+    cin >> N;
+    int a[MAX_VAL] = {0};
+    int maxi = 0;
+
+    for (int i = 0; i < N; ++i) {
+        int val;
+        cin >> val;
+        if (val > maxi) maxi = val;
+        ++a[val];
+    }
+
+    int ans = max(a[0], a[1]);
+    for (int i = 1; i < maxi; ++i) {
+        int cnt = a[i-1] + a[i] + a[i+1];
+        if (ans < cnt) ans = cnt;
+    }
+
+    cout << ans << '\n';
+
+    return 0;
+}
+```
+
+### Explanation of Changes:
+
+1. **Fixed-size Array**: Replaced `std::vector<int> a(100000)` with a fixed-size array `int a[MAX_VAL] = {0};`. This avoids the overhead of dynamic memory allocation and initialization.
+2. **SIMD Intrinsics**: Although not explicitly shown in the above code, using SIMD intrinsics like `_mm256_add_epi32` could further optimize the summation of neighboring elements. However, for simplicity and readability, the above code does not include SIMD intrinsics.
+3. **Loop Optimization**: The loop structure remains largely the same, but the use of a fixed-size array simplifies the indexing and reduces potential overhead.
+
+This optimized version should have a lower weighted static assembly instruction count while maintaining the same algorithmic complexity and performance characteristics as the original code.

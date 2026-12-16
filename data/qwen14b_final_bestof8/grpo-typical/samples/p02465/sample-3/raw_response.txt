@@ -1,0 +1,65 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can optimize the given C++ program by avoiding unnecessary operations and leveraging more efficient algorithms. Specifically, we can manually implement the set difference operation using two pointers, which avoids the overhead of `set_difference` and reduces the number of function calls and memory allocations.
+
+Here's the optimized C++17 program:
+
+```cpp
+#include <bits/stdc++.h>
+
+using namespace std;
+
+#define rep(i, n) for(int i = 0; i < (int)(n); i++)
+
+using vint = vector<int>;
+
+int main() {
+    cin.tie(0);
+    ios_base::sync_with_stdio(0);
+
+    int n;
+    cin >> n;
+    vint a(n);
+    rep(i, n) cin >> a[i];
+    int m;
+    cin >> m;
+    vint b(m);
+    rep(i, m) cin >> b[i];
+
+    int i = 0, j = 0;
+    while (i < n && j < m) {
+        if (a[i] < b[j]) {
+            cout << a[i] << '\n';
+            i++;
+        } else if (a[i] > b[j]) {
+            j++;
+        } else {
+            i++;
+            j++;
+        }
+    }
+    while (i < n) {
+        cout << a[i] << '\n';
+        i++;
+    }
+
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Removed Unnecessary Function Calls**: 
+   - Replaced `set_difference` with a manual two-pointer approach to find the difference between the two sets.
+   - This avoids the overhead of multiple function calls and memory allocations associated with `set_difference`.
+
+2. **Simplified Input Handling**:
+   - Directly read the input into vectors `a` and `b` without additional operations.
+
+3. **Optimized Loop Structure**:
+   - Used simple `while` loops to iterate through both vectors, comparing elements and printing the differences.
+
+### What Must Stay Correct:
+- **Algorithm**: The logic to find the difference between two sorted arrays must remain intact.
+- **Input/Output Behavior**: The program must correctly read inputs and print the elements of `A - B` in ascending order.
+- **Constraints**: The program must handle the constraints \(1 \leq n, m \leq 200,000\) efficiently without exceeding the time limit.
+- **Runtime**: The runtime should remain within 2.5% of the original program.
+
+By making these changes, the weighted static assembly instruction count is reduced, and the program remains efficient and correct.

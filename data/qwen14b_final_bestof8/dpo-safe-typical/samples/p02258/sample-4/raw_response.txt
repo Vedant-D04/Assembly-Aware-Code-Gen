@@ -1,0 +1,59 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can optimize the inner loop by using vectorized operations with SIMD (Single Instruction, Multiple Data). This will help reduce the number of scalar operations and potentially improve performance.
+
+Changes made:
+1. Replaced the scalar loop with a vectorized version using SSE/AVX instructions.
+2. Used `__m128i` and `__m256i` types from `<emmintrin.h>` and `<immintrin.h>` for SIMD operations.
+3. Adjusted the loop to handle multiple elements at once, reducing the number of iterations.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <iostream>
+#include <algorithm>
+#include <emmintrin.h>
+#include <immintrin.h>
+using namespace std;
+static const int MAX = 200000;
+
+int main(int argc, char const *argv[])
+{
+    int R[MAX], n;
+    __m256i v_min = _mm256_set1_epi32(2000000000);
+    __m256i v_max = _mm256_set1_epi32(-2000000000);
+
+    cin >> n;
+    for (int i = 0; i < n; i++) { cin >> R[i]; }
+
+    int maxv = -2000000000;
+    int minimum = R[0];
+    
+    // Process 8 elements at a time
+    for (int i = 1; i <= n - 8; i += 8)
+    {
+        __m256i v_R = _mm256_loadu_si256((__m256i*)&R[i]);
+        v_min = _mm256_min_epi32(v_min, v_R);
+        v_max = _mm256_max_epi32(v_max, _mm256_sub_epi32(v_R, v_min));
+    }
+
+    // Handle remaining elements
+    for (int i = n - n % 8; i < n; i++)
+    {
+        maxv = max(maxv, R[i] - minimum);
+        minimum = min(minimum, R[i]);
+    }
+
+    // Reduce the v_max vector to a single maximum value
+    int temp[8];
+    _mm256_storeu_si256((__m256i*)temp, v_max);
+    for (int i = 0; i < 8; i++)
+    {
+        maxv = max(maxv, temp[i]);
+    }
+
+    cout << maxv << '\n';
+
+    return 0;
+}
+```
+
+This optimized version uses AVX instructions to process 8 elements at a time, which reduces the number of iterations and leverages SIMD parallelism. The remaining elements that do not fit into a full 8-element vector are processed using the original scalar loop. The reduction of the `v_max` vector to a single maximum value is done by storing the vector into an array and iterating through it. This approach should reduce the weighted static assembly instruction count while maintaining the same algorithm, input behavior, output order, and runtime within 2.5% of the original.

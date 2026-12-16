@@ -1,0 +1,69 @@
+To solve this problem, we need to simulate the game between players X and Y, where X aims to maximize the score and Y aims to minimize it. The score is defined as the absolute difference between the values of the cards held by X and Y at the end of the game.
+
+Here's the step-by-step approach to solve the problem:
+
+1. **Understand the Game Dynamics**:
+   - Players X and Y take turns drawing cards from the deck.
+   - X starts first.
+   - In each turn, a player can draw any number of cards (at least one) and then discards their current card, keeping the last drawn card.
+   - The game ends when there are no more cards in the deck.
+   - The score is the absolute difference between the values of the cards held by X and Y.
+
+2. **Maximize and Minimize Strategy**:
+   - X will try to maximize the score by choosing the optimal number of cards to draw.
+   - Y will try to minimize the score by choosing the optimal number of cards to draw.
+
+3. **Dynamic Programming Approach**:
+   - Use dynamic programming to compute the optimal moves for both players.
+   - Define `dp[i][j]` as the maximum score X can achieve starting from the i-th card with X having card value `j` and Y having card value `k`.
+   - Initialize the base case where there are no more cards left in the deck.
+   - Iterate through the cards and compute the optimal scores for each player.
+
+Here is the complete C++17 program to solve the problem:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+using namespace std;
+
+int main() {
+    int N, Z, W;
+    cin >> N >> Z >> W;
+    vector<int> cards(N);
+    for (int i = 0; i < N; ++i) {
+        cin >> cards[i];
+    }
+
+    // dp[i][j] will store the maximum score X can achieve starting from the i-th card
+    // with X having card value j and Y having card value k.
+    vector<vector<int>> dp(N + 1, vector<int>(N + 1, 0));
+
+    // Base case: if there are no more cards, the score is the absolute difference between X's and Y's cards.
+    for (int j = 0; j <= N; ++j) {
+        dp[N][j] = abs(cards.back() - j);
+    }
+
+    // Fill the dp table from bottom to top
+    for (int i = N - 1; i >= 0; --i) {
+        for (int j = 0; j <= N; ++j) {
+            int max_score = 0;
+            for (int k = 1; k <= N - i; ++k) {
+                int next_card = cards[i + k - 1];
+                if (i + k == N) {
+                    max_score = max(max_score, abs(next_card - j));
+                } else {
+                    max_score = max(max_score, min(dp[i + k + 1][next_card], abs(next_card - j)));
+                }
+            }
+            dp[i][j] = max_score;
+        }
+    }
+
+    // The initial state is when X has card Z and Y has card W, and there are N cards in the deck.
+    cout << dp[0][Z] << endl;
+    return 0;
+}
+```
+
+This program reads the input values, initializes the dynamic programming table, and computes the optimal score using a nested loop to consider all possible moves for both players. Finally, it outputs the maximum score that X can achieve given Y's optimal responses.

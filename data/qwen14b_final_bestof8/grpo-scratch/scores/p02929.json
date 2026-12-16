@@ -1,0 +1,246 @@
+{
+  "problem_id": "p02929",
+  "seed_count": 215.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 469,
+      "input_tokens": 554,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 261,
+      "weighted_instruction_count": 267.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "1\n",
+          "expected_excerpt": "4\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "2\n",
+          "expected_excerpt": "288\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "1\n",
+          "expected_excerpt": "0\n"
+        }
+      ],
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 849,
+      "input_tokens": 554,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 541,
+      "weighted_instruction_count": 558.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "3\n",
+          "expected_excerpt": "4\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "15\n",
+          "expected_excerpt": "288\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "28\n",
+          "expected_excerpt": "0\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 403,
+      "input_tokens": 554,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 250,
+      "weighted_instruction_count": 256.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "2\n",
+          "expected_excerpt": "4\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "24\n",
+          "expected_excerpt": "288\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_pass",
+          "wall_ms": 4.561725,
+          "child_cpu_ms": 2.406999999999826
+        }
+      ],
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 673,
+      "input_tokens": 554,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p02929/sample-3/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p02929/sample-3/solution.cpp:32:28: error: \u2018modInverse\u2019 was not declared in this scope\n   32 |         result = (result * modInverse(2 * i + 1, MOD)) % MOD;\n      |                            ^~~~~~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p02929/sample-3/solution.cpp: In function \u2018long long int modInverse(long long int, long long int)\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p02929/sample-3/solution.cpp:41:12: error: \u2018power\u2019 was not declared in this scope\n   41 |     return power(a, m - 2, m);\n      |            ^~~~~\n",
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 497,
+      "input_tokens": 554,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 888,
+      "weighted_instruction_count": 1357.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_pass",
+          "wall_ms": 4.892074,
+          "child_cpu_ms": 2.5590000000015323
+        },
+        {
+          "number": 2,
+          "status": "runtime_error",
+          "exit_code": -11,
+          "error": ""
+        },
+        {
+          "number": 3,
+          "status": "runtime_error",
+          "exit_code": -11,
+          "error": ""
+        }
+      ],
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 534,
+      "input_tokens": 554,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p02929/sample-5/solution.cpp: In function \u2018long long int comb(int, int)\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p02929/sample-5/solution.cpp:16:22: error: \u2018modInverse\u2019 was not declared in this scope\n   16 |     return fact[n] * modInverse(fact[r]) % MOD * modInverse(fact[n - r]) % MOD;\n      |                      ^~~~~~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p02929/sample-5/solution.cpp: In function \u2018long long int modInverse(long long int)\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p02929/sample-5/solution.cpp:21:12: error: \u2018power\u2019 was not declared in this scope\n   21 |     return power(a, MOD - 2);\n      |            ^~~~~\n",
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 720,
+      "input_tokens": 554,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 254,
+      "weighted_instruction_count": 260.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "3\n",
+          "expected_excerpt": "4\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "8\n",
+          "expected_excerpt": "288\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "1\n",
+          "expected_excerpt": "0\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 1039,
+      "input_tokens": 554,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 545,
+      "weighted_instruction_count": 559.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "1\n",
+          "expected_excerpt": "4\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "0\n",
+          "expected_excerpt": "288\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_pass",
+          "wall_ms": 4.583156,
+          "child_cpu_ms": 2.387000000000583
+        }
+      ],
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 362,
+      "input_tokens": 554,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 538,
+      "weighted_instruction_count": 554.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "0\n",
+          "expected_excerpt": "4\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "0\n",
+          "expected_excerpt": "288\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_pass",
+          "wall_ms": 4.496817,
+          "child_cpu_ms": 2.3820000000025487
+        }
+      ],
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

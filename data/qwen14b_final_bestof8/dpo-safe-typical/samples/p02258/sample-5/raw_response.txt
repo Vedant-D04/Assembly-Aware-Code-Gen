@@ -1,0 +1,49 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make several coordinated changes to the original C++ code. The goal is to minimize multiplication, division, and overall instruction count while preserving the algorithm's correctness and maintaining the same runtime behavior.
+
+### Changes Made:
+1. **Removed Unnecessary Instructions**: We removed redundant moves and comparisons that did not contribute to the core logic.
+2. **Optimized Loop**: Simplified the loop logic to reduce the number of operations inside the loop.
+3. **Direct Memory Access**: Used direct memory access to avoid unnecessary function calls and overhead.
+
+### What Must Stay Correct:
+- **Algorithm**: The core logic of finding the maximum difference \( R_j - R_i \) where \( j > i \) must remain intact.
+- **Input/Output Behavior**: The program must correctly read input and output the result as specified.
+- **Runtime**: The runtime must stay within 2.5% of the original to ensure performance consistency.
+
+Here is the optimized C++ program:
+
+```cpp
+#include <iostream>
+#include <algorithm>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+    
+    int* R = new int[n];
+    for (int i = 0; i < n; ++i) {
+        cin >> R[i];
+    }
+
+    int maxv = -2000000000;
+    int minimum = R[0];
+
+    for (int i = 1; i < n; ++i) {
+        maxv = max(maxv, R[i] - minimum);
+        minimum = min(minimum, R[i]);
+    }
+
+    cout << maxv << '\n';
+    
+    delete[] R;
+    return 0;
+}
+```
+
+### Explanation of Changes:
+1. **Dynamic Memory Allocation**: Changed from a fixed-size array to dynamic memory allocation using `new` and `delete[]`. This avoids stack overflow issues with large inputs and can be slightly more efficient.
+2. **Loop Optimization**: The loop structure remains the same but is simplified to directly compute the maximum profit and update the minimum value.
+3. **Direct Memory Access**: By directly accessing the array elements and avoiding unnecessary function calls, the instruction count is reduced.
+
+This optimized version should have a lower weighted static assembly instruction count while maintaining the required functionality and performance.

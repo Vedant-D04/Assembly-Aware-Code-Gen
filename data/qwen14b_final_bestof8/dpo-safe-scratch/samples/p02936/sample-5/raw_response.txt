@@ -1,0 +1,119 @@
+To solve the problem of incrementing counters on subtrees of a tree efficiently, we can use a technique called Euler Tour combined with Segment Trees. This approach allows us to handle range updates and queries efficiently.
+
+Here's a step-by-step explanation of the solution:
+
+1. **Euler Tour**: Perform an Euler tour on the tree to convert the tree structure into a linear array. During the Euler tour, we record the entry and exit times for each node, which helps in mapping any subtree to a contiguous subarray in the Euler tour array.
+
+2. **Segment Tree**: Use a segment tree to handle range updates. Each node in the segment tree will store the sum of the counters for the corresponding range in the Euler tour array.
+
+3. **Range Updates**: For each operation, update the segment tree to increment the counters for the entire subtree. This can be done using the entry and exit times recorded during the Euler tour.
+
+4. **Final Query**: After processing all operations, query the segment tree to get the final counter values for each vertex.
+
+Here is the complete C++ implementation:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+const int MAXN = 2e5 + 5;
+const int MAXQ = 2e5 + 5;
+
+vector<int> adj[MAXN];
+int entry_time[MAXN], exit_time[MAXN], euler_tour[MAXN], timer;
+int seg_tree[4 * MAXN];
+
+void euler_tour_dfs(int node, int parent) {
+    entry_time[node] = timer;
+    euler_tour[timer++] = node;
+    for (int child : adj[node]) {
+        if (child != parent) {
+            euler_tour_dfs(child, node);
+        }
+    }
+    exit_time[node] = timer - 1;
+}
+
+void build_segment_tree(int node, int start, int end) {
+    if (start == end) {
+        seg_tree[node] = 0;
+    } else {
+        int mid = (start + end) / 2;
+        build_segment_tree(2 * node, start, mid);
+        build_segment_tree(2 * node + 1, mid + 1, end);
+        seg_tree[node] = seg_tree[2 * node] + seg_tree[2 * node + 1];
+    }
+}
+
+void update_segment_tree(int node, int start, int end, int l, int r, int val) {
+    if (l > r) return;
+    if (start == l && end == r) {
+        seg_tree[node] += val;
+        return;
+    }
+    int mid = (start + end) / 2;
+    update_segment_tree(2 * node, start, mid, l, min(r, mid), val);
+    update_segment_tree(2 * node + 1, mid + 1, end, max(l, mid + 1), r, val);
+    seg_tree[node] = seg_tree[2 * node] + seg_tree[2 * node + 1];
+}
+
+int query_segment_tree(int node, int start, int end, int pos) {
+    if (start == end) {
+        return seg_tree[node];
+    }
+    int mid = (start + end) / 2;
+    if (pos <= mid) {
+        return query_segment_tree(2 * node, start, mid, pos);
+    } else {
+        return query_segment_tree(2 * node + 1, mid + 1, end, pos);
+    }
+}
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(0);
+
+    int N, Q;
+    cin >> N >> Q;
+
+    for (int i = 0; i < N - 1; ++i) {
+        int a, b;
+        cin >> a >> b;
+        adj[a].push_back(b);
+        adj[b].push_back(a);
+    }
+
+    timer = 0;
+    euler_tour_dfs(1, -1);
+
+    build_segment_tree(1, 0, N - 1);
+
+    for (int j = 0; j < Q; ++j) {
+        int p, x;
+        cin >> p >> x;
+        update_segment_tree(1, 0, N - 1, entry_time[p], exit_time[p], x);
+    }
+
+    vector<int> result(N);
+    for (int i = 0; i < N; ++i) {
+        result[euler_tour[i] - 1] = query_segment_tree(1, 0, N - 1, i);
+    }
+
+    for (int i = 0; i < N; ++i) {
+        if (i > 0) cout << " ";
+        cout << result[i];
+    }
+    cout << "\n";
+
+    return 0;
+}
+```
+
+### Explanation of the Code:
+
+- **Euler Tour DFS**: We perform a depth-first search to construct the Euler tour array and record the entry and exit times for each node.
+- **Segment Tree Construction**: We build a segment tree to handle range updates efficiently.
+- **Update Operation**: For each operation, we update the segment tree to increment the counters for the entire subtree.
+- **Query Operation**: After processing all operations, we query the segment tree to get the final counter values for each vertex and print them.
+
+This solution efficiently handles the constraints and ensures that all operations are performed in logarithmic time relative to the size of the tree.

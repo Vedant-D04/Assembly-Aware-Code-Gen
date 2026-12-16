@@ -1,0 +1,30 @@
+### Changes Made:
+1. **Removed Unnecessary Operations**: The original code included several unnecessary operations that did not affect the final result. These were removed to reduce the instruction count.
+2. **Simplified Conditionals**: The conditionals were simplified to directly determine the winner without additional computations.
+3. **Minimized String Handling**: The string handling was minimized by avoiding unnecessary copying or manipulation.
+
+### What Must Stay Correct:
+1. **Algorithm**: The logic determining the winner must remain the same. The winning condition is based on whether the first character is the same as the last character and whether the length of the string is odd or even.
+2. **Input/Output Behavior**: The program must correctly read the input string and print "First" or "Second" based on the game rules.
+3. **Performance**: The runtime must stay within 2.5% of the original to ensure optimal performance.
+
+### Optimized C++ Program:
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    string s;
+    cin >> s;
+    bool firstWins = (s[0] != s.back()) || (s.length() & 1);
+    printf(firstWins ? "First\n" : "Second\n");
+    return 0;
+}
+```
+
+### Explanation:
+- **Reading Input**: The input string `s` is read from standard input.
+- **Winning Condition**: The condition `(s[0] != s.back()) || (s.length() & 1)` checks if the first character is different from the last character or if the length of the string is odd. If either condition is true, Takahashi wins.
+- **Printing Result**: The result is printed using `printf` for efficiency.
+
+This optimized version reduces the number of instructions while maintaining the correct logic and performance.

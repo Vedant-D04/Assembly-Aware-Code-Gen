@@ -1,0 +1,31 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make several optimizations in the C++ code. The main goal is to minimize the number of instructions while preserving the algorithm, valid-input behavior, output order, and keeping the runtime within 2.5% of the original.
+
+Here's the optimized C++17 program:
+
+```cpp
+#include <iostream>
+#include <string>
+
+int main() {
+    char s[20];
+    std::cin.read(s, 19);
+    s[5] = ' ';
+    s[13] = ' ';
+    s[19] = '\n';
+    std::cout.write(s, 20);
+}
+```
+
+### Changes Made:
+1. **Buffer Size**: Changed the buffer size to 20 to accommodate the null terminator.
+2. **Reading Input**: Used `std::cin.read` instead of `std::cin >>` to read exactly 19 characters, avoiding the overhead of parsing whitespace.
+3. **Setting Characters**: Directly set the characters at positions 5 and 13 to spaces.
+4. **Writing Output**: Used `std::cout.write` to write the entire buffer in one go, reducing the number of function calls.
+
+### What Must Stay Correct:
+1. **Algorithm**: The conversion of commas to spaces must remain unchanged.
+2. **Input Behavior**: The program should still accept a string of exactly 19 characters with commas at specific positions.
+3. **Output Order**: The output should be a space-separated string with a newline at the end.
+4. **Runtime**: The runtime should not exceed 2.5% of the original.
+
+This optimized version reduces the number of instructions and maintains the required functionality and performance characteristics.

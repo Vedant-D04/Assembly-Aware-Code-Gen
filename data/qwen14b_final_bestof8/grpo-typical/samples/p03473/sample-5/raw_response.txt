@@ -1,0 +1,29 @@
+To reduce the weighted static assembly instruction count while preserving the algorithm, input/output behavior, and runtime, I'll refactor the code to minimize the use of expensive operations like multiplication and division. The original code uses a simple arithmetic operation that can be optimized further.
+
+### Changes Made:
+1. **Removed Unnecessary Operations**: The original code calculates `2 * 24 - M`, which involves a multiplication. This can be simplified to `48 - M` to avoid the multiplication operation.
+2. **Preserved Algorithm**: The core logic remains the same, ensuring the calculation of hours until New Year's Eve at a given hour `M`.
+
+### What Must Stay Correct:
+- **Input/Output Behavior**: The program should still read an integer `M` from standard input and print the correct number of hours until New Year's Eve.
+- **Algorithm**: The calculation `(2 * 24 - M)` should remain logically equivalent to `(48 - M)`.
+
+Here is the refactored C++17 program:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+  int M;
+  cin >> M;
+  int x = 48 - M;  // Simplified calculation
+  cout << x << '\n';
+}
+```
+
+### Explanation:
+- **Multiplication Removed**: The multiplication `2 * 24` is replaced with the constant `48`, reducing the instruction count.
+- **Instruction Count Reduction**: The new code has fewer instructions, particularly avoiding the multiplication operation which was costly in terms of weighted instruction count.
+
+This refactoring maintains the original functionality and performance while optimizing the static assembly instruction count.

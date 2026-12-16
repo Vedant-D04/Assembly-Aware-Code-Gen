@@ -1,0 +1,48 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can optimize the loop that processes the input string. The original code uses multiple conditional checks and function calls, which can be simplified to reduce the number of instructions.
+
+### Changes Made:
+1. **Removed Unnecessary Headers**: Removed headers that are not used in the code.
+2. **Simplified Loop Logic**: Combined conditions and reduced the number of branches.
+3. **Inline Functions**: Used inline functions to reduce function call overhead.
+
+### What Must Stay Correct:
+- The algorithm must correctly find the length of the longest ACGT substring.
+- All valid-input behavior and output order must be preserved.
+- Runtime must remain within 2.5% of the original.
+
+### Optimized C++ Code:
+```cpp
+#include <iostream>
+#include <string>
+
+using namespace std;
+
+inline bool is_acgt(char c) {
+    return c == 'A' || c == 'C' || c == 'G' || c == 'T';
+}
+
+int main() {
+    string s;
+    cin >> s;
+    long long ans = 0;
+    long long tmplength = 0;
+    for (long long i = 0; i < s.size(); ++i) {
+        if (!is_acgt(s[i])) {
+            ans = max(ans, tmplength);
+            tmplength = 0;
+        } else {
+            ++tmplength;
+        }
+    }
+    ans = max(ans, tmplength);
+    cout << ans << '\n';
+    return 0;
+}
+```
+
+### Explanation:
+- **Removed Headers**: Only necessary headers (`<iostream>` and `<string>`) are included.
+- **Inline Function `is_acgt`**: This function checks if a character is one of 'A', 'C', 'G', or 'T'. Using an inline function reduces the overhead of function calls.
+- **Loop Simplification**: The loop logic is simplified by combining conditions and reducing the number of branches.
+
+This optimized version should have fewer instructions in the generated assembly, thus reducing the weighted static assembly instruction count while maintaining the required functionality and performance.

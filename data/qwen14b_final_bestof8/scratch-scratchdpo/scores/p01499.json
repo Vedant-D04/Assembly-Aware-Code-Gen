@@ -1,0 +1,225 @@
+{
+  "problem_id": "p01499",
+  "seed_count": 463.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 146,
+      "input_tokens": 422,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 67,
+      "weighted_instruction_count": 71.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "1\n",
+          "expected_excerpt": "4\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "0\n",
+          "expected_excerpt": "24\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "0\n",
+          "expected_excerpt": "48\n"
+        }
+      ],
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 92,
+      "input_tokens": 422,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 40,
+      "weighted_instruction_count": 51.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "2\n",
+          "expected_excerpt": "4\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "450\n",
+          "expected_excerpt": "24\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "8\n",
+          "expected_excerpt": "48\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 112,
+      "input_tokens": 422,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 71,
+      "weighted_instruction_count": 83.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_pass",
+          "wall_ms": 5.439527,
+          "child_cpu_ms": 2.8769999999997964
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "-512",
+          "expected_excerpt": "24\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "-32256",
+          "expected_excerpt": "48\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 194,
+      "input_tokens": 422,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p01499/sample-3/solution.cpp:3:1: error: \u2018__int64\u2019 does not name a type; did you mean \u2018__int64_t\u2019?\n    3 | __int64 f[100001];\n      | ^~~~~~~\n      | __int64_t\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p01499/sample-3/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p01499/sample-3/solution.cpp:17:33: error: \u2018f\u2019 was not declared in this scope\n   17 |                                 f[tot]++;\n      |                                 ^\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p01499/sample-3/solution.cpp:25:9: error: \u2018f\u2019 was not declared in this scope\n   25 |         f[tot]++;\n      |         ^\n",
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 202,
+      "input_tokens": 422,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 373,
+      "weighted_instruction_count": 377.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "1\n",
+          "expected_excerpt": "4\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "0\n",
+          "expected_excerpt": "24\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "8\n",
+          "expected_excerpt": "48\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 165,
+      "input_tokens": 422,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 427,
+      "weighted_instruction_count": 439.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "3\n",
+          "expected_excerpt": "4\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "7\n",
+          "expected_excerpt": "24\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "16\n",
+          "expected_excerpt": "48\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 175,
+      "input_tokens": 422,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 85,
+      "weighted_instruction_count": 93.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "1",
+          "expected_excerpt": "4\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "1",
+          "expected_excerpt": "24\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "4",
+          "expected_excerpt": "48\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 261,
+      "input_tokens": 422,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/tmp/cchNZ72l.o: in function `main':\nsolution.cpp:(.text.startup+0x3): relocation truncated to fit: R_X86_64_32 against symbol `t' defined in .bss section in /tmp/cchNZ72l.o\nsolution.cpp:(.text.startup+0x8): relocation truncated to fit: R_X86_64_32 against symbol `n' defined in .bss section in /tmp/cchNZ72l.o\nsolution.cpp:(.text.startup+0x26): relocation truncated to fit: R_X86_64_PC32 against symbol `n' defined in .bss section in /tmp/cchNZ72l.o\nsolution.cpp:(.text.startup+0x34): relocation truncated to fit: R_X86_64_32 against symbol `d' defined in .bss section in /tmp/cchNZ72l.o\nsolution.cpp:(.text.startup+0x54): relocation truncated to fit: R_X86_64_PC32 against symbol `n' defined in .bss section in /tmp/cchNZ72l.o\nsolution.cpp:(.text.startup+0x6d): relocation truncated to fit: R_X86_64_PC32 against symbol `t' defined in .bss section in /tmp/cchNZ72l.o\nsolution.cpp:(.text.startup+0xdc): relocation truncated to fit: R_X86_64_32S against symbol `d' defined in .bss section in /tmp/cchNZ72l.o\nsolution.cpp:(.text.startup+0xe4): relocation truncated to fit: R_X86_64_32S against symbol `d' defined in .bss section in /tmp/cchNZ72l.o\nsolution.cpp:(.text.startup+0x2cf): relocation truncated to fit: R_X86_64_PC32 against symbol `t' defined in .bss section in /tmp/cchNZ72l.o\ncollect2: error: ld returned 1 exit status\n",
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 146,
+      "input_tokens": 422,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p01499/sample-8/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p01499/sample-8/solution.cpp:11:29: error: \u2018a\u2019 was not declared in this scope\n   11 |                 if(i==1||x>=a[i-1]) ans=(ans*(x-a[i-1]+1))%mod;\n      |                             ^\n",
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

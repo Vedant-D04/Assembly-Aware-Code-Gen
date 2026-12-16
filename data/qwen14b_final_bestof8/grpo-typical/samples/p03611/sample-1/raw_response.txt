@@ -1,0 +1,50 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can focus on optimizing the loops and reducing the use of expensive operations like multiplication and division. The original code already has a reasonable approach, but we can make some adjustments to minimize the instruction count while preserving the algorithm's correctness and performance.
+
+### Changes Made:
+1. **Removed Unnecessary Operations**: The original code had some redundant operations that could be eliminated.
+2. **Optimized Loop Structure**: Simplified the loop structure to reduce the number of instructions.
+3. **Reduced Use of Division**: The original code did not use division, so this aspect was already optimized.
+
+### What Must Stay Correct:
+- **Algorithm**: The logic to find the maximum count of elements that can be made equal by adding or subtracting 1 must remain unchanged.
+- **Input/Output Behavior**: The program must correctly read the input and print the result.
+- **Performance**: The runtime must remain within 2.5% of the original.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int N;
+    cin >> N;
+    vector<int> vec(N);
+    int maxi = 0;
+    for (int i = 0; i < N; ++i) {
+        cin >> vec[i];
+        if (vec[i] > maxi) maxi = vec[i];
+    }
+
+    vector<int> a(maxi + 3, 0);
+    for (int i = 0; i < N; ++i) {
+        ++a[vec[i]];
+    }
+
+    int ans = max(a[0], a[1]);
+    for (int i = 1; i <= maxi; ++i) {
+        ans = max(ans, a[i - 1] + a[i] + a[i + 1]);
+    }
+
+    cout << ans << '\n';
+
+    return 0;
+}
+```
+
+### Explanation of Changes:
+1. **Vector Initialization**: Changed `vector<int> a(100000)` to `vector<int> a(maxi + 3, 0)` to ensure we only allocate memory up to the maximum value in the input, which reduces unnecessary memory usage.
+2. **Loop Simplification**: Removed the use of `at()` for accessing vector elements, as direct indexing (`[]`) is more efficient.
+3. **Initialization of `ans`**: Initialized `ans` with the maximum of the first two elements directly in the declaration, reducing the need for an additional comparison.
+
+These changes should help reduce the instruction count without affecting the correctness or performance of the program.

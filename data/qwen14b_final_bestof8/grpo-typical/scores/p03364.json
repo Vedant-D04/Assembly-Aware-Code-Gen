@@ -1,0 +1,265 @@
+{
+  "problem_id": "p03364",
+  "seed_count": 196.0,
+  "difftest_ready": true,
+  "assembly": "excerpts_64",
+  "candidates": [
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 600,
+      "input_tokens": 2664,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 71,
+      "weighted_instruction_count": 91.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "0\n",
+          "expected_excerpt": "2\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.959549,
+          "child_cpu_ms": 2.637999999999252
+        },
+        {
+          "number": 3,
+          "status": "sample_pass",
+          "wall_ms": 4.609246,
+          "child_cpu_ms": 2.4410000000045784
+        }
+      ],
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 661,
+      "input_tokens": 2664,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 72,
+      "weighted_instruction_count": 94.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_pass",
+          "wall_ms": 5.278106,
+          "child_cpu_ms": 2.8410000000000935
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.606241,
+          "child_cpu_ms": 2.435000000000187
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "5\n",
+          "expected_excerpt": "0\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 483,
+      "input_tokens": 2664,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 85,
+      "weighted_instruction_count": 91.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "4\n",
+          "expected_excerpt": "2\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "64\n",
+          "expected_excerpt": "16\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_pass",
+          "wall_ms": 4.658953,
+          "child_cpu_ms": 2.4859999999975457
+        }
+      ],
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 627,
+      "input_tokens": 2664,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 131.0,
+      "count_reduction_percent": 33.16326530612245,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 1.0004511748302085,
+      "paired_interval_95": [
+        0.9958539589610824,
+        1.00577368878365
+      ],
+      "arm": "sample",
+      "draw": 3,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 3,
+        "original_total": 3,
+        "generated_passed": 150,
+        "generated_total": 150,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 497,
+      "input_tokens": 2664,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 92,
+      "weighted_instruction_count": 132.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_pass",
+          "wall_ms": 5.328398,
+          "child_cpu_ms": 2.8359999999985064
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.689736,
+          "child_cpu_ms": 2.4769999999989523
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "5\n",
+          "expected_excerpt": "0\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 675,
+      "input_tokens": 2664,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 188,
+      "weighted_instruction_count": 196.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "0\n",
+          "expected_excerpt": "2\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "0\n",
+          "expected_excerpt": "16\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_pass",
+          "wall_ms": 4.454139,
+          "child_cpu_ms": 2.348000000001349
+        }
+      ],
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 501,
+      "input_tokens": 2664,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 73,
+      "weighted_instruction_count": 77.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "4\n",
+          "expected_excerpt": "2\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "64\n",
+          "expected_excerpt": "16\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_pass",
+          "wall_ms": 4.707981,
+          "child_cpu_ms": 2.5240000000046336
+        }
+      ],
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 747,
+      "input_tokens": 2664,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 270.0,
+      "count_reduction_percent": -37.755102040816325,
+      "arm": "sample",
+      "draw": 7,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 3,
+        "original_total": 3,
+        "generated_passed": 150,
+        "generated_total": 150,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "no_patch",
+      "generated_tokens": 496,
+      "input_tokens": 2664,
+      "source_changed": false,
+      "passes_original_examples": true,
+      "arm": "sample",
+      "draw": 8,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 3,
+        "original_total": 3,
+        "generated_passed": 150,
+        "generated_total": 150,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

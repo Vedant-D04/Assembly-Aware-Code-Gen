@@ -1,0 +1,31 @@
+To reduce the weighted static assembly instruction count while preserving the algorithm, input/output behavior, and runtime, we can make some optimizations in the C++ code. Specifically, we can eliminate unnecessary operations and ensure that the arithmetic operations are as efficient as possible.
+
+### Changes Made:
+1. **Removed Unnecessary Operations**: The original code uses `2 * 24 - M`, which involves a multiplication. We can replace this with a simple subtraction to reduce the multiplication count.
+2. **Direct Calculation**: Instead of using a temporary variable, we can directly compute the result and output it.
+
+### What Must Stay Correct:
+1. **Algorithm**: The logic to calculate the number of hours until New Year's Day at a specific hour on December 30th must remain unchanged.
+2. **Input/Output Behavior**: The program must still read an integer from standard input and output the calculated result.
+3. **Runtime**: The runtime must remain within 2.5% of the original.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int M;
+    cin >> M;
+    // Direct calculation: 2 * 24 - M = 48 - M
+    cout << 48 - M << '\n';
+}
+```
+
+### Explanation:
+- **Input Reading**: The program reads an integer `M` from standard input.
+- **Calculation**: Instead of `2 * 24 - M`, we use `48 - M` to directly compute the result.
+- **Output**: The result is printed to standard output.
+
+This version reduces the multiplication operation, thus lowering the weighted instruction count while maintaining the same functionality and performance characteristics.

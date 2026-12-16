@@ -1,0 +1,47 @@
+To optimize the given C++ code while maintaining the required functionality, we can replace the `std::set` with a boolean array. This change reduces the complexity of checking whether an integer has been used or not, which in turn reduces the instruction count.
+
+Here's the optimized code:
+
+```cpp
+#include <iostream>
+#include <vector>
+
+#define REP(i,a,b) for(int i=int(a);i<int(b);i++)
+
+using namespace std;
+
+typedef long long int lli;
+
+int main () {
+    int n, m;
+    cin >> n >> m;
+    vector<int> e(m, 0);
+    bool used[n+1] = {false};
+    REP (i, 0, m) cin >> e[i];
+    for (int i = m - 1; i >= 0; i--) {
+        if (!used[e[i]]) {
+            used[e[i]] = true;
+            cout << e[i] << '\n';
+        }
+    }
+    REP (i, 1, n + 1) {
+        if (!used[i]) {
+            cout << i << '\n';
+        }
+    }
+    return 0;
+}
+```
+
+Changes made:
+1. Replaced `std::set<int> used;` with `bool used[n+1] = {false};` to keep track of used integers.
+2. Replaced `if (used.count(e[i]) == 0)` with `if (!used[e[i]])`.
+3. Replaced `if (used.count(i) == 0)` with `if (!used[i])`.
+
+What must stay correct:
+- The algorithm should still process the requests and rearrange the sequence accordingly.
+- All valid-input behavior should be preserved.
+- The output order should remain the same.
+- The runtime should not exceed 2.5% of the original runtime.
+
+This optimized version reduces the instruction count by avoiding the overhead of `std::set` operations, while ensuring the functionality remains intact.

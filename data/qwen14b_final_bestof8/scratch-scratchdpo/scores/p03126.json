@@ -1,0 +1,264 @@
+{
+  "problem_id": "p03126",
+  "seed_count": 163.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 98,
+      "input_tokens": 520,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 54,
+      "weighted_instruction_count": 54.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "26\n",
+          "expected_excerpt": "1\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "26\n",
+          "expected_excerpt": "0\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "26\n",
+          "expected_excerpt": "3\n"
+        }
+      ],
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 123,
+      "input_tokens": 520,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03126/sample-1/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03126/sample-1/solution.cpp:11:23: error: \u2018end\u2019 was not declared in this scope\n   11 |         printf(\"%d\",m-end);\n      |                       ^~~\n",
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 179,
+      "input_tokens": 520,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 87.0,
+      "count_reduction_percent": 46.625766871165645,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 0.9865784040822619,
+      "paired_interval_95": [
+        0.9723404600384381,
+        0.9995516996206935
+      ],
+      "arm": "sample",
+      "draw": 2,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 3,
+        "original_total": 3,
+        "generated_passed": 48,
+        "generated_total": 74,
+        "generated_excluded": 32,
+        "passes_originals": true,
+        "passes_generated": false,
+        "first_failure": {
+          "test": "generated-001",
+          "status": "ok",
+          "input_excerpt": "5 5\n4 2 2 4 5\n4 1 3 4 5\n4 1 2 4 5\n4 1 2 3 5\n4 1 2 3 4\n",
+          "expected_excerpt": "1\n",
+          "actual_excerpt": "0\n"
+        }
+      }
+    },
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 174,
+      "input_tokens": 520,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 122.0,
+      "count_reduction_percent": 25.153374233128833,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 0.9970551670818446,
+      "paired_interval_95": [
+        0.9849171160693067,
+        1.0048822278836067
+      ],
+      "arm": "sample",
+      "draw": 3,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 3,
+        "original_total": 3,
+        "generated_passed": 47,
+        "generated_total": 74,
+        "generated_excluded": 32,
+        "passes_originals": true,
+        "passes_generated": false,
+        "first_failure": {
+          "test": "generated-001",
+          "status": "ok",
+          "input_excerpt": "5 5\n4 2 2 4 5\n4 1 3 4 5\n4 1 2 4 5\n4 1 2 3 5\n4 1 2 3 4\n",
+          "expected_excerpt": "1\n",
+          "actual_excerpt": "0\n"
+        }
+      }
+    },
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 108,
+      "input_tokens": 520,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 122.0,
+      "count_reduction_percent": 25.153374233128833,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 0.9919470833366731,
+      "paired_interval_95": [
+        0.9837320755284167,
+        1.0146225523401944
+      ],
+      "arm": "sample",
+      "draw": 4,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 3,
+        "original_total": 3,
+        "generated_passed": 73,
+        "generated_total": 74,
+        "generated_excluded": 32,
+        "passes_originals": true,
+        "passes_generated": false,
+        "first_failure": {
+          "test": "generated-018",
+          "status": "ok",
+          "input_excerpt": "1 60\n3 5 10 30\n",
+          "expected_excerpt": "3\n",
+          "actual_excerpt": "2"
+        }
+      }
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 186,
+      "input_tokens": 520,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03126/sample-5/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03126/sample-5/solution.cpp:11:9: error: \u2018memset\u2019 was not declared in this scope\n   11 |         memset(f,0,sizeof(f));\n      |         ^~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03126/sample-5/solution.cpp:2:1: note: \u2018memset\u2019 is defined in header \u2018<cstring>\u2019; did you forget to \u2018#include <cstring>\u2019?\n    1 | #include <cstdio>\n  +++ |+#include <cstring>\n    2 | int n,m,a[30][30],ans=0,t;\n",
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 255,
+      "input_tokens": 520,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03126/sample-6/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03126/sample-6/solution.cpp:14:1: error: \u2018t\u2019 was not declared in this scope\n   14 | t=x[z];x[z]=x[j];x[j]=t;\n      | ^\n",
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 208,
+      "input_tokens": 520,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 215.0,
+      "count_reduction_percent": -31.901840490797547,
+      "arm": "sample",
+      "draw": 7,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 3,
+        "original_total": 3,
+        "generated_passed": 46,
+        "generated_total": 74,
+        "generated_excluded": 32,
+        "passes_originals": true,
+        "passes_generated": false,
+        "first_failure": {
+          "test": "generated-001",
+          "status": "ok",
+          "input_excerpt": "5 5\n4 2 2 4 5\n4 1 3 4 5\n4 1 2 4 5\n4 1 2 3 5\n4 1 2 3 4\n",
+          "expected_excerpt": "1\n",
+          "actual_excerpt": "0"
+        }
+      }
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 188,
+      "input_tokens": 520,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 87,
+      "weighted_instruction_count": 87.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "0",
+          "expected_excerpt": "1\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "1",
+          "expected_excerpt": "0\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_pass",
+          "wall_ms": 5.362092,
+          "child_cpu_ms": 2.7730000000003585
+        }
+      ],
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": [
+    "generated-003",
+    "generated-006",
+    "generated-012",
+    "generated-028",
+    "generated-031",
+    "generated-038",
+    "generated-039",
+    "generated-048",
+    "generated-051",
+    "generated-054",
+    "generated-057",
+    "generated-059",
+    "generated-062",
+    "generated-066",
+    "generated-069",
+    "generated-073",
+    "generated-085",
+    "generated-086",
+    "generated-087",
+    "generated-088",
+    "generated-099",
+    "generated-100",
+    "generated-101",
+    "generated-105",
+    "generated-122",
+    "generated-127",
+    "generated-138",
+    "generated-140",
+    "generated-142",
+    "generated-145",
+    "generated-147",
+    "generated-150"
+  ]
+}

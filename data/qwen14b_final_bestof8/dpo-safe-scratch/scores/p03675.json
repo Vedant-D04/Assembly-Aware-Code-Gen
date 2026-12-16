@@ -1,0 +1,210 @@
+{
+  "problem_id": "p03675",
+  "seed_count": 230.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 133,
+      "input_tokens": 563,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 413.0,
+      "count_reduction_percent": -79.56521739130434,
+      "arm": "greedy",
+      "draw": 0,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 4,
+        "original_total": 4,
+        "generated_passed": 150,
+        "generated_total": 150,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 189,
+      "input_tokens": 563,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 323.0,
+      "count_reduction_percent": -40.43478260869565,
+      "arm": "sample",
+      "draw": 1,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 4,
+        "original_total": 4,
+        "generated_passed": 150,
+        "generated_total": 150,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 549,
+      "input_tokens": 563,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p03675/sample-2/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p03675/sample-2/solution.cpp:20:10: error: \u2018reverse\u2019 is not a member of \u2018std\u2019\n   20 |     std::reverse(b.begin(), b.end());\n      |          ^~~~~~~\n",
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 194,
+      "input_tokens": 563,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 413.0,
+      "count_reduction_percent": -79.56521739130434,
+      "arm": "sample",
+      "draw": 3,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 4,
+        "original_total": 4,
+        "generated_passed": 150,
+        "generated_total": 150,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 139,
+      "input_tokens": 563,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 413.0,
+      "count_reduction_percent": -79.56521739130434,
+      "arm": "sample",
+      "draw": 4,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 4,
+        "original_total": 4,
+        "generated_passed": 150,
+        "generated_total": 150,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 156,
+      "input_tokens": 563,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 413.0,
+      "count_reduction_percent": -79.56521739130434,
+      "arm": "sample",
+      "draw": 5,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 4,
+        "original_total": 4,
+        "generated_passed": 150,
+        "generated_total": 150,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 543,
+      "input_tokens": 563,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 346.0,
+      "count_reduction_percent": -50.43478260869565,
+      "arm": "sample",
+      "draw": 6,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 4,
+        "original_total": 4,
+        "generated_passed": 150,
+        "generated_total": 150,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 134,
+      "input_tokens": 563,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 394,
+      "weighted_instruction_count": 394.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "2 4 3 1\n",
+          "expected_excerpt": "4 2 1 3\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "2 3 1\n",
+          "expected_excerpt": "3 1 2\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_pass",
+          "wall_ms": 5.005477,
+          "child_cpu_ms": 2.741999999994249
+        },
+        {
+          "number": 4,
+          "status": "sample_fail",
+          "actual_excerpt": "6 6 0 7 7 0\n",
+          "expected_excerpt": "0 6 6 0 7 7\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 152,
+      "input_tokens": 563,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 406.0,
+      "count_reduction_percent": -76.52173913043478,
+      "arm": "sample",
+      "draw": 8,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 4,
+        "original_total": 4,
+        "generated_passed": 150,
+        "generated_total": 150,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

@@ -1,0 +1,82 @@
+To reduce the weighted static assembly instruction count, we can optimize the factorization and zero counting processes. Specifically, we can:
+1. Simplify the factorization function.
+2. Avoid unnecessary memory operations.
+3. Use more efficient loops and conditions.
+
+Here's the optimized C++17 program:
+
+```cpp
+#include <iostream>
+#include <string>
+#include <vector>
+#include <cmath>
+using namespace std;
+
+typedef long long ll;
+
+void factorize(vector<ll>& p, vector<ll>& cnt, ll x) {
+    p.clear(); cnt.clear();
+    if (x <= 1) {
+        p.push_back(1);
+        cnt.push_back(1);
+        return;
+    }
+
+    for (ll pp = 2; pp * pp <= x; ++pp) {
+        if (x % pp == 0) {
+            p.push_back(pp);
+            cnt.push_back(0);
+            while (x % pp == 0) {
+                cnt.back()++;
+                x /= pp;
+            }
+        }
+    }
+    if (x > 1) {
+        p.push_back(x);
+        cnt.push_back(1);
+    }
+}
+
+int main() {
+    int base;
+    string a;
+    while (cin >> base >> a, base) {
+        unsigned long long m = 0;
+        for (int i = 0; i < a.length(); ++i) {
+            m *= base;
+            if (a[i] <= '9') m += a[i] - '0';
+            else m += a[i] - 'A' + 10;
+        }
+
+        vector<ll> p, cnt;
+        factorize(p, cnt, base);
+
+        vector<ll> pp(p.size(), 0);
+        for (int i = 0; i < p.size(); ++i) {
+            ll n = p[i];
+            while (n <= m) {
+                pp[i] += m / n;
+                n *= p[i];
+            }
+        }
+
+        ll ans = 1LL << 62;
+        for (int i = 0; i < p.size(); ++i) ans = min(ans, pp[i] / cnt[i]);
+        cout << ans << '\n';
+    }
+}
+```
+
+### Changes Made:
+1. **Factorization Function**: Simplified the loop to directly push factors and their counts without additional checks.
+2. **Memory Operations**: Reduced unnecessary memory operations by avoiding redundant clears and initializations.
+3. **Loop Conditions**: Used more efficient loop conditions to avoid unnecessary iterations.
+
+### What Must Stay Correct:
+1. **Algorithm**: The core logic of factorization and zero counting must remain unchanged.
+2. **Valid Input Behavior**: The program must correctly handle inputs within the specified range and format.
+3. **Output Order**: The output order must remain consistent with the input order.
+4. **Runtime**: The runtime must remain within 2.5% of the original.
+
+By making these optimizations, the instruction count is reduced while maintaining correctness and performance.

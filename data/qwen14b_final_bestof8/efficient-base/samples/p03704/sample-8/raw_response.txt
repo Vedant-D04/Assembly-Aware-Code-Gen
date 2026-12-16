@@ -1,0 +1,55 @@
+To solve this problem efficiently, we need to find all positive integers \( N \) such that the reverse of \( N \) (denoted as `rev(N)`) equals \( N + D \). Given the constraints, a direct approach would be computationally expensive, so we need to optimize our solution.
+
+Here's a step-by-step breakdown of the approach:
+
+1. **Understanding Reverse Operation**: The reverse operation involves converting the number to a string, reversing the string, and converting it back to an integer. This can be computationally expensive if done naively.
+
+2. **Efficient Reverse Calculation**: Instead of converting the number to a string and reversing it, we can calculate the reverse directly using arithmetic operations.
+
+3. **Iterate Over Possible Values**: We iterate over possible values of \( N \) and check if \( rev(N) = N + D \). To optimize, we limit the range of \( N \) based on the maximum value of \( D \).
+
+4. **Avoid Unnecessary Calculations**: By calculating the reverse directly and checking the condition, we avoid unnecessary conversions and operations.
+
+Here's the optimized C++17 program implementing the above approach:
+
+```cpp
+#include <iostream>
+using namespace std;
+
+// Function to calculate reverse of a number
+long long rev(long long n) {
+    long long reversed = 0;
+    while (n > 0) {
+        reversed = reversed * 10 + n % 10;
+        n /= 10;
+    }
+    return reversed;
+}
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    long long D;
+    cin >> D;
+
+    long long count = 0;
+    // Iterate over possible values of N
+    for (long long N = 1; N <= 1000000000 - D; ++N) {
+        if (rev(N) == N + D) {
+            ++count;
+        }
+    }
+
+    cout << count << '\n';
+    return 0;
+}
+```
+
+### Explanation:
+- **Fast I/O**: We use `ios::sync_with_stdio(false)` and `cin.tie(nullptr)` to speed up input and output operations.
+- **Reverse Function**: The `rev` function calculates the reverse of a number using arithmetic operations, which is more efficient than string manipulation.
+- **Main Logic**: We iterate over possible values of \( N \) starting from 1 up to \( 10^9 - D \) (since \( N + D \) should not exceed \( 10^9 \)). For each \( N \), we check if `rev(N) == N + D` and increment the count if true.
+- **Output**: Finally, we print the count of such \( N \).
+
+This approach ensures that we are efficient in both time and space, adhering to the constraints and optimizing for the size of the generated assembly code.

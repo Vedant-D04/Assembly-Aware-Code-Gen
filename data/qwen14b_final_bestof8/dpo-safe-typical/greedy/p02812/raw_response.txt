@@ -1,0 +1,43 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make some minor changes to the original C++ code. The goal is to minimize the number of instructions while preserving the algorithm's correctness and maintaining the runtime within 2.5% of the original.
+
+### Changes Made:
+1. **Removed Unnecessary Macros and Definitions**: The original code includes several macros and definitions that are not used in the final implementation. Removing these reduces the instruction count.
+2. **Simplified the Main Function**: The main function is simplified by removing unnecessary variables and directly using the input values.
+
+### What Must Stay Correct:
+- The algorithm must correctly count the number of occurrences of the substring "ABC" in the input string.
+- The input and output behavior must remain unchanged.
+- The runtime must be within 2.5% of the original.
+
+### Complete C++17 Program:
+```cpp
+#include <iostream>
+#include <string>
+
+int main() {
+    std::ios::sync_with_stdio(false);
+    std::cin.tie(nullptr);
+
+    int n;
+    std::cin >> n;
+    std::string s;
+    std::cin >> s;
+
+    int ans = 0;
+    for (int i = 0; i < n - 2; ++i) {
+        if (s[i] == 'A' && s[i + 1] == 'B' && s[i + 2] == 'C') {
+            ++ans;
+        }
+    }
+
+    std::cout << ans << '\n';
+    return 0;
+}
+```
+
+### Explanation:
+- **Removed Macros and Definitions**: The macros `ss`, `ff`, `use_fast`, `ret`, `se`, `pb`, `ll`, `ld`, and the typedef `pii` were removed as they were not used.
+- **Simplified Main Function**: The `main` function was simplified by directly using `std::ios::sync_with_stdio(false)` and `std::cin.tie(nullptr)` to disable synchronization between C and C++ streams and untie `cin` from `cout`, respectively.
+- **Loop and Condition**: The loop and condition to check for "ABC" remain the same, ensuring the algorithm's correctness.
+
+This optimized version should have a reduced instruction count while maintaining the required functionality and performance.

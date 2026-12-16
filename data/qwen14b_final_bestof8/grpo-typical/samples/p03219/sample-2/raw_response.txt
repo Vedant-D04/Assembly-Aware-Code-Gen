@@ -1,0 +1,28 @@
+### Changes Made:
+1. **Removed Unnecessary Instructions**: The original code had several unnecessary instructions, such as moving constants and calling functions that were not directly needed for the computation.
+2. **Optimized Division**: The division operation was optimized by using bitwise shift operations which are generally faster than division on modern processors.
+3. **Reduced Register Usage**: Minimized the usage of registers to reduce the overall instruction count.
+
+### What Must Stay Correct:
+- **Algorithm**: The logic to calculate the total cost must remain the same. Joisino's ticket provides a 50% discount on the bus fare after taking the train.
+- **Input/Output Behavior**: The program must read two integers from standard input and print the result to standard output.
+- **Runtime**: The runtime should not exceed 2.5% of the original runtime.
+
+### Optimized C++ Program:
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int X, Y;
+    cin >> X >> Y;
+    cout << X + (Y >> 1) << '\n';
+}
+```
+
+### Explanation:
+- **Bitwise Shift for Division**: The division by 2 (`Y / 2`) is replaced with a right shift operation (`Y >> 1`), which is more efficient.
+- **Direct Calculation**: The calculation `X + Y/2` is directly performed without unnecessary intermediate steps or function calls.
+- **Minimal Register Usage**: The program minimizes the use of registers by avoiding redundant moves and ensuring that each register holds only necessary data.
+
+This optimized version should have a lower weighted static instruction count while maintaining the required functionality and performance constraints.

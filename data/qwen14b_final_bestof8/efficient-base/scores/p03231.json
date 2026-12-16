@@ -1,0 +1,225 @@
+{
+  "problem_id": "p03231",
+  "seed_count": 285.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 387,
+      "input_tokens": 559,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 158,
+      "weighted_instruction_count": 196.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "-1\n",
+          "expected_excerpt": "6\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 5.107819,
+          "child_cpu_ms": 2.7669999999968553
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "-1\n",
+          "expected_excerpt": "45\n"
+        }
+      ],
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 299,
+      "input_tokens": 559,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p03231/sample-1/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p03231/sample-1/solution.cpp:19:31: error: \u2018__gcd\u2019 was not declared in this scope; did you mean \u2018std::__detail::__gcd\u2019?\n   19 |     long long lcm = (N * M) / __gcd(N, M);\n      |                               ^~~~~\n      |                               std::__detail::__gcd\nIn file included from /scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p03231/sample-1/solution.cpp:4:\n/usr/include/c++/11/numeric:120:5: note: \u2018std::__detail::__gcd\u2019 declared here\n  120 |     __gcd(_Tp __m, _Tp __n)\n      |     ^~~~~\n",
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 313,
+      "input_tokens": 559,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 299,
+      "weighted_instruction_count": 368.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "-1\n",
+          "expected_excerpt": "6\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.564683,
+          "child_cpu_ms": 2.441999999993172
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "-1\n",
+          "expected_excerpt": "45\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 286,
+      "input_tokens": 559,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 292,
+      "weighted_instruction_count": 366.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "-1\n",
+          "expected_excerpt": "6\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.826386,
+          "child_cpu_ms": 2.550999999995085
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "-1\n",
+          "expected_excerpt": "45\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 193,
+      "input_tokens": 559,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 131,
+      "weighted_instruction_count": 178.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "-1\n",
+          "expected_excerpt": "6\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "6\n",
+          "expected_excerpt": "-1\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "-1\n",
+          "expected_excerpt": "45\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 281,
+      "input_tokens": 559,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p03231/sample-5/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p03231/sample-5/solution.cpp:14:23: error: \u2018__gcd\u2019 was not declared in this scope\n   14 |     int LCM = N * M / __gcd(N, M);\n      |                       ^~~~~\n",
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 230,
+      "input_tokens": 559,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p03231/sample-6/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p03231/sample-6/solution.cpp:19:31: error: \u2018GCD\u2019 was not declared in this scope\n   19 |         if(S[i] != T[i * (M / GCD(N, M)) % M]){\n      |                               ^~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/efficient-base/samples/p03231/sample-6/solution.cpp:25:31: error: \u2018GCD\u2019 was not declared in this scope\n   25 |         if(T[i] != S[i * (N / GCD(N, M)) % N]){\n      |                               ^~~\n",
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 252,
+      "input_tokens": 559,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 298,
+      "weighted_instruction_count": 340.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "-1\n",
+          "expected_excerpt": "6\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.381173,
+          "child_cpu_ms": 2.3020000000020246
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "-1\n",
+          "expected_excerpt": "45\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 342,
+      "input_tokens": 559,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 222,
+      "weighted_instruction_count": 262.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "-1\n",
+          "expected_excerpt": "6\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.297839,
+          "child_cpu_ms": 2.2739999999998872
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "-1\n",
+          "expected_excerpt": "45\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

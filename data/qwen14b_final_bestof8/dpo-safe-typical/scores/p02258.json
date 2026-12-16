@@ -1,0 +1,183 @@
+{
+  "problem_id": "p02258",
+  "seed_count": 57.0,
+  "difftest_ready": true,
+  "assembly": "full",
+  "candidates": [
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 503,
+      "input_tokens": 1727,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 81.0,
+      "count_reduction_percent": -42.10526315789474,
+      "arm": "greedy",
+      "draw": 0,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 2,
+        "original_total": 2,
+        "generated_passed": 134,
+        "generated_total": 150,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": false,
+        "first_failure": {
+          "test": "generated-010",
+          "status": "ok",
+          "input_excerpt": "3\n8\n3\n3\n",
+          "expected_excerpt": "0\n",
+          "actual_excerpt": "-1\n"
+        }
+      }
+    },
+    {
+      "status": "weighted_count_unchanged",
+      "generated_tokens": 538,
+      "input_tokens": 1727,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 57.0,
+      "count_reduction_percent": 0.0,
+      "arm": "sample",
+      "draw": 1,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 2,
+        "original_total": 2,
+        "generated_passed": 150,
+        "generated_total": 150,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "weighted_count_unchanged",
+      "generated_tokens": 432,
+      "input_tokens": 1727,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 57.0,
+      "count_reduction_percent": 0.0,
+      "arm": "sample",
+      "draw": 2,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 2,
+        "original_total": 2,
+        "generated_passed": 150,
+        "generated_total": 150,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 642,
+      "input_tokens": 1727,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 118.0,
+      "count_reduction_percent": -107.01754385964912,
+      "arm": "sample",
+      "draw": 3,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 2,
+        "original_total": 2,
+        "generated_passed": 141,
+        "generated_total": 150,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": false,
+        "first_failure": {
+          "test": "generated-021",
+          "status": "ok",
+          "input_excerpt": "6\n5\n9\n1\n3\n6\n5\n",
+          "expected_excerpt": "5\n",
+          "actual_excerpt": "8\n"
+        }
+      }
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 701,
+      "input_tokens": 1727,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/usr/lib/gcc/x86_64-redhat-linux/11/include/avxintrin.h:1326:1: error: inlining failed in call to \u2018always_inline\u2019 \u2018__m256i _mm256_set1_epi32(int)\u2019: target specific option mismatch\n/usr/lib/gcc/x86_64-redhat-linux/11/include/avxintrin.h:1326:1: error: inlining failed in call to \u2018always_inline\u2019 \u2018__m256i _mm256_set1_epi32(int)\u2019: target specific option mismatch\n/usr/lib/gcc/x86_64-redhat-linux/11/include/avx2intrin.h:405:1: error: inlining failed in call to \u2018always_inline\u2019 \u2018__m256i _mm256_min_epi32(__m256i, __m256i)\u2019: target specific option mismatch\n/usr/lib/gcc/x86_64-redhat-linux/11/include/avxintrin.h:927:1: error: inlining failed in call to \u2018always_inline\u2019 \u2018__m256i _mm256_loadu_si256(const __m256i_u*)\u2019: target specific option mismatch\n                 from /scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p02258/sample-4/solution.cpp:4:\n 1326 | _mm256_set1_epi32 (int __A)\n      | ^~~~~~~~~~~~~~~~~\n                 from /scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p02258/sample-4/solution.cpp:4:\n 1326 | _mm256_set1_epi32 (int __A)\n      | ^~~~~~~~~~~~~~~~~\n                 from /scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p02258/sample-4/solution.cpp:4:\n  405 | _mm256_min_epi32 (__m256i __A, __m256i __B)\n      | ^~~~~~~~~~~~~~~~\n                 from /scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p02258/sample-4/solution.cpp:4:\n  927 | _mm256_loadu_si256 (__m256i_u const *__P)\n      | ^~~~~~~~~~~~~~~~~~",
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 489,
+      "input_tokens": 1727,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 69.0,
+      "count_reduction_percent": -21.05263157894737,
+      "arm": "sample",
+      "draw": 5,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 2,
+        "original_total": 2,
+        "generated_passed": 150,
+        "generated_total": 150,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 383,
+      "input_tokens": 1727,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p02258/sample-6/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p02258/sample-6/solution.cpp:9:28: error: \u2018INT_MIN\u2019 was not declared in this scope\n    9 |     long long max_profit = INT_MIN;\n      |                            ^~~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p02258/sample-6/solution.cpp:3:1: note: \u2018INT_MIN\u2019 is defined in header \u2018<climits>\u2019; did you forget to \u2018#include <climits>\u2019?\n    2 | #include <algorithm>\n  +++ |+#include <climits>\n    3 | using namespace std;\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p02258/sample-6/solution.cpp:10:26: error: \u2018INT_MAX\u2019 was not declared in this scope\n   10 |     long long min_rate = INT_MAX;\n      |                          ^~~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p02258/sample-6/solution.cpp:10:26: note: \u2018INT_MAX\u2019 is defined in header \u2018<climits>\u2019; did you forget to \u2018#include <climits>\u2019?\n",
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 469,
+      "input_tokens": 1727,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p02258/sample-7/solution.cpp:9:19: error: \u2018INT_MAX\u2019 was not declared in this scope\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p02258/sample-7/solution.cpp:10:28: error: \u2018LLONG_MIN\u2019 was not declared in this scope\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p02258/sample-7/solution.cpp:26:16: error: no matching function for call to \u2018max(long long int&, int)\u2019\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p02258/sample-7/solution.cpp:3:1: note: \u2018INT_MAX\u2019 is defined in header \u2018<climits>\u2019; did you forget to \u2018#include <climits>\u2019?\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p02258/sample-7/solution.cpp:10:28: note: \u2018LLONG_MIN\u2019 is defined in header \u2018<climits>\u2019; did you forget to \u2018#include <climits>\u2019?\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-typical/samples/p02258/sample-7/solution.cpp: In function \u2018int main()\u2019:\n    9 |     int minimum = INT_MAX;\n      |                   ^~~~~~~\n    3 | using namespace std;\n   10 |     long long max_profit = LLONG_MIN;\n      |                            ^~~~~~~~~\n   26 |     cout << max(max_profit, -1) << '\\n';\n      |             ~~~^~~~~~~~~~~~~~~~",
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "weighted_count_unchanged",
+      "generated_tokens": 529,
+      "input_tokens": 1727,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 57.0,
+      "count_reduction_percent": 0.0,
+      "arm": "sample",
+      "draw": 8,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 2,
+        "original_total": 2,
+        "generated_passed": 150,
+        "generated_total": 150,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

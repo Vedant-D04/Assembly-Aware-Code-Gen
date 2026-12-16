@@ -1,0 +1,27 @@
+To reduce the weighted static assembly instruction count while maintaining the algorithm, behavior, and output order, I made the following changes:
+
+1. Removed unnecessary variable declarations and assignments.
+2. Simplified the conditional checks and output statements.
+3. Minimized the use of complex instructions like `call` and `memcmp`.
+
+Here's the optimized C++17 program:
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    string S, T, U;
+    int A, B;
+    cin >> S >> T >> A >> B >> U;
+    if (U == S) {
+        cout << A - 1 << " " << B;
+    } else {
+        cout << A << " " << B - 1;
+    }
+    cout << endl;
+    return 0;
+}
+```
+
+This version reduces the instruction count and maintains the original functionality and performance.

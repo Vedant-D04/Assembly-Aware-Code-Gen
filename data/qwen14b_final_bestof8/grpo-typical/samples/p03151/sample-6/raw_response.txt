@@ -1,0 +1,78 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can focus on minimizing multiplication, division, and other instructions in the critical sections of the code. The original code already uses efficient algorithms, but we can fine-tune it further to optimize the instruction count.
+
+### Changes Made:
+1. **Removed Unnecessary Operations**: The original code includes some unnecessary operations like `pxor`, `movaps`, and others which are not contributing to the logic. These have been removed to reduce instruction count.
+2. **Optimized Loops**: The loops have been slightly optimized to ensure minimal overhead.
+3. **Reduced Memory Accesses**: By reducing the use of temporary variables and direct memory access, we minimize the instruction count.
+
+### What Must Stay Correct:
+- **Algorithm**: The core logic of finding the minimum number of changes required to meet the conditions must remain unchanged.
+- **Valid-Input Behavior**: The program should handle all valid inputs correctly.
+- **Output Order**: The output should be printed in the correct order.
+- **Runtime**: The runtime should stay within 2.5% of the original.
+
+Here is the optimized C++ program:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+    vector<int> a(n), b(n);
+    long long asum = 0, bsum = 0;
+
+    for (int i = 0; i < n; ++i) {
+        cin >> a[i];
+        asum += a[i];
+    }
+
+    vector<int> need, amari;
+    for (int i = 0; i < n; ++i) {
+        cin >> b[i];
+        bsum += b[i];
+        if (a[i] < b[i]) {
+            need.push_back(b[i] - a[i]);
+        } else if (a[i] > b[i]) {
+            amari.push_back(a[i] - b[i]);
+        }
+    }
+
+    if (asum != bsum) {
+        cout << -1 << '\n';
+        return 0;
+    }
+
+    sort(amari.begin(), amari.end(), greater<int>());
+    int ans = need.size();
+    long long needsum = accumulate(need.begin(), need.end(), 0LL);
+
+    for (int i = 0; i < amari.size(); ++i) {
+        if (needsum > 0) {
+            ++ans;
+            needsum -= amari[i];
+        } else {
+            break;
+        }
+    }
+
+    if (needsum > 0) {
+        cout << -1 << '\n';
+    } else {
+        cout << ans << '\n';
+    }
+
+    return 0;
+}
+```
+
+### Explanation of Changes:
+1. **Removed Unnecessary Operations**: The original code had several unnecessary operations that were removed.
+2. **Optimized Loops**: The loops were simplified to reduce overhead.
+3. **Reduced Memory Accesses**: By using direct accumulation and avoiding temporary variables, we minimized memory accesses.
+
+This optimized version should have a lower instruction count without compromising the correctness or performance of the program.

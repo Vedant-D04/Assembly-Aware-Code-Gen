@@ -1,0 +1,69 @@
+To solve this problem, we need to determine the number of ways to paint a grid such that every remaining square is painted either red or blue, and for all adjacent squares in the grid, there are exactly two red and two blue squares among the four adjacent squares.
+
+Here's a step-by-step approach to solving the problem:
+
+1. **Understand the Problem Constraints**:
+   - The grid has \(10^9\) rows and \(N\) columns.
+   - For each column \(i\), the bottom-most \(h_i\) squares are remaining.
+   - We need to paint these squares such that for all adjacent squares in the grid, there are exactly two red and two blue squares among the four adjacent squares.
+
+2. **Dynamic Programming Approach**:
+   - We can use dynamic programming to keep track of the number of ways to paint the grid up to each column.
+   - Define `dp[i][j]` as the number of ways to paint the first \(i\) columns such that the \(i\)-th column has exactly \(j\) red squares at the bottom.
+
+3. **Transition**:
+   - For each column \(i\), we need to ensure that the painting of the \(i\)-th column respects the constraints with the \((i-1)\)-th column.
+   - This involves ensuring that for each pair of adjacent squares, there are exactly two red and two blue squares.
+
+4. **Implementation Details**:
+   - Use a loop to iterate through each column and update the DP table based on the constraints.
+   - Use modular arithmetic to ensure that the results do not overflow.
+
+Here's the complete C++ implementation:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+typedef long long ll;
+const int MOD = 1e9 + 7;
+
+ll dp[101][101];
+
+int main(){
+    int N;
+    cin >> N;
+    vector<int> h(N);
+    for(int i = 0; i < N; ++i){
+        cin >> h[i];
+    }
+
+    // Initialize dp
+    memset(dp, 0, sizeof(dp));
+    dp[0][0] = 1;
+
+    for(int i = 0; i < N; ++i){
+        ll sum = 0;
+        for(int j = 0; j <= h[i]; ++j){
+            sum = (sum + dp[i][j]) % MOD;
+        }
+        for(int j = 0; j <= h[i]; ++j){
+            dp[i+1][j] = (sum * ((1LL << (h[i] - j)) % MOD)) % MOD;
+            if(i > 0){
+                dp[i+1][j] = (dp[i+1][j] - (dp[i][j] * ((1LL << (h[i] - j)) % MOD)) % MOD + MOD) % MOD;
+                if(j > 0){
+                    dp[i+1][j] = (dp[i+1][j] + (dp[i][j-1] * ((1LL << (h[i] - j + 1)) % MOD)) % MOD) % MOD;
+                }
+            }
+        }
+    }
+
+    ll result = 0;
+    for(int j = 0; j <= h[N-1]; ++j){
+        result = (result + dp[N][j]) % MOD;
+    }
+    cout << result << endl;
+}
+```
+
+This code reads the input values, initializes the DP table, and iteratively updates it based on the constraints. Finally, it computes the total number of valid ways to paint the grid and prints the result modulo \(10^9 + 7\).

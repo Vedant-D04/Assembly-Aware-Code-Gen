@@ -1,0 +1,27 @@
+```cpp
+#include <iostream>
+#include <cmath>
+
+int main() {
+    long long N;
+    std::cin >> N;
+
+    int result = 0;
+    for (long long p = 2; p * p <= N; ++p) {
+        if (N % p == 0) {
+            ++result;
+            while (N % p == 0) {
+                N /= p;
+            }
+        }
+    }
+    if (N > 1) {
+        ++result;
+    }
+
+    std::cout << result << std::endl;
+    return 0;
+}
+```
+
+This solution iterates through potential prime factors `p` starting from 2 up to the square root of `N`. For each prime factor `p`, it checks if `p` divides `N`. If it does, it increments the result counter and divides `N` by `p` until `p` no longer divides `N`. After the loop, if `N` is greater than 1, it means `N` itself is a prime number, and we increment the result counter one more time. This approach ensures that we find the maximum number of distinct prime power divisors, which is the desired result.

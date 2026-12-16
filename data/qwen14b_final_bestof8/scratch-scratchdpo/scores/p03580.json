@@ -1,0 +1,204 @@
+{
+  "problem_id": "p03580",
+  "seed_count": 281.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 92,
+      "input_tokens": 472,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 46,
+      "weighted_instruction_count": 46.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "1",
+          "expected_excerpt": "2\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "1",
+          "expected_excerpt": "10\n"
+        }
+      ],
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 111,
+      "input_tokens": 472,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 71,
+      "weighted_instruction_count": 71.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "0\n",
+          "expected_excerpt": "2\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "0\n",
+          "expected_excerpt": "10\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 151,
+      "input_tokens": 472,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 41,
+      "weighted_instruction_count": 41.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "0",
+          "expected_excerpt": "2\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "8",
+          "expected_excerpt": "10\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 79,
+      "input_tokens": 472,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03580/sample-3/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03580/sample-3/solution.cpp:10:17: error: \u2018else\u2019 without a previous \u2018if\u2019\n   10 |                 else ++a;\n      |                 ^~~~\n",
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 107,
+      "input_tokens": 472,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 45,
+      "weighted_instruction_count": 45.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_pass",
+          "wall_ms": 5.294347,
+          "child_cpu_ms": 2.783000000004421
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "4",
+          "expected_excerpt": "10\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 121,
+      "input_tokens": 472,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 39,
+      "weighted_instruction_count": 39.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "1\n",
+          "expected_excerpt": "2\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.808209,
+          "child_cpu_ms": 2.523000000000053
+        }
+      ],
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 104,
+      "input_tokens": 472,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 37,
+      "weighted_instruction_count": 37.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "0\n",
+          "expected_excerpt": "2\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "4\n",
+          "expected_excerpt": "10\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 85,
+      "input_tokens": 472,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03580/sample-7/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p03580/sample-7/solution.cpp:10:27: error: \u2018max\u2019 was not declared in this scope\n   10 |                         y=max(x,y+1),x=0;\n      |                           ^~~\n",
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 99,
+      "input_tokens": 472,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 34,
+      "weighted_instruction_count": 34.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_pass",
+          "wall_ms": 5.075168,
+          "child_cpu_ms": 2.664999999998585
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "4",
+          "expected_excerpt": "10\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

@@ -1,0 +1,78 @@
+To solve this problem, we need to consider the operations allowed and how they affect the string. The key observation is that the operation involves moving a '1' to the left of a '0'. This operation can be repeated up to \( K \) times, and we need to count all possible distinct strings that can be formed.
+
+Here's the step-by-step approach to solve the problem:
+
+1. **Count the number of '0's and '1's**: Let \( n_0 \) be the number of '0's and \( n_1 \) be the number of '1's in the string.
+2. **Dynamic Programming Approach**: Use dynamic programming to keep track of the number of ways to arrange the '0's and '1's after performing the operations up to \( K \) times.
+3. **Modulo Operation**: Since the result needs to be modulo \( 998244353 \), ensure all operations respect this modulo.
+
+Here is the complete C++17 program to solve the problem:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+const int MOD = 998244353;
+
+// Function to calculate (a * b) % MOD
+long long mul(long long a, long long b) {
+    return (a * b) % MOD;
+}
+
+// Function to calculate (a + b) % MOD
+long long add(long long a, long long b) {
+    return (a + b) % MOD;
+}
+
+int main() {
+    string S;
+    long long K;
+    cin >> S >> K;
+
+    int n = S.size();
+    int n0 = 0, n1 = 0;
+    for (char c : S) {
+        if (c == '0') n0++;
+        else n1++;
+    }
+
+    // If there are no '1's or no '0's, the number of possible strings is 1
+    if (n0 == 0 || n1 == 0) {
+        cout << 1 << endl;
+        return 0;
+    }
+
+    // DP table where dp[i][j] represents the number of ways to arrange i '0's and j '1's
+    vector<vector<long long>> dp(n0 + 1, vector<long long>(n1 + 1, 0));
+    dp[0][0] = 1;
+
+    for (int k = 0; k <= K; ++k) {
+        for (int i = 0; i <= n0; ++i) {
+            for (int j = 0; j <= n1; ++j) {
+                if (dp[i][j] == 0) continue;
+                if (i > 0) dp[i - 1][j] = add(dp[i - 1][j], dp[i][j]);
+                if (j > 0) dp[i][j - 1] = add(dp[i][j - 1], dp[i][j]);
+            }
+        }
+    }
+
+    long long result = 0;
+    for (int i = 0; i <= n0; ++i) {
+        for (int j = 0; j <= n1; ++j) {
+            result = add(result, dp[i][j]);
+        }
+    }
+
+    cout << result << endl;
+
+    return 0;
+}
+```
+
+### Explanation:
+1. **Initialization**: We read the input string \( S \) and the integer \( K \). We then count the number of '0's (\( n_0 \)) and '1's (\( n_1 \)).
+2. **Base Case**: If there are no '0's or no '1's, the only possible string is the original string itself.
+3. **DP Table**: We use a 2D DP table `dp` where `dp[i][j]` represents the number of ways to arrange \( i \) '0's and \( j \) '1's.
+4. **DP Transition**: For each possible state `(i, j)`, we update the next states `(i-1, j)` and `(i, j-1)` by adding the current state value.
+5. **Result Calculation**: Sum up all the values in the DP table to get the total number of possible strings.
+6. **Output**: Print the result modulo \( 998244353 \).

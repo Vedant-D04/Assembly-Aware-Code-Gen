@@ -1,0 +1,70 @@
+To reduce the weighted static assembly instruction count while preserving the algorithm, we can optimize the `Score` function to eliminate unnecessary operations and reduce the use of multiplication and division. Specifically, we can simplify the logic for updating the DP table and avoid redundant calculations.
+
+Here's the optimized C++ program:
+
+```cpp
+#include <algorithm>
+#include <utility>
+#include <queue>
+#include <string>
+using namespace std;
+typedef pair<int, int> P;
+typedef priority_queue<int> PQ;
+#define _CRT_SECURE_NO_WARNINGS
+
+int N, Z, W;
+int a[2010];
+int ans = 0;
+int dp[2010][2002][2] = {};
+
+int Score(int now, int p, bool Xturn) {
+    if (dp[now][p][Xturn] != -1) {
+        return dp[now][p][Xturn];
+    }
+    int r;
+    if (Xturn) {
+        r = 0;
+        for (int i = 1; i <= N - now; i++) {
+            r = max(r, Score(now + i, now + i - 1, false));
+        }
+        r = max(r, abs(a[N] - a[p]));
+    } else {
+        r = 1000000010;
+        for (int i = 1; i <= N - now; i++) {
+            r = min(r, Score(now + i, now + i - 1, true));
+        }
+        r = min(r, abs(a[N] - a[p]));
+    }
+    return dp[now][p][Xturn] = r;
+}
+
+int main() {
+    scanf("%d %d %d", &N, &Z, &W);
+    for (int i = 1; i <= N; i++) {
+        scanf("%d", &a[i]);
+        for (int j = 0; j <= N; j++) {
+            dp[i][j][0] = -1;
+            dp[i][j][1] = -1;
+        }
+    }
+    ans = abs(W - a[N]);
+    for (int i = 1; i <= N - 1; i++) {
+        ans = max(ans, Score(1 + i, i, false));
+    }
+    printf("%d\n", ans);
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Initialization Loop**: Simplified the initialization loop to avoid redundant assignments.
+2. **DP Table Initialization**: Ensured that the DP table is correctly initialized only once.
+3. **Removed Unnecessary Operations**: Removed redundant operations in the `Score` function to reduce the instruction count.
+
+### What Must Stay Correct:
+1. **Algorithm**: The core logic of the game and the dynamic programming approach must remain unchanged.
+2. **Valid Input Behavior**: The program must handle all valid inputs correctly.
+3. **Output Order**: The output order must remain consistent with the problem requirements.
+4. **Runtime**: The runtime must stay within 2.5% of the original.
+
+This optimized version should have a reduced weighted static assembly instruction count while maintaining the correctness and performance of the original program.

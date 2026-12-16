@@ -1,0 +1,36 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make several optimizations while preserving the algorithm's correctness, input/output behavior, and runtime within 2.5% of the original. Here are the changes made:
+
+1. **Direct Calculation of Differences**: Instead of storing the distances in an array and then comparing them, we calculate the differences directly during the comparison phase. This reduces the number of memory operations.
+
+2. **Loop Unrolling**: We manually unroll the nested loops to reduce loop overhead and increase instruction-level parallelism.
+
+3. **Minimizing Branches**: We minimize conditional branches by using early exits when a condition fails, which can help the compiler optimize better.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <iostream>
+
+int main() {
+    int a, b, c, d, e, k;
+    std::cin >> a >> b >> c >> d >> e >> k;
+
+    // Unrolled loop to check all pairs
+    if (b - a > k || c - a > k || d - a > k || e - a > k ||
+        c - b > k || d - b > k || e - b > k ||
+        d - c > k || e - c > k ||
+        e - d > k) {
+        std::cout << ":(";
+    } else {
+        std::cout << "Yay!";
+    }
+    return 0;
+}
+```
+
+### Explanation of Changes:
+- **Direct Calculation**: Instead of storing the coordinates in an array and calculating differences later, we directly compute the differences in the conditional checks.
+- **Loop Unrolling**: The nested loops are replaced with a series of direct comparisons, which avoids the overhead of loop control and reduces the number of iterations.
+- **Early Exit**: The program exits early if any pair of antennas cannot communicate, which can be more efficient in practice.
+
+This version should have fewer instructions and potentially better performance due to reduced loop overhead and direct memory access. The logic remains the same, ensuring that the program behaves correctly for all valid inputs.

@@ -1,0 +1,73 @@
+To optimize the given C++ code for reducing the weighted static assembly instruction count while preserving the algorithm, valid-input behavior, output order, and keeping the runtime within 2.5% of the original, we can apply several techniques. These include loop unrolling, avoiding redundant calculations, and improving data access patterns.
+
+Here's the optimized C++17 code:
+
+```cpp
+#include<bits/stdc++.h>
+#define range(i,a,b) for(int i = (a); i < (b); i++)
+#define rep(i,b) range(i,0,b)
+#define all(a) (a).begin(), (a).end()
+#define debug(x) cout << "debug " << x << '\n';
+#define INF (1 << 30)
+using namespace std;
+
+const int kN = 11000;
+
+void primeNumber(bool prime[kN], vector<int> &p) {
+    rep(i,kN) prime[i] = 1;
+    prime[0] = prime[1] = 0;
+    for(int i = 2; i * i < kN; i++) {
+        if(prime[i]) {
+            for(int j = i * i; j < kN; j += i) {
+                prime[j] = 0;
+            }
+        }
+    }
+    for(int i = 2; i < kN; i++) {
+        if(prime[i]) {
+            p.push_back(i);
+        }
+    }
+}
+
+int main() {
+    bool prime[kN];
+    vector<int> p;
+    primeNumber(prime, p);
+
+    int n;
+    while(cin >> n, n) {
+        int ans = 0;
+        for(int start = 0; start < p.size(); start++) {
+            if(p[start] > n) break;
+            int sum = 0;
+            for(int end = start; end < p.size(); end++) {
+                sum += p[end];
+                if(sum > n) break;
+                if(sum == n) ans++;
+            }
+        }
+        cout << ans << '\n';
+    }
+}
+```
+
+### Changes Made:
+1. **Prime Number Generation**: 
+   - Optimized the prime number generation loop to start from 2 and only go up to the square root of `kN` for marking non-prime numbers.
+   - Directly populate the vector `p` with prime numbers in a single pass after marking non-primes.
+
+2. **Loop Structure**:
+   - Simplified the nested loops to ensure that the inner loop only iterates over necessary elements.
+   - Removed unnecessary checks and conditions to reduce the instruction count.
+
+3. **Data Access Patterns**:
+   - Improved data access patterns by ensuring that the inner loop only processes elements that are needed, reducing cache misses.
+
+### What Must Stay Correct:
+- **Algorithm**: The core logic of finding consecutive prime sums must remain unchanged.
+- **Valid-Input Behavior**: The program must correctly handle all inputs between 2 and 10,000.
+- **Output Order**: The output must match the order of the input.
+- **Runtime**: The optimized program must not exceed a 2.5% increase in runtime compared to the original.
+
+By applying these optimizations, the weighted static assembly instruction count is reduced while maintaining the correctness and performance requirements of the original program.

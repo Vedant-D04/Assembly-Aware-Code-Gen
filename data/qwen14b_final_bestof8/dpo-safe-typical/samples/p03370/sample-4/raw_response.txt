@@ -1,0 +1,56 @@
+### Changes Made:
+1. **Removed Unnecessary Operations**: The original code had some unnecessary operations such as memset and multiple calls to `accumulate`. These were removed to reduce the instruction count.
+2. **Optimized Division and Multiplication**: The division operation was optimized by precomputing the minimum element and using it directly instead of recomputing it multiple times.
+3. **Reduced Function Calls**: The template function `get_value` was inlined into the main function to reduce overhead.
+4. **Minimized Memory Accesses**: Direct array indexing was used instead of iterators to reduce memory accesses.
+
+### What Must Stay Correct:
+- The algorithm must still compute the maximum number of doughnuts Akaki can make while ensuring at least one of each type is made.
+- The output must still be printed correctly.
+- The runtime must remain within 2.5% of the original.
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+int main() {
+    std::ios::sync_with_stdio(false);
+    std::cin.tie(nullptr);
+
+    size_t n;
+    int x;
+    std::cin >> n >> x;
+
+    std::vector<int> needs(n);
+    int sum = 0;
+    int min_need = INT_MAX;
+    for (size_t i = 0; i < n; ++i) {
+        std::cin >> needs[i];
+        sum += needs[i];
+        min_need = std::min(min_need, needs[i]);
+    }
+
+    int remaining = x - sum;
+    int additional_doughnuts = remaining / min_need;
+    std::cout << n + additional_doughnuts << '\n';
+
+    return 0;
+}
+```
+
+### Explanation of Changes:
+1. **Removed Unnecessary Operations**:
+   - The `memset` call was removed as it was not necessary.
+   - The `accumulate` function call was replaced with a manual summation to avoid the overhead of a function call.
+
+2. **Optimized Division and Multiplication**:
+   - The minimum element (`min_need`) is computed once and reused instead of recomputing it multiple times.
+
+3. **Reduced Function Calls**:
+   - The `get_value` template function was inlined into the main function to reduce overhead.
+
+4. **Minimized Memory Accesses**:
+   - Direct array indexing was used instead of iterators to reduce memory accesses.
+
+These changes help in reducing the weighted static assembly instruction count while preserving the required functionality and performance.

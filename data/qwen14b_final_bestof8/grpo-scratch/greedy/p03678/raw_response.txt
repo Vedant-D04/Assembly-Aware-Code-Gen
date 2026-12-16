@@ -1,0 +1,87 @@
+To solve this problem, we need to understand the behavior of the function \( f(S) \) when applied repeatedly to an even string \( S \). Given that \( S \) is an even string, it can be expressed as \( S = T + T \) where \( T \) is some string. The function \( f(S) \) appends characters to \( S \) to make it an even string, but since \( S \) is already even, \( f(S) = S + T \).
+
+When we apply \( f \) repeatedly, we observe a pattern:
+- \( f(S) = S + T \)
+- \( f(f(S)) = f(S) + T = S + T + T = S + 2T \)
+- \( f(f(f(S))) = f(f(S)) + T = S + 2T + T = S + 3T \)
+
+In general, after \( k \) applications of \( f \), the string becomes \( S + kT \).
+
+Given the constraints, we need to compute the number of occurrences of each letter in the substring of \( f^{10^{100}}(S) \) from the \( l \)-th to the \( r \)-th character. Since \( f^{10^{100}}(S) = S + 10^{100}T \), we can break down the problem as follows:
+
+1. Determine the position within \( S \) and \( T \) that corresponds to the \( l \)-th and \( r \)-th characters in \( f^{10^{100}}(S) \).
+2. Count the occurrences of each letter in the relevant parts of \( S \) and \( T \).
+
+Here's the complete C++ program to solve the problem:
+
+```cpp
+#include <iostream>
+#include <string>
+#include <vector>
+
+using namespace std;
+
+int main() {
+    string S;
+    long long l, r;
+    cin >> S >> l >> r;
+
+    int n = S.size();
+    string T = S.substr(0, n / 2);
+
+    // Calculate the effective positions in S and T
+    long long pos_l = (l - 1) % n;
+    long long pos_r = (r - 1) % n;
+
+    // If pos_l is in T, adjust it to be in S
+    if (pos_l >= n / 2) {
+        pos_l -= n / 2;
+    }
+    if (pos_r >= n / 2) {
+        pos_r -= n / 2;
+    }
+
+    // Count occurrences in S
+    vector<int> count_S(26, 0);
+    for (int i = pos_l; i <= pos_r; ++i) {
+        count_S[S[i] - 'a']++;
+    }
+
+    // Count occurrences in T
+    vector<int> count_T(26, 0);
+    for (char c : T) {
+        count_T[c - 'a']++;
+    }
+
+    // Calculate the number of full T segments in the range
+    long long full_T_count = (r - l + 1) / n;
+    long long remaining_length = (r - l + 1) % n;
+
+    // Adjust the range for the remaining part
+    if (remaining_length > 0) {
+        pos_l = 0;
+        pos_r = remaining_length - 1;
+    }
+
+    // Count occurrences in the remaining part of T
+    vector<int> count_remaining_T(26, 0);
+    for (int i = pos_l; i <= pos_r; ++i) {
+        count_remaining_T[T[i] - 'a']++;
+    }
+
+    // Combine counts
+    vector<int> result(26, 0);
+    for (int i = 0; i < 26; ++i) {
+        result[i] = count_S[i] + full_T_count * count_T[i] + count_remaining_T[i];
+    }
+
+    // Output the result
+    for (int i = 0; i < 26; ++i) {
+        cout << result[i] << (i == 25 ? '\n' : ' ');
+    }
+
+    return 0;
+}
+```
+
+This program reads the input string \( S \) and the range \( [l, r] \), then calculates the number of occurrences of each letter in the specified substring of \( f^{10^{100}}(S) \). It handles the large exponent by leveraging the periodic nature of the string \( T \) and efficiently counts the occurrences using modular arithmetic.

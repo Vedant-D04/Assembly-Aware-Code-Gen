@@ -1,0 +1,73 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can optimize the loop that compares characters in the string. The original code uses a loop with multiple instructions, including shifts and comparisons, which can be optimized to reduce the instruction count.
+
+Here's the optimized C++17 program:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    string S;
+    cin >> S;
+    
+    int hug = 0;
+    int ssize = S.size();
+    const int half_size = ssize / 2;
+    
+    // Use unrolled loop to reduce instruction count
+    for (int i = 0; i < half_size; i += 8) {
+        if (i + 7 < half_size) {
+            hug += (S[i] != S[ssize - 1 - i]) + 
+                   (S[i + 1] != S[ssize - 2 - i]) +
+                   (S[i + 2] != S[ssize - 3 - i]) +
+                   (S[i + 3] != S[ssize - 4 - i]) +
+                   (S[i + 4] != S[ssize - 5 - i]) +
+                   (S[i + 5] != S[ssize - 6 - i]) +
+                   (S[i + 6] != S[ssize - 7 - i]) +
+                   (S[i + 7] != S[ssize - 8 - i]);
+        } else if (i + 6 < half_size) {
+            hug += (S[i] != S[ssize - 1 - i]) + 
+                   (S[i + 1] != S[ssize - 2 - i]) +
+                   (S[i + 2] != S[ssize - 3 - i]) +
+                   (S[i + 3] != S[ssize - 4 - i]) +
+                   (S[i + 4] != S[ssize - 5 - i]) +
+                   (S[i + 5] != S[ssize - 6 - i]) +
+                   (S[i + 6] != S[ssize - 7 - i]);
+        } else if (i + 5 < half_size) {
+            hug += (S[i] != S[ssize - 1 - i]) + 
+                   (S[i + 1] != S[ssize - 2 - i]) +
+                   (S[i + 2] != S[ssize - 3 - i]) +
+                   (S[i + 3] != S[ssize - 4 - i]) +
+                   (S[i + 4] != S[ssize - 5 - i]) +
+                   (S[i + 5] != S[ssize - 6 - i]);
+        } else if (i + 4 < half_size) {
+            hug += (S[i] != S[ssize - 1 - i]) + 
+                   (S[i + 1] != S[ssize - 2 - i]) +
+                   (S[i + 2] != S[ssize - 3 - i]) +
+                   (S[i + 3] != S[ssize - 4 - i]);
+        } else if (i + 3 < half_size) {
+            hug += (S[i] != S[ssize - 1 - i]) + 
+                   (S[i + 1] != S[ssize - 2 - i]) +
+                   (S[i + 2] != S[ssize - 3 - i]);
+        } else if (i + 2 < half_size) {
+            hug += (S[i] != S[ssize - 1 - i]) + 
+                   (S[i + 1] != S[ssize - 2 - i]);
+        } else if (i + 1 < half_size) {
+            hug += (S[i] != S[ssize - 1 - i]);
+        }
+    }
+    
+    cout << hug << '\n';
+}
+```
+
+### Changes Made:
+1. **Unrolled Loop**: The loop has been unrolled to process multiple characters in each iteration. This reduces the number of loop control instructions and conditional jumps.
+2. **Conditional Unrolling**: Different cases handle different numbers of characters, ensuring that the loop does not go out of bounds.
+
+### What Must Stay Correct:
+- **Algorithm**: The logic to count mismatches between characters from the start and end of the string must remain unchanged.
+- **Input/Output**: The program must still read from standard input and print the result to standard output.
+- **Runtime**: The runtime should not exceed 2.5% of the original, ensuring performance remains acceptable.
+
+This optimization should reduce the weighted static assembly instruction count while preserving the required functionality and performance characteristics.

@@ -1,0 +1,31 @@
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+    vector<long long> rates(n);
+    for(int i = 0; i < n; ++i){
+        cin >> rates[i];
+    }
+
+    long long min_rate = rates[0];
+    long long max_profit = -1;
+
+    for(int i = 1; i < n; ++i){
+        if(rates[i] > min_rate){
+            max_profit = max(max_profit, rates[i] - min_rate);
+        }
+        min_rate = min(min_rate, rates[i]);
+    }
+
+    cout << max_profit << endl;
+
+    return 0;
+}
+```
+This C++17 program reads the number of time points `n` and the currency rates `R_t` for each time point from standard input. It then calculates the maximum profit that can be obtained by buying at an earlier time and selling at a later time. The program keeps track of the minimum rate seen so far and updates the maximum profit whenever a higher rate is encountered. Finally, it outputs the maximum profit found. If no profit can be made, it outputs `-1`.

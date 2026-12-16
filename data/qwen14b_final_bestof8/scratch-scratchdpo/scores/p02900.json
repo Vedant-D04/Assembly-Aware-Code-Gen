@@ -1,0 +1,195 @@
+{
+  "problem_id": "p02900",
+  "seed_count": 295.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 108,
+      "input_tokens": 427,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 99.0,
+      "count_reduction_percent": 66.44067796610169,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 0.9895681616685564,
+      "paired_interval_95": [
+        0.9839596728797034,
+        0.9942981705610572
+      ],
+      "arm": "greedy",
+      "draw": 0,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 3,
+        "original_total": 3,
+        "generated_passed": 150,
+        "generated_total": 150,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 339,
+      "input_tokens": 427,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p02900/sample-1/solution.cpp: In function \u2018void solve()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p02900/sample-1/solution.cpp:28:32: error: \u2018x\u2019 was not declared in this scope\n   28 |             while(sqr(pri[i])<=x/pri[i])\n      |                                ^\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p02900/sample-1/solution.cpp:35:16: error: \u2018x\u2019 was not declared in this scope\n   35 |             if(x!=1)j++,ans1*=x;\n      |                ^\n",
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 130,
+      "input_tokens": 427,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 122.0,
+      "count_reduction_percent": 58.644067796610166,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 0.9872350280745392,
+      "paired_interval_95": [
+        0.9830719143784288,
+        0.9906802481246172
+      ],
+      "arm": "sample",
+      "draw": 2,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 3,
+        "original_total": 3,
+        "generated_passed": 150,
+        "generated_total": 150,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 83,
+      "input_tokens": 427,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 55,
+      "weighted_instruction_count": 73.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "4\n",
+          "expected_excerpt": "3\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "17\n",
+          "expected_excerpt": "4\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "2019\n",
+          "expected_excerpt": "1\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 97,
+      "input_tokens": 427,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p02900/sample-4/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p02900/sample-4/solution.cpp:5:11: error: \u2018__gcd\u2019 was not declared in this scope; did you mean \u2018__gid_t\u2019?\n    5 |         x=__gcd(a,b);\n      |           ^~~~~\n      |           __gid_t\n",
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 100,
+      "input_tokens": 427,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p02900/sample-5/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p02900/sample-5/solution.cpp:6:14: error: \u2018__gcd\u2019 was not declared in this scope; did you mean \u2018__gid_t\u2019?\n    6 |         ll g=__gcd(a,b);\n      |              ^~~~~\n      |              __gid_t\n",
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 108,
+      "input_tokens": 427,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 89,
+      "weighted_instruction_count": 130.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "2\n",
+          "expected_excerpt": "3\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "2\n",
+          "expected_excerpt": "4\n"
+        },
+        {
+          "number": 3,
+          "status": "sample_pass",
+          "wall_ms": 4.600003,
+          "child_cpu_ms": 2.4559999999986815
+        }
+      ],
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 219,
+      "input_tokens": 427,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 106.0,
+      "count_reduction_percent": 64.0677966101695,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 0.9996688758071344,
+      "paired_interval_95": [
+        0.9951221328394597,
+        1.0033498987497484
+      ],
+      "arm": "sample",
+      "draw": 7,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 3,
+        "original_total": 3,
+        "generated_passed": 150,
+        "generated_total": 150,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 99,
+      "input_tokens": 427,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p02900/sample-8/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p02900/sample-8/solution.cpp:6:15: error: \u2018__gcd\u2019 was not declared in this scope; did you mean \u2018__gid_t\u2019?\n    6 | long long t=a/__gcd(a,b);\n      |               ^~~~~\n      |               __gid_t\n",
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

@@ -1,0 +1,51 @@
+To optimize the given C++ code for x86-64 architecture while minimizing the weighted static assembly instruction count, we need to focus on reducing the multiplication and division operations, as they have higher weights (3 and 10, respectively). We can achieve this by precomputing more values and using efficient algorithms to find the maximum value that satisfies the conditions.
+
+Here's the optimized C++ code:
+
+```cpp
+#include <cstdio>
+#include <vector>
+#include <algorithm>
+
+using namespace std;
+
+int main() {
+    // Precompute cubic numbers up to 151200
+    vector<int> cubes;
+    for (int i = 0; i * i * i <= 151200; ++i) {
+        cubes.push_back(i * i * i);
+    }
+
+    // Precompute tetrahedral numbers up to 151200
+    vector<int> tetrahedrals;
+    for (int i = 0; i * (i + 1) * (i + 2) / 6 <= 151200; ++i) {
+        tetrahedrals.push_back(i * (i + 1) * (i + 2) / 6);
+    }
+
+    int a;
+    while (scanf("%d", &a), a) {
+        int max_value = 0;
+        for (int cube : cubes) {
+            if (cube > a) break;
+            auto it = lower_bound(tetrahedrals.begin(), tetrahedrals.end(), a - cube);
+            if (it != tetrahedrals.end()) {
+                int sum = cube + *it;
+                if (sum > max_value) max_value = sum;
+            }
+        }
+        printf("%d\n", max_value);
+    }
+}
+```
+
+### Changes Made:
+1. **Precomputation of Cubes and Tetrahedrals**: Instead of computing these values in real-time, we precompute them up to the maximum possible input (151200). This avoids repeated multiplications and divisions.
+2. **Efficient Search with `lower_bound`**: Instead of using `upper_bound`, we use `lower_bound` to find the smallest tetrahedral number that, when added to a cube, does not exceed the input value. This reduces the overhead of searching through the list of tetrahedral numbers.
+3. **Loop Optimization**: By breaking early from the cube loop when the cube exceeds the input, we avoid unnecessary iterations.
+
+### What Must Stay Correct:
+1. **Algorithm**: The core logic of finding the maximum sum of a cubic number and a tetrahedral number that does not exceed the input value must remain unchanged.
+2. **Input/Output**: The input handling and output format must be preserved to ensure compatibility with the problem requirements.
+3. **Runtime**: The runtime must remain within 2.5% of the original to ensure performance is not significantly degraded.
+
+This optimized code should result in a lower weighted static assembly instruction count while maintaining the required functionality and performance.

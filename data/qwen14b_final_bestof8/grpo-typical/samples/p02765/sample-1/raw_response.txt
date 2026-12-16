@@ -1,0 +1,32 @@
+To reduce the weighted static assembly instruction count while preserving the algorithm, we can optimize the code by minimizing the use of multiplication and conditional jumps. The original code uses a conditional jump and a multiplication operation, which adds up to 13 weighted instructions (10 for the multiplication and 3 for the conditional jump). We can simplify this by using arithmetic operations that avoid the need for the conditional jump.
+
+Here's the optimized C++ program:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+typedef long long ll;
+
+int main() {
+    ll N, R;
+    cin >> N >> R;
+
+    // Calculate the adjustment factor directly
+    ll adjustment = max(0LL, 10 - N) * 100;
+
+    ll ans = R + adjustment;
+    cout << ans << '\n';
+}
+```
+
+### Changes Made:
+1. **Removed Conditional Jump**: Instead of checking if `N < 10` and then performing the calculation, we calculate the adjustment directly using `max(0LL, 10 - N)`. This eliminates the need for a conditional jump.
+2. **Simplified Calculation**: By using `max(0LL, 10 - N)`, we ensure that the adjustment is zero when `N >= 10`, and it correctly calculates the penalty when `N < 10`.
+
+### What Must Stay Correct:
+- **Algorithm**: The logic for calculating the Inner Rating based on the number of contests participated in and the Displayed Rating must remain unchanged.
+- **Valid-Input Behavior**: The program should handle all valid inputs within the given constraints correctly.
+- **Output Order**: The output should still be the Inner Rating followed by a newline character.
+- **Runtime**: The runtime should not exceed 2.5% of the original runtime.
+
+This optimized version maintains the same functionality and performance characteristics while reducing the weighted static assembly instruction count.

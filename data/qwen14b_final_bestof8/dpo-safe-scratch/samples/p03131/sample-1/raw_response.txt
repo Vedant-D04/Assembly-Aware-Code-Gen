@@ -1,0 +1,50 @@
+To solve this problem, we need to maximize the number of biscuits Snuke has after performing exactly \( K \) operations. The operations available are:
+
+1. Hit his pocket, which increases the number of biscuits by one.
+2. Exchange \( A \) biscuits for 1 yen.
+3. Exchange 1 yen for \( B \) biscuits.
+
+We need to find the optimal sequence of these operations to maximize the number of biscuits. Here's a step-by-step approach to solve the problem:
+
+1. **Initial Setup**: Start with 1 biscuit and 0 yen.
+2. **Operations Strategy**: 
+   - Use the "hit" operation to increase the number of biscuits.
+   - Use the "exchange biscuits for yen" operation when it's beneficial (i.e., when the number of biscuits is at least \( A \)).
+   - Use the "exchange yen for biscuits" operation to convert yen back to biscuits when it's beneficial (i.e., when the number of biscuits is less than \( A \)).
+
+3. **Mathematical Insight**:
+   - If \( B > A \), exchanging yen for biscuits is beneficial because it gives more biscuits than exchanging biscuits for yen.
+   - If \( B \leq A \), exchanging biscuits for yen is beneficial because it takes fewer biscuits to get 1 yen.
+
+4. **Algorithm**:
+   - Calculate the maximum number of biscuits that can be obtained by first converting all biscuits to yen and then back to biscuits if \( B > A \).
+   - Otherwise, simply perform the "hit" operation \( K \) times.
+
+Here's the C++17 implementation of the solution:
+
+```cpp
+#include <iostream>
+#include <algorithm>
+
+int main() {
+    long long K, A, B;
+    std::cin >> K >> A >> B;
+
+    // If B > A, we can maximize biscuits by first converting to yen and then back to biscuits
+    if (B > A) {
+        long long max_biscuits = K + (K / A) * (B - A);
+        std::cout << max_biscuits << std::endl;
+    } else {
+        // If B <= A, just hit the pocket K times
+        std::cout << K + 1 << std::endl;
+    }
+
+    return 0;
+}
+```
+
+### Explanation:
+- **Case \( B > A \)**: We can perform \( \left\lfloor \frac{K}{A} \right\rfloor \) exchanges of \( A \) biscuits for 1 yen. Each exchange gives us \( B - A \) additional biscuits. So, the total number of biscuits after these exchanges is \( K + \left\lfloor \frac{K}{A} \right\rfloor \times (B - A) \).
+- **Case \( B \leq A \)**: It's not beneficial to exchange biscuits for yen, so we simply perform the "hit" operation \( K \) times, starting with 1 biscuit.
+
+This approach ensures that we maximize the number of biscuits Snuke has after \( K \) operations.

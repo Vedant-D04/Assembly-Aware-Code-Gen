@@ -1,0 +1,168 @@
+{
+  "problem_id": "p03277",
+  "seed_count": 557.0,
+  "difftest_ready": true,
+  "assembly": "excerpts_32",
+  "candidates": [
+    {
+      "status": "compile_error",
+      "generated_tokens": 766,
+      "input_tokens": 2596,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/greedy/p03277/solution.cpp: In function \u2018long long int stat(int)\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/greedy/p03277/solution.cpp:28:5: error: \u2018memset\u2019 was not declared in this scope\n   28 |     memset(f, 0, sizeof(f));\n      |     ^~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/greedy/p03277/solution.cpp:4:1: note: \u2018memset\u2019 is defined in header \u2018<cstring>\u2019; did you forget to \u2018#include <cstring>\u2019?\n    3 | #include <iostream>\n  +++ |+#include <cstring>\n    4 | \n",
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 797,
+      "input_tokens": 2596,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p03277/sample-1/solution.cpp: In function \u2018long long int stat(int)\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p03277/sample-1/solution.cpp:26:5: error: \u2018memset\u2019 was not declared in this scope\n   26 |     memset(f, 0, sizeof(f));\n      |     ^~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p03277/sample-1/solution.cpp:4:1: note: \u2018memset\u2019 is defined in header \u2018<cstring>\u2019; did you forget to \u2018#include <cstring>\u2019?\n    3 | #include <cstdio>\n  +++ |+#include <cstring>\n    4 | \n",
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 860,
+      "input_tokens": 2596,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 522.0,
+      "count_reduction_percent": 6.283662477558348,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 0.9961624692070303,
+      "paired_interval_95": [
+        0.9903563646755303,
+        1.0120370308549067
+      ],
+      "arm": "sample",
+      "draw": 2,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 3,
+        "original_total": 3,
+        "generated_passed": 149,
+        "generated_total": 149,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 816,
+      "input_tokens": 2596,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p03277/sample-3/solution.cpp: In function \u2018long long int stat(int)\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p03277/sample-3/solution.cpp:29:5: error: \u2018memset\u2019 was not declared in this scope\n   29 |     memset(f, 0, sizeof(f));\n      |     ^~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p03277/sample-3/solution.cpp:4:1: note: \u2018memset\u2019 is defined in header \u2018<cstring>\u2019; did you forget to \u2018#include <cstring>\u2019?\n    3 | #include <iostream>\n  +++ |+#include <cstring>\n    4 | using namespace std;\n",
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "weighted_count_unchanged",
+      "generated_tokens": 873,
+      "input_tokens": 2596,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 557.0,
+      "count_reduction_percent": 0.0,
+      "arm": "sample",
+      "draw": 4,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 3,
+        "original_total": 3,
+        "generated_passed": 149,
+        "generated_total": 149,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 833,
+      "input_tokens": 2596,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p03277/sample-5/solution.cpp: In function \u2018long long int stat(int)\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p03277/sample-5/solution.cpp:30:5: error: \u2018memset\u2019 was not declared in this scope\n   30 |     memset(f, 0, sizeof(f));\n      |     ^~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p03277/sample-5/solution.cpp:5:1: note: \u2018memset\u2019 is defined in header \u2018<cstring>\u2019; did you forget to \u2018#include <cstring>\u2019?\n    4 | #include <numeric>\n  +++ |+#include <cstring>\n    5 | \n",
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 809,
+      "input_tokens": 2596,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p03277/sample-6/solution.cpp: In function \u2018long long int stat(int)\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p03277/sample-6/solution.cpp:28:5: error: \u2018memset\u2019 was not declared in this scope\n   28 |     memset(f, 0, sizeof(f));\n      |     ^~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p03277/sample-6/solution.cpp:4:1: note: \u2018memset\u2019 is defined in header \u2018<cstring>\u2019; did you forget to \u2018#include <cstring>\u2019?\n    3 | #include <algorithm>\n  +++ |+#include <cstring>\n    4 | \n",
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "rejected",
+      "generated_tokens": 726,
+      "input_tokens": 2596,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 499.0,
+      "count_reduction_percent": 10.412926391382406,
+      "runtime_gate": "rejected",
+      "wall_time_ratio": 1.0420750914781567,
+      "paired_interval_95": [
+        1.0286062573279116,
+        1.05426618230086
+      ],
+      "arm": "sample",
+      "draw": 7,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 3,
+        "original_total": 3,
+        "generated_passed": 149,
+        "generated_total": 149,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 892,
+      "input_tokens": 2596,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 540,
+      "weighted_instruction_count": 552.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "20\n",
+          "expected_excerpt": "30\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 5.295382,
+          "child_cpu_ms": 2.9820000000029268
+        },
+        {
+          "number": 3,
+          "status": "sample_fail",
+          "actual_excerpt": "3\n",
+          "expected_excerpt": "8\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

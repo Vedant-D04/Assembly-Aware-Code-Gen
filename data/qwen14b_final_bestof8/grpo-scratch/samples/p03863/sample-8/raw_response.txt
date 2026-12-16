@@ -1,0 +1,20 @@
+```cpp
+#include <iostream>
+#include <string>
+
+int main() {
+    std::string s;
+    std::cin >> s;
+
+    int n = s.size();
+    if (n % 2 == 0) {
+        std::cout << "Second" << std::endl;
+    } else {
+        std::cout << "First" << std::endl;
+    }
+
+    return 0;
+}
+```
+
+This solution determines the winner based on the length of the string `s`. If the length of `s` is even, Aoki wins; if it's odd, Takahashi wins. This is because the game can be reduced to a parity problem due to the constraints and the optimal play strategy.

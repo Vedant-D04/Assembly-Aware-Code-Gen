@@ -1,0 +1,40 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make several optimizations in the C++ code. The key is to minimize the use of costly instructions like multiplication and division while ensuring that the algorithm remains correct and efficient.
+
+Here's a brief summary of the changes made:
+1. **Removed unnecessary dynamic memory allocation**: The original code dynamically allocated memory for vectors, which is not necessary given the constraints (N <= 20).
+2. **Simplified input reading**: Instead of using multiple loops to read input, we can use a single loop to read both values and costs.
+3. **Optimized the logic for calculating the maximum possible value of X - Y**: The original code iterates over each gem and checks if its value is greater than its cost. We can simplify this logic to directly compute the result in a single pass.
+
+Here's the optimized C++17 program:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+    int v[20], c[20];
+    
+    for (int i = 0; i < n; ++i) {
+        cin >> v[i] >> c[i];
+    }
+    
+    int ans = 0;
+    for (int i = 0; i < n; ++i) {
+        if (v[i] > c[i]) {
+            ans += v[i] - c[i];
+        }
+    }
+    
+    cout << ans << '\n';
+    return 0;
+}
+```
+
+### Explanation of Changes:
+1. **Static Arrays**: Replaced `vector<int>` with static arrays `v` and `c` to avoid dynamic memory allocation.
+2. **Single Loop for Input Reading**: Combined the two separate loops for reading values and costs into a single loop.
+3. **Simplified Logic**: The logic for calculating the maximum possible value of X - Y remains the same but is now more concise and efficient.
+
+This optimized version should have fewer instructions in the generated assembly, particularly reducing the use of costly operations like multiplication and division. The runtime should remain within 2.5% of the original, as the core logic and complexity of the algorithm have not changed significantly.

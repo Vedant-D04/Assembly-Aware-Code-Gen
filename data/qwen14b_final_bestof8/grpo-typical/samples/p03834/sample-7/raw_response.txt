@@ -1,0 +1,28 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make several changes to the original C++ code. The primary focus will be on minimizing the number of instructions, particularly avoiding expensive operations like multiplication and division, while preserving the algorithm, input/output behavior, and maintaining runtime within 2.5% of the original.
+
+### Changes Made:
+1. **Direct Indexing**: Instead of using `at()` method which involves bounds checking, we directly access the characters at specific indices.
+2. **Avoid Unnecessary Operations**: Removed unnecessary variable assignments and operations that do not contribute to the core functionality.
+3. **Simplified Code Structure**: Simplified the code structure to reduce the overall instruction count.
+
+### What Must Stay Correct:
+- The program must correctly replace the commas at positions 6 and 14 with spaces.
+- The program must maintain the order of characters and handle only valid inputs as specified.
+- The program must run within 2.5% of the original runtime.
+
+Here is the optimized C++ code:
+
+```cpp
+#include <iostream>
+#include <string>
+
+int main() {
+    std::string s;
+    std::cin >> s;
+    s[5] = ' ';
+    s[13] = ' ';
+    std::cout << s << '\n';
+}
+```
+
+This optimized version directly accesses the characters at indices 5 and 13, replacing them with spaces. This approach avoids the overhead of the `at()` method and reduces the instruction count. The overall runtime remains efficient and meets the constraints.

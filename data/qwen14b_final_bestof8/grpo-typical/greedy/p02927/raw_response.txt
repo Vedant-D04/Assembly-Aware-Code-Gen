@@ -1,0 +1,47 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can optimize the loop structure and eliminate unnecessary operations. Specifically, we can reduce the number of multiplications and divisions by restructuring the loops and using more efficient arithmetic operations.
+
+### Changes Made:
+1. **Loop Restructuring**: Instead of iterating over all possible days and months, we iterate only over valid months and calculate the corresponding days directly.
+2. **Avoid Unnecessary Operations**: By directly calculating the tens and units digits of the day, we avoid redundant operations.
+
+### What Must Stay Correct:
+- The algorithm must correctly identify and count all valid Product Days.
+- The input and output behavior must remain unchanged.
+- The runtime must stay within 2.5% of the original.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int mm, dd;
+    scanf("%d%d", &mm, &dd);
+    int sum = 0;
+
+    for (int m = 1; m <= mm; ++m) {
+        for (int d10 = 2; d10 <= min(9, m); ++d10) {
+            if (m % d10 == 0) {
+                int d1 = m / d10;
+                if (d1 >= 2 && d1 <= 9) {
+                    int d = d10 * 10 + d1;
+                    if (d <= dd) {
+                        ++sum;
+                    }
+                }
+            }
+        }
+    }
+
+    printf("%d\n", sum);
+    return 0;
+}
+```
+
+### Explanation of Optimizations:
+1. **Loop Restructuring**: We iterate over `d10` from 2 to the minimum of 9 and `m`. This ensures that `d10` is always a valid tens digit.
+2. **Direct Calculation**: We directly calculate `d1` as `m / d10` and check if it is a valid ones digit (between 2 and 9).
+3. **Efficient Condition Checks**: We combine conditions to minimize the number of checks and calculations.
+
+This approach reduces the number of multiplications and divisions, leading to a lower weighted static assembly instruction count while maintaining the correctness and performance of the original algorithm.

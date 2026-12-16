@@ -1,0 +1,225 @@
+{
+  "problem_id": "p02278",
+  "seed_count": 485.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 218,
+      "input_tokens": 313,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 473,
+      "weighted_instruction_count": 473.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "24\n",
+          "expected_excerpt": "7\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "15\n",
+          "expected_excerpt": "10\n"
+        }
+      ],
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 391,
+      "input_tokens": 313,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 490,
+      "weighted_instruction_count": 490.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "12\n",
+          "expected_excerpt": "7\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.674165,
+          "child_cpu_ms": 2.468000000000359
+        }
+      ],
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 224,
+      "input_tokens": 313,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 493,
+      "weighted_instruction_count": 493.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "12\n",
+          "expected_excerpt": "7\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_pass",
+          "wall_ms": 4.42308,
+          "child_cpu_ms": 2.306999999999171
+        }
+      ],
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 485,
+      "input_tokens": 313,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 487.0,
+      "count_reduction_percent": -0.41237113402061853,
+      "arm": "sample",
+      "draw": 3,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 2,
+        "original_total": 2,
+        "generated_passed": 15,
+        "generated_total": 52,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": false,
+        "first_failure": {
+          "test": "generated-002",
+          "status": "ok",
+          "input_excerpt": "4\n4 10 2 1\n",
+          "expected_excerpt": "19\n",
+          "actual_excerpt": "31\n"
+        }
+      }
+    },
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 583,
+      "input_tokens": 313,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 681.0,
+      "count_reduction_percent": -40.41237113402062,
+      "arm": "sample",
+      "draw": 4,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 2,
+        "original_total": 2,
+        "generated_passed": 13,
+        "generated_total": 52,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": false,
+        "first_failure": {
+          "test": "generated-002",
+          "status": "ok",
+          "input_excerpt": "4\n4 10 2 1\n",
+          "expected_excerpt": "19\n",
+          "actual_excerpt": "17\n"
+        }
+      }
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 821,
+      "input_tokens": 313,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p02278/sample-5/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p02278/sample-5/solution.cpp:23:5: error: \u2018sort\u2019 was not declared in this scope; did you mean \u2018short\u2019?\n   23 |     sort(sorted_w.begin(), sorted_w.end());\n      |     ^~~~\n      |     short\n",
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 967,
+      "input_tokens": 313,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 1236,
+      "weighted_instruction_count": 1246.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "18\n",
+          "expected_excerpt": "7\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "12\n",
+          "expected_excerpt": "10\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 266,
+      "input_tokens": 313,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 149,
+      "weighted_instruction_count": 149.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "33\n",
+          "expected_excerpt": "7\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "24\n",
+          "expected_excerpt": "10\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 563,
+      "input_tokens": 313,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 682,
+      "weighted_instruction_count": 691.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "runtime_error",
+          "exit_code": -6,
+          "error": "double free or corruption (out)\n"
+        },
+        {
+          "number": 2,
+          "status": "runtime_error",
+          "exit_code": -6,
+          "error": "double free or corruption (out)\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

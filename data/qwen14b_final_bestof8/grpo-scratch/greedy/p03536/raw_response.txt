@@ -1,0 +1,47 @@
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+using namespace std;
+
+struct Participant {
+    int height;
+    int power;
+};
+
+bool compare(const Participant& a, const Participant& b) {
+    if (a.height == b.height) {
+        return a.power > b.power;
+    }
+    return a.height < b.height;
+}
+
+int main() {
+    int N;
+    cin >> N;
+    vector<Participant> participants(N);
+    
+    for (int i = 0; i < N; ++i) {
+        cin >> participants[i].height >> participants[i].power;
+    }
+    
+    sort(participants.begin(), participants.end(), compare);
+    
+    long long current_height = 0;
+    int count = 0;
+    
+    for (const auto& participant : participants) {
+        if (current_height <= participant.height) {
+            current_height += participant.power;
+            ++count;
+        }
+    }
+    
+    cout << count << endl;
+    
+    return 0;
+}
+```
+
+This C++ program reads the number of participants and their respective heights and powers from standard input. It then sorts the participants based on their heights and powers, ensuring that participants with the same height are sorted by their power in descending order. The program iterates through the sorted list, adding the power of each participant to the current stack height if the condition is met, and counts how many participants can successfully add zabuton to the stack. Finally, it outputs the count.

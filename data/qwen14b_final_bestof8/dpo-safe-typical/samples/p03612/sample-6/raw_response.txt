@@ -1,0 +1,56 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we need to optimize the given C++ code. Specifically, we aim to minimize the use of multiplication, division, and other instructions to adhere to the given weights.
+
+### Changes Made:
+1. **Removed Unnecessary Functionality**: The `modexp` function and `readLI` function were not used in the logic to solve the problem, so they were removed.
+2. **Optimized Loop Structure**: The loop structure was optimized to reduce unnecessary checks and operations.
+3. **Simplified Logic**: The logic to count the minimum number of swaps was simplified to directly iterate through the array and count the swaps needed.
+
+### What Must Stay Correct:
+- The algorithm must correctly compute the minimum number of swaps needed to ensure that `p_i ≠ i` for all `1 ≤ i ≤ N`.
+- The constraints and input/output format must be preserved.
+- The runtime must remain within 2.5% of the original.
+
+### Complete C++17 Program:
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL);
+    
+    int n;
+    cin >> n;
+    vector<int> p(n);
+    for (int i = 0; i < n; ++i) {
+        cin >> p[i];
+        p[i]--;  // Convert to 0-based index
+    }
+    
+    int ans = 0;
+    for (int i = 0; i < n; ++i) {
+        if (p[i] == i) {
+            // Find the next position j such that p[j] != j
+            int j = i + 1;
+            while (j < n && p[j] == j) {
+                ++j;
+            }
+            if (j < n) {
+                swap(p[i], p[j]);
+                ++ans;
+            }
+        }
+    }
+    
+    cout << ans;
+    return 0;
+}
+```
+
+### Explanation of Changes:
+1. **Removed Unused Functions**: The `modexp` and `readLI` functions were removed as they were not needed for the problem.
+2. **Simplified Input Handling**: The input handling was simplified to directly read into the vector `p` and convert indices to 0-based.
+3. **Optimized Loop**: The loop iterates through the array and directly swaps elements when necessary, minimizing unnecessary operations.
+4. **Reduced Instruction Count**: By removing unused functions and simplifying the logic, the overall instruction count is reduced, especially avoiding multiplications and divisions.
+
+This optimized version should have a lower weighted static assembly instruction count while maintaining the correctness and performance of the original solution.

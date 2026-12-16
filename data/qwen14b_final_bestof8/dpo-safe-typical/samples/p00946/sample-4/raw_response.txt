@@ -1,0 +1,54 @@
+To reduce the weighted static assembly instruction count, we can optimize the memory usage and the handling of the set data structure. The main idea is to use a boolean array instead of a set to track which elements have been requested. This approach avoids the overhead of set operations and reduces the complexity of the code.
+
+Changes made:
+1. Replaced the `std::set` with a `std::vector<bool>` to track used elements.
+2. Simplified the loop to process the requests and print the results.
+3. Removed unnecessary operations and optimized the memory layout.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <iostream>
+#include <vector>
+
+using namespace std;
+
+#define REP(i, a, b) for (int i = int(a); i < int(b); i++)
+
+int main() {
+    int n, m;
+    cin >> n >> m;
+    vector<int> e(m);
+    vector<bool> used(n + 1, false);
+    REP(i, 0, m) {
+        cin >> e[i];
+        used[e[i]] = true;
+    }
+
+    // Print the requested elements in reverse order
+    for (int i = m - 1; i >= 0; i--) {
+        cout << e[i] << '\n';
+    }
+
+    // Print the remaining elements
+    REP(i, 1, n + 1) {
+        if (!used[i]) {
+            cout << i << '\n';
+        }
+    }
+
+    return 0;
+}
+```
+
+### Explanation of Changes:
+1. **Boolean Array for Tracking**: 
+   - Instead of using `std::set`, a `std::vector<bool>` named `used` is used to mark which numbers have been requested. This reduces the overhead associated with set operations.
+
+2. **Simplified Loop**:
+   - The loop that processes the requests is simplified to directly mark elements in the `used` array and print them in reverse order immediately.
+
+3. **Memory Layout Optimization**:
+   - The program now directly uses a boolean array for marking used elements, which is more memory efficient compared to the set, especially given the constraints.
+
+These changes should significantly reduce the weighted static assembly instruction count while maintaining the same functionality and runtime performance.

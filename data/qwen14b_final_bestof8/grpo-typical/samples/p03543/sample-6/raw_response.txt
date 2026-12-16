@@ -1,0 +1,36 @@
+To reduce the weighted static assembly instruction count while maintaining the algorithm's correctness, I've optimized the logic to minimize comparisons and function calls. Here is the revised C++ program:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    int d1 = n % 10;
+    int d2 = (n / 10) % 10;
+    int d3 = (n / 100) % 10;
+    int d4 = n / 1000;
+
+    if (d1 == d2 && d2 == d3 || d2 == d3 && d3 == d4) {
+        cout << "Yes" << '\n';
+    } else {
+        cout << "No" << '\n';
+    }
+
+    return 0;
+}
+```
+
+### Explanation of Changes:
+1. **Direct Integer Input**: Instead of reading a string and comparing characters, we read the integer directly. This reduces the overhead of string manipulation and character comparison.
+2. **Digit Extraction**: We extract each digit using arithmetic operations (`%` and `/`). This avoids the need for string indexing and character-to-integer conversion.
+3. **Simplified Logic**: The logic for checking consecutive digits is simplified by directly comparing the extracted digits.
+
+### What Must Stay Correct:
+- **Algorithm**: The program should still determine if the number has three or more consecutive identical digits.
+- **Input/Output Behavior**: The program should accept a single integer input and print "Yes" or "No" based on whether the number is "good".
+- **Output Order**: The output should remain consistent with the problem statement.
+
+This optimized version should have a reduced instruction count while preserving the required functionality and performance characteristics.

@@ -1,0 +1,38 @@
+To reduce the weighted static assembly instruction count on x86-64 while preserving the algorithm's functionality, we can make several optimizations in the C++ code. The key changes involve reducing conditional checks and simplifying the logic to minimize the number of instructions. Here's the optimized version of the program:
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    int thousands = n / 1000;
+    int hundreds = (n / 100) % 10;
+    int tens = (n / 10) % 10;
+    int units = n % 10;
+
+    if (thousands == hundreds && hundreds == tens ||
+        hundreds == tens && tens == units) {
+        cout << "Yes" << endl;
+    } else {
+        cout << "No" << endl;
+    }
+
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Input Handling**: Instead of reading the input as a string and comparing characters, we read the input as an integer and extract each digit using arithmetic operations. This reduces the number of function calls and string manipulations.
+2. **Digit Extraction**: We use integer division and modulo operations to directly extract the thousands, hundreds, tens, and units place digits. This avoids unnecessary character comparisons.
+3. **Conditional Checks**: The conditional checks are simplified to directly compare the extracted digits, reducing the complexity and instruction count.
+
+### What Must Stay Correct:
+- **Algorithm**: The core logic to determine if there are three or more consecutive identical digits must remain unchanged.
+- **Valid-Input Behavior**: The program must correctly handle all valid inputs within the specified range (1000 to 9999).
+- **Output Order**: The output should still be "Yes" or "No" based on whether the number is good or not.
+- **Runtime**: The runtime should remain within 2.5% of the original, ensuring that performance is not significantly degraded.
+
+This optimized version should result in a lower weighted static assembly instruction count while maintaining the required functionality and performance characteristics.

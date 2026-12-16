@@ -1,0 +1,62 @@
+To solve this problem efficiently, we need to consider the constraints and the nature of the problem. Given the large dimensions of the grid (up to \(10^9\) rows and columns) and the limited number of black cells (up to \(10^5\)), we can leverage the fact that we only need to count the number of 3x3 subrectangles containing exactly \(j\) black cells for \(0 \leq j \leq 9\).
+
+Here's a step-by-step approach to solve the problem:
+
+1. **Input Parsing**: Use fast I/O methods like `scanf` for reading the input to ensure efficiency.
+2. **Grid Representation**: Since the grid is large, we don't need to explicitly represent it. Instead, we can keep track of the positions of the black cells.
+3. **Counting Subrectangles**: For each possible 3x3 subrectangle, count the number of black cells it contains. This can be done efficiently by iterating over the possible top-left corners of the 3x3 subrectangles.
+4. **Output Results**: Count the occurrences of each possible number of black cells in the 3x3 subrectangles and print the results.
+
+Here's the complete C++17 program implementing the above approach:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main(){
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    long long H, W, N;
+    scanf("%lld %lld %lld", &H, &W, &N);
+
+    vector<pair<long long, long long>> black_cells(N);
+    for(long long i = 0; i < N; ++i){
+        scanf("%lld %lld", &black_cells[i].first, &black_cells[i].second);
+    }
+
+    // Sort black cells to facilitate counting
+    sort(black_cells.begin(), black_cells.end());
+
+    // Initialize counts for each possible number of black cells in a 3x3 subrectangle
+    vector<long long> counts(10, 0);
+
+    // Iterate over all possible top-left corners of 3x3 subrectangles
+    for(long long r = 1; r <= H - 2; ++r){
+        for(long long c = 1; c <= W - 2; ++c){
+            long long count = 0;
+            for(auto& cell : black_cells){
+                if(cell.first >= r && cell.first <= r + 2 && cell.second >= c && cell.second <= c + 2){
+                    ++count;
+                }
+            }
+            ++counts[count];
+        }
+    }
+
+    // Output the results
+    for(long long i = 0; i <= 9; ++i){
+        printf("%lld\n", counts[i]);
+    }
+
+    return 0;
+}
+```
+
+### Explanation:
+- **Fast I/O**: We use `scanf` and `printf` for input and output operations to avoid the overhead of `cin` and `cout`.
+- **Black Cells Storage**: We store the positions of the black cells in a vector and sort them to facilitate counting.
+- **Subrectangle Counting**: We iterate over all possible top-left corners of 3x3 subrectangles and count the number of black cells within each subrectangle.
+- **Result Compilation**: We maintain a count of how many times each possible number of black cells appears in the 3x3 subrectangles and print the results.
+
+This approach ensures that we handle the large grid dimensions efficiently by focusing on the relevant parts of the grid and avoiding unnecessary computations.

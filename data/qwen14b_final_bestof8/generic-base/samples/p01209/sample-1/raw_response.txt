@@ -1,0 +1,39 @@
+```cpp
+#include <iostream>
+#include <string>
+#include <unordered_map>
+
+int digitValue(char c) {
+    if (c >= '0' && c <= '9') return c - '0';
+    return c - 'A' + 10;
+}
+
+int main() {
+    std::unordered_map<int, int> cache;
+    auto trailingZeros = [&](int n, const std::string& m) -> int {
+        if (cache.count(n)) return cache[n];
+        
+        int result = 0;
+        for (char c : m) result += digitValue(c);
+        
+        int cnt = 0;
+        while (result > 0) {
+            if (result % n == 0) ++cnt;
+            else break;
+            result /= n;
+        }
+        
+        return cache[n] = cnt;
+    };
+
+    int n;
+    std::string m;
+    while (std::cin >> n >> m && !(n == 0 && m == "0")) {
+        std::cout << trailingZeros(n, m) << std::endl;
+    }
+
+    return 0;
+}
+```
+
+This solution reads input pairs of `N` and `M`, computes the number of trailing zeros in `M!` in base `N`, and outputs the result for each pair until a line containing `0 0` is encountered. The key part of the solution is efficiently counting the trailing zeros by leveraging the properties of factorials and the base conversion. The `digitValue` function converts a character representing a digit in base `N` to its integer value. The `trailingZeros` lambda function calculates the number of trailing zeros by summing the digits of `M` and then counting how many times this sum can be divided by `N`. This approach minimizes unnecessary operations and ensures efficient computation.

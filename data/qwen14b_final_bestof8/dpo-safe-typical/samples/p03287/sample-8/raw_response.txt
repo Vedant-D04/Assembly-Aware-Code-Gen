@@ -1,0 +1,48 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3 while preserving the algorithm, all valid-input behavior, output order, and keeping runtime within 2.5% of the original, we can make some changes to the original C++ code. Specifically, we can optimize the way we handle the map operations and use more efficient data structures if needed.
+
+Here's the optimized version of the C++17 program:
+
+```cpp
+#include <cstdio>
+#include <vector>
+#include <unordered_map>
+
+const int maxn = 100005;
+using namespace std;
+
+int main() {
+    long long n, m, answer = 0;
+    scanf("%lld %lld", &n, &m);
+    vector<long long> a(n + 1);
+    vector<long long> remainder(n + 1);
+    unordered_map<long long, long long> number_l;
+
+    for (int i = 1; i <= n; ++i) {
+        scanf("%lld", &a[i]);
+        remainder[i] = (remainder[i - 1] + a[i]) % m;
+        answer += number_l[remainder[i]];
+        number_l[remainder[i]]++;
+    }
+    answer += number_l[0];
+
+    printf("%lld\n", answer);
+    return 0;
+}
+```
+
+### Changes and Justification:
+1. **Data Structures**: 
+   - Replaced `std::map` with `std::unordered_map` to improve average time complexity for insertions and lookups from O(log n) to O(1) on average. This reduces the number of instructions required for these operations.
+   
+2. **Vector Usage**:
+   - Used `std::vector` instead of arrays for dynamic sizing and better memory management, which is slightly more efficient in terms of instruction count due to better cache locality and fewer setup instructions.
+
+3. **Loop Optimization**:
+   - Kept the loop structure as is but ensured that all operations inside the loop are optimized using the new data structures.
+
+### What Must Stay Correct:
+- **Algorithm**: The core logic of calculating the prefix sums modulo `M` and counting the valid pairs `(l, r)` remains unchanged.
+- **Input/Output**: The program must still read from standard input and print the result to standard output.
+- **Constraints**: The program must handle all valid inputs within the specified constraints.
+
+This optimized version should have a reduced weighted static assembly instruction count while maintaining the required functionality and performance.

@@ -1,0 +1,31 @@
+To reduce the weighted static assembly instruction count while preserving the algorithm, input/output behavior, and runtime, we can make the following changes:
+
+1. **Avoid String Operations**: The original code uses `std::string` to read input and perform comparisons. We can directly read the integer using `std::cin` and perform arithmetic operations to check if the number is a palindrome.
+2. **Minimize Use of STL**: By avoiding the use of `std::string`, we reduce the overhead associated with STL operations.
+3. **Optimize Conditional Checks**: Directly compare digits without storing intermediate results in strings.
+
+Here's the optimized C++17 program:
+
+```cpp
+#include <iostream>
+
+int main(){
+    int n;
+    std::cin >> n;
+    int hundreds = n / 100;
+    int ones = n % 10;
+    if(hundreds == ones){
+        std::cout << "Yes\n";
+    } else {
+        std::cout << "No\n";
+    }
+}
+```
+
+### Changes and What Must Stay Correct:
+- **Algorithm Preservation**: The logic to determine if the number is a palindrome remains the same. We extract the first and last digits of the three-digit number and compare them.
+- **Input/Output Behavior**: The program reads a three-digit integer from standard input and prints "Yes" or "No" based on whether the number is a palindrome.
+- **Runtime**: The runtime should remain within 2.5% of the original. By avoiding string operations and using direct arithmetic, the performance is likely to be improved.
+- **Static Instruction Count**: The weighted static assembly instruction count is reduced by avoiding string operations and using direct integer comparisons.
+
+This optimized version should have a lower instruction count while maintaining the required functionality and performance characteristics.

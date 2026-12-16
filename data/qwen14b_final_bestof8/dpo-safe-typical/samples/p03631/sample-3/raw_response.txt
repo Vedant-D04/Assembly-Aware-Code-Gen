@@ -1,0 +1,46 @@
+To reduce the weighted static assembly instruction count for the given C++ program, we can make several optimizations. The main focus will be to minimize the use of expensive operations like multiplication and division while preserving the functionality of checking if a three-digit number is a palindrome.
+
+### Changes Made:
+1. **Avoid String Operations**: Instead of using strings to input and compare the number, we will use integer arithmetic. This reduces the overhead associated with string manipulation.
+2. **Direct Integer Comparison**: By directly manipulating and comparing the digits of the number, we can achieve the same result with fewer instructions.
+3. **Simplify Logic**: The logic for checking if a number is a palindrome can be simplified by extracting and comparing the first and last digits of the number.
+
+### What Must Stay Correct:
+- The program must correctly determine whether the input number is a palindrome.
+- The program must handle all valid inputs within the range [100, 999].
+- The output format must remain consistent with the problem statement.
+
+### Optimized C++ Program:
+```cpp
+#include <iostream>
+
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+    
+    // Extract digits
+    int hundreds = n / 100;
+    int units = n % 10;
+    
+    // Check if the number is a palindrome
+    if (hundreds == units) {
+        cout << "Yes\n";
+    } else {
+        cout << "No\n";
+    }
+    
+    return 0;
+}
+```
+
+### Explanation:
+1. **Input Handling**: We read the input number `n` directly as an integer.
+2. **Digit Extraction**:
+   - `hundreds` is obtained by performing integer division by 100.
+   - `units` is obtained by taking the remainder when `n` is divided by 10.
+3. **Palindrome Check**: We compare `hundreds` and `units`. If they are equal, the number is a palindrome.
+4. **Output**: The program outputs "Yes" if the number is a palindrome and "No" otherwise.
+
+This optimized version reduces the complexity and minimizes the use of expensive operations, leading to a lower weighted static assembly instruction count.

@@ -1,0 +1,65 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make several optimizations in the C++ code. Specifically, we can focus on reducing multiplication and division operations, which are costly in terms of instruction count. Here's a revised version of the program with these optimizations:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+#include <cmath>
+
+using namespace std;
+
+int main() {
+    int an, bn, r;
+    vector<pair<int, int>> planes;
+    vector<pair<int, int>> bullets;
+    
+    while (cin >> an >> bn >> r && !(an == 0 && bn == 0 && r == 0)) {
+        planes.clear();
+        bullets.clear();
+        
+        for (int i = 0; i < an; ++i) {
+            int x, y;
+            cin >> x >> y;
+            planes.emplace_back(x, y);
+        }
+        
+        for (int i = 0; i < bn; ++i) {
+            int x, y;
+            cin >> x >> y;
+            bullets.emplace_back(x, y);
+        }
+        
+        sort(bullets.begin(), bullets.end());
+        
+        int sum = 0;
+        for (const auto& plane : planes) {
+            int minX = max(0, plane.first - 4 * r);
+            int maxX = min(9999, plane.first + 4 * r);
+            
+            for (int x = minX; x <= maxX; ++x) {
+                auto it = lower_bound(bullets.begin(), bullets.end(), make_pair(x, plane.second - 4 * r));
+                auto end = upper_bound(it, bullets.end(), make_pair(x, plane.second + 4 * r));
+                
+                sum += distance(it, end);
+            }
+        }
+        
+        cout << sum << '\n';
+    }
+    
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Data Structures**: Changed from arrays to `std::vector` for dynamic sizing and easier management.
+2. **Sorting**: Sorted the bullets only once per dataset, instead of sorting each bucket separately.
+3. **Range Calculation**: Simplified the range calculation for `minX` and `maxX`.
+4. **Binary Search**: Used `std::lower_bound` and `std::upper_bound` directly on the sorted vector, which are optimized for performance.
+
+### What Must Stay Correct:
+- **Algorithm**: The core logic of calculating the number of bullets within the range for each plane must remain unchanged.
+- **Input/Output**: The program must still read input correctly and produce the correct output for each dataset.
+- **Constraints**: The program must handle up to 100,000 planes and bullets efficiently.
+
+This revised version should have a reduced instruction count while maintaining the required functionality and performance.

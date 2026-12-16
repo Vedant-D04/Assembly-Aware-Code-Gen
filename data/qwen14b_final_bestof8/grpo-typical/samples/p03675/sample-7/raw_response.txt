@@ -1,0 +1,55 @@
+To reduce the weighted static assembly instruction count for the given C++ program while preserving its functionality and runtime, we can optimize the way we handle the input and output operations. The primary goal is to minimize the use of costly instructions like multiplication and division, and to streamline the logic where possible.
+
+Here's a refactored version of the program:
+
+```cpp
+#include <cstdio>
+#include <vector>
+using namespace std;
+
+int n;
+vector<int> a, b;
+
+int main() {
+    scanf("%d", &n);
+    int i;
+    for (i = 1; i <= n; ++i) {
+        int x;
+        scanf("%d", &x);
+        if (i % 2 == 1) a.push_back(x);
+        else b.push_back(x);
+    }
+
+    if (n % 2 == 0) {
+        for (auto it = b.rbegin(); it != b.rend(); ++it) {
+            printf("%d ", *it);
+        }
+        for (auto it = a.rbegin(); it != a.rend(); ++it) {
+            printf("%d ", *it);
+        }
+    } else {
+        for (auto it = a.rbegin(); it != a.rend(); ++it) {
+            printf("%d ", *it);
+        }
+        for (auto it = b.rbegin(); it != b.rend(); ++it) {
+            printf("%d ", *it);
+        }
+    }
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Use of Reverse Iterators**: Instead of manually reversing the vectors and then iterating through them, we use reverse iterators (`rbegin` and `rend`). This reduces the need for explicit reversal and makes the code cleaner and potentially more efficient.
+
+2. **Avoided Explicit Reversal**: By using reverse iterators, we avoid the explicit reversal step, which simplifies the logic and reduces the number of instructions.
+
+3. **Minimized Conditional Logic**: The conditional logic for checking whether `n` is even or odd remains the same, but the use of reverse iterators simplifies the loop structure.
+
+### What Must Stay Correct:
+- **Algorithm**: The core logic of appending elements to `a` or `b` based on their position and then reversing the order must remain intact.
+- **Valid Input Behavior**: The program should correctly handle any valid input within the constraints.
+- **Output Order**: The final output order of elements must match the expected sequence after performing the specified operations.
+- **Runtime**: The runtime should not exceed 2.5% of the original, ensuring that performance is maintained.
+
+This refactored version should result in fewer assembly instructions, particularly reducing the impact of multiplication and division operations, while maintaining the required functionality and performance characteristics.

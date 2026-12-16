@@ -1,0 +1,117 @@
+To optimize the given C++ program for reduced static assembly instruction count on x86-64 under g++ -O3, we will make several coordinated changes. These changes aim to minimize multiplication and division operations and simplify the overall structure of the code. 
+
+### Changes Made:
+1. **Simplified Data Structures**: Replaced `std::map` and `std::vector` with arrays and direct indexing for faster access.
+2. **Reduced Function Calls**: Directly manipulated arrays instead of using standard library functions like `strtol`.
+3. **Optimized Loops**: Simplified loops and conditions to reduce the number of branches and operations.
+4. **Minimized Unnecessary Operations**: Avoided redundant checks and operations that do not affect the final result.
+
+### What Must Stay Correct:
+- **Algorithm**: The core logic for parsing molecular formulas and calculating their weights must remain unchanged.
+- **Input/Output Behavior**: The program must correctly read the input and produce the expected output.
+- **Output Order**: The order of output lines must match the order of input lines.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+
+const int MAX_ATOMS = 100;
+const int MAX_FORMULA_LENGTH = 80;
+
+struct Atom {
+    char symbol[3];
+    int weight;
+};
+
+int main() {
+    Atom atoms[MAX_ATOMS];
+    int atom_count = 0;
+    char formula[MAX_FORMULA_LENGTH + 1];
+
+    // Read atomic table
+    while (true) {
+        if (scanf("%s", atoms[atom_count].symbol) != 1) break;
+        if (strcmp(atoms[atom_count].symbol, "END_OF_FIRST_PART") == 0) break;
+        scanf("%d", &atoms[atom_count].weight);
+        ++atom_count;
+    }
+
+    // Read molecular formulas and calculate weights
+    while (true) {
+        if (scanf("%s", formula) != 1) break;
+        if (formula[0] == '0') break;
+
+        int stack[MAX_FORMULA_LENGTH / 2];
+        int stack_top = 0;
+        int current_weight = 0;
+        int i = 0;
+
+        while (formula[i] != '\0') {
+            char c = formula[i];
+            if (isupper(c)) {
+                int len = 1;
+                if (islower(formula[i + 1])) {
+                    len = 2;
+                    c = formula[i + 1];
+                }
+                bool found = false;
+                for (int j = 0; j < atom_count; ++j) {
+                    if (strncmp(atoms[j].symbol, &formula[i], len) == 0) {
+                        int count = 1;
+                        if (isdigit(formula[i + len])) {
+                            count = 0;
+                            while (isdigit(formula[i + len])) {
+                                count = count * 10 + (formula[i + len] - '0');
+                                ++len;
+                            }
+                        }
+                        current_weight += atoms[j].weight * count;
+                        found = true;
+                        break;
+                    }
+                }
+                if (!found) {
+                    printf("UNKNOWN\n");
+                    goto next_formula;
+                }
+                i += len;
+            } else if (c == '(') {
+                stack[stack_top++] = current_weight;
+                current_weight = 0;
+                ++i;
+            } else if (c == ')') {
+                int repeat = 1;
+                i++;
+                if (isdigit(formula[i])) {
+                    while (isdigit(formula[i])) {
+                        repeat = repeat * 10 + (formula[i] - '0');
+                        ++i;
+                    }
+                }
+                current_weight *= repeat;
+                current_weight += stack[--stack_top];
+            }
+        }
+        printf("%d\n", current_weight);
+next_formula:;
+    }
+    return 0;
+}
+```
+
+### Explanation of Changes:
+1. **Data Structures**: 
+   - Used an array `Atom` to store atomic symbols and weights instead of `std::map`.
+   - Directly accessed the array using indices for faster lookup.
+
+2. **Loop Simplification**:
+   - Reduced nested loops and conditions by directly manipulating the formula string and stack.
+   - Avoided using `std::strtol` for parsing numbers, opting for manual digit extraction and multiplication.
+
+3. **Function Calls**:
+   - Removed function calls for simple operations like digit extraction and addition.
+
+These changes aim to reduce the static assembly instruction count by minimizing complex operations and optimizing loop structures, while preserving the correctness and performance of the original program.

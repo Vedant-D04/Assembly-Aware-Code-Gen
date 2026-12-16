@@ -1,0 +1,177 @@
+{
+  "problem_id": "p01192",
+  "seed_count": 296.0,
+  "difftest_ready": true,
+  "assembly": "excerpts_32",
+  "candidates": [
+    {
+      "status": "weighted_count_unchanged",
+      "generated_tokens": 833,
+      "input_tokens": 2344,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 296.0,
+      "count_reduction_percent": 0.0,
+      "arm": "greedy",
+      "draw": 0,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 29,
+        "generated_total": 29,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "weighted_count_unchanged",
+      "generated_tokens": 822,
+      "input_tokens": 2344,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 296.0,
+      "count_reduction_percent": 0.0,
+      "arm": "sample",
+      "draw": 1,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 29,
+        "generated_total": 29,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 659,
+      "input_tokens": 2344,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p01192/sample-2/solution.cpp: In function \u2018bool canPayAllAmounts()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p01192/sample-2/solution.cpp:20:19: error: no match for \u2018operator|=\u2019 (operand types are \u2018std::vector<bool>::reference\u2019 and \u2018std::vector<bool>::reference\u2019)\n   20 |             dp[j] |= dp[j - c[i]];\n      |             ~~~~~~^~~~~~~~~~~~~~~\nIn file included from /usr/include/c++/11/ios:42,\n                 from /usr/include/c++/11/ostream:38,\n                 from /usr/include/c++/11/iostream:39,\n                 from /scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p01192/sample-2/solution.cpp:1:\n/usr/include/c++/11/bits/ios_base.h:99:3: note: candidate: \u2018const std::_Ios_Fmtflags& std::operator|=(std::_Ios_Fmtflags&, std::_Ios_Fmtflags)\u2019\n   99 |   operator|=(_Ios_Fmtflags& __a, _Ios_Fmtflags __b)\n      |   ^~~~~~~~\n/usr/include/c++/11/bits/ios_base.h:99:29: note:   no known conversion for argument 1 from \u2018std::vector<bool>::reference\u2019 to \u2018std::_Ios_Fmtflags&\u2019\n   99 |   operator|=(_Ios_Fmtflags& __a, _Ios_Fmtflags __b)\n      |              ~~~~~~~~~~~~~~~^~~\n/usr/include/c++/11/bits/ios_base.h:141:3: note: candidate: \u2018const std::_Ios_Openmode& std::operator|=(std::_Ios_Openmode&, std::_Ios_Openmode)\u2019\n  141 |   operator|=(_Ios_Openmode& __a, _Ios_Openmode __b)\n      |   ^~~~~~~~\n/usr/include/c++/11/bits/ios_base.h:141:29: note:   no known conversion for argument 1 from \u2018std::vector<bool>::reference\u2019 to \u2018std::_Ios_Openmode&\u2019\n  141 |   operator|=(_Ios_Openmode& __a, _Ios_Openmode __b)\n      |              ~~~~~~~~~~~~~~~^~~\n/usr/include/c++/11/bits/ios_base.h:181:3: note: candidate: \u2018const std::_Ios_Iostate& std::operator|=(std::_Ios_Iostate&, std::_Ios_Iostate)\u2019\n  181 |   operator|=(_Ios_Iostate& __a, _Ios_Iostate __b)\n      |   ^~~~~~~~\n/usr/include/c++/11/bits/ios_base.h:181:28: note:   no known conversion for argument 1 from \u2018std::vector<bool>::reference\u2019 to \u2018std::_Ios_Iostate&\u2019\n  181 |   operator|=(_Ios_Iostate& __a, _Ios_Iostate __b)\n      |              ~~~~~~~~~~~~~~^~~\n",
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 726,
+      "input_tokens": 2344,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 412.0,
+      "count_reduction_percent": -39.189189189189186,
+      "arm": "sample",
+      "draw": 3,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 29,
+        "generated_total": 29,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 733,
+      "input_tokens": 2344,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p01192/sample-4/solution.cpp: In function \u2018bool greedyWorks(const std::vector<int>&)\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p01192/sample-4/solution.cpp:44:9: error: \u2018reverse\u2019 was not declared in this scope\n   44 |         reverse(greedyCoins.begin(), greedyCoins.end());\n      |         ^~~~~~~\n",
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "weighted_count_unchanged",
+      "generated_tokens": 781,
+      "input_tokens": 2344,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 296.0,
+      "count_reduction_percent": 0.0,
+      "arm": "sample",
+      "draw": 5,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 29,
+        "generated_total": 29,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 804,
+      "input_tokens": 2344,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 293.0,
+      "count_reduction_percent": 1.0135135135135136,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 1.004692649279068,
+      "paired_interval_95": [
+        1.0010418651928086,
+        1.0115768885997305
+      ],
+      "arm": "sample",
+      "draw": 6,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 29,
+        "generated_total": 29,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 826,
+      "input_tokens": 2344,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p01192/sample-7/solution.cpp: In function \u2018bool canPayAllAmounts()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p01192/sample-7/solution.cpp:18:5: error: \u2018memset\u2019 was not declared in this scope\n   18 |     memset(cost, 0, sizeof(cost));\n      |     ^~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-typical/samples/p01192/sample-7/solution.cpp:6:1: note: \u2018memset\u2019 is defined in header \u2018<cstring>\u2019; did you forget to \u2018#include <cstring>\u2019?\n    5 | #include <immintrin.h>\n  +++ |+#include <cstring>\n    6 | \n",
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "weighted_count_unchanged",
+      "generated_tokens": 809,
+      "input_tokens": 2344,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 296.0,
+      "count_reduction_percent": 0.0,
+      "arm": "sample",
+      "draw": 8,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 29,
+        "generated_total": 29,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

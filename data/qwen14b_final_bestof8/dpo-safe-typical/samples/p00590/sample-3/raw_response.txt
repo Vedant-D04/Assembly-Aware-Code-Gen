@@ -1,0 +1,61 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can focus on optimizing the `Eratosthenes` sieve function. The original implementation uses multiple loops and conditional branches which can be costly in terms of instruction count. By restructuring the sieve algorithm and minimizing the use of divisions, we can achieve better performance.
+
+Here's the revised C++17 program:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+const int PrimeMax = 100001;
+bool is_prime[PrimeMax];
+
+void Eratosthenes(int N) {
+    for (int i = 2; i <= N; i++) {
+        is_prime[i] = true;
+    }
+    for (int i = 2; i * i <= N; i++) {
+        if (is_prime[i]) {
+            for (int j = i * i; j <= N; j += i) {
+                is_prime[j] = false;
+            }
+        }
+    }
+}
+
+int main() {
+    cin.tie(0);
+    ios::sync_with_stdio(false);
+    int N;
+    Eratosthenes(PrimeMax);
+    while (cin >> N) {
+        int ans = 0;
+        for (int i = 1; i <= N / 2; i++) {
+            if (is_prime[i] && is_prime[N + 1 - i]) {
+                ++ans;
+            }
+        }
+        if (N % 2 == 1 && is_prime[N / 2 + 1]) {
+            ++ans;
+        }
+        cout << ans << '\n';
+    }
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Sieve Optimization**: 
+   - Changed the inner loop in the sieve function from `for (int j = 0; i * (j + 2) < N; j++)` to `for (int j = i * i; j <= N; j += i)`. This reduces unnecessary iterations and avoids multiplication and division operations inside the loop.
+
+2. **Loop Restructuring**:
+   - In the main loop where pairs are checked, the loop now runs only up to `N / 2`, and a separate check is added for the middle element if `N` is odd. This reduces the number of iterations and checks.
+
+3. **Data Types**:
+   - Used `bool` for `is_prime` array instead of `int`, which can reduce memory usage slightly and potentially improve cache performance.
+
+### What Must Stay Correct:
+- **Algorithm**: The core logic of the sieve and the counting of prime pairs must remain unchanged.
+- **Input/Output Behavior**: The program should handle the same inputs and produce the same outputs as before.
+- **Performance Constraint**: The runtime should not exceed 2.5% of the original runtime.
+
+This optimized version should have a lower instruction count and maintain the required performance characteristics.

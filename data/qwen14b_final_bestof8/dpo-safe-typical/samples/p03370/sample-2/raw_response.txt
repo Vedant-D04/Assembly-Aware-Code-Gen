@@ -1,0 +1,47 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we need to focus on minimizing the number of multiplication, division, and other instructions while preserving the algorithm's functionality and runtime performance. Here are the changes made to achieve this:
+
+1. **Inline Function Calls**: Instead of using a template function `get_value`, we inline the logic directly in `main` to reduce function call overhead.
+2. **Minimize Use of STL Functions**: Avoid using `accumulate` and `min_element` which introduce unnecessary overhead.
+3. **Optimized Looping**: Simplify and optimize the loop that reads input and calculates the remaining Moto after making one doughnut of each type.
+4. **Reduce Instruction Count**: Directly compute the result without unnecessary intermediate variables and operations.
+
+Here's the optimized C++17 program:
+
+```cpp
+#include <iostream>
+#include <vector>
+
+int main() {
+    std::ios::sync_with_stdio(false);
+    std::cin.tie(nullptr);
+
+    int N, X;
+    std::cin >> N >> X;
+
+    std::vector<int> needs(N);
+    int min_need = INT_MAX;
+    int total_need = 0;
+
+    for (int i = 0; i < N; ++i) {
+        std::cin >> needs[i];
+        min_need = std::min(min_need, needs[i]);
+        total_need += needs[i];
+    }
+
+    int remaining = X - total_need;
+    int additional_doughnuts = remaining / min_need;
+
+    std::cout << N + additional_doughnuts << '\n';
+
+    return 0;
+}
+```
+
+### Explanation of Changes:
+
+1. **Direct Input Reading**: Instead of using a template function, we directly read the inputs in the `main` function to avoid function call overhead.
+2. **Inline Logic**: The logic for reading the input, calculating the total needed Moto, finding the minimum Moto requirement per doughnut, and computing the additional doughnuts is inlined within the `main` function.
+3. **Optimized Loops**: The loop that reads the input and calculates the total need and minimum need is combined into a single loop to reduce the number of iterations and intermediate variables.
+4. **Avoiding Unnecessary Operations**: We avoid using `accumulate` and `min_element` which can introduce unnecessary overhead. Instead, we manually track the total need and minimum need in the same loop.
+
+These changes help in reducing the weighted static assembly instruction count while maintaining the correct algorithmic logic and runtime performance.

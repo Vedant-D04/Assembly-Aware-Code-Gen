@@ -1,0 +1,34 @@
+```cpp
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    string s, t;
+    cin >> s >> t;
+
+    long long pos = 0; // Position in t
+    long long index = 0; // Position in the concatenated string s'
+
+    while (pos < t.size()) {
+        bool found = false;
+        for (char c : s) {
+            if (c == t[pos]) {
+                pos++;
+                found = true;
+                break;
+            }
+        }
+        if (!found) {
+            cout << "-1\n";
+            return 0;
+        }
+        index++;
+    }
+
+    cout << index << "\n";
+    return 0;
+}
+```
+
+This solution reads two strings `s` and `t` from standard input. It then iterates through the concatenated string `s'` (conceptually) to check if `t` is a subsequence of `s'`. If it finds all characters of `t` in order within the concatenated string, it prints the minimum number of repetitions needed to form the substring containing `t`. If at any point a character of `t` cannot be found in the remaining part of `s`, it outputs `-1`.

@@ -1,0 +1,132 @@
+{
+  "problem_id": "p00734",
+  "seed_count": 141.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "compile_error",
+      "generated_tokens": 432,
+      "input_tokens": 619,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/greedy/p00734/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/greedy/p00734/solution.cpp:21:24: error: \u2018accumulate\u2019 was not declared in this scope\n   21 |         int sum_taro = accumulate(taro.begin(), taro.end(), 0);\n      |                        ^~~~~~~~~~\n",
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 381,
+      "input_tokens": 619,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p00734/sample-1/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p00734/sample-1/solution.cpp:16:18: error: \u2018accumulate\u2019 was not declared in this scope\n   16 |         int st = accumulate(t.begin(),t.end(),0);\n      |                  ^~~~~~~~~~\n",
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 522,
+      "input_tokens": 619,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p00734/sample-2/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p00734/sample-2/solution.cpp:19:31: error: \u2018accumulate\u2019 is not a member of \u2018std\u2019\n   19 |         int total_taro = std::accumulate(taro.begin(), taro.end(), 0);\n      |                               ^~~~~~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p00734/sample-2/solution.cpp:20:33: error: \u2018accumulate\u2019 is not a member of \u2018std\u2019\n   20 |         int total_hanako = std::accumulate(hanako.begin(), hanako.end(), 0);\n      |                                 ^~~~~~~~~~\n",
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 497,
+      "input_tokens": 619,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 687.0,
+      "count_reduction_percent": -387.2340425531915,
+      "arm": "sample",
+      "draw": 3,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 42,
+        "generated_total": 42,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "weighted_count_increased",
+      "generated_tokens": 410,
+      "input_tokens": 619,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 771.0,
+      "count_reduction_percent": -446.8085106382979,
+      "arm": "sample",
+      "draw": 4,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 42,
+        "generated_total": 42,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 427,
+      "input_tokens": 619,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p00734/sample-5/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p00734/sample-5/solution.cpp:19:26: error: \u2018accumulate\u2019 was not declared in this scope\n   19 |         int total_taro = accumulate(taro.begin(), taro.end(), 0);\n      |                          ^~~~~~~~~~\n",
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 509,
+      "input_tokens": 619,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p00734/sample-6/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p00734/sample-6/solution.cpp:16:26: error: \u2018accumulate\u2019 was not declared in this scope\n   16 |         int total_taro = accumulate(taro.begin(), taro.end(), 0);\n      |                          ^~~~~~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p00734/sample-6/solution.cpp:28:23: error: \u2018INT_MAX\u2019 was not declared in this scope\n   28 |         int min_sum = INT_MAX;\n      |                       ^~~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p00734/sample-6/solution.cpp:4:1: note: \u2018INT_MAX\u2019 is defined in header \u2018<climits>\u2019; did you forget to \u2018#include <climits>\u2019?\n    3 | #include <algorithm>\n  +++ |+#include <climits>\n    4 | \n",
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 519,
+      "input_tokens": 619,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p00734/sample-7/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p00734/sample-7/solution.cpp:21:31: error: \u2018accumulate\u2019 is not a member of \u2018std\u2019\n   21 |         int total_taro = std::accumulate(taro.begin(), taro.end(), 0);\n      |                               ^~~~~~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p00734/sample-7/solution.cpp:22:33: error: \u2018accumulate\u2019 is not a member of \u2018std\u2019\n   22 |         int total_hanako = std::accumulate(hanako.begin(), hanako.end(), 0);\n      |                                 ^~~~~~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p00734/sample-7/solution.cpp:30:23: error: \u2018INT_MAX\u2019 was not declared in this scope\n   30 |         int min_sum = INT_MAX;\n      |                       ^~~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/dpo-safe-scratch/samples/p00734/sample-7/solution.cpp:4:1: note: \u2018INT_MAX\u2019 is defined in header \u2018<climits>\u2019; did you forget to \u2018#include <climits>\u2019?\n    3 | #include <algorithm>\n  +++ |+#include <climits>\n    4 | \n",
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 462,
+      "input_tokens": 619,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 318,
+      "weighted_instruction_count": 318.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "1 3\n3 5\n-1\n2 2\n1 2\n",
+          "expected_excerpt": "1 3\n3 5\n-1\n2 2\n-1\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

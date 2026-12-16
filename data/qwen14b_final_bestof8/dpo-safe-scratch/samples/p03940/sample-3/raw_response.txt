@@ -1,0 +1,76 @@
+To solve this problem, we need to determine the minimum time required for Shik to give candies to all bears, collect all the coins, and reach the exit. Given the constraints, we need an efficient approach to handle large values of \(N\).
+
+### Approach
+
+1. **Understand the Problem:**
+   - Shik starts at position 0 with \(N\) candies.
+   - There are \(N\) bears located at positions \(x_1, x_2, \ldots, x_N\).
+   - Shik can give a candy to a bear only when he is at the same position as the bear.
+   - After giving a candy to the i-th bear at time \(t\), a coin appears at the bear's position at time \(t + T\).
+   - Shik can instantaneously give candies and collect coins.
+   - We need to calculate the minimum time to give all candies, collect all coins, and reach the exit at position \(E\).
+
+2. **Optimal Strategy:**
+   - Shik should give a candy to each bear immediately when he reaches the bear's position.
+   - After giving a candy to the i-th bear, he waits until time \(t + T\) to collect the coin.
+   - After collecting the coin, he moves to the next bear or the exit.
+
+3. **Calculate Total Time:**
+   - For each bear, calculate the time taken to reach the bear, give the candy, wait for the coin, and then move to the next bear or the exit.
+   - Sum up these times to get the total time.
+
+4. **Implementation Details:**
+   - Read the input values.
+   - Iterate over each bear, calculate the time for the current bear, and update the total time.
+   - Finally, print the total time.
+
+Here is the complete C++17 program implementing the above approach:
+
+```cpp
+#include <iostream>
+#include <vector>
+
+int main() {
+    int N;
+    long long E, T;
+    std::cin >> N >> E >> T;
+    
+    std::vector<long long> x(N);
+    for (int i = 0; i < N; ++i) {
+        std::cin >> x[i];
+    }
+    
+    long long total_time = 0;
+    
+    for (int i = 0; i < N; ++i) {
+        // Time to reach the i-th bear
+        total_time += x[i];
+        
+        // Time to wait for the coin after giving the candy
+        total_time += T;
+        
+        // Time to collect the coin and move to the next bear or the exit
+        if (i == N - 1) {
+            // Last bear, move directly to the exit
+            total_time += E - x[i];
+        } else {
+            // Move to the next bear
+            total_time += x[i + 1] - x[i];
+        }
+    }
+    
+    std::cout << total_time << std::endl;
+    
+    return 0;
+}
+```
+
+### Explanation
+
+- **Reading Input:** We read \(N\), \(E\), and \(T\) followed by the positions of the bears into a vector `x`.
+- **Calculating Total Time:**
+  - For each bear, we add the time to reach the bear, the time to wait for the coin, and the time to move to the next bear or the exit.
+  - If it's the last bear, we move directly to the exit.
+- **Output:** Finally, we print the total time calculated.
+
+This solution efficiently handles the constraints and provides the correct minimum time for Shik to complete the game.

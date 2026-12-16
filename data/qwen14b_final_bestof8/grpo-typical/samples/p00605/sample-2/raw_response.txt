@@ -1,0 +1,55 @@
+To optimize the given C++ program for better static instruction count on x86-64 under g++ -O3, we will focus on reducing the number of memory accesses and operations. The key changes involve:
+
+1. Using fixed-size arrays instead of dynamic memory allocation (`calloc`).
+2. Reducing unnecessary loop iterations and conditions.
+3. Optimizing the logic to minimize comparisons and arithmetic operations.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <iostream>
+
+using namespace std;
+
+int main() {
+    int a[100];
+    int n, k, t;
+
+    while (true) {
+        cin >> n >> k;
+        if (n == 0 || k == 0) break;
+
+        for (int i = 0; i < k; ++i) {
+            cin >> a[i];
+        }
+
+        bool possible = true;
+        for (int i = 0; i < n && possible; ++i) {
+            for (int j = 0; j < k; ++j) {
+                cin >> t;
+                a[j] -= t;
+                if (a[j] < 0) {
+                    possible = false;
+                    break;
+                }
+            }
+        }
+
+        cout << (possible ? "Yes" : "No") << '\n';
+    }
+    return 0;
+}
+```
+
+### Explanation of Changes:
+
+1. **Fixed-Size Array**: 
+   - Replaced `calloc` with a fixed-size array `a[100]` to eliminate dynamic memory allocation overhead. This reduces the number of function calls and context switches.
+
+2. **Loop Optimization**:
+   - Combined the inner loops to check for negative values immediately after subtracting the required amount. This avoids an additional loop to check for negative values separately.
+
+3. **Early Exit**:
+   - Introduced a `possible` boolean flag to exit early from the outer loop if any requirement cannot be met, which reduces unnecessary iterations.
+
+These changes help in reducing the static instruction count without affecting the algorithm's correctness or runtime significantly. The optimized program maintains the same functionality and adheres to the constraints provided.

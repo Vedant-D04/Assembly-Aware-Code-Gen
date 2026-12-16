@@ -1,0 +1,68 @@
+To solve this problem, we need to determine the optimal order of participants such that the maximum number of participants can add zabuton to the stack. The key observation is that we should prioritize participants with lower height requirements (`H_i`) first because they have a higher chance of being able to add zabuton regardless of the current stack size.
+
+Here's the step-by-step approach to solve the problem:
+
+1. **Sort the participants**: Sort the participants based on their height requirements (`H_i`). If two participants have the same height requirement, sort them by their power (`P_i`) in descending order. This ensures that participants with lower height requirements are considered first, and among those with the same height, the one with more power is considered first.
+
+2. **Simulate the stacking process**: Initialize an empty stack. Iterate through the sorted list of participants and simulate the stacking process:
+   - For each participant, check if the current stack size is less than or equal to their height requirement (`H_i`).
+   - If it is, add their power (`P_i`) to the stack.
+   - Count the number of participants who successfully add zabuton to the stack.
+
+3. **Output the result**: Print the count of participants who were able to add zabuton to the stack.
+
+Below is the complete C++17 program implementing the above approach:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+using namespace std;
+
+struct Participant {
+    long long H;
+    long long P;
+};
+
+bool compareParticipants(const Participant& p1, const Participant& p2) {
+    if (p1.H == p2.H) {
+        return p1.P > p2.P; // Descending order of power if heights are the same
+    }
+    return p1.H < p2.H; // Ascending order of height
+}
+
+int main() {
+    int N;
+    cin >> N;
+    
+    vector<Participant> participants(N);
+    for (int i = 0; i < N; ++i) {
+        cin >> participants[i].H >> participants[i].P;
+    }
+    
+    // Sort participants based on the custom comparator
+    sort(participants.begin(), participants.end(), compareParticipants);
+    
+    long long stackHeight = 0;
+    int count = 0;
+    
+    for (const auto& participant : participants) {
+        if (stackHeight <= participant.H) {
+            stackHeight += participant.P;
+            ++count;
+        }
+    }
+    
+    cout << count << endl;
+    
+    return 0;
+}
+```
+
+### Explanation:
+- **Struct Definition**: We define a `Participant` struct to store the height (`H`) and power (`P`) of each participant.
+- **Comparator Function**: The `compareParticipants` function sorts participants first by height in ascending order. If two participants have the same height, they are sorted by power in descending order.
+- **Sorting and Simulation**: We sort the participants using the custom comparator and then simulate the stacking process by iterating through the sorted list.
+- **Counting Successful Participants**: We maintain a running total of the stack height and count how many participants successfully add zabuton to the stack.
+- **Output**: Finally, we print the count of successful participants.

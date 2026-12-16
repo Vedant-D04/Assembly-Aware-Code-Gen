@@ -1,0 +1,46 @@
+To reduce the weighted static assembly instruction count, we can optimize the loop structure and eliminate unnecessary branches. Specifically, we can use conditional moves (CMOV) to replace some conditional jumps, which can help reduce the instruction count and improve performance.
+
+Here's the optimized version of the C++ program:
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    string s;
+    cin >> s;
+    
+    int a = 0, b = 0, p = 0, g = 0;
+    
+    for (char ch : s) {
+        if (ch == 'g') {
+            int new_p = (p < g) ? p + 1 : p;
+            int new_a = (p < g) ? a + 1 : a;
+            p = new_p;
+            a = new_a;
+            g++;
+        } else if (ch == 'p') {
+            int new_p = (p < g) ? p + 1 : p;
+            int new_b = (p >= g) ? b + 1 : b;
+            p = new_p;
+            b = new_b;
+            g++;
+        }
+    }
+    
+    cout << a - b;
+}
+```
+
+### Changes Made:
+1. **Loop Structure**: The loop iterates over each character in the string `s` using a range-based for loop, which is more concise and potentially more efficient.
+2. **Conditional Moves (CMOV)**: We use conditional expressions to calculate `new_p`, `new_a`, and `new_b` directly, avoiding the need for conditional jumps. This reduces the number of branches and improves instruction-level parallelism.
+3. **Variable Initialization**: Variables `a`, `b`, `p`, and `g` are initialized at the start of the function, reducing the overhead of accessing global variables.
+
+### What Must Stay Correct:
+- **Algorithm**: The logic to determine the gestures and update scores must remain the same.
+- **Valid-Input Behavior**: The program should still handle all valid inputs correctly, ensuring that the constraints are met.
+- **Output Order**: The output should still be printed in the required format.
+- **Runtime**: The runtime should remain within 2.5% of the original, ensuring that the optimization does not significantly impact performance.
+
+This optimized version should have a reduced instruction count while maintaining the required functionality and performance characteristics.

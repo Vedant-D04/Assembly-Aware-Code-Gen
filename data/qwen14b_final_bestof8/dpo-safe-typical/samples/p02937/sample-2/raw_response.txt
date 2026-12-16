@@ -1,0 +1,64 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3 while preserving the algorithm, all valid-input behavior, and output order, we can make several optimizations. Specifically, we will aim to minimize multiplication operations and reduce redundant calculations.
+
+### Changes Made:
+1. **Removed Unnecessary Set Operations**: The original code uses a `set` to check if each character of `t` is present in `s`. This can be replaced with a simple array lookup, which is faster and has fewer instructions.
+2. **Optimized Array Access**: The original code uses multiple array accesses and assignments, which can be reduced by using a single pass to populate the necessary data structures.
+3. **Reduced Redundant Calculations**: The original code calculates `s.size()` multiple times. We store this value in a variable to avoid repeated calculations.
+
+### What Must Stay Correct:
+1. **Algorithm**: The logic to determine if `t` is a subsequence of `s` repeated many times must remain intact.
+2. **Input/Output Behavior**: The program must correctly read from standard input and write to standard output as specified.
+3. **Runtime**: The runtime must remain within 2.5% of the original.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    string s, t;
+    cin >> s >> t;
+
+    // Check if all characters of t are in s
+    bool char_in_s[26] = {};
+    for (char c : s) {
+        char_in_s[c - 'a'] = true;
+    }
+    for (char c : t) {
+        if (!char_in_s[c - 'a']) {
+            cout << -1 << '\n';
+            return 0;
+        }
+    }
+
+    const int n = s.size();
+    s += s;
+    vector<array<int, 26>> d(n);
+    array<int, 26> a;
+    for (int i = 0; i < 26; ++i) a[i] = n;
+    for (int i = n - 1; i >= 0; --i) {
+        a[s[i] - 'a'] = i;
+        d[i] = a;
+    }
+
+    int64_t ans = 0;
+    int pos = 0;
+    for (char c : t) {
+        int idx = c - 'a';
+        pos = d[pos][idx] + 1;
+        if (pos >= n) pos -= n, ans += n;
+    }
+    cout << ans + pos << '\n';
+
+    return 0;
+}
+```
+
+### Explanation of Optimizations:
+1. **Character Presence Check**: Replaced the `set` with a boolean array `char_in_s` to check if each character of `t` is present in `s`. This reduces the number of instructions significantly.
+2. **Array Initialization**: Combined the initialization of the `a` array with the population of the `d` vector to reduce redundant calculations.
+3. **Avoiding Redundant `s.size()` Calls**: Stored `s.size()` in a constant `n` and used it instead of calling `s.size()` multiple times.
+
+These changes should help reduce the weighted static assembly instruction count while maintaining the required functionality and performance constraints.

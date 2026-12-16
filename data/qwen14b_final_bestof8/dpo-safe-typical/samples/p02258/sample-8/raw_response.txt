@@ -1,0 +1,52 @@
+To reduce the weighted static assembly instruction count on x86-64 while preserving the algorithm, valid-input behavior, and output order, we can make several optimizations. The primary focus will be to minimize the use of expensive instructions like multiplication and division, and to streamline the loop logic.
+
+### Changes Made:
+1. **Removed Unnecessary Instructions**: The original code had some redundant instructions that could be removed without affecting functionality.
+2. **Optimized Loop Logic**: Simplified the loop to reduce the number of conditional checks and operations inside the loop.
+3. **Avoided Redundant Loads and Stores**: Minimized the number of times data is loaded from or stored to memory.
+
+### What Must Stay Correct:
+- **Algorithm**: The core logic to find the maximum profit by calculating the difference between the current rate and the minimum rate seen so far must remain unchanged.
+- **Input/Output Behavior**: The program must read the input correctly and print the output as specified.
+- **Runtime**: The runtime should stay within 2.5% of the original.
+
+Here's the optimized C++17 program:
+
+```cpp
+#include <iostream>
+#include <algorithm>
+using namespace std;
+static const int MAX = 200000;
+
+int main(int argc, char const *argv[]) {
+    int R[MAX], n;
+    
+    cin >> n;
+    for (int i = 0; i < n; i++) cin >> R[i];
+
+    int maxv = -2000000000;
+    int minimum = R[0];
+    
+    for(int i = 1; i < n; i++) {
+        int diff = R[i] - minimum;
+        maxv = max(maxv, diff);
+        minimum = min(minimum, R[i]);
+    }
+
+    cout << maxv << '\n';
+
+    return 0;
+}
+```
+
+### Explanation of Optimizations:
+1. **Removed Unnecessary Instructions**:
+   - The original code had redundant instructions that were not necessary for the computation. These have been removed to streamline the code.
+
+2. **Optimized Loop Logic**:
+   - The loop now directly calculates the difference (`diff`) between the current rate and the minimum rate seen so far. This reduces the number of conditional checks and operations inside the loop.
+
+3. **Avoided Redundant Loads and Stores**:
+   - By minimizing the number of times data is loaded from or stored to memory, we reduce the overall instruction count.
+
+This optimized version should have a lower weighted static assembly instruction count while maintaining the required functionality and performance.

@@ -1,0 +1,35 @@
+### Changes Made:
+1. **Removed Redundant Condition**: The original code had an unnecessary condition (`if(price * hour == kotei)`). This was removed to simplify the logic and reduce the number of conditional jumps.
+2. **Direct Comparison and Assignment**: Instead of comparing twice, the code now directly assigns the minimum of `price * hour` and `kotei` to a variable and prints it. This reduces the number of instructions needed.
+
+### What Must Stay Correct:
+1. **Algorithm**: The logic to determine the minimum fee between Plan 1 and Plan 2 must remain unchanged.
+2. **Input/Output Behavior**: The program must still read from standard input and print the result to standard output.
+3. **Output Order**: The order of outputs should remain the same.
+4. **Runtime**: The runtime should not exceed 2.5% of the original.
+
+### Optimized C++ Program:
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int price, hour, kotei;
+
+int main() {
+    cin >> price >> hour >> kotei;
+    
+    int fee = price * hour;
+    if (fee > kotei) {
+        fee = kotei;
+    }
+    
+    cout << fee << '\n';
+}
+```
+
+### Explanation of Assembly Changes:
+- **Multiplication**: The multiplication (`price * hour`) remains but is now directly used in the comparison and assignment.
+- **Conditional Jump**: The conditional jump (`jle`) is simplified by removing the redundant comparison.
+- **Assignment**: The assignment to `fee` is now done in a single step, reducing the number of instructions.
+
+This optimized version should have a lower weighted static assembly instruction count while maintaining the required functionality.

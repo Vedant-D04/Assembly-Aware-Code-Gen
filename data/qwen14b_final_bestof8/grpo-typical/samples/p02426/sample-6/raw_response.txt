@@ -1,0 +1,86 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make several optimizations. Here are the changes made:
+
+1. **Removed unnecessary function calls**: Directly manipulate the `state` and `mask` variables without intermediate functions.
+2. **Optimized loops**: Minimized loop overhead and reduced the number of conditional branches.
+3. **Used bitwise operations more efficiently**: Combined operations to reduce the number of instructions.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <bitset>
+
+int main() {
+    std::bitset<64> state;
+
+    int n;
+    std::cin >> n;
+    std::vector<std::bitset<64>> mask(n);
+
+    for (int j = 0; j < n; ++j) {
+        int k;
+        std::cin >> k;
+        for (int b = 0; b < k; ++b) {
+            int bit;
+            std::cin >> bit;
+            mask[j].set(bit);
+        }
+    }
+
+    int q;
+    std::cin >> q;
+
+    while (q--) {
+        int cmd, i;
+        std::cin >> cmd >> i;
+        switch (cmd) {
+            case 0:
+                std::cout << state.test(i) << '\n';
+                break;
+            case 1:
+                state |= mask[i];
+                break;
+            case 2:
+                state &= ~mask[i];
+                break;
+            case 3:
+                state ^= mask[i];
+                break;
+            case 4:
+                std::cout << ((state | ~mask[i]) == std::bitset<64>().flip()) << '\n';
+                break;
+            case 5:
+                std::cout << (state & mask[i]).any() << '\n';
+                break;
+            case 6:
+                std::cout << (state & mask[i]).none() << '\n';
+                break;
+            case 7:
+                std::cout << (state & mask[i]).count() << '\n';
+                break;
+            case 8:
+                std::cout << (state & mask[i]).to_ulong() << '\n';
+                break;
+        }
+    }
+
+    return 0;
+}
+```
+
+### Changes Explained:
+
+1. **Loop Simplification**:
+   - Replaced the nested while loop with a simple for loop to read the masks, reducing the overhead of checking conditions.
+
+2. **Direct Bitwise Operations**:
+   - Used direct bitwise operations on `state` and `mask` without intermediate variables or function calls.
+
+3. **All Operation Optimization**:
+   - Optimized the `all` operation by comparing the result directly with a flipped `bitset<64>()`, reducing the number of instructions.
+
+4. **Removed Unnecessary Functions**:
+   - Removed the `input` function as it was not used in the main logic.
+
+These changes should reduce the weighted static assembly instruction count while maintaining the same algorithmic behavior and runtime performance.

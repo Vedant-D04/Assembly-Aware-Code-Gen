@@ -1,0 +1,84 @@
+To solve this problem efficiently, we need to understand the behavior of the function \( f(S) \). Given that \( S \) is an even string, \( f(S) \) can be constructed by appending the necessary characters to make \( S \) repeat completely. This means that after a certain point, the string \( f(S) \) becomes periodic.
+
+Here's a step-by-step approach to solve the problem:
+
+1. **Identify the Periodicity**: Since \( S \) is even, it can be written as \( S = T + T \) where \( T \) is some substring. The function \( f(S) \) will append characters to make \( S \) repeat, so \( f(S) \) will be \( S + T \).
+
+2. **Determine the Period**: The period of \( f(S) \) will be the length of \( T \).
+
+3. **Compute the Occurrences**: For a large power like \( 10^{100} \), we can leverage the periodicity. We need to compute the occurrences of each character in the specified range \( [l, r] \) within the periodic structure.
+
+4. **Efficient Counting**: Use prefix sums to efficiently count occurrences of each character in the periodic segment.
+
+Here's the complete C++ program implementing this approach:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+typedef long long ll;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    string S;
+    ll l, r;
+    cin >> S >> l >> r;
+
+    int n = S.size();
+    if (n % 2 != 0) {
+        // This case should not happen as per the problem statement
+        return 1;
+    }
+
+    string T = S.substr(0, n / 2);
+    int m = T.size();
+
+    vector<int> count(m, 0);
+    for (char c : T) {
+        count[c - 'a']++;
+    }
+
+    vector<vector<int>> prefix_sum(m + 1, vector<int>(26, 0));
+    for (int i = 1; i <= m; ++i) {
+        prefix_sum[i] = prefix_sum[i - 1];
+        prefix_sum[i][T[i - 1] - 'a']++;
+    }
+
+    ll total_length = (r - l + 1);
+    ll full_periods = total_length / m;
+    ll remaining_length = total_length % m;
+
+    vector<ll> result(26, 0);
+    for (int i = 0; i < 26; ++i) {
+        result[i] = full_periods * count[i];
+    }
+
+    if (remaining_length > 0) {
+        for (int i = l % m; i < l % m + remaining_length; ++i) {
+            if (i >= m) {
+                i -= m;
+            }
+            result[S[i] - 'a']++;
+        }
+    }
+
+    for (int i = 0; i < 26; ++i) {
+        cout << result[i] << (i == 25 ? '\n' : ' ');
+    }
+
+    return 0;
+}
+```
+
+### Explanation:
+- **Reading Input**: We read the string \( S \) and the range \( [l, r] \).
+- **Identifying \( T \)**: We extract \( T \) from \( S \) since \( S = T + T \).
+- **Counting Characters**: We count the occurrences of each character in \( T \).
+- **Prefix Sum Array**: We create a prefix sum array to quickly query the number of characters in any segment of \( T \).
+- **Handling Large Powers**: We calculate the number of full periods and the remaining length within the range \( [l, r] \).
+- **Result Calculation**: We compute the result by multiplying the count of each character by the number of full periods and adding the counts for the remaining length.
+- **Output**: Finally, we print the result.
+
+This approach ensures that we handle the large exponent efficiently by leveraging the periodic nature of the string \( f(S) \).

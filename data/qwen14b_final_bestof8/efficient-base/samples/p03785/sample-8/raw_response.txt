@@ -1,0 +1,57 @@
+To solve this problem efficiently, we can use a greedy algorithm. The idea is to sort the passengers by their arrival times and then assign them to buses in a way that minimizes the number of buses needed. Here's the complete C++17 program that implements this approach:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main(){
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int N;
+    long long C, K;
+    cin >> N >> C >> K;
+
+    vector<long long> T(N);
+    for(int i = 0; i < N; ++i){
+        cin >> T[i];
+    }
+
+    // Sort the arrival times
+    sort(T.begin(), T.end());
+
+    int buses = 0;
+    for(int i = 0; i < N;){
+        int j = i + C;
+        // Find the maximum arrival time within the window [T[i], T[i] + K]
+        while(j < N && T[j] <= T[i] + K){
+            ++j;
+        }
+        // Assign all passengers from T[i] to T[j-1] to the current bus
+        i = j;
+        ++buses;
+    }
+
+    cout << buses << '\n';
+
+    return 0;
+}
+```
+
+### Explanation:
+
+1. **Fast I/O**: We use `ios::sync_with_stdio(false)` and `cin.tie(nullptr)` to speed up input and output operations.
+   
+2. **Reading Input**: We read the number of passengers `N`, the bus capacity `C`, and the maximum allowed delay `K`. Then, we read the arrival times of the passengers into a vector `T`.
+
+3. **Sorting**: We sort the arrival times to facilitate the assignment of passengers to buses.
+
+4. **Bus Assignment**:
+   - We initialize a counter `buses` to keep track of the number of buses used.
+   - We iterate over the sorted arrival times using an index `i`.
+   - For each bus, we determine the maximum number of passengers that can be accommodated starting from `T[i]` and ending at `T[i] + K`. This is done by finding the first index `j` such that `T[j] > T[i] + K`.
+   - We then move the index `i` to `j` and increment the bus counter.
+
+5. **Output**: Finally, we print the total number of buses required.
+
+This approach ensures that we use the minimum number of buses while adhering to the constraints provided. The sorting step takes \(O(N \log N)\) time, and the assignment step takes \(O(N)\) time, making the overall time complexity \(O(N \log N)\).

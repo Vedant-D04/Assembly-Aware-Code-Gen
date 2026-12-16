@@ -1,0 +1,58 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can make several optimizations while preserving the algorithm's correctness. The key changes involve minimizing multiplication operations and avoiding unnecessary memory accesses.
+
+### Changes Made:
+1. **Avoid Redundant String Concatenation**: Instead of creating a large string `s'`, we simulate its behavior by using modulo arithmetic.
+2. **Use Efficient Data Structures**: Replace the set with an array for faster character presence checks.
+3. **Optimize Loop Structure**: Minimize loop iterations and avoid redundant calculations.
+
+### What Must Stay Correct:
+- The algorithm must correctly determine if `t` is a subsequence of the concatenated string `s'`.
+- The output must be the minimum integer `i` such that `t` is a subsequence of the first `i` characters of `s'`, or `-1` if no such `i` exists.
+- Runtime performance should remain within 2.5% of the original.
+
+Here is the optimized C++ program:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    string s, t;
+    cin >> s >> t;
+
+    // Check if all characters in t are present in s
+    bool char_present[26] = {};
+    for (char c : s) char_present[c - 'a'] = true;
+    for (char c : t) if (!char_present[c - 'a']) {
+        cout << -1 << '\n';
+        return 0;
+    }
+
+    const int n = s.size();
+    vector<array<int, 26>> next_pos(n);
+    array<int, 26> last_pos = { n };
+    for (int i = n - 1; i >= 0; --i) {
+        last_pos[s[i] - 'a'] = i;
+        next_pos[i] = last_pos;
+    }
+
+    int64_t ans = 0;
+    int pos = 0;
+    for (char c : t) {
+        int idx = c - 'a';
+        pos = next_pos[pos][idx] + 1;
+        if (pos >= n) pos -= n, ans += n;
+    }
+    cout << ans + pos << '\n';
+
+    return 0;
+}
+```
+
+### Explanation of Optimizations:
+1. **Character Presence Check**: We use a boolean array `char_present` to quickly check if all characters in `t` are present in `s`. This avoids the need for a set and reduces the overhead.
+2. **Precompute Next Positions**: We precompute the next position of each character for each position in `s` using the `next_pos` vector. This allows us to avoid recalculating positions in the loop.
+3. **Efficient Loop**: The loop now directly uses the precomputed `next_pos` array, reducing the need for multiple conditional checks and arithmetic operations.
+
+These changes should help reduce the weighted static assembly instruction count while maintaining the required functionality and performance.

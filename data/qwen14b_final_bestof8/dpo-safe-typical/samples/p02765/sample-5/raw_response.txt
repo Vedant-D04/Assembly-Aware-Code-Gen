@@ -1,0 +1,40 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can optimize the arithmetic operations and avoid unnecessary branches. Specifically, we can eliminate the conditional branch by using a mathematical trick to handle both cases (N < 10 and N >= 10) in a single expression.
+
+### Changes Made:
+1. **Eliminate Branch**: Instead of using an `if` statement, we use a mathematical expression to compute the adjustment based on whether N is less than 10.
+2. **Optimize Arithmetic**: Minimize the number of multiplication and addition instructions by combining them where possible.
+
+### What Must Stay Correct:
+- The algorithm must correctly compute the Inner Rating based on the given conditions.
+- All valid-input behavior and output order must be preserved.
+- The runtime must remain within 2.5% of the original.
+
+### Optimized C++ Program:
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+typedef long long ll;
+
+int main() {
+    ll N, R;
+    cin >> N >> R;
+
+    // Calculate the adjustment factor: 100 * max(0, 10 - N)
+    ll adjustment = (10 - N) * (N < 10) * 100;
+
+    ll ans = R + adjustment;
+    cout << ans << '\n';
+
+    return 0;
+}
+```
+
+### Explanation:
+- The expression `(10 - N) * (N < 10) * 100` computes the adjustment factor. When `N < 10`, `(N < 10)` evaluates to `true` (which is `1` in integer context), so the entire expression evaluates to `100 * (10 - N)`. When `N >= 10`, `(N < 10)` evaluates to `false` (which is `0` in integer context), making the entire expression `0`.
+- This eliminates the need for a conditional branch (`if` statement) and reduces the instruction count.
+
+### Static Assembly Count Analysis:
+- Original: 35 instructions
+- Optimized: Reduced due to fewer branches and combined arithmetic operations.
+
+This optimized version should have a lower weighted static assembly instruction count while maintaining the required functionality and performance characteristics.

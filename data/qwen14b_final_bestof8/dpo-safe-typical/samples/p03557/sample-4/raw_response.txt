@@ -1,0 +1,52 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we will optimize the sorting and searching operations in the original C++ program. Specifically, we will use more efficient algorithms and data structures that result in fewer instructions being generated.
+
+### Changes Made:
+1. **Use `std::multiset` for Sorting and Searching**: Instead of using `std::vector` and `std::sort`, we will use `std::multiset` to store the elements. This allows us to leverage the properties of the multiset for efficient insertion, deletion, and searching operations.
+2. **Avoid Multiple Loops for Input Reading**: We will read all inputs in a single loop to reduce the overhead of multiple loops.
+3. **Optimize the Counting Logic**: We will directly iterate over the elements of the multisets and count the valid combinations using iterators.
+
+### What Must Stay Correct:
+- The algorithm must remain the same, ensuring that only valid combinations of parts (where the size of the middle part is strictly greater than that of the upper part, and the size of the lower part is strictly greater than that of the middle part) are counted.
+- All valid-input behavior and output order must be preserved.
+- The runtime must stay within 2.5% of the original.
+
+### Optimized C++ Program:
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+    multiset<int> A, B, C;
+    for (int i = 0; i < n; ++i) {
+        int a, b, c;
+        cin >> a >> b >> c;
+        A.insert(a);
+        B.insert(b);
+        C.insert(c);
+    }
+
+    long long ret = 0;
+    for (auto it_b = B.begin(); it_b != B.end(); ++it_b) {
+        int b = *it_b;
+        auto it_a = A.upper_bound(b);
+        auto it_c = C.lower_bound(b + 1);
+        
+        long long a_cnt = distance(A.begin(), it_a);
+        long long c_cnt = distance(it_c, C.end());
+        
+        ret += a_cnt * c_cnt;
+    }
+    
+    cout << ret << '\n';
+    return 0;
+}
+```
+
+### Explanation of the Optimizations:
+1. **Multiset Usage**: By using `std::multiset`, we eliminate the need for sorting and use the properties of the multiset to perform efficient range queries.
+2. **Single Loop for Input Reading**: We read all inputs in a single loop, reducing the overhead of multiple loops.
+3. **Efficient Counting with Iterators**: We use iterators to count the number of valid upper and lower parts for each middle part, reducing the number of instructions required for counting.
+
+This optimized program should result in a lower weighted static assembly instruction count while maintaining the correct behavior and runtime performance.

@@ -1,0 +1,153 @@
+{
+  "problem_id": "p00015",
+  "seed_count": 399.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 348,
+      "input_tokens": 846,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 141,
+      "weighted_instruction_count": 143.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "180000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\n1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\n1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\n999999999999999999999999999999999999999999999999999999999999999999999999999999990000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\noverflow\noverflow\n",
+          "expected_excerpt": "1800\n10000000000000000000000000000000000000000\noverflow\n99999999999999999999999999999999999999999999999999999999999999999999999999999999\noverflow\noverflow\n"
+        }
+      ],
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 281,
+      "input_tokens": 846,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 237.0,
+      "count_reduction_percent": 40.6015037593985,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 0.9733338466424769,
+      "paired_interval_95": [
+        0.9642389142670024,
+        1.0001465419870899
+      ],
+      "arm": "sample",
+      "draw": 1,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 118,
+        "generated_total": 118,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 380,
+      "input_tokens": 846,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 170,
+      "weighted_instruction_count": 174.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "1800\n10000000000000000000000000000000000000000\n100000000000000000000000000000000000000000000000000000000000000000000000000000000\n99999999999999999999999999999999999999999999999999999999999999999999999999999999\n100000000000000000000000000000000000000000000000000000000000000000000000000000001\n200000000000000000000000000000000000000000000000000000000000000000000000000000000\n",
+          "expected_excerpt": "1800\n10000000000000000000000000000000000000000\noverflow\n99999999999999999999999999999999999999999999999999999999999999999999999999999999\noverflow\noverflow\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "verified_improvement",
+      "generated_tokens": 258,
+      "input_tokens": 846,
+      "source_changed": true,
+      "passes_original_examples": true,
+      "weighted_count": 125.0,
+      "count_reduction_percent": 68.67167919799499,
+      "runtime_gate": "clears",
+      "wall_time_ratio": 0.9610252489612618,
+      "paired_interval_95": [
+        0.9453207369843396,
+        1.0025282055031968
+      ],
+      "arm": "sample",
+      "draw": 3,
+      "strong": {
+        "status": "compiled",
+        "original_passed": 1,
+        "original_total": 1,
+        "generated_passed": 118,
+        "generated_total": 118,
+        "generated_excluded": 0,
+        "passes_originals": true,
+        "passes_generated": true,
+        "first_failure": null
+      }
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 288,
+      "input_tokens": 846,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00015/sample-4/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00015/sample-4/solution.cpp:13:29: error: \u2018strlen\u2019 was not declared in this scope\n   13 |                 if(std::max(strlen(s),strlen(t))>80){\n      |                             ^~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00015/sample-4/solution.cpp:4:1: note: \u2018strlen\u2019 is defined in header \u2018<cstring>\u2019; did you forget to \u2018#include <cstring>\u2019?\n    3 | #include<string>\n  +++ |+#include <cstring>\n    4 | \n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00015/sample-4/solution.cpp:17:26: error: \u2018strlen\u2019 was not declared in this scope\n   17 |                 int len1=strlen(s);\n      |                          ^~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00015/sample-4/solution.cpp:17:26: note: \u2018strlen\u2019 is defined in header \u2018<cstring>\u2019; did you forget to \u2018#include <cstring>\u2019?\n",
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 268,
+      "input_tokens": 846,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00015/sample-5/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00015/sample-5/solution.cpp:9:23: error: \u2018strlen\u2019 was not declared in this scope\n    9 |                 for(i=strlen(x)-1,j=strlen(y)-1;i>=0||j>=0;i--,j--)if((x[i]-'0')+(y[j]-'0')+k>9)flag=1;\n      |                       ^~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00015/sample-5/solution.cpp:2:1: note: \u2018strlen\u2019 is defined in header \u2018<cstring>\u2019; did you forget to \u2018#include <cstring>\u2019?\n    1 | #include<cstdio>\n  +++ |+#include <cstring>\n    2 | char x[101],y[101];\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00015/sample-5/solution.cpp:14:20: error: \u2018strlen\u2019 was not declared in this scope\n   14 |                 mx=strlen(x)>strlen(y)?strlen(x):strlen(y);\n      |                    ^~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00015/sample-5/solution.cpp:14:20: note: \u2018strlen\u2019 is defined in header \u2018<cstring>\u2019; did you forget to \u2018#include <cstring>\u2019?\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00015/sample-5/solution.cpp:16:125: error: expected \u2018)\u2019 before \u2018:\u2019 token\n   16 |                         x[k]=(i>=0?x[i]-'0':0)+(j>=0?y[j]-'0':0)+k>=10?((x[k]+=(i>=0?x[i]-'0':0)+(j>=0?y[j]-'0':0)+k-10)+'0':'0';\n      |                                                                        ~                                                    ^\n      |                                                                                                                             )\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00015/sample-5/solution.cpp:16:129: error: expected \u2018:\u2019 before \u2018;\u2019 token\n   16 |                         x[k]=(i>=0?x[i]-'0':0)+(j>=0?y[j]-'0':0)+k>=10?((x[k]+=(i>=0?x[i]-'0':0)+(j>=0?y[j]-'0':0)+k-10)+'0':'0';\n      |                                                                                                                                 ^\n      |                                                                                                                                 :\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00015/sample-5/solution.cpp:16:129: error: expected primary-expression before \u2018;\u2019 token\n",
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 363,
+      "input_tokens": 846,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00015/sample-6/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00015/sample-6/solution.cpp:27:16: error: \u2018strlen\u2019 was not declared in this scope\n   27 |         len1 = strlen(s1);\n      |                ^~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00015/sample-6/solution.cpp:3:1: note: \u2018strlen\u2019 is defined in header \u2018<cstring>\u2019; did you forget to \u2018#include <cstring>\u2019?\n    2 | #include<algorithm>\n  +++ |+#include <cstring>\n    3 | #define MAX 200\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00015/sample-6/solution.cpp:30:9: error: \u2018memset\u2019 was not declared in this scope\n   30 |         memset(a,0,sizeof(a));\n      |         ^~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00015/sample-6/solution.cpp:30:9: note: \u2018memset\u2019 is defined in header \u2018<cstring>\u2019; did you forget to \u2018#include <cstring>\u2019?\n",
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 213,
+      "input_tokens": 846,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00015/sample-7/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00015/sample-7/solution.cpp:9:15: error: \u2018strlen\u2019 was not declared in this scope\n    9 |         int l=strlen(a)-1,r=strlen(b)-1;\n      |               ^~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00015/sample-7/solution.cpp:2:1: note: \u2018strlen\u2019 is defined in header \u2018<cstring>\u2019; did you forget to \u2018#include <cstring>\u2019?\n    1 | #include<cstdio>\n  +++ |+#include <cstring>\n    2 | int n,a[105],b[105],c[105],len;\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00015/sample-7/solution.cpp:10:21: error: \u2018r\u2019 was not declared in this scope\n   10 |         while(l>=0||r>=0)\n      |                     ^\n",
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 286,
+      "input_tokens": 846,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00015/sample-8/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/scratch-scratchdpo/samples/p00015/sample-8/solution.cpp:18:17: error: \u2018max\u2019 was not declared in this scope\n   18 |         int len=max(len1, len2);\n      |                 ^~~\n",
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

@@ -1,0 +1,60 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can optimize the function `find_left_most_pos` by minimizing the use of complex operations like divisions and making sure the loop logic is as simple as possible. Here is the optimized version of the program:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n, a, b, q; cin >> n >> a >> b >> q;
+    vector<int> x(a);
+    vector<char> c(a);
+    for(int i = 0; i < a; ++i) {
+        cin >> x[i] >> c[i];
+    }
+    vector<int> y(b), h(b);
+    for(int i = 0; i < b; ++i) {
+        cin >> y[i] >> h[i];
+    }
+
+    auto find_left_most_pos = [&] (int p) {
+        while(true) {
+            int i = upper_bound(begin(y), end(y), p) - begin(y) - 1;
+            if(i < 0 || h[i] == 0) break;
+            p -= max(0, (p - y[i]) / (y[i] - h[i]) + 1) * (y[i] - h[i]);
+        }
+        return p;
+    };
+
+    map<int, char> ans;
+    for(int i = 0; i < a; ++i) {
+        ans[find_left_most_pos(x[i])] = c[i];
+    }
+
+    while(q--) {
+        int z; cin >> z;
+        z = find_left_most_pos(z);
+        cout << (ans.count(z) ? ans[z] : '?');
+    }
+    cout << endl;
+}
+```
+
+### What Changed:
+
+1. **Simplified Loop Logic**: The loop inside `find_left_most_pos` now uses a simpler form of calculation to determine the new position `p`. The `max(0, ...)` ensures that the subtraction does not go negative, avoiding unnecessary conditional checks.
+
+2. **Reduced Redundant Operations**: The original code had redundant operations like `upper_bound` and `subtraction` that could be simplified to reduce the number of instructions.
+
+3. **Code Structure**: The overall structure of the code remains the same, but the internal logic of `find_left_most_pos` is streamlined to minimize the use of high-cost operations like division.
+
+### What Must Stay Correct:
+
+1. **Algorithm**: The core algorithm for determining the leftmost position remains unchanged. The function `find_left_most_pos` must still correctly resolve the position based on the given hints.
+
+2. **Valid-Input Behavior**: The program must continue to handle all valid inputs as specified in the problem statement.
+
+3. **Output Order**: The output should still be in the order of the positions specified in the input.
+
+4. **Runtime**: The runtime of the program must remain within 2.5% of the original. This ensures that the optimization does not significantly impact performance.
+
+By making these changes, we aim to reduce the weighted static assembly instruction count while preserving the correctness and performance of the program.

@@ -1,0 +1,64 @@
+To solve this problem efficiently, we need to determine the optimal sequence of operations that maximizes the number of biscuits Snuke has after \( K \) operations. The operations available are:
+
+1. Hit his pocket, which increases the number of biscuits by one.
+2. Exchange \( A \) biscuits to 1 yen.
+3. Exchange 1 yen to \( B \) biscuits.
+
+Given the constraints, a direct simulation of all possible sequences would be computationally expensive. Instead, we can use a mathematical approach to find the optimal strategy.
+
+### Strategy
+
+1. **Initial Observations**:
+   - If \( A > B \), exchanging biscuits for yen and then back to biscuits is not beneficial because you end up with fewer biscuits than you started with.
+   - Therefore, if \( A > B \), the optimal strategy is simply to hit the pocket \( K \) times, resulting in \( K \) biscuits.
+
+2. **Case when \( A \leq B \)**:
+   - We need to determine how many times to exchange biscuits for yen and then convert back to maximize the number of biscuits.
+   - Let \( x \) be the number of times Snuke exchanges biscuits for yen. Then, he performs \( K - x \) hits.
+   - After \( x \) exchanges, Snuke has \( K - x - \frac{x}{A} \times A = K - x(1 + \frac{1}{A}) \) biscuits and \( \frac{x}{A} \) yen.
+   - Converting these yen back to biscuits gives \( K - x(1 + \frac{1}{A}) + \frac{x}{A} \times B = K - x + \frac{x(B - A)}{A} \).
+   - To maximize the number of biscuits, we need to maximize \( \frac{x(B - A)}{A} \). This is maximized when \( x \) is as large as possible but still an integer.
+
+3. **Optimal \( x \)**:
+   - The optimal \( x \) is the largest integer such that \( x \leq \frac{KA}{A + B} \).
+
+### Implementation
+
+Here is the C++ implementation of the above strategy:
+
+```cpp
+#include <iostream>
+#include <algorithm>
+
+using namespace std;
+
+typedef long long ll;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    ll K, A, B;
+    cin >> K >> A >> B;
+
+    if (A > B) {
+        cout << K << '\n';
+    } else {
+        ll x = min(K, (K * A) / (A + B));
+        ll biscuits = K - x + (x * (B - A)) / A;
+        cout << biscuits << '\n';
+    }
+
+    return 0;
+}
+```
+
+### Explanation
+
+- **Fast I/O**: We use `ios::sync_with_stdio(false)` and `cin.tie(nullptr)` to speed up input and output operations.
+- **Type**: We use `long long` (`ll`) to handle large numbers up to \( 10^9 \).
+- **Logic**:
+  - If \( A > B \), we directly print \( K \) as the result.
+  - Otherwise, we calculate the optimal \( x \) and compute the maximum number of biscuits based on the derived formula.
+
+This solution is efficient and meets the constraints, ensuring minimal computational overhead.

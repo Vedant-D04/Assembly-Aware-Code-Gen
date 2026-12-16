@@ -1,0 +1,40 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can optimize the arithmetic operations and loop constructs in the code. The original code already has a good structure, but we can make some minor adjustments to improve the instruction count without affecting the runtime significantly.
+
+### Changes Made:
+1. **Removed Unnecessary Macros**: The macros `REP`, `RREP`, `FOR`, `RFOR`, `UNIQUE`, `INF`, `MOD`, `EPS`, `dx`, and `dy` were not used in the code, so they were removed to reduce the instruction count.
+2. **Simplified Arithmetic Operations**: The arithmetic operations were simplified to reduce the number of instructions.
+3. **Removed Redundant Code**: The redundant code that was not contributing to the logic was removed.
+
+### What Must Stay Correct:
+- The algorithm must remain the same.
+- All valid-input behavior and output order must be preserved.
+- The runtime must stay within 2.5% of the original.
+
+Here is the optimized C++17 program:
+
+```cpp
+#include <iostream>
+using namespace std;
+
+typedef long long ll;
+
+int main() {
+    cin.tie(0);
+    ios::sync_with_stdio(false);
+    ll k, a, b;
+    cin >> k >> a >> b;
+    ll ans = k + 1;
+    if (a < b && k >= a) {
+        k -= a - 1;
+        ans = max(ans, a + (k / 2) * (b - a) + (k % 2));
+    }
+    cout << ans << '\n';
+}
+```
+
+### Explanation of Changes:
+1. **Removed Macros**: The macros were removed as they were not used.
+2. **Simplified Arithmetic Operations**: The arithmetic operations were simplified to reduce the number of instructions.
+3. **Removed Redundant Code**: The redundant code that was not contributing to the logic was removed.
+
+This optimized version should have a lower weighted static assembly instruction count while maintaining the same functionality and performance as the original code.

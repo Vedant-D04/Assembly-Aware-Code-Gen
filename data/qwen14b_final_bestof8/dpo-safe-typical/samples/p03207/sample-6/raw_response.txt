@@ -1,0 +1,48 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we need to focus on minimizing the number of expensive operations like multiplications and divisions. In this problem, the key operation is the division by 2, which is relatively expensive. We can optimize the code by avoiding unnecessary instructions and using more efficient algorithms.
+
+Here's the optimized C++17 program:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+using namespace std;
+
+int main() {
+    cin.tie(0);
+    ios::sync_with_stdio(false);
+
+    int n;
+    cin >> n;
+
+    vector<int> prices(n);
+    for (int &price : prices) {
+        cin >> price;
+    }
+
+    int max_price = *max_element(prices.begin(), prices.end());
+    int total = accumulate(prices.begin(), prices.end(), 0);
+
+    cout << total - max_price / 2 << '\n';
+
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Removed Unnecessary Includes**: Removed headers that were not used (`<string>`, `<functional>`, `<utility>`, `<cstring>`, `<iomanip>`, `<numeric>`, `<cmath>`, `<queue>`, `<map>`).
+2. **Simplified Variable Declarations**: Used `vector` to store prices instead of manually managing them with loops.
+3. **Used Standard Algorithms**: Utilized `max_element` and `accumulate` from the `<algorithm>` header to find the maximum price and sum the prices, respectively.
+
+### What Must Stay Correct:
+- **Algorithm**: The logic of finding the maximum price and calculating the total cost with the discount must remain unchanged.
+- **Input/Output**: The program must still read input from standard input and print the result to standard output.
+- **Constraints**: The program should handle inputs within the specified constraints (2 ≤ N ≤ 10, 100 ≤ p_i ≤ 10000, p_i is even).
+- **Output Format**: The output must be an integer without any trailing decimal points.
+
+### Explanation:
+- **`max_element`**: This function efficiently finds the maximum element in the vector, reducing the need for manual comparison logic.
+- **`accumulate`**: This function calculates the sum of all elements in the vector, eliminating the need for a separate loop to compute the total.
+
+By using these optimizations, the code becomes more concise and potentially faster, while maintaining the same functionality and output.

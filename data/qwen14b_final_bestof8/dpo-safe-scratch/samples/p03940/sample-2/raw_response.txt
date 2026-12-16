@@ -1,0 +1,75 @@
+To solve this problem, we need to simulate the process of giving candies to bears and collecting coins, considering the constraints provided. Here's a step-by-step explanation of the approach followed by the complete C++ program:
+
+### Approach:
+
+1. **Initialization**:
+   - Read the number of bears `N`, the exit position `E`, and the time delay `T` for coin production.
+   - Read the positions of the bears into an array `bear_positions`.
+
+2. **Calculate Minimum Time**:
+   - Initialize the current position of the player as `0`.
+   - Initialize the total time `total_time` as `0`.
+   - Iterate through each bear:
+     - Calculate the distance from the current position to the bear's position.
+     - Move to the bear's position, which takes the distance amount of time.
+     - After reaching the bear, wait for `T` units of time to get the coin.
+     - Update the current position to the bear's position.
+   - Finally, move from the last bear's position to the exit position and add this distance to the total time.
+
+3. **Output the Result**:
+   - Print the total time required to collect all coins and reach the exit.
+
+### C++ Program:
+
+```cpp
+#include <iostream>
+#include <vector>
+
+int main() {
+    int N;
+    long long E, T;
+    std::cin >> N >> E >> T;
+    
+    std::vector<long long> bear_positions(N);
+    for (int i = 0; i < N; ++i) {
+        std::cin >> bear_positions[i];
+    }
+    
+    long long current_position = 0;
+    long long total_time = 0;
+    
+    for (int i = 0; i < N; ++i) {
+        // Distance to the bear
+        long long distance = bear_positions[i] - current_position;
+        total_time += distance;
+        
+        // Wait for T seconds to get the coin
+        total_time += T;
+        
+        // Update current position
+        current_position = bear_positions[i];
+    }
+    
+    // Move to the exit
+    total_time += E - current_position;
+    
+    std::cout << total_time << std::endl;
+    
+    return 0;
+}
+```
+
+### Explanation of the Code:
+
+- **Input Handling**: The program reads the input values from standard input. It first reads `N`, `E`, and `T`, then reads the positions of the bears into the `bear_positions` vector.
+  
+- **Time Calculation**:
+  - For each bear, the program calculates the distance from the current position to the bear's position.
+  - It adds the distance to the total time and waits for `T` seconds to collect the coin.
+  - After collecting the coin, it updates the current position to the bear's position.
+  
+- **Final Move**: After processing all bears, the program moves from the last bear's position to the exit and adds this distance to the total time.
+
+- **Output**: Finally, the program prints the total time required.
+
+This solution efficiently calculates the minimum time needed to collect all coins and reach the exit by simulating each step of the process.

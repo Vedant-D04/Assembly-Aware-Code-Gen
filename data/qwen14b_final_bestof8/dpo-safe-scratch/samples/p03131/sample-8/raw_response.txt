@@ -1,0 +1,75 @@
+To solve this problem, we need to determine the optimal sequence of operations that maximizes the number of biscuits Snuke can have after performing exactly \( K \) operations. The operations available are:
+
+1. Hit his pocket: This increases the number of biscuits by 1.
+2. Exchange \( A \) biscuits for 1 yen.
+3. Exchange 1 yen for \( B \) biscuits.
+
+Given the constraints \( 1 \leq K, A, B \leq 10^9 \), a brute-force approach would be inefficient. Instead, we can use a strategy based on mathematical reasoning to find the maximum number of biscuits.
+
+### Strategy
+
+1. **Initial Observations**:
+   - If \( A > B \), it's generally better to convert biscuits to yen and then back to biscuits because you gain more biscuits per exchange.
+   - If \( A \leq B \), it's better to just keep hitting the pocket and converting biscuits directly to yen when possible.
+
+2. **Key Insight**:
+   - To maximize biscuits, we should try to use the conversion from biscuits to yen and then back to biscuits as much as possible if \( A > B \).
+   - If \( A \leq B \), we should focus on increasing biscuits through hits and converting to yen only when necessary.
+
+3. **Optimal Strategy**:
+   - Perform as many hit operations as possible initially.
+   - Convert biscuits to yen when the number of biscuits is a multiple of \( A \).
+   - Convert yen back to biscuits using the exchange rate \( B \).
+
+### Implementation
+
+Here's the implementation in C++17:
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    long long K, A, B;
+    cin >> K >> A >> B;
+
+    long long biscuits = 0;
+    long long yen = 0;
+
+    // If A > B, we want to maximize conversions
+    if (A > B) {
+        // First, calculate how many full cycles of A biscuits we can get
+        long long full_cycles = K / (A + 1);
+        long long remaining_operations = K % (A + 1);
+
+        // Each full cycle gives us B biscuits more than A
+        biscuits += full_cycles * B;
+
+        // Remaining operations: either hit or exchange
+        if (remaining_operations > 0) {
+            // If we have enough for one exchange, do it
+            if (biscuits >= A) {
+                biscuits -= A;
+                biscuits += B;
+                remaining_operations--;
+            }
+            // Hit the rest
+            biscuits += remaining_operations;
+        }
+    } else {
+        // If A <= B, just hit until we can exchange
+        biscuits = K;
+    }
+
+    cout << biscuits << endl;
+    return 0;
+}
+```
+
+### Explanation
+
+- **Cycle Calculation**: When \( A > B \), we calculate how many full cycles of \( A \) biscuits we can perform. Each cycle involves exchanging \( A \) biscuits for 1 yen and then exchanging that yen back for \( B \) biscuits, resulting in a net gain of \( B - A \) biscuits per cycle.
+- **Remaining Operations**: After handling full cycles, we handle any remaining operations. If we have enough biscuits to perform one exchange, we do so. Otherwise, we simply perform the remaining hit operations.
+- **Simple Case**: If \( A \leq B \), the optimal strategy is to just perform all hit operations since exchanging biscuits for yen doesn't provide a net gain.
+
+This approach ensures that we maximize the number of biscuits efficiently even with large values of \( K \), \( A \), and \( B \).

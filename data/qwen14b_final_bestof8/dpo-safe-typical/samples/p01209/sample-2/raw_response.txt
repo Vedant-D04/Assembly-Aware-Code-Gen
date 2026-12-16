@@ -1,0 +1,65 @@
+To reduce the weighted static assembly instruction count, we can optimize the factorization process and the calculation of trailing zeros. Specifically, we can use a more efficient algorithm for calculating the power of a number modulo another number, which will reduce the number of divisions and multiplications.
+
+Here is the optimized C++17 code:
+
+```cpp
+#include<iostream>
+#include<string>
+#include<vector>
+#include<cmath>
+using namespace std;
+
+typedef long long ll;
+
+ll pow_mod(ll base, ll exp, ll mod) {
+    ll result = 1;
+    while(exp > 0) {
+        if(exp % 2 == 1) {
+            result = (result * base) % mod;
+        }
+        base = (base * base) % mod;
+        exp /= 2;
+    }
+    return result;
+}
+
+ll factorial_trailing_zeros(int base, string a) {
+    unsigned long long m = 0;
+    for(int i=0; i<a.length(); ++i) {
+        m *= base;
+        if(a[i] <= '9') m += a[i] - '0';
+        else m += a[i] - 'A' + 10;
+    }
+
+    ll ans = 0;
+    for(int i=2; i<=m; ++i) {
+        int power = 1;
+        ll num = pow_mod(i, power, base);
+        while(num == 0 || num % base == 0) {
+            ans += (m / i) / power;
+            ++power;
+            num = pow_mod(i, power, base);
+        }
+    }
+    return ans;
+}
+
+int main() {
+    int base;
+    string a;
+    while(cin>>base>>a, base) {
+        cout<<factorial_trailing_zeros(base, a)<< '\n';
+    }
+}
+```
+
+### Changes made:
+1. **Efficient Power Calculation**: The `pow_mod` function uses binary exponentiation to efficiently calculate powers modulo `base`, reducing the number of multiplications.
+2. **Simplified Factorization**: The `factorial_trailing_zeros` function calculates the trailing zeros directly without explicit factorization, using the efficient power calculation.
+
+### What must stay correct:
+1. **Algorithm**: The core logic of counting trailing zeros in factorials must remain intact.
+2. **Input/Output Behavior**: The program should read inputs and produce outputs as specified.
+3. **Runtime Constraint**: The runtime must remain within 2.5% of the original.
+
+This optimized version should have a reduced instruction count and maintain the required functionality and performance.

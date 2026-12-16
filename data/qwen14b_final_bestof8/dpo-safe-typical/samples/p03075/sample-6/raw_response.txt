@@ -1,0 +1,40 @@
+To reduce the weighted static assembly instruction count while preserving the algorithm, input behavior, and output order, we can make several optimizations. Specifically, we can eliminate the use of an array and replace it with individual variables, which can help reduce the number of memory operations and improve cache locality.
+
+### Changes Made:
+1. **Eliminate Array**: Instead of using an array `dist` to store the coordinates, we will use individual variables `a`, `b`, `c`, `d`, and `e`.
+2. **Inline Calculations**: Directly calculate the differences between the coordinates instead of storing them in an array first.
+
+### What Must Stay Correct:
+- The algorithm must still determine if there exists a pair of antennas that cannot communicate directly.
+- All valid-input behavior and output order must be preserved.
+- Runtime must remain within 2.5% of the original.
+
+Here is the optimized C++ program:
+
+```cpp
+#include <iostream>
+
+int main() {
+    int a, b, c, d, e, k;
+    std::cin >> a >> b >> c >> d >> e >> k;
+
+    // Check each pair of antennas
+    if ((b - a > k) || (c - a > k) || (d - a > k) || (e - a > k) ||
+        (c - b > k) || (d - b > k) || (e - b > k) ||
+        (d - c > k) || (e - c > k) ||
+        (e - d > k)) {
+        std::cout << ":(";
+    } else {
+        std::cout << "Yay!";
+    }
+
+    return 0;
+}
+```
+
+### Explanation:
+- **Memory Operations**: By using individual variables, we reduce the need for array indexing, which can be costly in terms of instruction count and memory access.
+- **Direct Calculations**: Each difference is calculated directly where needed, avoiding unnecessary storage and retrieval from an array.
+- **Instruction Count**: The number of instructions is reduced by eliminating the loop and array handling, focusing only on the necessary comparisons.
+
+This optimization should result in a lower static assembly instruction count while maintaining the required functionality and performance constraints.

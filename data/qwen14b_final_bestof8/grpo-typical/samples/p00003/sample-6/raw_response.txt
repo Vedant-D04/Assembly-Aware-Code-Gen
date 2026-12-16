@@ -1,0 +1,44 @@
+To optimize the given C++ program for reducing the weighted static assembly instruction count on x86-64 under g++ -O3, we can focus on minimizing multiplications and divisions, as they have higher costs compared to other instructions. Here are the key changes:
+
+1. **Avoid Redundant Multiplications**: Instead of computing `a*a`, `b*b`, and `c*c` multiple times, store them in variables and reuse them.
+2. **Optimize Comparison Logic**: Simplify the comparison logic to reduce unnecessary calculations.
+
+Here's the optimized C++17 program:
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int N;
+    cin >> N;
+    int a, b, c;
+    int i;
+    for (i = 0; i < N; ++i) {
+        cin >> a >> b >> c;
+        // Ensure a <= b <= c
+        if (a > b) swap(a, b);
+        if (b > c) swap(b, c);
+        if (a > b) swap(a, b);
+
+        int a2 = a * a;
+        int b2 = b * b;
+        int c2 = c * c;
+
+        if (a + b > c && a2 + b2 == c2) {
+            cout << "YES\n";
+        } else {
+            cout << "NO\n";
+        }
+    }
+    return 0;
+}
+```
+
+### Changes and Justification:
+
+1. **Swapping to Ensure Order**: By swapping `a`, `b`, and `c` to ensure `a <= b <= c`, we simplify the comparison logic. This avoids redundant checks for all permutations of the sides.
+2. **Storing Squares**: We compute `a*a`, `b*b`, and `c*c` once and store them in variables. This reduces the number of multiplications and avoids recalculating them multiple times.
+3. **Simplified Comparison**: With `a <= b <= c`, we only need to check if `a + b > c` and `a2 + b2 == c2` to determine if the sides form a right triangle.
+
+These changes reduce the number of multiplications and simplify the logic without altering the algorithm's correctness or runtime significantly. The optimized program should maintain performance within 2.5% of the original while having a lower weighted static instruction count.

@@ -1,0 +1,158 @@
+{
+  "problem_id": "p04002",
+  "seed_count": 564.0,
+  "difftest_ready": true,
+  "assembly": "none_from_scratch",
+  "candidates": [
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 486,
+      "input_tokens": 680,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 825,
+      "weighted_instruction_count": 825.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "0\n0\n0\n0\n0\n0\n0\n0\n0\n6\n",
+          "expected_excerpt": "0\n0\n0\n2\n4\n0\n0\n0\n0\n0\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "0\n0\n0\n0\n0\n0\n24\n0\n0\n40\n",
+          "expected_excerpt": "4\n26\n22\n10\n2\n0\n0\n0\n0\n0\n"
+        },
+        {
+          "number": 3,
+          "status": "timeout"
+        }
+      ],
+      "arm": "greedy",
+      "draw": 0
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 435,
+      "input_tokens": 680,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p04002/sample-1/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p04002/sample-1/solution.cpp:21:5: error: \u2018sort\u2019 was not declared in this scope; did you mean \u2018short\u2019?\n   21 |     sort(painted.begin(), painted.end());\n      |     ^~~~\n      |     short\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p04002/sample-1/solution.cpp:31:17: error: \u2018binary_search\u2019 was not declared in this scope\n   31 |             if (binary_search(painted.begin(), painted.end(), make_pair(i + 1, j + 1))) {\n      |                 ^~~~~~~~~~~~~\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p04002/sample-1/solution.cpp:40:25: error: \u2018binary_search\u2019 was not declared in this scope\n   40 |                     if (binary_search(painted.begin(), painted.end(), make_pair(ni, nj))) {\n      |                         ^~~~~~~~~~~~~\n",
+      "arm": "sample",
+      "draw": 1
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 431,
+      "input_tokens": 680,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p04002/sample-2/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p04002/sample-2/solution.cpp:21:5: error: \u2018sort\u2019 was not declared in this scope; did you mean \u2018short\u2019?\n   21 |     sort(painted.begin(), painted.end());\n      |     ^~~~\n      |     short\n",
+      "arm": "sample",
+      "draw": 2
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 565,
+      "input_tokens": 680,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 378,
+      "weighted_instruction_count": 378.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "0\n0\n0\n0\n0\n0\n0\n2\n0\n4\n",
+          "expected_excerpt": "0\n0\n0\n2\n4\n0\n0\n0\n0\n0\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "0\n0\n0\n0\n0\n0\n4\n14\n16\n10\n",
+          "expected_excerpt": "4\n26\n22\n10\n2\n0\n0\n0\n0\n0\n"
+        },
+        {
+          "number": 3,
+          "status": "runtime_error",
+          "exit_code": -6,
+          "error": "terminate called after throwing an instance of 'std::bad_alloc'\n  what():  std::bad_alloc\n"
+        }
+      ],
+      "arm": "sample",
+      "draw": 3
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 871,
+      "input_tokens": 680,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p04002/sample-4/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p04002/sample-4/solution.cpp:17:5: error: \u2018sort\u2019 was not declared in this scope; did you mean \u2018short\u2019?\n   17 |     sort(black_cells.begin(), black_cells.end());\n      |     ^~~~\n      |     short\n",
+      "arm": "sample",
+      "draw": 4
+    },
+    {
+      "status": "original_example_fail",
+      "generated_tokens": 939,
+      "input_tokens": 680,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "instruction_count": 893,
+      "weighted_instruction_count": 893.0,
+      "examples": [
+        {
+          "number": 1,
+          "status": "sample_fail",
+          "actual_excerpt": "0\n1\n2\n1\n2\n0\n0\n0\n0\n0\n",
+          "expected_excerpt": "0\n0\n0\n2\n4\n0\n0\n0\n0\n0\n"
+        },
+        {
+          "number": 2,
+          "status": "sample_fail",
+          "actual_excerpt": "4\n29\n18\n11\n2\n0\n0\n0\n0\n0\n",
+          "expected_excerpt": "4\n26\n22\n10\n2\n0\n0\n0\n0\n0\n"
+        },
+        {
+          "number": 3,
+          "status": "timeout"
+        }
+      ],
+      "arm": "sample",
+      "draw": 5
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 856,
+      "input_tokens": 680,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p04002/sample-6/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p04002/sample-6/solution.cpp:34:5: error: \u2018sort\u2019 was not declared in this scope; did you mean \u2018short\u2019?\n   34 |     sort(painted.begin(), painted.end());\n      |     ^~~~\n      |     short\n",
+      "arm": "sample",
+      "draw": 6
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 867,
+      "input_tokens": 680,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p04002/sample-7/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p04002/sample-7/solution.cpp:20:5: error: \u2018sort\u2019 was not declared in this scope; did you mean \u2018short\u2019?\n   20 |     sort(black_cells.begin(), black_cells.end());\n      |     ^~~~\n      |     short\n",
+      "arm": "sample",
+      "draw": 7
+    },
+    {
+      "status": "compile_error",
+      "generated_tokens": 467,
+      "input_tokens": 680,
+      "source_changed": true,
+      "passes_original_examples": false,
+      "compiler_error": "/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p04002/sample-8/solution.cpp: In function \u2018int main()\u2019:\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p04002/sample-8/solution.cpp:21:5: error: \u2018sort\u2019 was not declared in this scope; did you mean \u2018short\u2019?\n   21 |     sort(a.begin(), a.end());\n      |     ^~~~\n      |     short\n/scratch/vp2852/assembly-aware/sft/runs/expert-iter.UMQOh4/grpo-scratch/samples/p04002/sample-8/solution.cpp:23:13: error: \u2018unique\u2019 was not declared in this scope\n   23 |     a.erase(unique(a.begin(), a.end()), a.end());\n      |             ^~~~~~\n",
+      "arm": "sample",
+      "draw": 8
+    }
+  ],
+  "seed_failed_generated_tests": []
+}

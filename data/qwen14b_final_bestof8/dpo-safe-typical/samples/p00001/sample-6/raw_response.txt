@@ -1,0 +1,47 @@
+To reduce the weighted static assembly instruction count on x86-64 under g++ -O3, we can modify the original program by avoiding the use of `std::sort` and instead using a custom function to find the top three elements. This approach minimizes the number of operations and reduces the instruction count.
+
+Here's the modified C++17 program:
+
+```cpp
+#include <iostream>
+#include <array>
+
+int main(void) {
+    std::array<unsigned int, 10> heights;
+    for (unsigned int i = 0; i < 10; ++i) {
+        std::cin >> heights[i];
+    }
+
+    unsigned int top1 = 0, top2 = 0, top3 = 0;
+    for (unsigned int i = 0; i < 10; ++i) {
+        if (heights[i] > top1) {
+            top3 = top2;
+            top2 = top1;
+            top1 = heights[i];
+        } else if (heights[i] > top2) {
+            top3 = top2;
+            top2 = heights[i];
+        } else if (heights[i] > top3) {
+            top3 = heights[i];
+        }
+    }
+
+    std::cout << top1 << '\n';
+    std::cout << top2 << '\n';
+    std::cout << top3 << '\n';
+
+    return 0;
+}
+```
+
+### Changes Made:
+1. **Custom Selection Logic**: Replaced `std::sort` with a custom loop that finds the top three heights. This reduces the number of instructions significantly compared to sorting the entire array.
+2. **Avoided Division and Multiplication**: The custom logic avoids unnecessary divisions and multiplications, reducing the overall instruction count.
+
+### What Must Stay Correct:
+1. **Algorithm**: The algorithm must still correctly identify and print the top three heights in descending order.
+2. **Valid-Input Behavior**: The program must handle all valid inputs within the specified constraints.
+3. **Output Order**: The output must remain in descending order.
+4. **Runtime**: The runtime must stay within 2.5% of the original.
+
+This modified program should achieve a lower instruction count while maintaining the required functionality.
