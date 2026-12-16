@@ -1,0 +1,46 @@
+```cpp
+#include <iostream>
+using namespace std;
+
+const int MOD = 1000000007;
+
+long long factorial(int n) {
+    if (n == 0 || n == 1)
+        return 1;
+    long long result = 1;
+    for (int i = 2; i <= n; ++i)
+        result = (result * i) % MOD;
+    return result;
+}
+
+long long combination(long long n, long long k) {
+    if (k > n - k)
+        k = n - k;
+    long long result = 1;
+    for (int i = 1; i <= k; ++i)
+        result = (result * (n - i + 1)) % MOD;
+    result = (result * factorial(k)) % MOD;
+    return result;
+}
+
+int main() {
+    int N, T;
+    cin >> N >> T;
+    
+    vector<int> difficulties(N);
+    for (int i = 0; i < N; ++i)
+        cin >> difficulties[i];
+    
+    long long totalWays = 1;
+    for (int i = 0; i < N; ++i) {
+        long long waysToPlay = combination(i + 1, T);
+        totalWays = (totalWays * waysToPlay) % MOD;
+    }
+    
+    cout << totalWays << endl;
+    
+    return 0;
+}
+```
+
+This C++ program calculates the number of ways to play all the stages at once while adhering to the given constraints. It uses combinatorial mathematics to determine the number of valid sequences of stages that meet the rabbit's criteria. The `factorial` function computes the factorial of a number, and the `combination` function computes the binomial coefficient, which is used to calculate the number of ways to choose a subset of stages from a larger set. The main function reads the input, calculates the total number of ways using dynamic programming, and prints the result modulo 1,000,000,007.

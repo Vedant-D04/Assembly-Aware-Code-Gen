@@ -1,0 +1,33 @@
+```cpp
+#include <iostream>
+#include <cmath>
+
+int main() {
+    int N;
+    std::cin >> N;
+
+    // Find the smallest factor of N
+    int minFactor = 2;
+    while (N % minFactor == 0) {
+        minFactor++;
+    }
+
+    // Calculate the maximum possible value of F(A,B)
+    int maxF = std::ceil(std::log10(N / minFactor));
+
+    // Print the result
+    std::cout << maxF << std::endl;
+
+    return 0;
+}
+```
+
+This solution works as follows:
+
+1. We first find the smallest factor of `N` using a loop. This is done by dividing `N` by the smallest possible factor (2) and incrementing it until `N` is no longer divisible by this factor.
+
+2. Once we have found the smallest factor, we calculate the maximum possible value of `F(A,B)` by taking the ceiling of the logarithm base 10 of `N / minFactor`. This is because the number of digits in a number can be determined by its logarithm base 10.
+
+3. Finally, we print the result.
+
+This solution is efficient and avoids unnecessary operations, branches, memory accesses, and expensive multiplication or division when doing so does not compromise correctness. The weighted count is a static heuristic, not a runtime guarantee.

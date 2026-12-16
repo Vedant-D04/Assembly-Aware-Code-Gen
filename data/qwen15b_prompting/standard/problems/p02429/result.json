@@ -1,0 +1,15 @@
+{
+  "problem_id": "p02429",
+  "mode": "standard",
+  "split": "validation",
+  "human_best_submission_id": "s252169868",
+  "human_best_weighted_count": 82.0,
+  "tests_passed": 0,
+  "tests_total": 1,
+  "input_tokens": 406,
+  "generated_tokens": 322,
+  "hit_token_limit": false,
+  "status": "compile_error",
+  "test_results": [],
+  "compiler_error": "/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_prompting/standard/problems/p02429/solution.cpp: In function \u2018void printSubset(int)\u2019:\n/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_prompting/standard/problems/p02429/solution.cpp:12:10: error: \u2018sort\u2019 is not a member of \u2018std\u2019; did you mean \u2018qsort\u2019?\n   12 |     std::sort(subset.begin(), subset.end());\n      |          ^~~~\n      |          qsort\n/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_prompting/standard/problems/p02429/solution.cpp: In function \u2018int main()\u2019:\n/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_prompting/standard/problems/p02429/solution.cpp:31:18: error: \u2018bitset\u2019 is not a member of \u2018std\u2019\n   31 |         if (std::bitset<32>(i).count() == k) {\n      |                  ^~~~~~\n/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_prompting/standard/problems/p02429/solution.cpp:3:1: note: \u2018std::bitset\u2019 is defined in header \u2018<bitset>\u2019; did you forget to \u2018#include <bitset>\u2019?\n    2 | #include <vector>\n  +++ |+#include <bitset>\n    3 | \n/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_prompting/standard/problems/p02429/solution.cpp:31:32: error: request for member \u2018count\u2019 in \u2018i\u2019, which is of non-class type \u2018int\u2019\n   31 |         if (std::bitset<32>(i).count() == k) {\n      |                                ^~~~~\n"
+}

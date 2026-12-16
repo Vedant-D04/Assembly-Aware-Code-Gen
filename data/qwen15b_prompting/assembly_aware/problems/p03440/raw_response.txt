@@ -1,0 +1,77 @@
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+using namespace std;
+
+struct Edge {
+    int u, v;
+    long long weight;
+};
+
+bool cmp(const Edge& e1, const Edge& e2) {
+    return e1.weight < e2.weight;
+}
+
+long long find(vector<int>& parent, int x) {
+    if (parent[x] != x) {
+        parent[x] = find(parent, parent[x]);
+    }
+    return parent[x];
+}
+
+void unionSet(vector<int>& parent, int x, int y) {
+    int rootX = find(parent, x);
+    int rootY = find(parent, y);
+    if (rootX != rootY) {
+        parent[rootX] = rootY;
+    }
+}
+
+int main() {
+    int n, m;
+    cin >> n >> m;
+    
+    vector<Edge> edges(m);
+    for (int i = 0; i < m; ++i) {
+        cin >> edges[i].u >> edges[i].v >> edges[i].weight;
+    }
+    
+    sort(edges.begin(), edges.end(), cmp);
+    
+    vector<int> parent(n);
+    iota(parent.begin(), parent.end(), 0);
+    
+    long long totalCost = 0;
+    bool isConnected = true;
+    
+    for (const auto& edge : edges) {
+        if (find(parent, edge.u) == find(parent, edge.v)) {
+            isConnected = false;
+            break;
+        }
+        unionSet(parent, edge.u, edge.v);
+        totalCost += edge.weight;
+    }
+    
+    if (!isConnected) {
+        cout << "Impossible" << endl;
+    } else {
+        cout << totalCost << endl;
+    }
+    
+    return 0;
+}
+```
+
+### Explanation:
+1. **Edge Structure**: We define an `Edge` struct to store the endpoints and weight of each edge.
+2. **Sorting Edges**: We sort the edges based on their weights in ascending order.
+3. **Disjoint Set Union (DSU)**: We use a disjoint set union (DSU) to keep track of connected components.
+4. **Finding Root**: The `find` function finds the root of a node using path compression.
+5. **Union Operation**: The `unionSet` function merges two sets by making one root point to the other.
+6. **Main Loop**: We iterate through the sorted edges and attempt to merge them. If merging fails (i.e., the same component is formed), we mark the graph as not connected and break out of the loop.
+7. **Result**: If the graph is connected after processing all edges, we print the total cost; otherwise, we print "Impossible".
+
+This approach ensures that we efficiently find the minimum cost to connect the forest while avoiding unnecessary operations.

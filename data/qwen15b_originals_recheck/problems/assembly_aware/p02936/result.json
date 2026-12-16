@@ -1,0 +1,19 @@
+{
+  "method": "assembly_aware",
+  "problem_id": "p02936",
+  "historical_status": "compile_error",
+  "tokens": {
+    "input_tokens": 825,
+    "generated_tokens": 517,
+    "model_calls": 1,
+    "skipped_prompt_tokens": 0
+  },
+  "human": {
+    "submission_id": "s509169877",
+    "weighted_count": 253.0
+  },
+  "source_sha256": "ec6dd279d6c1dac080ea95e05101f54f2464101ef5498a634326eddd8dea13d5",
+  "historical_result_sha256": "b406562e585ee153d5c34b7ac4cf3547a18d74530f87a63860bc37e6294f3ae2",
+  "status": "compile_error",
+  "compiler_error": "/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_prompting/assembly_aware/problems/p02936/solution.cpp: In function \u2018void dfs(Node*, int, int&)\u2019:\n/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_prompting/assembly_aware/problems/p02936/solution.cpp:23:19: error: ISO C++ forbids comparison between pointer and integer [-fpermissive]\n   23 |         if (child != parent) {\n      |             ~~~~~~^~~~~~~~~\n/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_prompting/assembly_aware/problems/p02936/solution.cpp: In function \u2018void updateCounter(Node*, int, int)\u2019:\n/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_prompting/assembly_aware/problems/p02936/solution.cpp:33:19: error: ISO C++ forbids comparison between pointer and integer [-fpermissive]\n   33 |         if (child != parent) {\n      |             ~~~~~~^~~~~~~~~\n/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_prompting/assembly_aware/problems/p02936/solution.cpp: In function \u2018int main()\u2019:\n/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_prompting/assembly_aware/problems/p02936/solution.cpp:57:32: error: \u2018struct Node\u2019 has no member named \u2018parent\u2019\n   57 |         root->children[a - 1]->parent = root;\n      |                                ^~~~~~\n/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_prompting/assembly_aware/problems/p02936/solution.cpp:58:32: error: \u2018struct Node\u2019 has no member named \u2018parent\u2019\n   58 |         root->children[b - 1]->parent = root;\n      |                                ^~~~~~\n/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_prompting/assembly_aware/problems/p02936/solution.cpp:68:5: error: \u2018deleteTree\u2019 was not declared in this scope\n   68 |     deleteTree(root);\n      |     ^~~~~~~~~~\n"
+}

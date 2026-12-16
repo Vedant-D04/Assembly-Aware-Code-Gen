@@ -1,0 +1,26 @@
+```cpp
+#include <iostream>
+#include <string>
+
+int main() {
+    std::string s;
+    std::cin >> s;
+
+    int max_length = 0;
+    for (size_t i = 0; i < s.length(); ++i) {
+        if (s[i] == 'A' || s[i] == 'C' || s[i] == 'G' || s[i] == 'T') {
+            size_t j = i;
+            while (j < s.length() && (s[j] == 'A' || s[j] == 'C' || s[j] == 'G' || s[j] == 'T')) {
+                ++j;
+            }
+            max_length = std::max(max_length, j - i);
+        }
+    }
+
+    std::cout << max_length << std::endl;
+
+    return 0;
+}
+```
+
+This solution iterates through each character in the string `s` and checks if it is an ACGT character. If it is, it then expands the window to find the longest possible ACGT substring starting from that character. It keeps track of the maximum length found during this process. Finally, it prints the maximum length. This approach ensures that we efficiently find the longest ACGT substring without unnecessary operations.

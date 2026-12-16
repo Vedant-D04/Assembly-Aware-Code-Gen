@@ -1,0 +1,19 @@
+{
+  "method": "iterative",
+  "problem_id": "p02936",
+  "historical_status": "compile_error",
+  "tokens": {
+    "input_tokens": 5533,
+    "generated_tokens": 2031,
+    "model_calls": 4,
+    "skipped_prompt_tokens": 0
+  },
+  "human": {
+    "submission_id": "s509169877",
+    "weighted_count": 253.0
+  },
+  "source_sha256": "49aafa8d5cf9dc3abc9cef539118d82370c9b31a6fdad32c6520ce4e868b27e1",
+  "historical_result_sha256": "7a0f688af01d613afede3c3d572aa8a03bb333710f0d5e8537696ab3c1ff7d0f",
+  "status": "compile_error",
+  "compiler_error": "/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_iterative/problems/p02936/final/solution.cpp: In function \u2018void dfs(Node*, int)\u2019:\n/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_iterative/problems/p02936/final/solution.cpp:16:16: error: invalid conversion from \u2018__gnu_cxx::__alloc_traits<std::allocator<int>, int>::value_type\u2019 {aka \u2018int\u2019} to \u2018Node*\u2019 [-fpermissive]\n   16 |             dfs(node->children[child], node->val);\n      |             ~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n      |                |\n      |                __gnu_cxx::__alloc_traits<std::allocator<int>, int>::value_type {aka int}\n/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_iterative/problems/p02936/final/solution.cpp:12:16: note:   initializing argument 1 of \u2018void dfs(Node*, int)\u2019\n   12 | void dfs(Node* node, int parent) {\n      |          ~~~~~~^~~~\n/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_iterative/problems/p02936/final/solution.cpp:17:47: error: base operand of \u2018->\u2019 is not a pointer\n   17 |             node->val += node->children[child]->val;\n      |                                               ^~\n"
+}

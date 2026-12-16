@@ -1,0 +1,29 @@
+```cpp
+#include <iostream>
+
+int main() {
+    int N, A, B;
+    std::cin >> N >> A >> B;
+
+    // Calculate the minimum fee using dynamic programming
+    int dp[N + 1];
+    dp[0] = 0; // Base case: no hours parked means no fee
+
+    for (int i = 1; i <= N; ++i) {
+        // If choosing Plan 1 is cheaper than Plan 2
+        if (A * i < B) {
+            dp[i] = A * i;
+        } else {
+            // Otherwise, choose the cheaper option
+            dp[i] = std::min(A * i, B);
+        }
+    }
+
+    // Print the minimum fee
+    std::cout << dp[N] << std::endl;
+
+    return 0;
+}
+```
+
+This solution uses dynamic programming to efficiently calculate the minimum fee for each number of hours parked up to `N`. It iterates through each hour, comparing the cost of parking under both plans and updating the minimum fee accordingly. This approach ensures that the solution is both correct and optimized for performance.

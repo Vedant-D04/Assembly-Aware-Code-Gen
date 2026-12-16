@@ -1,0 +1,29 @@
+```cpp
+#include <iostream>
+#include <unordered_set>
+
+int main() {
+    int q;
+    std::cin >> q;
+
+    std::unordered_set<int> s;
+    int current_size = 0;
+
+    for (int i = 0; i < q; ++i) {
+        int type, x;
+        std::cin >> type >> x;
+
+        if (type == 0) {
+            s.insert(x);
+            current_size++;
+            std::cout << current_size << std::endl;
+        } else {
+            std::cout << (s.find(x) != s.end()) << std::endl;
+        }
+    }
+
+    return 0;
+}
+```
+
+This solution uses an unordered set to store the elements of the set `S`. Each insert operation inserts the element into the set and increments the size of the set. Each find operation checks if the element exists in the set using the `find` method and prints the result. The use of an unordered set ensures that the insertion and lookup operations have average time complexity of O(1), which makes the overall time complexity of the program O(q).

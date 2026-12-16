@@ -1,0 +1,36 @@
+{
+  "method": "standard",
+  "problem_id": "p02261",
+  "historical_status": "incorrect",
+  "tokens": {
+    "input_tokens": 612,
+    "generated_tokens": 605,
+    "model_calls": 1,
+    "skipped_prompt_tokens": 0
+  },
+  "human": {
+    "submission_id": "s473419538",
+    "weighted_count": 160.0
+  },
+  "source_sha256": "ac5d5b99d705274586f4938aeab1ef895e829b377de6f4544e07409df705fed4",
+  "historical_result_sha256": "2486ebef22a6a3518cf7fc2aa99943d737528fd1eb1210e9dc2d657a96a92370",
+  "status": "original_example_fail",
+  "instruction_count": 365,
+  "weighted_instruction_count": 365.0,
+  "example_results": [
+    {
+      "number": 1,
+      "status": "sample_fail",
+      "actual_excerpt": "Bubble Sort: D2 C3 H4 S4 C9 \nNot stable\nSelection Sort: D2 C3 H4 S4 C9 \nNot stable\n",
+      "expected_excerpt": "D2 C3 H4 S4 C9\nStable\nD2 C3 S4 H4 C9\nNot stable\n"
+    },
+    {
+      "number": 2,
+      "status": "sample_fail",
+      "actual_excerpt": "Bubble Sort: H1 S1 \nNot stable\nSelection Sort: H1 S1 \nNot stable\n",
+      "expected_excerpt": "S1 H1\nStable\nS1 H1\nStable\n"
+    }
+  ],
+  "tests_total": 2,
+  "tests_passed": 0
+}

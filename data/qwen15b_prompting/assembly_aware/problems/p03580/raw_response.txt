@@ -1,0 +1,39 @@
+```cpp
+#include <iostream>
+#include <vector>
+
+int main() {
+    int n;
+    std::cin >> n;
+    std::string s;
+    std::cin >> s;
+
+    std::vector<int> tokens(n);
+    for (int i = 0; i < n; ++i) {
+        tokens[i] = s[i] == '1';
+    }
+
+    int ans = 0;
+    for (int i = 0; i + 2 < n; ++i) {
+        if (tokens[i] && tokens[i + 2]) {
+            ans++;
+            tokens[i] = false;
+            tokens[i + 2] = true;
+        }
+    }
+
+    std::cout << ans << std::endl;
+
+    return 0;
+}
+```
+
+This solution works as follows:
+
+1. We read the number of cells `n` and the string `s`.
+2. We create a vector `tokens` where each element is `true` if the corresponding cell contains a token and `false` otherwise.
+3. We iterate through the string and check every set of three consecutive cells.
+4. If both the first and third cells contain a token and the second cell does not, we increment the answer and update the `tokens` array accordingly.
+5. Finally, we print the answer.
+
+The time complexity of this solution is O(n), which satisfies the constraint. The space complexity is also O(n) due to the use of the `tokens` vector.

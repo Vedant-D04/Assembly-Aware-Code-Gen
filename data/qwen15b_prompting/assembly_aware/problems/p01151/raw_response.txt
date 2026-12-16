@@ -1,0 +1,57 @@
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+using namespace std;
+
+bool canConquer(const vector<int>& played, int card) {
+    int sum = accumulate(played.begin(), played.end(), 0);
+    return sum % card == 0;
+}
+
+void solve(vector<int>& cards) {
+    sort(cards.begin(), cards.end());
+    vector<vector<int>> dp(cards.size() + 1, vector<int>(cards.size() + 1));
+    
+    for (int i = 1; i <= cards.size(); ++i) {
+        for (int j = 1; j <= cards.size(); ++j) {
+            if (canConquer(dp[i - 1], cards[j])) {
+                dp[i][j] = max(dp[i - 1][j], dp[i - 1][i - 1] + cards[j]);
+            }
+        }
+    }
+    
+    if (dp[cards.size()][cards.size()] == cards.size()) {
+        cout << "Yes" << endl;
+    } else {
+        cout << "No" << endl;
+    }
+}
+
+int main() {
+    while (true) {
+        int n;
+        cin >> n;
+        if (n == 0) break;
+        
+        vector<int> cards(n);
+        for (int& card : cards) {
+            cin >> card;
+        }
+        
+        solve(cards);
+    }
+    
+    return 0;
+}
+```
+
+### Explanation:
+1. **Sorting**: We first sort the list of cards to make it easier to check for divisibility.
+2. **Dynamic Programming Table**: We use a 2D DP table `dp` where `dp[i][j]` represents the maximum length of a sequence of cards that can be formed using the first `i` cards such that the last card is `j`.
+3. **Base Case**: `dp[0][0] = 0` because we cannot form any sequence with 0 cards.
+4. **Transition**: For each card `j`, we update the DP table based on whether `j` can conquer the previous sequence. If it can, we take the maximum length of the sequence ending with `j` and add `j` to it.
+5. **Result**: Finally, we check if the maximum length of the sequence ending with the last card is equal to the total number of cards. If it is, we print "Yes"; otherwise, we print "No".
+
+This approach ensures that we find a winning strategy efficiently with a low weight static assembly instruction count.

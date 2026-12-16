@@ -1,0 +1,59 @@
+{
+  "problem_id": "p03996",
+  "human_best_submission_id": "s302250697",
+  "human_best_definition": "minimum observed weighted static instruction score, not fastest execution",
+  "human_source": "/home/vp2852/Assembly-Aware-Code-Gen/Project_CodeNet/data/p03996/C++/s302250697.cpp",
+  "llm_source": "/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_runtime_validation/iterative_adapter/problems/p03996/solution.cpp",
+  "human_source_sha256": "72a9748985c50b422ba8f6e6a4d3b97b4aa0474c55a4abc60510707dc9327fb0",
+  "llm_source_sha256": "a66c8b228437a6b3d175da64315a9ed6814d80dfc810e93bbb828492f96cf61d",
+  "human_weighted_count": 107.0,
+  "llm_weighted_count": 385.0,
+  "baseline_model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+  "baseline_precision": "bf16",
+  "compiler": "g++ (GCC) 11.5.0 20240719 (Red Hat 11.5.0-14)",
+  "target": "x86_64-redhat-linux",
+  "flags": [
+    "-std=c++17",
+    "-O3",
+    "-fno-asynchronous-unwind-tables"
+  ],
+  "cpu_affinity": 0,
+  "host": "b-10-1",
+  "platform": "Linux-5.14.0-687.24.1.el9_8.x86_64-x86_64-with-glibc2.34",
+  "repeats": 25,
+  "warmups": 3,
+  "seed": 42,
+  "test_scope": "original_native_only",
+  "failures": [],
+  "tests": [
+    {
+      "input_path": "Project_CodeNet/derived/input_output/data/p03996/input.txt",
+      "output_path": "Project_CodeNet/derived/input_output/data/p03996/output.txt",
+      "test_id": 0,
+      "input_bytes": 12,
+      "input_sha256": "099aeef5e37caf729c286c01c57b35fd679e8e3f13df64010fc44c69749d739d",
+      "output_sha256": "927580bf287560d4a26a5d6e129f91ffa9cb63031b1a8c772be6ec584e65e82b"
+    }
+  ],
+  "valid_generator_sha256": null,
+  "per_test": [
+    {
+      "test_id": 0,
+      "human_median_wall_ms": 4.299471,
+      "human_mad_wall_ms": 0.16092500000000065,
+      "human_median_child_cpu_ms": 2.242000000000008,
+      "human_mad_child_cpu_ms": 0.0740000000000185,
+      "llm_median_wall_ms": 4.355542,
+      "llm_mad_wall_ms": 0.0987499999999999,
+      "llm_median_child_cpu_ms": 2.2959999999999923,
+      "llm_mad_child_cpu_ms": 0.04799999999997828,
+      "llm_over_human_wall_ratio": 1.0130413718338838,
+      "llm_over_human_child_cpu_ratio": 1.024085637823365
+    }
+  ],
+  "human_sum_of_test_median_wall_ms": 4.299471,
+  "llm_sum_of_test_median_wall_ms": 4.355542,
+  "llm_over_human_wall_ratio": 1.0130413718338838,
+  "human_wall_reduction_vs_llm_percent": 1.2873483942985788,
+  "very_short_child_cpu_runs": false
+}

@@ -1,0 +1,37 @@
+Here's a refined version of your C++17 solution that addresses the issues mentioned:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+int main() {
+    int n;
+    std::cin >> n;
+
+    std::vector<int> weights(n);
+    for (int i = 0; i < n; ++i) {
+        std::cin >> weights[i];
+    }
+
+    // Sort the weights array
+    std::sort(weights.begin(), weights.end());
+
+    // Calculate the minimum cost using the formula for sorting
+    int min_cost = 0;
+    for (int i = 0; i < n; ++i) {
+        min_cost += weights[i] * (n - i);
+    }
+
+    std::cout << min_cost << std::endl;
+
+    return 0;
+}
+```
+
+### Key Improvements:
+1. **Sorting**: The weights are sorted before calculating the minimum cost. This ensures that each element is compared with its correct position in the sorted array.
+2. **Formula Calculation**: The minimum cost is calculated using the formula \( \sum_{i=0}^{n-1} i \cdot w_i \), which represents the sum of the positions multiplied by their corresponding values in the sorted array.
+3. **Efficiency**: Sorting the array takes O(n log n) time complexity, which is efficient for the constraints provided.
+
+This solution should correctly compute the minimum cost to sort the given integers.

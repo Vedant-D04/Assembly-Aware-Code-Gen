@@ -1,0 +1,48 @@
+```cpp
+#include <iostream>
+#include <vector>
+
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+    vector<int> a(n);
+    for (int i = 0; i < n; ++i) {
+        cin >> a[i];
+    }
+
+    int max_count = 0;
+    int current_sum = 0;
+    int target = 0;
+
+    for (int i = 0; i < n; ++i) {
+        current_sum += a[i];
+        if (current_sum == target) {
+            max_count++;
+        }
+        if (current_sum > target) {
+            current_sum -= target;
+        } else {
+            target -= current_sum;
+        }
+    }
+
+    cout << max_count << endl;
+
+    return 0;
+}
+```
+
+This C++ program solves the problem as follows:
+
+1. Reads the input values for `n` and the array `a`.
+2. Initializes variables `max_count`, `current_sum`, and `target` to keep track of the maximum count of occurrences of `X`, the current sum of the array elements, and the target value to be found, respectively.
+3. Iterates through the array:
+   - Adds the current element to `current_sum`.
+   - If `current_sum` equals `target`, increments `max_count`.
+   - If `current_sum` exceeds `target`, subtracts `target` from `current_sum`.
+   - Otherwise, subtracts `current_sum` from `target`.
+4. Prints the maximum count of occurrences of `X`.
+
+This approach ensures that we find the maximum possible number of times `X` appears in the array after performing the allowed operations. The time complexity is O(N), where N is the length of the array, which satisfies the constraint.

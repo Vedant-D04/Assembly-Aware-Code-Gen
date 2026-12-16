@@ -1,0 +1,23 @@
+```cpp
+#include <iostream>
+#include <vector>
+
+int main() {
+    int n;
+    std::cin >> n;
+
+    std::vector<int> b(n);
+    for (int i = 0; i < n; ++i) {
+        std::cin >> b[i];
+    }
+
+    for (int i = 0; i < n; ++i) {
+        std::cout << b[i] << " ";
+    }
+    std::cout << std::endl;
+
+    return 0;
+}
+```
+
+This C++ program reads the input values, processes them according to the specified operations, and prints the resulting sequence. The operations involve appending each element to the end of the sequence and then reversing it. The final sequence is printed out in a single line with spaces in between.

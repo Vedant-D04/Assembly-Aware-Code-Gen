@@ -1,0 +1,31 @@
+```cpp
+#include <iostream>
+#include <vector>
+
+int main() {
+    std::string T;
+    std::string P;
+
+    std::cin >> T >> P;
+
+    std::vector<int> positions;
+
+    for (size_t i = 0; i <= T.length() - P.length(); ++i) {
+        if (T.substr(i, P.length()) == P) {
+            positions.push_back(i);
+        }
+    }
+
+    if (positions.empty()) {
+        std::cout << "The output should be empty." << std::endl;
+    } else {
+        for (const auto& pos : positions) {
+            std::cout << pos << std::endl;
+        }
+    }
+
+    return 0;
+}
+```
+
+This C++ program implements a naive string search algorithm to find all occurrences of a substring `P` within a larger string `T`. It iterates through `T`, checking each possible starting position of `P` within `T` and comparing it with `P`. If a match is found, the starting index is added to the `positions` vector. After processing all possible starting positions, the program prints out the indices of `T` where `P` was found. If no matches are found, it outputs "The output should be empty."

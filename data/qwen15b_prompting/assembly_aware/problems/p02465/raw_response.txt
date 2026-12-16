@@ -1,0 +1,52 @@
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+int main() {
+    int n, m;
+    std::cin >> n >> m;
+
+    std::vector<int> A(n);
+    for (int i = 0; i < n; ++i) {
+        std::cin >> A[i];
+    }
+
+    std::vector<int> B(m);
+    for (int i = 0; i < m; ++i) {
+        std::cin >> B[i];
+    }
+
+    std::sort(A.begin(), A.end());
+    std::sort(B.begin(), B.end());
+
+    auto itA = A.begin();
+    auto itB = B.begin();
+
+    while (itA != A.end() && itB != B.end()) {
+        if (*itA < *itB) {
+            std::cout << *itA << '\n';
+            ++itA;
+        } else if (*itA > *itB) {
+            ++itB;
+        } else {
+            ++itA;
+            ++itB;
+        }
+    }
+
+    while (itA != A.end()) {
+        std::cout << *itA << '\n';
+        ++itA;
+    }
+
+    while (itB != B.end()) {
+        std::cout << *itB << '\n';
+        ++itB;
+    }
+
+    return 0;
+}
+```
+
+This solution first sorts both sets `A` and `B`. Then, it uses two pointers to traverse these sorted vectors simultaneously. If the current element in `A` is less than the current element in `B`, it prints the current element from `A` and moves the pointer in `A` forward. If the current element in `A` is greater than the current element in `B`, it moves the pointer in `B` forward. If the current elements are equal, it moves both pointers forward. This process continues until one of the pointers reaches the end of its respective vector. Finally, any remaining elements in either vector are printed. The solution ensures that the time complexity is O(n log n + m log m), which is efficient given the constraints.

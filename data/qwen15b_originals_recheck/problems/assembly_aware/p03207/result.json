@@ -1,0 +1,19 @@
+{
+  "method": "assembly_aware",
+  "problem_id": "p03207",
+  "historical_status": "compile_error",
+  "tokens": {
+    "input_tokens": 512,
+    "generated_tokens": 248,
+    "model_calls": 1,
+    "skipped_prompt_tokens": 0
+  },
+  "human": {
+    "submission_id": "s554564420",
+    "weighted_count": 40.0
+  },
+  "source_sha256": "7116207273d475766f7caeb484b3e562527e274c33146d9eb0db4a3bd58ea9c8",
+  "historical_result_sha256": "c536e2a15a911dbc16513d0b3b3c15a46338e8315f3137d8e546c1342201618c",
+  "status": "compile_error",
+  "compiler_error": "/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_prompting/assembly_aware/problems/p03207/solution.cpp: In function \u2018int main()\u2019:\n/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_prompting/assembly_aware/problems/p03207/solution.cpp:14:27: error: \u2018max_element\u2019 is not a member of \u2018std\u2019\n   14 |     int max_price = *std::max_element(prices.begin(), prices.end());\n      |                           ^~~~~~~~~~~\n/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_prompting/assembly_aware/problems/p03207/solution.cpp:17:45: error: \u2018accumulate\u2019 is not a member of \u2018std\u2019\n   17 |     int total_amount = max_price / 2 + std::accumulate(prices.begin(), prices.end(), 0);\n      |                                             ^~~~~~~~~~\n"
+}

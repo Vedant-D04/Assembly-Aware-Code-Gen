@@ -1,0 +1,19 @@
+{
+  "problem_id": "p03131",
+  "iteration": 1,
+  "evaluation_scope": "original_sample",
+  "input_tokens": 765,
+  "generated_tokens": 225,
+  "model_call": true,
+  "skipped_prompt_tokens": 0,
+  "accepted": false,
+  "tests_passed": 0,
+  "tests_total": 1,
+  "hit_token_limit": false,
+  "source_sha256": "643721ad8fb7c7891f74c4ad5e83cb0fb8a932b5921e966a2b37729a33a1c99d",
+  "status": "compile_error",
+  "test_results": [],
+  "compiler_error": "/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_iterative/problems/p03131/iteration_1/solution.cpp: In function \u2018int main()\u2019:\n/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_iterative/problems/p03131/iteration_1/solution.cpp:11:5: error: \u2018vector\u2019 was not declared in this scope\n   11 |     vector<long long> dp(K + 1, 0);\n      |     ^~~~~~\n/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_iterative/problems/p03131/iteration_1/solution.cpp:3:1: note: \u2018std::vector\u2019 is defined in header \u2018<vector>\u2019; did you forget to \u2018#include <vector>\u2019?\n    2 | #include <numeric>\n  +++ |+#include <vector>\n    3 | \n/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_iterative/problems/p03131/iteration_1/solution.cpp:11:12: error: expected primary-expression before \u2018long\u2019\n   11 |     vector<long long> dp(K + 1, 0);\n      |            ^~~~\n/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_iterative/problems/p03131/iteration_1/solution.cpp:12:5: error: \u2018dp\u2019 was not declared in this scope\n   12 |     dp[0] = 1; // Start with one biscuit\n      |     ^~\n",
+  "duplicate_candidate": false,
+  "acceptance_reason": "candidate_not_public_correct"
+}

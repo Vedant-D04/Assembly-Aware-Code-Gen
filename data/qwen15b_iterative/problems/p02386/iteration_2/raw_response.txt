@@ -1,0 +1,51 @@
+Here's an improved version of your C++17 solution that addresses the issues mentioned:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <unordered_set>
+
+using namespace std;
+
+bool areAllDifferent(const vector<vector<int>>& dice) {
+    unordered_set<int> faceSet;
+    
+    for (const auto& die : dice) {
+        for (int face : die) {
+            if (!faceSet.insert(face).second) {
+                return false; // Duplicate face found
+            }
+        }
+    }
+    
+    return true; // All faces are unique
+}
+
+int main() {
+    int n;
+    cin >> n;
+    
+    vector<vector<int>> dice(n);
+    
+    for (int i = 0; i < n; ++i) {
+        for (int j = 0; j < 6; ++j) {
+            cin >> dice[i][j];
+        }
+    }
+    
+    if (areAllDifferent(dice)) {
+        cout << "Yes" << endl;
+    } else {
+        cout << "No" << endl;
+    }
+    
+    return 0;
+}
+```
+
+### Key Improvements:
+1. **Use `unordered_set`**: This data structure automatically handles duplicates, making it easier to check for uniqueness.
+2. **Reduce Memory Usage**: By using `unordered_set`, we avoid the need for additional arrays or maps to keep track of face counts.
+3. **Simplify Logic**: The logic for checking for duplicates is more straightforward with `unordered_set`.
+
+This should be more efficient and correct for the given constraints.

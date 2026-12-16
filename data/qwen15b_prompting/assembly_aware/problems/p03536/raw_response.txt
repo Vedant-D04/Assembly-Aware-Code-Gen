@@ -1,0 +1,47 @@
+```cpp
+#include <iostream>
+#include <vector>
+
+int main() {
+    int n;
+    std::cin >> n;
+
+    std::vector<std::pair<int, int>> participants(n);
+    for (int i = 0; i < n; ++i) {
+        std::cin >> participants[i].first >> participants[i].second;
+    }
+
+    // Sort participants based on their height in descending order
+    std::sort(participants.begin(), participants.end(),
+               [](const auto& p1, const auto& p2) { return p1.first > p2.first; });
+
+    int maxParticipants = 0;
+    int currentHeight = 0;
+
+    for (const auto& participant : participants) {
+        if (participant.first <= currentHeight) {
+            currentHeight += participant.second;
+            maxParticipants++;
+        }
+    }
+
+    std::cout << maxParticipants << std::endl;
+
+    return 0;
+}
+```
+
+This solution works as follows:
+
+1. **Read Input**: Read the number of participants `n` and their heights and powers.
+
+2. **Sort Participants**: Sort the participants based on their height in descending order. This ensures that the tallest participants have the highest chance of adding zabuton first.
+
+3. **Initialize Variables**: Initialize `maxParticipants` to keep track of the maximum number of participants who can add zabuton and `currentHeight` to keep track of the total height of zabuton currently in the stack.
+
+4. **Iterate Through Participants**: Iterate through each participant:
+   - If the current participant's height is less than or equal to the current height of zabuton in the stack, add the participant's power to the stack and increment `maxParticipants`.
+
+5. **Output Result**: Print the value of `maxParticipants`, which represents the maximum number of participants who can add zabuton to the stack.
+
+This approach ensures that we always add the tallest possible participants first, maximizing the number of successful additions. The sorting step takes O(n log n) time, and the iteration through the participants takes O(n) time. Overall, the solution has a time complexity of O(n log n).

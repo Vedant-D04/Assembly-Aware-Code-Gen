@@ -1,0 +1,22 @@
+```cpp
+#include <iostream>
+using namespace std;
+
+int gcd(int a, int b) {
+    while (b != 0) {
+        int temp = b;
+        b = a % b;
+        a = temp;
+    }
+    return a;
+}
+
+int main() {
+    int a, b;
+    cin >> a >> b;
+    cout << gcd(a, b);
+    return 0;
+}
+```
+
+This solution uses the Euclidean algorithm to find the greatest common divisor of two numbers. The algorithm repeatedly replaces the larger number by its remainder when divided by the smaller number until the remainder is zero. At this point, the non-zero remainder is the greatest common divisor. The function `gcd` takes two integers as input and returns their GCD using this method. The main function reads two integers from the input, calls the `gcd` function, and prints the result.

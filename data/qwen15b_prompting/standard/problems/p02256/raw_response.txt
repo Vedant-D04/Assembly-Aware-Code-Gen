@@ -1,0 +1,22 @@
+```cpp
+#include <iostream>
+using namespace std;
+
+int gcd(int a, int b) {
+    while (b != 0) {
+        int temp = b;
+        b = a % b;
+        a = temp;
+    }
+    return a;
+}
+
+int main() {
+    int a, b;
+    cin >> a >> b;
+    cout << gcd(a, b) << endl;
+    return 0;
+}
+```
+
+This C++17 program defines a function `gcd` that calculates the greatest common divisor of two integers using the Euclidean algorithm. The `main` function reads two integers from the standard input, calls the `gcd` function to compute their GCD, and then prints the result. The constraints ensure that the input values are within the specified range.

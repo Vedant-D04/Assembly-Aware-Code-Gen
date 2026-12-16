@@ -1,0 +1,49 @@
+```cpp
+#include <iostream>
+#include <vector>
+
+void printSubset(int num) {
+    std::vector<int> subset;
+    while (num > 0) {
+        if (num & 1) {
+            subset.push_back(num);
+        }
+        num >>= 1;
+    }
+    std::sort(subset.begin(), subset.end());
+    for (int i = 0; i < subset.size(); ++i) {
+        std::cout << subset[i];
+        if (i < subset.size() - 1) {
+            std::cout << " ";
+        }
+    }
+    std::cout << ":" << std::endl;
+}
+
+int main() {
+    int n, k;
+    std::cin >> n >> k;
+    std::vector<int> bits(k);
+    for (int i = 0; i < k; ++i) {
+        std::cin >> bits[i];
+    }
+
+    for (int i = 0; i < (1 << n); ++i) {
+        if ((i & (1 << bits[0])) != 0) {
+            printSubset(i);
+        }
+    }
+
+    return 0;
+}
+```
+
+This solution works as follows:
+
+1. **Reading Input**: We read the size of the set `n` and the number of elements in the subset `k`, followed by the binary representation of the subset.
+
+2. **Generating Subsets**: We generate all possible subsets using bit manipulation. For each subset, we check if the first element of the subset is included by checking if the least significant bit of the current subset is set.
+
+3. **Printing Subsets**: For each subset that includes the first element, we convert it back to its decimal form, sort the elements, and print them in the required format.
+
+The solution is efficient because it uses bit manipulation to generate subsets and sorting to ensure the output is in ascending order. The use of `std::vector` for storing subsets allows for easy addition and removal of elements. The overall time complexity is O(2^n), where n is the size of the set, making it suitable for the given constraints.

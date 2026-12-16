@@ -1,0 +1,39 @@
+```cpp
+#include <iostream>
+#include <string>
+
+int main() {
+    std::string s;
+    std::cin >> s;
+
+    int n = s.length();
+    int count = 0;
+
+    // Check if the string is already a palindrome
+    bool is_palindrome = true;
+    for (int i = 0; i < n / 2; ++i) {
+        if (s[i] != s[n - i - 1]) {
+            is_palindrome = false;
+            break;
+        }
+    }
+
+    if (is_palindrome) {
+        std::cout << 0 << std::endl;
+        return 0;
+    }
+
+    // Count the number of mismatches
+    for (int i = 0; i < n / 2; ++i) {
+        if (s[i] != s[n - i - 1]) {
+            count++;
+        }
+    }
+
+    std::cout << count << std::endl;
+
+    return 0;
+}
+```
+
+This C++ program takes a string `s` as input and checks if it is already a palindrome. If not, it counts the number of mismatches between the first half and the second half of the string. The minimum number of hugs needed to make the string palindromic is then printed.

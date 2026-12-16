@@ -1,0 +1,19 @@
+{
+  "method": "assembly_aware",
+  "problem_id": "p03287",
+  "historical_status": "compile_error",
+  "tokens": {
+    "input_tokens": 685,
+    "generated_tokens": 471,
+    "model_calls": 1,
+    "skipped_prompt_tokens": 0
+  },
+  "human": {
+    "submission_id": "s525399937",
+    "weighted_count": 114.0
+  },
+  "source_sha256": "4afc302d14dc76519df14501ded9f1f03583ea7442cc9fe81f942d821a0ea795",
+  "historical_result_sha256": "98dbd55017c8e3b3ddfd9e695c3781753beb632b7141cf8efca31b73da9c1672",
+  "status": "compile_error",
+  "compiler_error": "/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_prompting/assembly_aware/problems/p03287/solution.cpp: In function \u2018int main()\u2019:\n/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_prompting/assembly_aware/problems/p03287/solution.cpp:23:5: error: \u2018unordered_map\u2019 was not declared in this scope\n   23 |     unordered_map<long long, int> freq;\n      |     ^~~~~~~~~~~~~\n/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_prompting/assembly_aware/problems/p03287/solution.cpp:4:1: note: \u2018std::unordered_map\u2019 is defined in header \u2018<unordered_map>\u2019; did you forget to \u2018#include <unordered_map>\u2019?\n    3 | #include <numeric>\n  +++ |+#include <unordered_map>\n    4 | \n/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_prompting/assembly_aware/problems/p03287/solution.cpp:23:19: error: expected primary-expression before \u2018long\u2019\n   23 |     unordered_map<long long, int> freq;\n      |                   ^~~~\n/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_prompting/assembly_aware/problems/p03287/solution.cpp:24:5: error: \u2018freq\u2019 was not declared in this scope; did you mean \u2018free\u2019?\n   24 |     freq[0] = 1; // Base case: sum 0 has one way to achieve it (empty range)\n      |     ^~~~\n      |     free\n"
+}

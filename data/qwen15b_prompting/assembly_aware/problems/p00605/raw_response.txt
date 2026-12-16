@@ -1,0 +1,41 @@
+```cpp
+#include <iostream>
+#include <vector>
+
+using namespace std;
+
+int main() {
+    int n, k;
+    while (cin >> n >> k) {
+        vector<int> fridge(k);
+        vector<vector<int>> vampire(n, vector<int>(k));
+        
+        for (int i = 0; i < k; ++i) {
+            cin >> fridge[i];
+        }
+        
+        for (int i = 0; i < n; ++i) {
+            for (int j = 0; j < k; ++j) {
+                cin >> vampire[i][j];
+            }
+        }
+        
+        bool canPrepare = true;
+        for (int i = 0; i < n && canPrepare; ++i) {
+            int totalNeeded = 0;
+            for (int j = 0; j < k; ++j) {
+                totalNeeded += vampire[i][j] * fridge[j];
+            }
+            if (totalNeeded > fridge[k-1]) {
+                canPrepare = false;
+            }
+        }
+        
+        cout << (canPrepare ? "Yes" : "No") << endl;
+    }
+    
+    return 0;
+}
+```
+
+This C++17 program reads the input data sets, processes the vampire preferences and fridge contents, and determines whether it's possible to prepare everyone's dinner using the available blood. It uses a simple linear scan approach to check if the total amount of blood needed for each vampire exceeds the available stock in the fridge. The program handles the constraints and outputs the results correctly.

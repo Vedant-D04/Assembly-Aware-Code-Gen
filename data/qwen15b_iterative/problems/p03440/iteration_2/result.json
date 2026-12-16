@@ -1,0 +1,19 @@
+{
+  "problem_id": "p03440",
+  "iteration": 2,
+  "evaluation_scope": "original_sample",
+  "input_tokens": 1245,
+  "generated_tokens": 585,
+  "model_call": true,
+  "skipped_prompt_tokens": 0,
+  "accepted": false,
+  "tests_passed": 0,
+  "tests_total": 1,
+  "hit_token_limit": false,
+  "source_sha256": "e622b6f55977a87c2b6a19a166f265ce4e67c9ae88502e595b29275ff33506c5",
+  "status": "compile_error",
+  "test_results": [],
+  "compiler_error": "In file included from /usr/include/c++/11/queue:64,\n                 from /home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_iterative/problems/p03440/iteration_2/solution.cpp:3:\n/usr/include/c++/11/bits/stl_queue.h: In instantiation of \u2018class std::priority_queue<Edge, std::vector<Edge>, bool(const Edge&, const Edge&)>\u2019:\n/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_iterative/problems/p03440/iteration_2/solution.cpp:22:61:   required from here\n/usr/include/c++/11/bits/stl_queue.h:498:18: error: data member \u2018std::priority_queue<Edge, std::vector<Edge>, bool(const Edge&, const Edge&)>::comp\u2019 invalidly declared function type\n  498 |       _Compare   comp;\n      |                  ^~~~\n/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_iterative/problems/p03440/iteration_2/solution.cpp: In function \u2018long long int minCostConnectVertices(int, std::vector<Edge>&)\u2019:\n/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_iterative/problems/p03440/iteration_2/solution.cpp:25:5: error: \u2018unordered_set\u2019 was not declared in this scope\n   25 |     unordered_set<int> visited;\n      |     ^~~~~~~~~~~~~\n/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_iterative/problems/p03440/iteration_2/solution.cpp:5:1: note: \u2018std::unordered_set\u2019 is defined in header \u2018<unordered_set>\u2019; did you forget to \u2018#include <unordered_set>\u2019?\n    4 | #include <algorithm>\n  +++ |+#include <unordered_set>\n    5 | \n/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_iterative/problems/p03440/iteration_2/solution.cpp:25:19: error: expected primary-expression before \u2018int\u2019\n   25 |     unordered_set<int> visited;\n      |                   ^~~\n/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_iterative/problems/p03440/iteration_2/solution.cpp:42:14: error: \u2018visited\u2019 was not declared in this scope\n   42 |         if (!visited.count(edge.u) && !visited.count(edge.v)) {\n      |              ^~~~~~~\n",
+  "duplicate_candidate": false,
+  "acceptance_reason": "candidate_not_public_correct"
+}

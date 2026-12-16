@@ -1,0 +1,30 @@
+```cpp
+#include <iostream>
+#include <vector>
+
+using namespace std;
+
+int main() {
+    string input;
+    while (getline(cin, input)) {
+        if (input == "#") break;
+        
+        vector<int> directions(input.begin(), input.end());
+        int violations = 0;
+        
+        // Check for natural footstep style violation
+        for (size_t i = 0; i < directions.size(); ++i) {
+            if ((directions[i] % 2 == 0 && directions[(i + 1) % directions.size()] % 2 != 0) ||
+                (directions[i] % 2 != 0 && directions[(i + 1) % directions.size()] % 2 == 0)) {
+                violations++;
+            }
+        }
+        
+        cout << violations << endl;
+    }
+    
+    return 0;
+}
+```
+
+This C++ program reads input sequences of direction arrows, checks for natural footstep style violations, and outputs the minimum number of such violations for each dataset. The program uses a straightforward approach to iterate through the sequence and compare adjacent elements to determine if they form a natural footstep style violation. The weighted count heuristic is not used in this solution as it's not necessary for this specific problem.

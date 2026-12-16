@@ -1,0 +1,49 @@
+```cpp
+#include <iostream>
+#include <vector>
+
+int main() {
+    int N, Z, W;
+    std::cin >> N >> Z >> W;
+
+    std::vector<int> cards(N);
+    for (int i = 0; i < N; ++i) {
+        std::cin >> cards[i];
+    }
+
+    // Sort the cards in ascending order
+    std::sort(cards.begin(), cards.end());
+
+    int x_score = 0, y_score = 0;
+    bool x_turn = true;
+
+    while (!cards.empty()) {
+        if (x_turn) {
+            // X's turn: Draw the smallest card
+            x_score += cards.front();
+            cards.erase(cards.begin());
+        } else {
+            // Y's turn: Draw the largest card
+            y_score += cards.back();
+            cards.pop_back();
+        }
+        x_turn = !x_turn;
+    }
+
+    std::cout << std::abs(x_score - y_score) << std::endl;
+
+    return 0;
+}
+```
+
+This C++17 program solves the problem as follows:
+
+1. Reads the input values `N`, `Z`, and `W`.
+2. Reads the `N` cards into a vector.
+3. Sorts the vector in ascending order.
+4. Initializes `x_score` and `y_score` to zero.
+5. Uses a boolean flag `x_turn` to determine whose turn it is.
+6. In each iteration, if it's X's turn, draws the smallest card (`cards.front()`), adds its value to `x_score`, and removes it from the vector.
+7. If it's Y's turn, draws the largest card (`cards.back()`), adds its value to `y_score`, and removes it from the vector.
+8. Switches the turn after each iteration.
+9. After all cards are drawn, calculates the absolute difference between `x_score` and `y_score` and prints it.

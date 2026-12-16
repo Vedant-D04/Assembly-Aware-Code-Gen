@@ -1,0 +1,43 @@
+```cpp
+#include <iostream>
+#include <vector>
+
+int main() {
+    int n;
+    std::cin >> n;
+
+    std::vector<int> a(n);
+    for (int i = 0; i < n; ++i) {
+        std::cin >> a[i];
+    }
+
+    int max_count = 0;
+    int current_sum = 0;
+    int min_sum = 0;
+
+    for (int num : a) {
+        current_sum += num;
+        if (current_sum > max_count) {
+            max_count = current_sum;
+        }
+        if (current_sum < min_sum) {
+            min_sum = current_sum;
+        }
+    }
+
+    int result = max_count - min_sum + 1;
+    std::cout << result << std::endl;
+
+    return 0;
+}
+```
+
+This solution works as follows:
+
+1. Read the input values `n` and the array `a`.
+2. Initialize variables `max_count`, `current_sum`, and `min_sum` to keep track of the maximum count of `X`, the current sum of the array, and the minimum sum of the array, respectively.
+3. Iterate through the array `a` and update `current_sum` and `min_sum` accordingly.
+4. Calculate the maximum possible count of `X` by subtracting `min_sum` from `max_count` and adding 1.
+5. Print the result.
+
+This approach ensures that we find the maximum possible count of `X` by leveraging the properties of prefix sums and the fact that the minimum sum will always be less than or equal to the maximum sum. The solution is efficient with a time complexity of O(N) and uses a constant amount of extra space.

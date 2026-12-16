@@ -1,0 +1,44 @@
+```cpp
+#include <iostream>
+#include <vector>
+#include <unordered_map>
+
+using namespace std;
+
+int main() {
+    int N, K;
+    cin >> N >> K;
+
+    vector<int> A(N);
+    for (int i = 0; i < N; ++i) {
+        cin >> A[i];
+    }
+
+    unordered_map<int, int> prefixSumCount;
+    prefixSumCount[0] = 1; // Base case: empty subsequence has a remainder of 0
+
+    long long result = 0;
+    int currentPrefixSum = 0;
+    for (int i = 0; i < N; ++i) {
+        currentPrefixSum += A[i];
+
+        int target = (currentPrefixSum % K + K) % K; // Ensure the remainder is between 0 and K-1
+        result += prefixSumCount[target];
+
+        prefixSumCount[currentPrefixSum % K]++;
+    }
+
+    cout << result << endl;
+
+    return 0;
+}
+```
+
+### Explanation:
+1. **Input Reading**: Read the number of elements `N` and the divisor `K`, followed by the array `A`.
+2. **Prefix Sum Calculation**: Use an unordered map to store the frequency of each possible prefix sum modulo `K`. Initialize the base case where the empty subsequence has a remainder of 0.
+3. **Dynamic Programming Update**: For each element in the array, update the current prefix sum and calculate the target remainder (`target = (currentPrefixSum % K + K) % K`). This ensures the remainder is within the range [0, K-1].
+4. **Result Accumulation**: Add the frequency of the target remainder to the result. This represents the number of subsequences ending at the current position that satisfy the condition.
+5. **Update Prefix Sum Count**: Increment the frequency of the current prefix sum modulo `K`.
+
+This approach ensures that we efficiently compute the required result with a time complexity of O(N) and a space complexity of O(K). The use of an unordered map allows us to achieve this with minimal overhead.

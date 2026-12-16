@@ -1,0 +1,20 @@
+```cpp
+#include <iostream>
+#include <string>
+
+int main() {
+    std::string s;
+    std::cin >> s;
+
+    if (s.length() == 2) {
+        std::cout << s << std::endl;
+    } else {
+        std::reverse(s.begin(), s.end());
+        std::cout << s << std::endl;
+    }
+
+    return 0;
+}
+```
+
+This C++ program reads a string `S` from standard input, checks its length, and prints it accordingly. If the length is 2, it prints the string as is. If the length is 3, it reverses the string using the `std::reverse` function and then prints the reversed string. The program handles all valid inputs and follows the specified constraints.

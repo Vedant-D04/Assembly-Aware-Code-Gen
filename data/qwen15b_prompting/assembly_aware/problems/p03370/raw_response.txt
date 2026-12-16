@@ -1,0 +1,42 @@
+```cpp
+#include <iostream>
+#include <vector>
+
+int main() {
+    int N, X;
+    std::cin >> N >> X;
+
+    std::vector<int> m(N);
+    for (int i = 0; i < N; ++i) {
+        std::cin >> m[i];
+    }
+
+    // Sort the doughnut weights in descending order
+    std::sort(m.begin(), m.end(), std::greater<int>());
+
+    int max_doughnuts = 0;
+    int remaining_moto = X;
+
+    for (int i = 0; i < N && remaining_moto >= m[i]; ++i) {
+        max_doughnuts++;
+        remaining_moto -= m[i];
+    }
+
+    std::cout << max_doughnuts << std::endl;
+
+    return 0;
+}
+```
+
+This solution works as follows:
+
+1. Read the number of doughnut types `N` and the total amount of Moto `X`.
+2. Read the weights of each doughnut type into a vector `m`.
+3. Sort the weights in descending order to prioritize making larger doughnuts first.
+4. Initialize a counter `max_doughnuts` to keep track of the maximum number of doughnuts that can be made.
+5. Iterate through the sorted list of doughnut weights:
+   - For each weight, check if there is enough Moto left (`remaining_moto >= m[i]`).
+   - If there is, increment the counter `max_doughnuts` and subtract the weight from `remaining_moto`.
+6. Print the final value of `max_doughnuts`.
+
+This approach ensures that we maximize the number of doughnuts while adhering to the constraints. The sorting step helps in efficiently choosing the largest doughnuts first, reducing the number of iterations needed.

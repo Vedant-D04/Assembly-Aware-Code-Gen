@@ -1,0 +1,48 @@
+```cpp
+#include <iostream>
+#include <string>
+
+int main() {
+    std::string s;
+    std::cin >> s;
+
+    int rockWins = 0;
+    int paperWins = 0;
+    int ties = 0;
+
+    for (char c : s) {
+        if (c == 'p') {
+            paperWins++;
+            if (rockWins > paperWins) {
+                rockWins--;
+                ties++;
+            }
+        } else {
+            rockWins++;
+            if (paperWins > rockWins) {
+                paperWins--;
+                ties++;
+            }
+        }
+    }
+
+    int maxScore = rockWins - paperWins + ties;
+    std::cout << maxScore << std::endl;
+
+    return 0;
+}
+```
+
+This solution works as follows:
+
+1. Initialize counters for rock wins, paper wins, and ties.
+
+2. Iterate through each character in the input string `s`.
+
+3. For each character, update the counts based on the current state of the game:
+   - If the character is 'p', increment paper wins and check if it's more than rock wins. If so, decrement rock wins and increment ties.
+   - Otherwise, increment rock wins and check if it's more than paper wins. If so, decrement paper wins and increment ties.
+
+4. Calculate the maximum possible score using the formula `rockWins - paperWins + ties`.
+
+5. Print the maximum possible score.

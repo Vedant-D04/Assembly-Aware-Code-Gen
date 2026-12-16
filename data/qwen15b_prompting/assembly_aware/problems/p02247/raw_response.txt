@@ -1,0 +1,66 @@
+```cpp
+#include <iostream>
+#include <vector>
+
+// Function to perform naive string search
+std::vector<int> naiveSearch(const std::string& text, const std::string& pattern) {
+    std::vector<int> positions;
+    int n = text.length();
+    int m = pattern.length();
+
+    // Check if the pattern is longer than the text
+    if (m > n) return positions;
+
+    // Iterate through the text
+    for (int i = 0; i <= n - m; ++i) {
+        bool match = true;
+        // Compare each character of the pattern with the corresponding character in the text
+        for (int j = 0; j < m; ++j) {
+            if (text[i + j] != pattern[j]) {
+                match = false;
+                break;
+            }
+        }
+        // If there's a match, add the starting index to the result vector
+        if (match) {
+            positions.push_back(i);
+        }
+    }
+
+    return positions;
+}
+
+// Main function
+int main() {
+    std::string text, pattern;
+    std::cin >> text >> pattern;
+
+    std::vector<int> positions = naiveSearch(text, pattern);
+
+    // Print the results
+    for (int pos : positions) {
+        std::cout << pos << " ";
+    }
+    std::cout << std::endl;
+
+    return 0;
+}
+```
+
+### Explanation:
+
+1. **Function `naiveSearch`**:
+   - This function takes two strings: `text` and `pattern`.
+   - It initializes an empty vector `positions` to store the indices where the pattern is found.
+   - It checks if the length of the pattern is greater than the length of the text. If so, it returns an empty vector since the pattern cannot be found in the text.
+   - It iterates through the text using a loop that runs from the beginning to the end minus the length of the pattern.
+   - For each position in the text, it compares the characters of the pattern with the corresponding characters in the text.
+   - If all characters match, it adds the starting index of the pattern to the `positions` vector.
+   - Finally, it returns the `positions` vector containing all the indices where the pattern is found.
+
+2. **Main Function**:
+   - Reads the text and pattern from the standard input.
+   - Calls the `naiveSearch` function to find the indices of the pattern in the text.
+   - Prints the indices of the pattern in ascending order.
+
+This solution is straightforward and efficient for small to medium-sized texts. The use of a simple loop and basic comparison ensures that the algorithm runs quickly.

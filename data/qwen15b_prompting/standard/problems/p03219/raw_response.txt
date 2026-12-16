@@ -1,0 +1,21 @@
+```cpp
+#include <iostream>
+
+int main() {
+    int X, Y;
+    std::cin >> X >> Y;
+
+    // Calculate the discounted fare for the bus trip
+    int discountedBusFare = Y / 2;
+
+    // Calculate the total fare for the round trip
+    int totalFare = X + discountedBusFare;
+
+    // Print the total fare
+    std::cout << totalFare << std::endl;
+
+    return 0;
+}
+```
+
+This C++ program takes two integers as input representing the train fare `X` and the bus fare `Y`. It calculates the discounted fare for the bus trip using the formula `Y / 2` since the bus fare is half the original fare when using the ticket. Then, it computes the total fare for the round trip by adding the train fare `X` and the discounted bus fare. Finally, it prints the total fare. The constraints ensure that the input values are within the specified range.

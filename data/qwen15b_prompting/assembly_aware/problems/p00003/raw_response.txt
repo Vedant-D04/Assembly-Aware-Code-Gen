@@ -1,0 +1,32 @@
+```cpp
+#include <iostream>
+#include <cmath>
+
+bool isRightTriangle(int a, int b, int c) {
+    // Sort the sides to ensure the largest side is last
+    std::sort(&a, &c);
+    
+    // Check the Pythagorean theorem
+    return std::pow(a, 2) + std::pow(b, 2) == std::pow(c, 2);
+}
+
+int main() {
+    int n;
+    std::cin >> n;
+
+    while (n--) {
+        int a, b, c;
+        std::cin >> a >> b >> c;
+        
+        if (isRightTriangle(a, b, c)) {
+            std::cout << "YES\n";
+        } else {
+            std::cout << "NO\n";
+        }
+    }
+
+    return 0;
+}
+```
+
+This solution uses the `std::sort` function to sort the sides of the triangle in ascending order. It then checks if the square of the largest side equals the sum of the squares of the other two sides using the Pythagorean theorem. This approach ensures that the solution is efficient and avoids unnecessary operations.

@@ -1,0 +1,52 @@
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+using namespace std;
+
+bool checkConsistency(const vector<pair<int, int>>& info) {
+    sort(info.begin(), info.end());
+    
+    int left = 0;
+    int right = 0;
+    int sum = 0;
+    
+    for (const auto& p : info) {
+        if (p.first > right) {
+            return false;
+        }
+        
+        sum += p.second;
+        right = max(right, p.first + p.second);
+    }
+    
+    return sum == right;
+}
+
+int main() {
+    int n, m;
+    cin >> n >> m;
+    
+    vector<pair<int, int>> info(m);
+    for (int i = 0; i < m; ++i) {
+        cin >> info[i].first >> info[i].second >> info[i].third;
+    }
+    
+    if (checkConsistency(info)) {
+        cout << "Yes" << endl;
+    } else {
+        cout << "No" << endl;
+    }
+    
+    return 0;
+}
+```
+
+### Explanation:
+1. **Sorting**: We first sort the information based on the starting point `L_i`. This helps us efficiently determine if the intervals overlap correctly.
+2. **Tracking Sum and Right Boundary**: We maintain a running sum of the distances covered by the intervals and update the right boundary accordingly.
+3. **Checking Consistency**: For each interval `(L_i, R_i, D_i)`, we check if the current right boundary is greater than `R_i`. If it is, it means there is no way to place a person at `R_i` without violating the condition. Otherwise, we add the distance `D_i` to the sum and update the right boundary.
+4. **Final Check**: After processing all intervals, if the total sum equals the right boundary, it means all intervals can be placed consistently. Otherwise, they cannot.
+
+This approach ensures that we efficiently check for consistency with a low number of operations, making it suitable for the given constraints.

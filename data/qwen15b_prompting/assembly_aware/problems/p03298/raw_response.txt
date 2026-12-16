@@ -1,0 +1,38 @@
+```cpp
+#include <iostream>
+#include <vector>
+
+using namespace std;
+
+int main() {
+    int N;
+    cin >> N;
+    string S;
+    cin >> S;
+
+    vector<vector<int>> dp(1 << (2 * N), vector<int>(2, 0));
+
+    // Base case: when N = 0, there's only one way to paint the string
+    if (N == 0) {
+        dp[0][0] = 1; // All characters are blue
+        dp[0][1] = 1; // All characters are red
+        return 0;
+    }
+
+    // Fill the DP table
+    for (int i = 1; i <= N; ++i) {
+        for (int j = 0; j < 2; ++j) {
+            for (int k = 0; k < 2; ++k) {
+                if (S[i - 1] == 'a' + j && S[N + i - 1] == 'a' + k) {
+                    dp[(1 << i)][j] += dp[(1 << (i - 1))][k];
+                }
+            }
+        }
+    }
+
+    cout << dp[(1 << N)][0] << endl;
+    return 0;
+}
+```
+
+This solution uses dynamic programming to solve the problem efficiently. The `dp` array stores the number of ways to paint the first `i` characters such that the substring from the beginning to the `i-th` character is the same as the substring from the end to the `i-th` character, considering both colors. The base case is when `N = 0`, where there's only one way to paint the string (all characters are blue). For each subsequent character, we update the `dp` array based on whether the current character matches the corresponding character in the reverse order. Finally, the result is printed out.

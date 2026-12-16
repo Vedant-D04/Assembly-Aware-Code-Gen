@@ -1,0 +1,62 @@
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+using namespace std;
+
+int main() {
+    int N;
+    cin >> N;
+    
+    vector<int> A(N), B(N), C(N);
+    for (int i = 0; i < N; ++i) {
+        cin >> A[i] >> B[i] >> C[i];
+    }
+    
+    // Sort the arrays to make it easier to find combinations
+    sort(A.begin(), A.end());
+    sort(B.begin(), B.end());
+    sort(C.begin(), C.end());
+    
+    long long ans = 0;
+    
+    // Iterate through all possible combinations of upper, middle, and lower parts
+    for (int i = 0; i < N; ++i) {
+        for (int j = i + 1; j < N; ++j) {
+            if (B[j] <= A[i]) continue;
+            for (int k = j + 1; k < N; ++k) {
+                if (C[k] <= B[j]) continue;
+                ans += 1;
+            }
+        }
+    }
+    
+    cout << ans << endl;
+    
+    return 0;
+}
+```
+
+This solution works as follows:
+
+1. Read the input values for `N`, `A`, `B`, and `C`.
+
+2. Sort the arrays `A`, `B`, and `C` to facilitate finding valid combinations.
+
+3. Initialize a variable `ans` to keep track of the number of different altars.
+
+4. Use nested loops to iterate through all possible combinations of the three parts:
+   - Outer loop iterates over the first part (`i`).
+   - Inner loop iterates over the second part (`j`) starting from `i+1`.
+   - Third inner loop iterates over the third part (`k`) starting from `j+1`.
+
+5. Check if the current combination satisfies the conditions:
+   - `B[j] > A[i]`
+   - `C[k] > B[j]`
+
+6. If the condition is satisfied, increment the `ans` counter.
+
+7. After iterating through all possible combinations, print the value of `ans`.
+
+This approach ensures that we efficiently count the number of valid altars using a simple nested loop and sorting. The time complexity is O(N^3), which is acceptable given the constraints.

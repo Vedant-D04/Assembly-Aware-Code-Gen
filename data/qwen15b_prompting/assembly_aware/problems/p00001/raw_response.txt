@@ -1,0 +1,25 @@
+```cpp
+#include <iostream>
+#include <vector>
+
+int main() {
+    std::vector<int> heights(10);
+    
+    // Read the heights of the mountains
+    for (int i = 0; i < 10; ++i) {
+        std::cin >> heights[i];
+    }
+    
+    // Sort the heights in descending order
+    std::sort(heights.begin(), heights.end(), std::greater<int>());
+    
+    // Print the top three mountains
+    std::cout << heights[0] << std::endl;
+    std::cout << heights[1] << std::endl;
+    std::cout << heights[2] << std::endl;
+    
+    return 0;
+}
+```
+
+This solution reads the heights of the mountains from standard input, sorts them in descending order using `std::sort` with a custom comparator, and then prints the top three mountains. The sorting operation is done in-place, resulting in a low-weighted static assembly instruction count.

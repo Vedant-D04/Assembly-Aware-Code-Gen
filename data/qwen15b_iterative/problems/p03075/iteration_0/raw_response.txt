@@ -1,0 +1,27 @@
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int a, b, c, d, e, k;
+    cin >> a >> b >> c >> d >> e >> k;
+
+    bool found = false;
+    for (int i = 0; i < 4; ++i) {
+        for (int j = i + 1; j < 5; ++j) {
+            if (abs(d[i] - d[j]) > k) {
+                found = true;
+                break;
+            }
+        }
+        if (found) break;
+    }
+
+    if (found) cout << ":" << endl;
+    else cout << "Yay!" << endl;
+
+    return 0;
+}
+```
+
+This C++ program checks each possible pair of antennas to see if their distance is greater than k. If it finds such a pair, it sets a flag `found` to true and breaks out of the inner loop. After checking all pairs, it prints either ":(" or "Yay!" based on whether any pair was found that cannot communicate directly.

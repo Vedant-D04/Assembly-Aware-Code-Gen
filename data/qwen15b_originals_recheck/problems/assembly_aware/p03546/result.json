@@ -1,0 +1,19 @@
+{
+  "method": "assembly_aware",
+  "problem_id": "p03546",
+  "historical_status": "compile_error",
+  "tokens": {
+    "input_tokens": 1493,
+    "generated_tokens": 484,
+    "model_calls": 1,
+    "skipped_prompt_tokens": 0
+  },
+  "human": {
+    "submission_id": "s218455834",
+    "weighted_count": 129.0
+  },
+  "source_sha256": "2d8d75759972a064f93a75928e33e8089472d1f1089c23ca4861feb5cd5429aa",
+  "historical_result_sha256": "768bc984a29239aa35217d1d7c5aa687b8d400316fb39fe935fe9180d2c521a3",
+  "status": "compile_error",
+  "compiler_error": "/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_prompting/assembly_aware/problems/p03546/solution.cpp: In function \u2018int main()\u2019:\n/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_prompting/assembly_aware/problems/p03546/solution.cpp:22:54: error: \u2018INT_MAX\u2019 was not declared in this scope\n   22 |     vector<vector<int>> dp(H + 1, vector<int>(W + 1, INT_MAX));\n      |                                                      ^~~~~~~\n/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_prompting/assembly_aware/problems/p03546/solution.cpp:4:1: note: \u2018INT_MAX\u2019 is defined in header \u2018<climits>\u2019; did you forget to \u2018#include <climits>\u2019?\n    3 | #include <algorithm>\n  +++ |+#include <climits>\n    4 | \n"
+}

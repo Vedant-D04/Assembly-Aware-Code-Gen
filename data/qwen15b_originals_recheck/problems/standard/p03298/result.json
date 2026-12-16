@@ -1,0 +1,19 @@
+{
+  "method": "standard",
+  "problem_id": "p03298",
+  "historical_status": "compile_error",
+  "tokens": {
+    "input_tokens": 368,
+    "generated_tokens": 507,
+    "model_calls": 1,
+    "skipped_prompt_tokens": 0
+  },
+  "human": {
+    "submission_id": "s705812487",
+    "weighted_count": 115.0
+  },
+  "source_sha256": "63fb415a4c08fc95303aa7981016019d1adb631da8b6b4374ee8fd091ec6ed25",
+  "historical_result_sha256": "db4eed6b062d868e1057796d174e861817ccb6447b0505aeb98039b26f1fb238",
+  "status": "compile_error",
+  "compiler_error": "/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_prompting/standard/problems/p03298/solution.cpp: In function \u2018int main()\u2019:\n/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_prompting/standard/problems/p03298/solution.cpp:26:69: error: no match for \u2018operator+=\u2019 (operand types are \u2018__gnu_cxx::__alloc_traits<std::allocator<std::vector<int> >, std::vector<int> >::value_type\u2019 {aka \u2018std::vector<int>\u2019} and \u2018__gnu_cxx::__alloc_traits<std::allocator<std::vector<int> >, std::vector<int> >::value_type\u2019 {aka \u2018std::vector<int>\u2019})\n   26 |                     dp[(1 << (2 * (i - 1))) | (1 << (2 * (i - 1)))] += dp[(1 << (2 * (i - 1))) ^ (1 << (2 * (i - 1)))];\n/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_prompting/standard/problems/p03298/solution.cpp:29:69: error: no match for \u2018operator+=\u2019 (operand types are \u2018__gnu_cxx::__alloc_traits<std::allocator<std::vector<int> >, std::vector<int> >::value_type\u2019 {aka \u2018std::vector<int>\u2019} and \u2018__gnu_cxx::__alloc_traits<std::allocator<std::vector<int> >, std::vector<int> >::value_type\u2019 {aka \u2018std::vector<int>\u2019})\n   29 |                     dp[(1 << (2 * (i - 1))) | (1 << (2 * (i - 1)))] += dp[(1 << (2 * (i - 1))) ^ (1 << (2 * (i - 1)))];\n"
+}

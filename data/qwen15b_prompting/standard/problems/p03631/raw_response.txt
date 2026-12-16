@@ -1,0 +1,21 @@
+```cpp
+#include <iostream>
+
+int main() {
+    int N;
+    std::cin >> N;
+
+    // Check if the number is a palindrome
+    bool isPalindrome = (N / 100 == N % 10);
+
+    if (isPalindrome) {
+        std::cout << "Yes" << std::endl;
+    } else {
+        std::cout << "No" << std::endl;
+    }
+
+    return 0;
+}
+```
+
+This program takes an integer `N` as input and checks if it is a palindrome. A palindrome is a number that reads the same backward as forward. The program first extracts the hundreds digit (`N / 100`) and the units digit (`N % 10`). If these two digits are equal, then `N` is a palindrome. Otherwise, it is not a palindrome. The result is printed to the standard output.

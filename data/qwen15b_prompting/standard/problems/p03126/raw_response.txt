@@ -1,0 +1,48 @@
+```cpp
+#include <iostream>
+#include <vector>
+#include <unordered_set>
+
+int main() {
+    int N, M;
+    std::cin >> N >> M;
+
+    std::vector<std::unordered_set<int>> food_likes(N);
+    for (int i = 0; i < N; ++i) {
+        int K;
+        std::cin >> K;
+        std::vector<int> foods(K);
+        for (int j = 0; j < K; ++j) {
+            std::cin >> foods[j];
+        }
+        food_likes[i] = std::unordered_set(foods.begin(), foods.end());
+    }
+
+    int count = 0;
+    for (int i = 0; i < M; ++i) {
+        bool found = true;
+        for (const auto& likes : food_likes) {
+            if (!likes.count(i)) {
+                found = false;
+                break;
+            }
+        }
+        if (found) {
+            ++count;
+        }
+    }
+
+    std::cout << count << std::endl;
+
+    return 0;
+}
+```
+
+This C++17 program solves the problem as follows:
+
+1. Reads the number of people `N` and the number of foods `M`.
+2. For each person, reads their preferences for the foods and stores them in an unordered set.
+3. Iterates through each food from 1 to `M`.
+4. For each food, checks if it is liked by all the people.
+5. If a food is liked by all the people, increments the count.
+6. Finally, prints the count of foods liked by all the people.

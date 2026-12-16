@@ -1,0 +1,54 @@
+```cpp
+#include <iostream>
+#include <vector>
+
+using namespace std;
+
+int main() {
+    int N, M;
+    cin >> N >> M;
+    
+    vector<vector<int>> arr(N);
+    for (int i = 0; i < N; ++i) {
+        arr[i].resize(M);
+        for (int j = 0; j < M; ++j) {
+            arr[i][j] = j + 1;
+        }
+    }
+    
+    int Q;
+    cin >> Q;
+    
+    vector<int> ops(Q);
+    for (int i = 0; i < Q; ++i) {
+        cin >> ops[i];
+    }
+    
+    bool possible = true;
+    for (int i = 0; i < Q; ++i) {
+        int idx = ops[i] - 1;
+        for (int j = 0; j < M; ++j) {
+            if (arr[idx][j] != j + 1) {
+                possible = false;
+                break;
+            }
+        }
+        if (!possible) {
+            break;
+        }
+    }
+    
+    cout << (possible ? "Yes" : "No") << endl;
+    
+    return 0;
+}
+```
+
+This solution works as follows:
+
+1. Read the number of arrays `N` and the length of each array `M`.
+2. Initialize `N` arrays with integers from 1 to `M`.
+3. Read the number of operations `Q`.
+4. Read the indices of the elements to be moved to the front for each operation.
+5. Check if it is possible to make all arrays equal by moving the elements to the front according to the operations.
+6. Print "Yes" if it is possible, otherwise print "No".

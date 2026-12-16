@@ -1,0 +1,39 @@
+```cpp
+#include <iostream>
+#include <string>
+
+int main() {
+    std::string s;
+    std::cin >> s;
+
+    int rockCount = 0;
+    int paperCount = 0;
+    int score = 0;
+
+    for (char c : s) {
+        if (c == 'g') {
+            rockCount++;
+        } else {
+            paperCount++;
+        }
+
+        // Ensure the condition (※) is satisfied
+        if (paperCount > rockCount) {
+            paperCount--;
+        }
+
+        // Calculate the score based on the current state
+        if (rockCount > paperCount) {
+            score += 1;
+        } else if (paperCount > rockCount) {
+            score -= 1;
+        }
+    }
+
+    std::cout << score << std::endl;
+
+    return 0;
+}
+```
+
+This C++17 program reads the input string `s`, simulates the game according to the given conditions, and calculates the maximum possible score for AtCoDeer. The program ensures that after each turn, the number of times TopCoDeer plays Paper does not exceed the number of times he plays Rock. It then iterates through the string, updating the counts of Rock and Paper and calculating the score accordingly. Finally, it prints the maximum possible score.

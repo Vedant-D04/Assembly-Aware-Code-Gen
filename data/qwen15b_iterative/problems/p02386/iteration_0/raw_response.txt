@@ -1,0 +1,46 @@
+```cpp
+#include <iostream>
+#include <vector>
+#include <unordered_set>
+
+using namespace std;
+
+bool areAllDifferent(const vector<vector<int>>& dice) {
+    unordered_set<int> faceCounts;
+    
+    for (const auto& die : dice) {
+        for (int face : die) {
+            if (!faceCounts.insert(face).second) {
+                return false; // Duplicate face found
+            }
+        }
+    }
+    
+    return true; // All faces are unique
+}
+
+int main() {
+    int n;
+    cin >> n;
+    
+    vector<vector<int>> dice(n);
+    
+    for (int i = 0; i < n; ++i) {
+        for (int j = 0; j < 6; ++j) {
+            cin >> dice[i][j];
+        }
+    }
+    
+    if (areAllDifferent(dice)) {
+        cout << "Yes" << endl;
+    } else {
+        cout << "No" << endl;
+    }
+    
+    return 0;
+}
+```
+
+This C++17 program defines a function `areAllDifferent` that checks if all faces of the given dices are unique. It uses an unordered set to keep track of the counts of each face. If a duplicate face is encountered, it returns `false`. Otherwise, after processing all dices, it returns `true`.
+
+The `main` function reads the number of dices and their faces from the input, then calls `areAllDifferent` to determine if the dices are all different. Finally, it prints "Yes" or "No" based on the result.

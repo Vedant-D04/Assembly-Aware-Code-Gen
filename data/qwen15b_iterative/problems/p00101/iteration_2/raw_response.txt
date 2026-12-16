@@ -1,0 +1,29 @@
+Here's an improved version of your C++17 solution:
+
+```cpp
+#include <iostream>
+#include <string>
+#include <algorithm>
+
+int main() {
+    int n;
+    std::cin >> n;
+
+    while (n--) {
+        std::string text;
+        std::getline(std::cin, text);
+
+        // Replace all occurrences of "Hoshino" with "Hoshina"
+        auto pos = text.find("Hoshino");
+        while (pos != std::string::npos) {
+            text.replace(pos, 6, "Hoshina");
+            pos = text.find("Hoshino", pos + 6);
+        }
+
+        std::cout << text << std::endl;
+    }
+
+    return 0;
+}
+```
+This solution uses `std::find` to locate the substring "Hoshino" in the string, and then uses `std::replace` to replace it with "Hoshina". This approach avoids the use of iterators and makes the code more readable and efficient.

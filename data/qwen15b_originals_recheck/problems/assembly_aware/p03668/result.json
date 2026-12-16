@@ -1,0 +1,19 @@
+{
+  "method": "assembly_aware",
+  "problem_id": "p03668",
+  "historical_status": "compile_error",
+  "tokens": {
+    "input_tokens": 547,
+    "generated_tokens": 436,
+    "model_calls": 1,
+    "skipped_prompt_tokens": 0
+  },
+  "human": {
+    "submission_id": "s141795161",
+    "weighted_count": 180.0
+  },
+  "source_sha256": "2a6a0d99faaaab426bb06c722148bcfe51c67bb87a3e54c69a228e4e163237d2",
+  "historical_result_sha256": "542bed8e984ddd69643902ed85c5031e80f60f51cb092b565b1e3ab4a42f75cc",
+  "status": "compile_error",
+  "compiler_error": "/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_prompting/assembly_aware/problems/p03668/solution.cpp: In function \u2018int main()\u2019:\n/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_prompting/assembly_aware/problems/p03668/solution.cpp:27:62: error: a function-definition is not allowed here before \u2018{\u2019 token\n   27 |     bool canRemove(int node, const vector<vector<int>>& adj) {\n      |                                                              ^\n/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_prompting/assembly_aware/problems/p03668/solution.cpp:40:14: error: \u2018canRemove\u2019 was not declared in this scope; did you mean \u2018remove\u2019?\n   40 |         if (!canRemove(edges[i].u, adj) || !canRemove(edges[i].v, adj)) {\n      |              ^~~~~~~~~\n      |              remove\n"
+}

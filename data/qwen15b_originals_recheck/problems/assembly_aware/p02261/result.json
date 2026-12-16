@@ -1,0 +1,36 @@
+{
+  "method": "assembly_aware",
+  "problem_id": "p02261",
+  "historical_status": "incorrect",
+  "tokens": {
+    "input_tokens": 677,
+    "generated_tokens": 614,
+    "model_calls": 1,
+    "skipped_prompt_tokens": 0
+  },
+  "human": {
+    "submission_id": "s473419538",
+    "weighted_count": 160.0
+  },
+  "source_sha256": "797e10b4ee0b027ddc7a4f722378d9a59f8823feecaa8bee16fdcdab36fbe6e5",
+  "historical_result_sha256": "0753ea071ce7f4df446afda098948b211383bd48b8a78b8ee95192a5526d898f",
+  "status": "original_example_fail",
+  "instruction_count": 363,
+  "weighted_instruction_count": 363.0,
+  "example_results": [
+    {
+      "number": 1,
+      "status": "sample_fail",
+      "actual_excerpt": "Bubblesort: D2 C3 H4 S4 C9 \nStable\nSelectionsort: D2 C3 H4 S4 C9 \nStable\n",
+      "expected_excerpt": "D2 C3 H4 S4 C9\nStable\nD2 C3 S4 H4 C9\nNot stable\n"
+    },
+    {
+      "number": 2,
+      "status": "sample_fail",
+      "actual_excerpt": "Bubblesort: H1 S1 \nNot stable\nSelectionsort: H1 S1 \nNot stable\n",
+      "expected_excerpt": "S1 H1\nStable\nS1 H1\nStable\n"
+    }
+  ],
+  "tests_total": 2,
+  "tests_passed": 0
+}

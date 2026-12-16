@@ -1,0 +1,24 @@
+```cpp
+#include <iostream>
+#include <string>
+
+int main() {
+    int n;
+    std::cin >> n;
+    std::string s;
+    std::cin >> s;
+
+    int count = 0;
+    for (int i = 0; i <= n - 3; ++i) {
+        if (s[i] == 'A' && s[i + 1] == 'B' && s[i + 2] == 'C') {
+            ++count;
+        }
+    }
+
+    std::cout << count << std::endl;
+
+    return 0;
+}
+```
+
+This C++ program reads the input string `S` and counts how many times the substring "ABC" appears as a contiguous subsequence within it. The constraints ensure that the input string is at most 50 characters long, and each character is an uppercase English letter. The program iterates through the string, checking every possible starting position for the substring "ABC". If a match is found, it increments the count. Finally, it prints the total count of occurrences.

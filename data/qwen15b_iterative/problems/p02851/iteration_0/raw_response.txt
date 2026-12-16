@@ -1,0 +1,44 @@
+```cpp
+#include <iostream>
+#include <vector>
+#include <unordered_map>
+
+using namespace std;
+
+int main() {
+    int N, K;
+    cin >> N >> K;
+
+    vector<int> A(N);
+    for (int i = 0; i < N; ++i) {
+        cin >> A[i];
+    }
+
+    unordered_map<int, int> prefixSumCount;
+    prefixSumCount[0] = 1; // Base case: empty subsequence has a remainder of 0
+
+    long long count = 0;
+    int currentPrefixSum = 0;
+    for (int i = 0; i < N; ++i) {
+        currentPrefixSum += A[i];
+
+        int target = (currentPrefixSum % K + K) % K; // Ensure the remainder is between 0 and K-1
+        count += prefixSumCount[target];
+
+        prefixSumCount[currentPrefixSum % K]++;
+    }
+
+    cout << count << endl;
+
+    return 0;
+}
+```
+
+This C++17 program solves the problem as follows:
+
+1. Reads the input values `N` and `K`, and then reads the sequence `A`.
+2. Uses an unordered map to keep track of the frequency of each possible remainder when the sum of a subsequence is divided by `K`.
+3. Initializes the base case where the empty subsequence has a remainder of 0.
+4. Iterates through the sequence, updating the current prefix sum and calculating the target remainder.
+5. For each prefix sum, it checks how many subsequences have a remainder equal to the target remainder and adds this count to the total count.
+6. Finally, it prints the total count of subsequences that satisfy the condition.

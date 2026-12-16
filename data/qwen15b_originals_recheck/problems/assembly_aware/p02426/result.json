@@ -1,0 +1,19 @@
+{
+  "method": "assembly_aware",
+  "problem_id": "p02426",
+  "historical_status": "compile_error",
+  "tokens": {
+    "input_tokens": 885,
+    "generated_tokens": 574,
+    "model_calls": 1,
+    "skipped_prompt_tokens": 0
+  },
+  "human": {
+    "submission_id": "s429418237",
+    "weighted_count": 169.0
+  },
+  "source_sha256": "eb83aad0f22be8182057774d730bdf020328f4abe3af5d7ce394a3d2c03c0c38",
+  "historical_result_sha256": "dff625dd0386fd3f1db838d0fae0f3a02d3bd387f3fa05f5ea379e9625c85365",
+  "status": "compile_error",
+  "compiler_error": "/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_prompting/assembly_aware/problems/p02426/solution.cpp:10:5: error: \u2018vector\u2019 was not declared in this scope\n/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_prompting/assembly_aware/problems/p02426/solution.cpp:10:21: error: expected primary-expression before \u2018>\u2019 token\n/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_prompting/assembly_aware/problems/p02426/solution.cpp:10:24: error: \u2018states\u2019 was not declared in this scope; did you mean \u2018static\u2019?\n/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_prompting/assembly_aware/problems/p02426/solution.cpp:32:68: error: invalid operands of types \u2018int\u2019 and \u2018<unresolved overloaded function type>\u2019 to binary \u2018operator<<\u2019\n/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_prompting/assembly_aware/problems/p02426/solution.cpp:3:1: note: \u2018std::vector\u2019 is defined in header \u2018<vector>\u2019; did you forget to \u2018#include <vector>\u2019?\n/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_prompting/assembly_aware/problems/p02426/solution.cpp: In function \u2018int main()\u2019:\n   10 |     vector<bitset<64>> states(n);\n      |     ^~~~~~\n    3 | \n   10 |     vector<bitset<64>> states(n);\n      |                     ^~\n   10 |     vector<bitset<64>> states(n);\n      |                        ^~~~~~\n      |                        static\n   32 |                 cout << states[i].to_ulong() & (1ULL << i) ? 1 : 0 << endl;\n      |                                                                  ~~^~~~~~~"
+}

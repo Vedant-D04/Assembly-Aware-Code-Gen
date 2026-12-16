@@ -1,0 +1,41 @@
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+using namespace std;
+
+int main() {
+    int N;
+    cin >> N;
+    
+    vector<int> A(N), B(N);
+    for (int i = 0; i < N; ++i) {
+        cin >> A[i] >> B[i];
+    }
+    
+    // Sort both arrays in ascending order
+    sort(A.begin(), A.end());
+    sort(B.begin(), B.end());
+    
+    int diff_count = 0;
+    for (int i = 0; i < N; ++i) {
+        if (A[i] != B[i]) {
+            ++diff_count;
+        }
+    }
+    
+    cout << diff_count << endl;
+    
+    return 0;
+}
+```
+
+This solution works as follows:
+
+1. Read the number of examinations `N` and the readiness values `A` and `B` for each exam.
+2. Sort both arrays `A` and `B` in ascending order.
+3. Count the number of indices where `A[i]` and `B[i]` differ.
+4. Print the count of such indices.
+
+This approach ensures that we find the minimum possible number of indices where the readiness values need to be changed to pass all the exams, while maintaining the total readiness. The sorting step helps us quickly identify the differences between the two sequences.

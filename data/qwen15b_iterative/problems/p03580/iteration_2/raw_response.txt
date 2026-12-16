@@ -1,0 +1,33 @@
+Here is a refined version of your C++17 solution with some improvements:
+
+```cpp
+#include <iostream>
+#include <vector>
+
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+    string s;
+    cin >> s;
+
+    vector<int> tokens(n);
+    for (int i = 0; i < n; ++i) {
+        tokens[i] = s[i] == '1';
+    }
+
+    int count = 0;
+    for (int i = 0; i + 2 < n; ++i) {
+        if (tokens[i] && tokens[i + 1] && !tokens[i + 2]) {
+            count++;
+        }
+    }
+
+    cout << count << endl;
+
+    return 0;
+}
+```
+
+This solution works by iterating through the string `s` and checking every set of three consecutive characters. If the first and third characters are tokens (`true`) and the second character is not a token (`false`), then we increment the count of valid operations. The time complexity of this solution is O(N), which meets the constraints.

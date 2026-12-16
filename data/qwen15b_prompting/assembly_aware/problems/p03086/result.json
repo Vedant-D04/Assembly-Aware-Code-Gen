@@ -1,0 +1,15 @@
+{
+  "problem_id": "p03086",
+  "mode": "assembly_aware",
+  "split": "validation",
+  "human_best_submission_id": "s356641244",
+  "human_best_weighted_count": 37.0,
+  "tests_passed": 0,
+  "tests_total": 1,
+  "input_tokens": 458,
+  "generated_tokens": 268,
+  "hit_token_limit": false,
+  "status": "compile_error",
+  "test_results": [],
+  "compiler_error": "/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_prompting/assembly_aware/problems/p03086/solution.cpp: In function \u2018int main()\u2019:\n/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_prompting/assembly_aware/problems/p03086/solution.cpp:15:34: error: no matching function for call to \u2018max(int&, size_t)\u2019\n   15 |             max_length = std::max(max_length, j - i);\n      |                          ~~~~~~~~^~~~~~~~~~~~~~~~~~~\nIn file included from /usr/include/c++/11/bits/char_traits.h:39,\n                 from /usr/include/c++/11/ios:40,\n                 from /usr/include/c++/11/ostream:38,\n                 from /usr/include/c++/11/iostream:39,\n                 from /home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_prompting/assembly_aware/problems/p03086/solution.cpp:1:\n/usr/include/c++/11/bits/stl_algobase.h:254:5: note: candidate: \u2018template<class _Tp> constexpr const _Tp& std::max(const _Tp&, const _Tp&)\u2019\n  254 |     max(const _Tp& __a, const _Tp& __b)\n      |     ^~~\n/usr/include/c++/11/bits/stl_algobase.h:254:5: note:   template argument deduction/substitution failed:\n/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_prompting/assembly_aware/problems/p03086/solution.cpp:15:34: note:   deduced conflicting types for parameter \u2018const _Tp\u2019 (\u2018int\u2019 and \u2018size_t\u2019 {aka \u2018long unsigned int\u2019})\n   15 |             max_length = std::max(max_length, j - i);\n      |                          ~~~~~~~~^~~~~~~~~~~~~~~~~~~\nIn file included from /usr/include/c++/11/bits/char_traits.h:39,\n                 from /usr/include/c++/11/ios:40,\n                 from /usr/include/c++/11/ostream:38,\n                 from /usr/include/c++/11/iostream:39,\n                 from /home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_prompting/assembly_aware/problems/p03086/solution.cpp:1:\n/usr/include/c++/11/bits/stl_algobase.h:300:5: note: candidate: \u2018template<class _Tp, class _Compare> constexpr const _Tp& std::max(const _Tp&, const _Tp&, _Compare)\u2019\n  300 |     max(const _Tp& __a, const _Tp& __b, _Compare __comp)\n      |     ^~~\n/usr/include/c++/11/bits/stl_algobase.h:300:5: note:   template argument deduction/substitution failed:\n/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_prompting/assembly_aware/problems/p03086/solution.cpp:15:34: note:   deduced conflicting types for parameter \u2018const _Tp\u2019 (\u2018int\u2019 and \u2018size_t\u2019 {aka \u2018long unsigned int\u2019})\n   15 |             max_length = std::max(max_length, j - i);\n      |                          ~~~~~~~~^~~~~~~~~~~~~~~~~~~\n"
+}

@@ -1,0 +1,25 @@
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    // Check if the number has three or more consecutive same digits
+    if (n >= 1000 && n <= 9999) {
+        string numStr = to_string(n);
+        for (size_t i = 0; i < numStr.length() - 2; ++i) {
+            if (numStr[i] == numStr[i + 1] && numStr[i + 1] == numStr[i + 2]) {
+                cout << "Yes" << endl;
+                return 0;
+            }
+        }
+    }
+
+    cout << "No" << endl;
+    return 0;
+}
+```
+
+This C++ program checks if a given 4-digit integer `N` has three or more consecutive same digits. It first converts the integer to a string to easily access each digit. Then, it iterates through the string to check for any sequence of three consecutive identical digits. If such a sequence is found, it prints "Yes"; otherwise, it prints "No". The constraints ensure that the input is within the specified range.

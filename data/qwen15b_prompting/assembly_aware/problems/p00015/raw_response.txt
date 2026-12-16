@@ -1,0 +1,24 @@
+```cpp
+#include <iostream>
+#include <limits>
+
+int main() {
+    int n;
+    std::cin >> n;
+
+    while (n--) {
+        long long a, b;
+        std::cin >> a >> b;
+
+        if (a > std::numeric_limits<long long>::max() || b > std::numeric_limits<long long>::max()) {
+            std::cout << "overflow" << std::endl;
+        } else {
+            std::cout << a + b << std::endl;
+        }
+    }
+
+    return 0;
+}
+```
+
+This C++17 program reads the number of datasets `N`, then processes each dataset as described. It checks if the sum of the two integers exceeds the maximum value that can be represented by a `long long` type. If it does, it prints "overflow"; otherwise, it prints the sum. The program handles large numbers efficiently using `long long` instead of `int`.

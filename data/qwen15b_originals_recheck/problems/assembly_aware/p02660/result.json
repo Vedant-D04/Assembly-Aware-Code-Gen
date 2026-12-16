@@ -1,0 +1,52 @@
+{
+  "method": "assembly_aware",
+  "problem_id": "p02660",
+  "historical_status": "incorrect",
+  "tokens": {
+    "input_tokens": 582,
+    "generated_tokens": 433,
+    "model_calls": 1,
+    "skipped_prompt_tokens": 0
+  },
+  "human": {
+    "submission_id": "s118354959",
+    "weighted_count": 75.0
+  },
+  "source_sha256": "e1945990b60bb2f1a9d8bd8d1d611d453d9e41f1a9bc30049ccef199fd756c6f",
+  "historical_result_sha256": "6e80a5f9235532c5ca910be1a3d9304ded99c75109fe4a1f0eae52f9b6b6d1a7",
+  "status": "original_example_fail",
+  "instruction_count": 310,
+  "weighted_instruction_count": 410.0,
+  "example_results": [
+    {
+      "number": 1,
+      "status": "sample_fail",
+      "actual_excerpt": "1\n",
+      "expected_excerpt": "3\n"
+    },
+    {
+      "number": 2,
+      "status": "sample_pass",
+      "wall_ms": 4.008967,
+      "child_cpu_ms": 3.0079999999994556
+    },
+    {
+      "number": 3,
+      "status": "sample_fail",
+      "actual_excerpt": "0\n",
+      "expected_excerpt": "3\n"
+    },
+    {
+      "number": 4,
+      "status": "sample_pass",
+      "wall_ms": 4.420019,
+      "child_cpu_ms": 3.488000000001712
+    },
+    {
+      "number": 5,
+      "status": "timeout"
+    }
+  ],
+  "tests_total": 5,
+  "tests_passed": 2
+}

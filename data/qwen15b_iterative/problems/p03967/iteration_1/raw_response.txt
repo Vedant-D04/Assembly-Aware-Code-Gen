@@ -1,0 +1,50 @@
+Here is an improved version of your C++17 solution. The key improvements include optimizing the logic to ensure the condition `(※)` is always satisfied and reducing the number of operations.
+
+```cpp
+#include <iostream>
+#include <string>
+
+int main() {
+    std::string s;
+    std::cin >> s;
+
+    int rockCount = 0;
+    int paperCount = 0;
+    int score = 0;
+
+    for (char c : s) {
+        if (c == 'g') {
+            rockCount++;
+        } else {
+            paperCount++;
+        }
+
+        // Ensure the condition (※) is satisfied
+        if (paperCount > rockCount) {
+            paperCount--;
+        }
+
+        // Calculate the score based on the current state
+        if (rockCount > paperCount) {
+            score += 1;
+        } else if (paperCount > rockCount) {
+            score -= 1;
+        }
+    }
+
+    std::cout << score << std::endl;
+
+    return 0;
+}
+```
+
+### Explanation:
+1. **Initialization**: We initialize `rockCount` and `paperCount` to zero and `score` to zero.
+2. **Loop through the input string**:
+   - For each character `c` in the string `s`, we increment `rockCount` if `c` is 'g' and decrement `paperCount` if `c` is 'p'.
+   - We ensure that `paperCount` never exceeds `rockCount` by decrementing `paperCount` if it does.
+3. **Calculate the score**:
+   - If `rockCount` is greater than `paperCount`, we add 1 to `score`.
+   - If `paperCount` is greater than `rockCount`, we subtract 1 from `score`.
+
+This approach ensures that the condition `(※)` is always satisfied and reduces the number of operations compared to the previous solution.

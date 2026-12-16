@@ -1,0 +1,51 @@
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+using namespace std;
+
+const int MOD = 1000000007;
+
+int main() {
+    int n, k;
+    cin >> n >> k;
+    vector<int> a(n);
+    for (int i = 0; i < n; ++i) {
+        cin >> a[i];
+    }
+
+    // Sort the array to facilitate pattern matching
+    sort(a.begin(), a.end());
+
+    // Calculate the prefix XORs
+    vector<int> prefix_xor(n + 1, 0);
+    for (int i = 1; i <= n; ++i) {
+        prefix_xor[i] = prefix_xor[i - 1] ^ a[i - 1];
+    }
+
+    // Count the number of valid sequences
+    long long ans = 0;
+    for (int i = 0; i < n; ++i) {
+        int target = prefix_xor[n] ^ prefix_xor[i];
+        if (target == k) {
+            ans += 1;
+        }
+    }
+
+    // Print the result modulo MOD
+    cout << ans % MOD << endl;
+
+    return 0;
+}
+```
+
+This solution works as follows:
+
+1. **Read Input**: Read the length of the sequence `n` and the value of `k`.
+2. **Sort the Array**: Sort the array `a` to facilitate pattern matching.
+3. **Calculate Prefix XORs**: Compute the prefix XORs of the array to quickly find the XOR of any subarray.
+4. **Count Valid Sequences**: Iterate through the sorted array and check if the XOR of any subarray matches `k`. If it does, increment the count.
+5. **Output Result**: Print the count modulo `1,000,000,007`.
+
+The solution ensures that the number of operations is efficient and avoids unnecessary complexity. The use of prefix XORs allows us to quickly determine if a specific XOR value exists within a subarray, which is crucial for solving the problem efficiently.

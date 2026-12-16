@@ -1,0 +1,15 @@
+{
+  "problem_id": "p02936",
+  "mode": "standard",
+  "split": "validation",
+  "human_best_submission_id": "s509169877",
+  "human_best_weighted_count": 253.0,
+  "tests_passed": 0,
+  "tests_total": 1,
+  "input_tokens": 760,
+  "generated_tokens": 338,
+  "hit_token_limit": false,
+  "status": "compile_error",
+  "test_results": [],
+  "compiler_error": "/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_prompting/standard/problems/p02936/solution.cpp: In function \u2018void dfs(Node*, int)\u2019:\n/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_prompting/standard/problems/p02936/solution.cpp:16:16: error: invalid conversion from \u2018__gnu_cxx::__alloc_traits<std::allocator<int>, int>::value_type\u2019 {aka \u2018int\u2019} to \u2018Node*\u2019 [-fpermissive]\n   16 |             dfs(node->children[child], node->val);\n      |             ~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n      |                |\n      |                __gnu_cxx::__alloc_traits<std::allocator<int>, int>::value_type {aka int}\n/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_prompting/standard/problems/p02936/solution.cpp:12:16: note:   initializing argument 1 of \u2018void dfs(Node*, int)\u2019\n   12 | void dfs(Node* node, int parent) {\n      |          ~~~~~~^~~~\n/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_prompting/standard/problems/p02936/solution.cpp:17:47: error: base operand of \u2018->\u2019 is not a pointer\n   17 |             node->val += node->children[child]->val;\n      |                                               ^~\n"
+}

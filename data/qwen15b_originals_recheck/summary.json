@@ -1,0 +1,161 @@
+{
+  "expected": 300,
+  "recorded": 300,
+  "methods": {
+    "standard": {
+      "statuses": {
+        "sample_pass": 10,
+        "compile_error": 30,
+        "original_example_fail": 60
+      },
+      "certified_problems": 100,
+      "passes": 10,
+      "pass_rate_certified": 0.1,
+      "historical_passes": 20,
+      "tokens": {
+        "input_tokens": 55283,
+        "generated_tokens": 35489,
+        "model_calls": 100,
+        "skipped_prompt_tokens": 0
+      }
+    },
+    "assembly_aware": {
+      "statuses": {
+        "compile_error": 38,
+        "original_example_fail": 54,
+        "sample_pass": 8
+      },
+      "certified_problems": 100,
+      "passes": 8,
+      "pass_rate_certified": 0.08,
+      "historical_passes": 13,
+      "tokens": {
+        "input_tokens": 61783,
+        "generated_tokens": 37911,
+        "model_calls": 100,
+        "skipped_prompt_tokens": 0
+      }
+    },
+    "iterative": {
+      "statuses": {
+        "sample_pass": 11,
+        "original_example_fail": 63,
+        "compile_error": 26
+      },
+      "certified_problems": 100,
+      "passes": 11,
+      "pass_rate_certified": 0.11,
+      "historical_passes": 25,
+      "tokens": {
+        "input_tokens": 391199,
+        "generated_tokens": 137020,
+        "model_calls": 400,
+        "skipped_prompt_tokens": 0
+      }
+    }
+  },
+  "comparisons": {
+    "assembly_aware": {
+      "raw": {
+        "ids": [
+          "p02256",
+          "p02765",
+          "p02812",
+          "p02836",
+          "p03219",
+          "p03501",
+          "p03631"
+        ],
+        "count": 7,
+        "mean_percent": -11.390860692102928,
+        "median_percent": 0.0
+      },
+      "raw_on_cleanup_cohort": {
+        "ids": [
+          "p02256",
+          "p02765",
+          "p02812",
+          "p02836",
+          "p03219",
+          "p03501",
+          "p03631"
+        ],
+        "count": 7,
+        "mean_percent": -11.390860692102928,
+        "median_percent": 0.0
+      },
+      "cleanup": {
+        "ids": [
+          "p02256",
+          "p02765",
+          "p02812",
+          "p02836",
+          "p03219",
+          "p03501",
+          "p03631"
+        ],
+        "count": 7,
+        "mean_percent": -24.511420462224624,
+        "median_percent": 0.0
+      }
+    },
+    "iterative": {
+      "raw": {
+        "ids": [
+          "p00001",
+          "p02256",
+          "p02765",
+          "p02812",
+          "p03086",
+          "p03219",
+          "p03501",
+          "p03543",
+          "p03631"
+        ],
+        "count": 9,
+        "mean_percent": 4.085421105478412,
+        "median_percent": 0.0
+      },
+      "raw_on_cleanup_cohort": {
+        "ids": [
+          "p00001",
+          "p02256",
+          "p02765",
+          "p02812",
+          "p03086",
+          "p03219",
+          "p03501",
+          "p03543",
+          "p03631"
+        ],
+        "count": 9,
+        "mean_percent": 4.085421105478412,
+        "median_percent": 0.0
+      },
+      "cleanup": {
+        "ids": [
+          "p00001",
+          "p02256",
+          "p02765",
+          "p02812",
+          "p03086",
+          "p03219",
+          "p03501",
+          "p03543",
+          "p03631"
+        ],
+        "count": 9,
+        "mean_percent": 3.2537557637959242,
+        "median_percent": 0.0
+      }
+    }
+  },
+  "common_passing_ids": [
+    "p02256",
+    "p02765",
+    "p02812",
+    "p03219",
+    "p03501",
+    "p03631"
+  ]
+}

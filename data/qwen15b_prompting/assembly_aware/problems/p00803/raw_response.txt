@@ -1,0 +1,48 @@
+```cpp
+#include <iostream>
+#include <cmath>
+
+// Function to calculate the cube root of a number
+int cubeRoot(int x) {
+    return static_cast<int>(std::cbrt(x));
+}
+
+// Function to calculate the tetrahedral number of a number
+int tetrahedralNumber(int x) {
+    return x * (x + 1) * (x + 2) / 6;
+}
+
+// Function to find the maximum sum of a cubic and tetrahedral number less than or equal to x
+int maxSum(int x) {
+    int maxCubic = cubeRoot(x);
+    int maxTetrahedral = tetrahedralNumber(maxCubic);
+
+    // Check if the sum of a cubic and tetrahedral number equals x
+    if (maxCubic * maxCubic * maxCubic + maxTetrahedral == x) {
+        return x;
+    }
+
+    // Find the maximum sum by subtracting the smaller number from x
+    return x - std::min(maxCubic * maxCubic * maxCubic, maxTetrahedral);
+}
+
+int main() {
+    int input;
+    while ((std::cin >> input) && input != 0) {
+        std::cout << maxSum(input) << std::endl;
+    }
+    return 0;
+}
+```
+
+### Explanation:
+
+1. **cubeRoot Function**: This function calculates the cube root of a given integer using `std::cbrt`.
+
+2. **tetrahedralNumber Function**: This function calculates the tetrahedral number of a given integer using the formula \( \frac{n(n+1)(n+2)}{6} \).
+
+3. **maxSum Function**: This function finds the maximum sum of a cubic and tetrahedral number less than or equal to the given integer `x`. It first determines the largest possible cubic number that is less than or equal to `x` and then checks if adding the largest tetrahedral number less than or equal to `x` results in `x`. If it does, `x` itself is returned; otherwise, it returns `x` minus the smaller of the two numbers.
+
+4. **Main Function**: The program reads input integers until it encounters a zero. For each input integer, it calls `maxSum` to find the maximum sum and prints the result.
+
+This solution ensures that the code is efficient and avoids unnecessary operations, making it suitable for the given constraints.

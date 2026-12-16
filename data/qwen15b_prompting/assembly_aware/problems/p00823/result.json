@@ -1,0 +1,15 @@
+{
+  "problem_id": "p00823",
+  "mode": "assembly_aware",
+  "split": "validation",
+  "human_best_submission_id": "s035091975",
+  "human_best_weighted_count": 411.0,
+  "tests_passed": 0,
+  "tests_total": 1,
+  "input_tokens": 844,
+  "generated_tokens": 501,
+  "hit_token_limit": false,
+  "status": "compile_error",
+  "test_results": [],
+  "compiler_error": "/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_prompting/assembly_aware/problems/p00823/solution.cpp: In function \u2018int calculateMolecularWeight(const string&, const std::map<char, int>&)\u2019:\n/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_prompting/assembly_aware/problems/p00823/solution.cpp:42:42: error: passing \u2018const std::map<char, int>\u2019 as \u2018this\u2019 argument discards qualifiers [-fpermissive]\n   42 |                 weight += atomicWeights[c] * multiplier;\n      |                                          ^\nIn file included from /usr/include/c++/11/map:61,\n                 from /home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_prompting/assembly_aware/problems/p00823/solution.cpp:2:\n/usr/include/c++/11/bits/stl_map.h:492:7: note:   in call to \u2018std::map<_Key, _Tp, _Compare, _Alloc>::mapped_type& std::map<_Key, _Tp, _Compare, _Alloc>::operator[](const key_type&) [with _Key = char; _Tp = int; _Compare = std::less<char>; _Alloc = std::allocator<std::pair<const char, int> >; std::map<_Key, _Tp, _Compare, _Alloc>::mapped_type = int; std::map<_Key, _Tp, _Compare, _Alloc>::key_type = char]\u2019\n  492 |       operator[](const key_type& __k)\n      |       ^~~~~~~~\n/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_prompting/assembly_aware/problems/p00823/solution.cpp:45:42: error: passing \u2018const std::map<char, int>\u2019 as \u2018this\u2019 argument discards qualifiers [-fpermissive]\n   45 |                 weight += atomicWeights[c];\n      |                                          ^\nIn file included from /usr/include/c++/11/map:61,\n                 from /home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_prompting/assembly_aware/problems/p00823/solution.cpp:2:\n/usr/include/c++/11/bits/stl_map.h:492:7: note:   in call to \u2018std::map<_Key, _Tp, _Compare, _Alloc>::mapped_type& std::map<_Key, _Tp, _Compare, _Alloc>::operator[](const key_type&) [with _Key = char; _Tp = int; _Compare = std::less<char>; _Alloc = std::allocator<std::pair<const char, int> >; std::map<_Key, _Tp, _Compare, _Alloc>::mapped_type = int; std::map<_Key, _Tp, _Compare, _Alloc>::key_type = char]\u2019\n  492 |       operator[](const key_type& __k)\n      |       ^~~~~~~~\n/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_prompting/assembly_aware/problems/p00823/solution.cpp: In function \u2018int main()\u2019:\n/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_prompting/assembly_aware/problems/p00823/solution.cpp:63:48: error: \u2018atomicWeights\u2019 was not declared in this scope\n   63 |         cout << calculateMolecularWeight(line, atomicWeights) << endl;\n      |                                                ^~~~~~~~~~~~~\n"
+}

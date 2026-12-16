@@ -1,0 +1,36 @@
+{
+  "method": "assembly_aware",
+  "problem_id": "p00968",
+  "historical_status": "incorrect",
+  "tokens": {
+    "input_tokens": 878,
+    "generated_tokens": 649,
+    "model_calls": 1,
+    "skipped_prompt_tokens": 0
+  },
+  "human": {
+    "submission_id": "s757752820",
+    "weighted_count": 90.0
+  },
+  "source_sha256": "43a1b47a7ac01f61426188025caa1b910be83cdb60b799bce841140f5a17dafe",
+  "historical_result_sha256": "edcd41b4df9bbad406f60f966b432b3e9dc82cf4349581b584dfc3a685226721",
+  "status": "original_example_fail",
+  "instruction_count": 277,
+  "weighted_instruction_count": 277.0,
+  "example_results": [
+    {
+      "number": 1,
+      "status": "sample_fail",
+      "actual_excerpt": "-\n-\n",
+      "expected_excerpt": "+\n-\n"
+    },
+    {
+      "number": 2,
+      "status": "sample_fail",
+      "actual_excerpt": "-\n+\n+\n+\n-\n-\n+\n+\n-\n-\n-\n",
+      "expected_excerpt": "-\n-\n-\n+\n+\n-\n-\n+\n+\n-\n+\n"
+    }
+  ],
+  "tests_total": 2,
+  "tests_passed": 0
+}

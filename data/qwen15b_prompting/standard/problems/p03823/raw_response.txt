@@ -1,0 +1,65 @@
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+using namespace std;
+
+const int MOD = 1e9 + 7;
+long long dp[100001][100001];
+
+int main() {
+    int N, A, B;
+    cin >> N >> A >> B;
+    vector<long long> S(N);
+    for (int i = 0; i < N; ++i) {
+        cin >> S[i];
+    }
+
+    sort(S.begin(), S.end());
+
+    // Initialize DP table
+    for (int i = 0; i <= N; ++i) {
+        for (int j = 0; j <= N; ++j) {
+            dp[i][j] = 0;
+        }
+    }
+
+    // Base case: There's one way to divide an empty set
+    dp[0][0] = 1;
+
+    // Fill DP table
+    for (int i = 1; i <= N; ++i) {
+        for (int j = 0; j <= N; ++j) {
+            if (j >= S[i-1]) {
+                dp[i][j] = (dp[i-1][j] + dp[i-1][j-S[i-1]]) % MOD;
+            }
+        }
+    }
+
+    // Calculate the total number of ways
+    long long result = 0;
+    for (int j = 0; j <= N; ++j) {
+        result = (result + dp[N][j]) % MOD;
+    }
+
+    cout << result << endl;
+
+    return 0;
+}
+```
+
+This C++17 program solves the problem as follows:
+
+1. **Input Reading**: Reads the number of elements `N`, the minimum difference `A`, the maximum difference `B`, and the elements of the set `S`.
+
+2. **Sorting**: Sorts the elements of the set `S` to facilitate the dynamic programming approach.
+
+3. **Initialization**: Initializes a DP table `dp` where `dp[i][j]` represents the number of ways to partition the first `i` elements of `S` into two subsets with differences at least `A` and `B`.
+
+4. **Base Case**: Sets `dp[0][0]` to 1 because there's exactly one way to partition an empty set.
+
+5. **DP Table Filling**: For each element `S[i-1]`, updates the DP table by considering whether to include it in either subset. If including `S[i-1]` in the current subset, the new difference condition becomes `j >= S[i-1]`.
+
+6. **Result Calculation**: Sum up all the values in the last row of the DP table to get the total number of ways to partition the entire set `S` with the given conditions.
+
+7. **Output**: Prints the result modulo \(10^9 + 7\).

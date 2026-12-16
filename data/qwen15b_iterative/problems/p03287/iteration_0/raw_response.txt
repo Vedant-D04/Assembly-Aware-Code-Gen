@@ -1,0 +1,46 @@
+```cpp
+#include <iostream>
+#include <vector>
+#include <unordered_map>
+
+using namespace std;
+
+int main() {
+    int N, M;
+    cin >> N >> M;
+
+    vector<int> A(N);
+    for (int i = 0; i < N; ++i) {
+        cin >> A[i];
+    }
+
+    unordered_map<long long, int> prefix_sum_count;
+    long long prefix_sum = 0;
+    prefix_sum_count[0] = 1;
+
+    int count = 0;
+    for (int i = 0; i < N; ++i) {
+        prefix_sum += A[i];
+        if (prefix_sum % M == 0) {
+            count += prefix_sum_count[prefix_sum / M];
+        }
+        prefix_sum_count[prefix_sum]++;
+    }
+
+    cout << count << endl;
+
+    return 0;
+}
+```
+
+This solution works as follows:
+
+1. Read the input values `N` and `M`.
+2. Read the array `A` containing the number of candies in each box.
+3. Use an unordered map to store the frequency of prefix sums modulo `M`.
+4. Initialize the prefix sum to 0 and set its count to 1 in the map.
+5. Iterate through the array:
+   - Update the prefix sum by adding the current candy.
+   - Check if the current prefix sum modulo `M` is 0. If it is, increment the count by the frequency of this prefix sum in the map.
+   - Increment the frequency of the current prefix sum in the map.
+6. Print the final count of pairs `(l, r)` that satisfy the condition.

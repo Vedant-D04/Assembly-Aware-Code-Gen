@@ -1,0 +1,19 @@
+{
+  "problem_id": "p02936",
+  "iteration": 2,
+  "evaluation_scope": "original_sample",
+  "input_tokens": 1273,
+  "generated_tokens": 535,
+  "model_call": true,
+  "skipped_prompt_tokens": 0,
+  "accepted": false,
+  "tests_passed": 0,
+  "tests_total": 1,
+  "hit_token_limit": false,
+  "source_sha256": "e83726019a9def13fafcc8766c9c01ae35c54697af93beb731fa23d36d6ecbdb",
+  "status": "compile_error",
+  "test_results": [],
+  "compiler_error": "/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_iterative/problems/p02936/iteration_2/solution.cpp:14:22: error: \u2018map\u2019 has not been declared\n   14 | void dfs(Node* node, map<int, int>& result, queue<Node*>& q) {\n      |                      ^~~\n/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_iterative/problems/p02936/iteration_2/solution.cpp:14:25: error: expected \u2018,\u2019 or \u2018...\u2019 before \u2018<\u2019 token\n   14 | void dfs(Node* node, map<int, int>& result, queue<Node*>& q) {\n      |                         ^\n/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_iterative/problems/p02936/iteration_2/solution.cpp: In function \u2018void dfs(Node*, int)\u2019:\n/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_iterative/problems/p02936/iteration_2/solution.cpp:15:5: error: \u2018result\u2019 was not declared in this scope\n   15 |     result[node->val] = node->val;\n      |     ^~~~~~\n/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_iterative/problems/p02936/iteration_2/solution.cpp:16:5: error: \u2018q\u2019 was not declared in this scope\n   16 |     q.push(node);\n      |     ^\n/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_iterative/problems/p02936/iteration_2/solution.cpp: In function \u2018int main()\u2019:\n/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_iterative/problems/p02936/iteration_2/solution.cpp:41:5: error: \u2018map\u2019 was not declared in this scope\n   41 |     map<int, int> result;\n      |     ^~~\n/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_iterative/problems/p02936/iteration_2/solution.cpp:6:1: note: \u2018std::map\u2019 is defined in header \u2018<map>\u2019; did you forget to \u2018#include <map>\u2019?\n    5 | #include <algorithm>\n  +++ |+#include <map>\n    6 | \n/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_iterative/problems/p02936/iteration_2/solution.cpp:41:9: error: expected primary-expression before \u2018int\u2019\n   41 |     map<int, int> result;\n      |         ^~~\n/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_iterative/problems/p02936/iteration_2/solution.cpp:44:19: error: \u2018result\u2019 was not declared in this scope\n   44 |     dfs(nodes[1], result, q);\n      |                   ^~~~~~\n",
+  "duplicate_candidate": false,
+  "acceptance_reason": "candidate_not_public_correct"
+}

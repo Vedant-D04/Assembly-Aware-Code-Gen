@@ -1,0 +1,33 @@
+```cpp
+#include <iostream>
+#include <vector>
+
+int main() {
+    int n;
+    std::cin >> n;
+
+    std::vector<long long> prices(n);
+    for (int i = 0; i < n; ++i) {
+        std::cin >> prices[i];
+    }
+
+    long long max_profit = 0;
+    long long min_price = prices[0];
+
+    for (int i = 1; i < n; ++i) {
+        if (prices[i] < min_price) {
+            min_price = prices[i];
+        }
+        long long profit = prices[i] - min_price;
+        if (profit > max_profit) {
+            max_profit = profit;
+        }
+    }
+
+    std::cout << max_profit << std::endl;
+
+    return 0;
+}
+```
+
+This C++17 program calculates the maximum profit that can be obtained from buying and selling currencies at different times. It iterates through the list of prices, keeping track of the minimum price encountered so far and updating the maximum profit whenever a higher profit is found. The final result is printed to the console.

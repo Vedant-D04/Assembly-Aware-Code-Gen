@@ -1,0 +1,55 @@
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+using namespace std;
+
+bool checkConsistency(const vector<pair<int, int>>& info) {
+    sort(info.begin(), info.end());
+    
+    for (int i = 1; i < info.size(); ++i) {
+        if (info[i].first <= info[i-1].second) {
+            return false;
+        }
+    }
+    
+    return true;
+}
+
+int main() {
+    int N, M;
+    cin >> N >> M;
+    
+    vector<pair<int, int>> info(M);
+    for (int i = 0; i < M; ++i) {
+        cin >> info[i].first >> info[i].second >> info[i].third;
+    }
+    
+    if (checkConsistency(info)) {
+        cout << "Yes" << endl;
+    } else {
+        cout << "No" << endl;
+    }
+    
+    return 0;
+}
+```
+
+### Explanation:
+1. **Reading Input**:
+   - The number of people `N` and the number of pieces of information `M` are read from the input.
+   - Each piece of information `(L_i, R_i, D_i)` is stored in a vector of pairs.
+
+2. **Sorting Information**:
+   - The information is sorted based on the left coordinates `L_i`. This ensures that we can easily check for consistency by ensuring that each person's position is strictly greater than the previous person's position.
+
+3. **Checking Consistency**:
+   - We iterate through the sorted information to ensure that no two people overlap or are placed incorrectly.
+   - If any pair of consecutive people overlaps (`L_i <= R_{i+1}`), the information is inconsistent, and we return `false`.
+   - If all pairs are consistent, we return `true`.
+
+4. **Output**:
+   - Based on the result of the consistency check, we print either "Yes" or "No".
+
+This approach ensures that we efficiently check for consistency with a time complexity of O(N log N) due to sorting, where N is the number of people.

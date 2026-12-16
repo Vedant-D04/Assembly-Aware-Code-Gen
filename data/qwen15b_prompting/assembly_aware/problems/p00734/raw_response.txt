@@ -1,0 +1,55 @@
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+using namespace std;
+
+int main() {
+    int n, m;
+    while (cin >> n >> m && n != 0) {
+        vector<int> taro(n), hanako(m);
+        for (int i = 0; i < n; ++i) cin >> taro[i];
+        for (int i = 0; i < m; ++i) cin >> hanako[i];
+
+        // Sort both vectors to easily find the closest pairs
+        sort(taro.begin(), taro.end());
+        sort(hanako.begin(), hanako.end());
+
+        int min_diff = INT_MAX;
+        pair<int, int> result(-1, -1);
+
+        // Try to find the closest pair
+        for (int i = 0, j = 0; i < n && j < m; ++i) {
+            int diff = abs(taro[i] - hanako[j]);
+            if (diff < min_diff) {
+                min_diff = diff;
+                result = {taro[i], hanako[j]};
+            }
+        }
+
+        cout << result.first << " " << result.second << endl;
+    }
+
+    return 0;
+}
+```
+
+### Explanation:
+
+1. **Reading Input**:
+   - We read the number of cards `n` and `m` for Taro and Hanako respectively.
+   - We then read the scores of the cards for Taro and Hanako into separate vectors.
+
+2. **Sorting**:
+   - Both vectors are sorted to facilitate finding the closest pairs efficiently.
+
+3. **Finding Closest Pair**:
+   - We iterate through both vectors simultaneously using two pointers (`i` for Taro and `j` for Hanako).
+   - For each pair of cards, we calculate the absolute difference between their scores.
+   - If this difference is smaller than the current minimum difference found, we update the minimum difference and store the pair of scores.
+
+4. **Output**:
+   - Finally, we print the pair of scores that makes the total scores equal. If no such pair exists, we print `-1`.
+
+This approach ensures that we find the closest possible pair of cards to make the total scores equal with minimal operations and memory usage.

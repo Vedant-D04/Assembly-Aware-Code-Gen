@@ -1,0 +1,18 @@
+```cpp
+#include <iostream>
+
+int main() {
+    int N, R;
+    std::cin >> N >> R;
+
+    if (N >= 10) {
+        std::cout << R << std::endl;
+    } else {
+        std::cout << R + 100 * (10 - N) << std::endl;
+    }
+
+    return 0;
+}
+```
+
+This solution directly calculates the Inner Rating based on the given conditions. It checks if the number of contests `N` is greater than or equal to 10. If true, it prints the Displayed Rating as is. If false, it calculates the Displayed Rating using the formula `R + 100 * (10 - N)` and then prints the Inner Rating by adding this value to the Displayed Rating. This approach ensures that the solution is both correct and efficient, adhering to the specified constraints.

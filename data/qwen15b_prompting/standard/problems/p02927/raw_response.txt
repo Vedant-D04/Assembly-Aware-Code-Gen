@@ -1,0 +1,24 @@
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int M, D;
+    cin >> M >> D;
+
+    int count = 0;
+    for (int m = 1; m <= M; ++m) {
+        for (int d = 1; d <= D; ++d) {
+            if (d >= 2 && d % 10 >= 2 && d / 10 * d % 10 == m) {
+                ++count;
+            }
+        }
+    }
+
+    cout << count << endl;
+
+    return 0;
+}
+```
+
+This C++ program calculates the number of Product Days in a year based on the given constraints. It iterates through each month and day combination, checking if the day meets the specified conditions and increments the count accordingly. Finally, it prints the total count of Product Days.

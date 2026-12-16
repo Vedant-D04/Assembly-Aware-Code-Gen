@@ -1,0 +1,20 @@
+```cpp
+#include <iostream>
+#include <string>
+
+int main() {
+    std::string s;
+    std::cin >> s;
+
+    if (s.length() == 2) {
+        std::cout << s << std::endl;
+    } else {
+        std::reverse(s.begin(), s.end());
+        std::cout << s << std::endl;
+    }
+
+    return 0;
+}
+```
+
+This solution has a time complexity of O(1) since it performs constant-time operations regardless of the input size. It also has a space complexity of O(1) because it uses a fixed amount of extra space. The use of `std::reverse` function ensures that the reversal operation is done efficiently.

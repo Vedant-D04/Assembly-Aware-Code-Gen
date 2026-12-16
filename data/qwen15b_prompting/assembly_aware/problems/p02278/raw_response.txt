@@ -1,0 +1,36 @@
+```cpp
+#include <iostream>
+#include <vector>
+
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+    vector<int> w(n);
+    for (int i = 0; i < n; ++i) {
+        cin >> w[i];
+    }
+
+    long long min_cost = 0;
+    for (int i = 0; i < n - 1; ++i) {
+        if (w[i] > w[i + 1]) {
+            min_cost += w[i] + w[i + 1];
+        }
+    }
+
+    cout << min_cost << endl;
+
+    return 0;
+}
+```
+
+This solution works as follows:
+
+1. Read the number of elements `n` and the array `w`.
+2. Initialize `min_cost` to 0.
+3. Iterate through the array from the start to the second last element.
+4. If the current element is greater than the next element, add their sum to `min_cost`.
+5. Print the value of `min_cost`.
+
+The time complexity of this solution is O(n), where n is the number of elements in the array. This is because we only need to iterate through the array once. The space complexity is also O(1), since we are using a constant amount of extra space.

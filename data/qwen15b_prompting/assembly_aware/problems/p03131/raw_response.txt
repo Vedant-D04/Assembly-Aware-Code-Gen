@@ -1,0 +1,20 @@
+```cpp
+#include <iostream>
+#include <limits>
+
+using namespace std;
+
+int main() {
+    int K, A, B;
+    cin >> K >> A >> B;
+
+    // Calculate the maximum number of biscuits using the formula
+    long long max_biscuits = K * A + (K / B);
+
+    cout << max_biscuits << endl;
+
+    return 0;
+}
+```
+
+This solution calculates the maximum number of biscuits Snuke can have after performing the specified operations. It uses the formula `K * A + (K / B)` to determine the result, where `K` is the total number of operations, `A` is the cost of exchanging one biscuit for one yen, and `B` is the number of biscuits needed to exchange one yen for one biscuit. This approach ensures that we maximize the number of biscuits while adhering to the constraints.

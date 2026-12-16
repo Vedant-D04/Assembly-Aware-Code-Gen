@@ -1,0 +1,64 @@
+```cpp
+#include <iostream>
+#include <vector>
+
+using namespace std;
+
+int main() {
+    int N;
+    cin >> N;
+    string s;
+    cin >> s;
+
+    vector<char> t(N);
+    bool odd = true; // True if the number of sheep is odd
+
+    for (int i = 0; i < N; ++i) {
+        char answer = s[i];
+        if (answer == 'o') {
+            if (odd) {
+                t[i] = 'S';
+                odd = false;
+            } else {
+                t[i] = 'W';
+                odd = true;
+            }
+        } else {
+            if (odd) {
+                t[i] = 'W';
+                odd = false;
+            } else {
+                t[i] = 'S';
+                odd = true;
+            }
+        }
+    }
+
+    if (odd) {
+        cout << "-1" << endl;
+    } else {
+        for (char c : t) {
+            cout << c;
+        }
+        cout << endl;
+    }
+
+    return 0;
+}
+```
+
+This solution works as follows:
+
+1. We read the number of animals `N` and the response string `s`.
+
+2. We initialize a vector `t` of size `N` to store the assigned species for each animal.
+
+3. We determine if the number of sheep (`odd`) is odd or even based on the first character of the response string.
+
+4. We iterate through the response string and assign species to each animal based on the neighbor's species:
+   - If the neighbor's species matches the current animal's species, the current animal answers 'o'.
+   - Otherwise, the current animal answers 'x'.
+
+5. After processing all animals, we check if the number of sheep is odd. If it is, we print '-1' because it's impossible to have an even number of sheep and an odd number of wolves in a circular arrangement.
+
+6. Otherwise, we print the assigned species for each animal.

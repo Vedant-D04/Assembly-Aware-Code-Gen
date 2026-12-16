@@ -1,0 +1,43 @@
+```cpp
+#include <iostream>
+#include <vector>
+
+int main() {
+    int n;
+    std::cin >> n;
+
+    std::vector<int> b(n);
+    for (int i = 0; i < n; ++i) {
+        std::cin >> b[i];
+    }
+
+    // Perform the operations
+    for (int i = 0; i < n; ++i) {
+        if (i % 2 == 0) {
+            // Append a_i to the end of b
+            b.push_back(b[i]);
+        } else {
+            // Reverse the order of the elements in b
+            std::reverse(b.begin(), b.end());
+        }
+    }
+
+    // Print the result
+    for (int i = 0; i < n; ++i) {
+        std::cout << b[i] << " ";
+    }
+    std::cout << std::endl;
+
+    return 0;
+}
+```
+
+This solution works as follows:
+
+1. Read the input values `n` and the array `b`.
+2. Iterate through each element in the array `b`.
+3. If the index `i` is even, append the current element to the end of the array `b`.
+4. If the index `i` is odd, reverse the order of the elements in the array `b`.
+5. After processing all elements, print the resulting array `b`.
+
+This approach ensures that the operations are performed efficiently and correctly, adhering to the constraints. The use of `std::reverse` for reversing the array is optimized for performance, avoiding unnecessary copies or temporary arrays.

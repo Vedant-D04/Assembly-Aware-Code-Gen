@@ -1,0 +1,39 @@
+```cpp
+#include <iostream>
+#include <vector>
+#include <string>
+
+using namespace std;
+
+int main() {
+    int N;
+    cin >> N;
+    
+    vector<string> board(N);
+    for (int i = 0; i < N; ++i) {
+        cin >> board[i];
+    }
+    
+    int count = 0;
+    for (int A = 0; A < N; ++A) {
+        for (int B = 0; B < N; ++B) {
+            bool good = true;
+            for (int i = 0; i < N; ++i) {
+                if (board[i][i] != board[N + i][N - i]) {
+                    good = false;
+                    break;
+                }
+            }
+            if (good) {
+                count++;
+            }
+        }
+    }
+    
+    cout << count << endl;
+    
+    return 0;
+}
+```
+
+This C++ program solves the problem by iterating through all possible pairs of integers \(A\) and \(B\). For each pair, it checks if the second board becomes a good board by comparing the letters in the diagonal positions. If the second board becomes a good board for any pair, it increments the count. Finally, it prints the count of such pairs.

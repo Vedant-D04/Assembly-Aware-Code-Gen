@@ -1,0 +1,20 @@
+```cpp
+#include <iostream>
+#include <string>
+
+int main() {
+    std::string s;
+    std::cin >> s;
+
+    // Replace commas with spaces
+    for (size_t i = 5; i < s.size(); i += 4) {
+        s[i] = ' ';
+    }
+
+    std::cout << s << std::endl;
+
+    return 0;
+}
+```
+
+This solution replaces all commas in the input string `s` with spaces using a simple loop. It iterates over every fourth character starting from the sixth position (index 5), replacing each comma with a space. This approach ensures that the conversion is done efficiently without any unnecessary operations or branching. The resulting string is then printed to the standard output.

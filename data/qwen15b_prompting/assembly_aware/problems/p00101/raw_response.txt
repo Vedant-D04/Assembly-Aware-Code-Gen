@@ -1,0 +1,26 @@
+```cpp
+#include <iostream>
+#include <string>
+
+int main() {
+    int n;
+    std::cin >> n;
+
+    while (n--) {
+        std::string s;
+        std::getline(std::cin, s);
+
+        size_t pos = 0;
+        while ((pos = s.find("Hoshino", pos)) != std::string::npos) {
+            s.replace(pos, 6, "Hoshina");
+            pos += 6; // Move past the replaced part
+        }
+
+        std::cout << s << std::endl;
+    }
+
+    return 0;
+}
+```
+
+This C++17 program reads the number of datasets `n`, then processes each dataset line by line. It uses the `std::find` function to locate occurrences of "Hoshino" in the string and the `std::replace` function to replace them with "Hoshina". The loop continues until all datasets have been processed. The program outputs the modified strings line by line.

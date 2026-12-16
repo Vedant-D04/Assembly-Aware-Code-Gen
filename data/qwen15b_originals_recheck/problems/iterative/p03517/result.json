@@ -1,0 +1,19 @@
+{
+  "method": "iterative",
+  "problem_id": "p03517",
+  "historical_status": "compile_error",
+  "tokens": {
+    "input_tokens": 9496,
+    "generated_tokens": 1907,
+    "model_calls": 4,
+    "skipped_prompt_tokens": 0
+  },
+  "human": {
+    "submission_id": "s309995104",
+    "weighted_count": 593.0
+  },
+  "source_sha256": "be0e6b6eeba20a84c7d656d6dbc74da583dacf6aeb56e5174691e4db96f56e01",
+  "historical_result_sha256": "3304b8c074fc9121053d5e7db02f26080dc71af95674a06a84f5accf61823bad",
+  "status": "compile_error",
+  "compiler_error": "/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_iterative/problems/p03517/final/solution.cpp:59:21: error: no matching function for call to \u2018find(std::vector<int>&, const int&)\u2019\n/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_iterative/problems/p03517/final/solution.cpp:60:21: error: no matching function for call to \u2018find(std::vector<int>&, const int&)\u2019\n/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_iterative/problems/p03517/final/solution.cpp:63:22: error: cannot convert \u2018std::vector<int>\u2019 to \u2018int*\u2019\n/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_iterative/problems/p03517/final/solution.cpp: In function \u2018int main()\u2019:\n   59 |         int x = find(parent, edge.u);\n      |                 ~~~~^~~~~~~~~~~~~~~~\n      |          ~~~~^~~~~~~~\n   60 |         int y = find(parent, edge.v);\n      |                 ~~~~^~~~~~~~~~~~~~~~\n      |          ~~~~^~~~~~~~\n   63 |             unionSet(parent, rank, x, y);\n      |                      ^~~~~~"
+}

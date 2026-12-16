@@ -1,0 +1,48 @@
+```cpp
+#include <iostream>
+#include <vector>
+
+int main() {
+    int N;
+    std::cin >> N;
+
+    std::vector<int> values(N);
+    std::vector<int> costs(N);
+
+    for (int i = 0; i < N; ++i) {
+        std::cin >> values[i] >> costs[i];
+    }
+
+    int max_value = 0;
+
+    // Iterate through all possible subsets of gems
+    for (int mask = 0; mask < (1 << N); ++mask) {
+        int selected_values = 0;
+        int selected_costs = 0;
+
+        // Calculate the sum of values and costs for the current subset
+        for (int i = 0; i < N; ++i) {
+            if ((mask & (1 << i)) != 0) {
+                selected_values += values[i];
+                selected_costs += costs[i];
+            }
+        }
+
+        // Update the maximum value found so far
+        max_value = std::max(max_value, selected_values - selected_costs);
+    }
+
+    std::cout << max_value << std::endl;
+
+    return 0;
+}
+```
+
+This C++17 program solves the problem as follows:
+
+1. Reads the number of gems `N` and their values and costs from the standard input.
+2. Initializes variables to keep track of the maximum possible value of \(X - Y\).
+3. Iterates through all possible subsets of gems using bitwise operations.
+4. For each subset, calculates the sum of values and costs.
+5. Updates the maximum value found so far.
+6. Prints the maximum possible value of \(X - Y\) at the end.

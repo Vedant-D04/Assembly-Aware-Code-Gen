@@ -1,0 +1,32 @@
+Here's a refined version of your C++17 solution:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+int main() {
+    int n, m;
+    std::cin >> n >> m;
+
+    std::vector<int> sequence(n);
+    for (int i = 0; i < n; ++i) {
+        std::cin >> sequence[i];
+    }
+
+    for (int i = 0; i < m; ++i) {
+        int index;
+        std::cin >> index;
+        // Remove the element at index and insert it at the beginning
+        sequence.erase(std::remove(sequence.begin() + index - 1, sequence.end(), sequence[index]), sequence.end());
+        sequence.insert(sequence.begin(), sequence[index]);
+    }
+
+    for (int num : sequence) {
+        std::cout << num << std::endl;
+    }
+
+    return 0;
+}
+```
+This solution works by removing the element at the specified index and then inserting it at the beginning of the vector. This effectively moves the element to the front of the sequence while keeping the rest of the elements in their original order. The `std::remove` function is used to remove the element from the vector, and the `insert` function is used to add the element back at the beginning.

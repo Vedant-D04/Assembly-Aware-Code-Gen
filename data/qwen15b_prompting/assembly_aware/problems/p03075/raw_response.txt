@@ -1,0 +1,30 @@
+```cpp
+#include <iostream>
+#include <vector>
+
+int main() {
+    int a, b, c, d, e, k;
+    std::cin >> a >> b >> c >> d >> e >> k;
+
+    // Calculate the distances between each pair of antennas
+    std::vector<int> distances;
+    for (int i = 0; i < 5; ++i) {
+        for (int j = i + 1; j < 5; ++j) {
+            distances.push_back(std::abs(e[i] - e[j]));
+        }
+    }
+
+    // Check if any distance is greater than k
+    for (int dist : distances) {
+        if (dist > k) {
+            std::cout << ":(" << std::endl;
+            return 0;
+        }
+    }
+
+    std::cout << "Yay!" << std::endl;
+    return 0;
+}
+```
+
+This C++ program calculates the distances between each pair of antennas and checks if any of these distances exceed the given value `k`. If it finds such a distance, it prints `:(`; otherwise, it prints `Yay!`. The solution is efficient and avoids unnecessary operations, making it suitable for low-weighted static assembly instructions when compiled with GCC -O3.

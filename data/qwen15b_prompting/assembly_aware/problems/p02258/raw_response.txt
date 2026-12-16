@@ -1,0 +1,27 @@
+```cpp
+#include <iostream>
+#include <vector>
+
+int main() {
+    int n;
+    std::cin >> n;
+
+    std::vector<int> prices(n);
+    for (int i = 0; i < n; ++i) {
+        std::cin >> prices[i];
+    }
+
+    int max_profit = 0;
+    for (int i = 0; i < n; ++i) {
+        for (int j = i + 1; j < n; ++j) {
+            max_profit = std::max(max_profit, prices[j] - prices[i]);
+        }
+    }
+
+    std::cout << max_profit << std::endl;
+
+    return 0;
+}
+```
+
+This solution iterates through each pair of indices $(i, j)$ where $i < j$, calculates the profit for each pair, and keeps track of the maximum profit found. The time complexity of this solution is O(n^2), but it is efficient enough for the given constraints.

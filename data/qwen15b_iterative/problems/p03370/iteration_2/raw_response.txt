@@ -1,0 +1,35 @@
+The provided C++17 solution is already quite efficient and correct. It sorts the doughnut weights in descending order and then iterates through them, subtracting their weights from the available Moto until there's none left. The final count of doughnuts made is printed out.
+
+Here's the complete C++17 source code solution:
+
+```cpp
+#include <iostream>
+#include <vector>
+
+int main() {
+    int N, X;
+    std::cin >> N >> X;
+
+    std::vector<int> m(N);
+    for (int i = 0; i < N; ++i) {
+        std::cin >> m[i];
+    }
+
+    // Sort the doughnut weights in descending order
+    std::sort(m.begin(), m.end(), std::greater<int>());
+
+    int max_doughnuts = 0;
+    int remaining_moto = X;
+
+    for (int i = 0; i < N && remaining_moto >= m[i]; ++i) {
+        max_doughnuts++;
+        remaining_moto -= m[i];
+    }
+
+    std::cout << max_doughnuts << std::endl;
+
+    return 0;
+}
+```
+
+This solution should work correctly for all valid inputs and the required input/output format. The use of `std::sort` with `std::greater<int>()` ensures that the doughnut weights are sorted in descending order, allowing us to make the maximum number of doughnuts possible.

@@ -1,0 +1,15 @@
+{
+  "problem_id": "p00946",
+  "mode": "assembly_aware",
+  "split": "validation",
+  "human_best_submission_id": "s522713293",
+  "human_best_weighted_count": 68.0,
+  "tests_passed": 0,
+  "tests_total": 1,
+  "input_tokens": 635,
+  "generated_tokens": 270,
+  "hit_token_limit": false,
+  "status": "compile_error",
+  "test_results": [],
+  "compiler_error": "/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_prompting/assembly_aware/problems/p00946/solution.cpp: In function \u2018int main()\u2019:\n/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_prompting/assembly_aware/problems/p00946/solution.cpp:16:28: error: no matching function for call to \u2018find(std::vector<int>::iterator, std::vector<int>::iterator, int&)\u2019\n   16 |         auto it = std::find(sequence.begin(), sequence.end(), target);\n      |                   ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nIn file included from /usr/include/c++/11/bits/locale_facets.h:48,\n                 from /usr/include/c++/11/bits/basic_ios.h:37,\n                 from /usr/include/c++/11/ios:44,\n                 from /usr/include/c++/11/ostream:38,\n                 from /usr/include/c++/11/iostream:39,\n                 from /home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_prompting/assembly_aware/problems/p00946/solution.cpp:1:\n/usr/include/c++/11/bits/streambuf_iterator.h:421:5: note: candidate: \u2018template<class _CharT2> typename __gnu_cxx::__enable_if<std::__is_char<_CharT2>::__value, std::istreambuf_iterator<_CharT, std::char_traits<_CharT> > >::__type std::find(std::istreambuf_iterator<_CharT, std::char_traits<_CharT> >, std::istreambuf_iterator<_CharT, std::char_traits<_CharT> >, const _CharT2&)\u2019\n  421 |     find(istreambuf_iterator<_CharT> __first,\n      |     ^~~~\n/usr/include/c++/11/bits/streambuf_iterator.h:421:5: note:   template argument deduction/substitution failed:\n/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_prompting/assembly_aware/problems/p00946/solution.cpp:16:28: note:   \u2018__gnu_cxx::__normal_iterator<int*, std::vector<int> >\u2019 is not derived from \u2018std::istreambuf_iterator<_CharT, std::char_traits<_CharT> >\u2019\n   16 |         auto it = std::find(sequence.begin(), sequence.end(), target);\n      |                   ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n"
+}

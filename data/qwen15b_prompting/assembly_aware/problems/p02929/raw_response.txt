@@ -1,0 +1,47 @@
+```cpp
+#include <iostream>
+#include <vector>
+using namespace std;
+
+const int MOD = 1e9 + 7;
+
+int main() {
+    int N;
+    cin >> N;
+    string S;
+    cin >> S;
+
+    vector<int> cnt(2);
+    for (char c : S) {
+        cnt[c == 'W' ? 0 : 1]++;
+    }
+
+    long long ans = 1;
+    for (int i = 0; i < N; ++i) {
+        if (cnt[0] > cnt[1]) {
+            swap(cnt[0], cnt[1]);
+        }
+        ans = (ans * (cnt[0] + 1)) % MOD;
+        cnt[0]--;
+    }
+
+    cout << ans << endl;
+    return 0;
+}
+```
+
+This solution works as follows:
+
+1. We initialize an array `cnt` of size 2 to keep track of the number of black and white squares.
+
+2. We read the input string `S` and update the `cnt` array accordingly.
+
+3. We initialize a variable `ans` to 1, which will store the final result.
+
+4. We iterate over the squares from left to right. For each square, we check if the number of black squares is greater than the number of white squares. If it is, we swap the counts.
+
+5. We multiply `ans` by `(cnt[0] + 1)` and take the result modulo `MOD`.
+
+6. We decrement `cnt[0]` by 1 for each square processed.
+
+7. Finally, we print the value of `ans`, which represents the number of ways to make all the squares white at the end of the process, modulo `10^9+7`. If there are no such ways, we print 0.

@@ -1,0 +1,38 @@
+```cpp
+#include <iostream>
+#include <vector>
+
+int main() {
+    int n, m;
+    std::cin >> n >> m;
+
+    std::vector<int> sequence(n);
+    for (int i = 0; i < n; ++i) {
+        std::cin >> sequence[i];
+    }
+
+    for (int i = 0; i < m; ++i) {
+        int target;
+        std::cin >> target;
+        auto it = std::find(sequence.begin(), sequence.end(), target);
+        if (it != sequence.end()) {
+            sequence.erase(it);
+            sequence.insert(sequence.begin(), *it);
+        }
+    }
+
+    for (int num : sequence) {
+        std::cout << num << std::endl;
+    }
+
+    return 0;
+}
+```
+
+This solution works as follows:
+
+1. Read the input values `n` and `m`.
+2. Create a vector `sequence` to store the input integers.
+3. Read each request from the input and use the `std::find` function to locate the target integer in the sequence.
+4. If the target integer is found, erase it from its current position using `erase` and insert it at the beginning of the sequence using `insert`.
+5. Print the updated sequence after processing all the requests.

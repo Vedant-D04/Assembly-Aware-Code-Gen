@@ -1,0 +1,19 @@
+{
+  "method": "assembly_aware",
+  "problem_id": "p03517",
+  "historical_status": "compile_error",
+  "tokens": {
+    "input_tokens": 1343,
+    "generated_tokens": 575,
+    "model_calls": 1,
+    "skipped_prompt_tokens": 0
+  },
+  "human": {
+    "submission_id": "s309995104",
+    "weighted_count": 593.0
+  },
+  "source_sha256": "5fe41d1faa60455c9a2b69179759930a56cdd92806a5702a25e7d037e0218b9c",
+  "historical_result_sha256": "6d8f134e75a97f28bdf7a24fe8dca9a22e451f84bc9c5d56abe274279afa5e3a",
+  "status": "compile_error",
+  "compiler_error": "/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_prompting/assembly_aware/problems/p03517/solution.cpp:23:9: error: reference to \u2018rank\u2019 is ambiguous\n/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_prompting/assembly_aware/problems/p03517/solution.cpp:37:9: error: reference to \u2018rank\u2019 is ambiguous\n/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_prompting/assembly_aware/problems/p03517/solution.cpp:37:20: error: reference to \u2018rank\u2019 is ambiguous\n/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_prompting/assembly_aware/problems/p03517/solution.cpp:39:9: error: reference to \u2018rank\u2019 is ambiguous\n/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_prompting/assembly_aware/problems/p03517/solution.cpp: In function \u2018void init()\u2019:\n   23 |         rank[i] = 0;\n      |         ^~~~\n/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_prompting/assembly_aware/problems/p03517/solution.cpp: In function \u2018bool union_set(int, int)\u2019:\n   37 |     if (rank[px] > rank[py]) swap(px, py);\n      |         ^~~~\n      |                            ^~~~\n   37 |     if (rank[px] > rank[py]) swap(px, py);\n      |                    ^~~~\n      |                            ^~~~\n   39 |     if (rank[px] == rank[py]) rank[px]++;\n      |         ^~~~"
+}

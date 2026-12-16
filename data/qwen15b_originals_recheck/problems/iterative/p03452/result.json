@@ -1,0 +1,19 @@
+{
+  "method": "iterative",
+  "problem_id": "p03452",
+  "historical_status": "compile_error",
+  "tokens": {
+    "input_tokens": 8122,
+    "generated_tokens": 1030,
+    "model_calls": 4,
+    "skipped_prompt_tokens": 0
+  },
+  "human": {
+    "submission_id": "s416414659",
+    "weighted_count": 102.0
+  },
+  "source_sha256": "c829a95097fd525e5b7bf7f39cb03ab2456eaa26149d16d3e0580bff4d17be2b",
+  "historical_result_sha256": "61c3a604bd39ba8b65d5afe6d1020055ab5ac6259120ef2837988d27e60665a9",
+  "status": "compile_error",
+  "compiler_error": "/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_iterative/problems/p03452/final/solution.cpp:25:59: error: \u2018__gnu_cxx::__alloc_traits<std::allocator<std::pair<int, int> >, std::pair<int, int> >::value_type\u2019 {aka \u2018struct std::pair<int, int>\u2019} has no member named \u2018third\u2019\n/usr/include/c++/11/bits/stl_algo.h:1831:24: error: passing \u2018const std::pair<int, int>\u2019 as \u2018this\u2019 argument discards qualifiers [-fpermissive]\n/usr/include/c++/11/bits/stl_heap.h:262:17: error: no match for \u2018operator=\u2019 (operand types are \u2018const std::pair<int, int>\u2019 and \u2018std::remove_reference<const std::pair<int, int>&>::type\u2019 {aka \u2018const std::pair<int, int>\u2019})\n/usr/include/c++/11/bits/stl_heap.h:262:17: error: binding reference of type \u2018std::conditional<true, std::pair<int, int>&&, std::__nonesuch&&>::type\u2019 {aka \u2018std::pair<int, int>&&\u2019} to \u2018std::remove_reference<const std::pair<int, int>&>::type\u2019 {aka \u2018const std::pair<int, int>\u2019} discards qualifiers\n/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_iterative/problems/p03452/final/solution.cpp:8:9:   required from here\n/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_iterative/problems/p03452/final/solution.cpp:8:9:   required from here\n/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_iterative/problems/p03452/final/solution.cpp:8:9:   required from here\n/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_iterative/problems/p03452/final/solution.cpp:8:9:   required from here\n/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_iterative/problems/p03452/final/solution.cpp:8:9:   required from here\n/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_iterative/problems/p03452/final/solution.cpp:8:9:   required from here\n/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_iterative/problems/p03452/final/solution.cpp: In function \u2018int main()\u2019:\n   25 |         cin >> info[i].first >> info[i].second >> info[i].third;\n      |                                                           ^~~~~\n 1831 |               *__first = _GLIBCXX_MOVE(__val);\n      |                        ^\n  262 |       *__result = _GLIBCXX_MOVE(*__first);\n      |                 ^\n                 from /home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_iterative/problems/p03452/final/solution.cpp:3:\n  262 |       *__result = _GLIBCXX_MOVE(*__first);\n      |                 ^"
+}

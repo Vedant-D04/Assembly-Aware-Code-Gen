@@ -1,0 +1,33 @@
+```cpp
+#include <iostream>
+#include <vector>
+
+int main() {
+    int N;
+    std::cin >> N;
+
+    std::vector<int> prices(N);
+    for (int i = 0; i < N; ++i) {
+        std::cin >> prices[i];
+    }
+
+    // Find the maximum price
+    int max_price = *std::max_element(prices.begin(), prices.end());
+
+    // Calculate the total amount
+    int total_amount = max_price / 2 + std::accumulate(prices.begin(), prices.end(), 0);
+
+    std::cout << total_amount << std::endl;
+
+    return 0;
+}
+```
+
+This solution works as follows:
+
+1. Read the number of items `N` and their prices into a vector.
+2. Find the maximum price among the items.
+3. Calculate the total amount by adding half of the maximum price to the sum of the remaining prices.
+4. Print the total amount.
+
+This approach ensures that we correctly calculate the total amount Mr. Takaha will pay while adhering to the constraints and avoiding unnecessary operations. The use of `std::max_element` and `std::accumulate` makes the code concise and efficient.

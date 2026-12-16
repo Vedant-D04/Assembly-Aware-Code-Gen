@@ -1,0 +1,48 @@
+```cpp
+#include <iostream>
+#include <vector>
+
+using namespace std;
+
+int main() {
+    while (true) {
+        int x, y;
+        cin >> x >> y;
+        if (x == 0 && y == 0)
+            break;
+
+        vector<int> remainder(1, x);
+        vector<int> seen(remainder.size(), -1);
+
+        int i = 0;
+        while (i < remainder.size()) {
+            if (seen[remainder[i]] != -1) {
+                cout << i - seen[remainder[i]] << " " << i - seen[remainder[i]] + 1 - i << endl;
+                break;
+            }
+            seen[remainder[i]] = i;
+            remainder.push_back((remainder[i] * 10) % y);
+            ++i;
+        }
+
+        if (i == remainder.size())
+            cout << "0 0" << endl;
+    }
+
+    return 0;
+}
+```
+
+### Explanation:
+
+1. **Initialization**:
+   - We initialize `remainder` with the first digit of the dividend (`x`) and `seen` with `-1` to mark unvisited remainders.
+
+2. **Main Loop**:
+   - We iterate through the remainders until we find a repeating remainder.
+   - If a repeating remainder is found, we calculate the length of the recurring part and print it along with the number of digits after the decimal point before the recurring part starts.
+
+3. **Edge Case Handling**:
+   - If both `x` and `y` are zero, we exit the loop.
+
+This solution ensures that the program efficiently finds the length of the recurring part using a hash table to track seen remainders, resulting in a low-weighted static assembly instruction count with GCC -O3.

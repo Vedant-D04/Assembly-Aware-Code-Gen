@@ -1,0 +1,38 @@
+```cpp
+#include <iostream>
+#include <string>
+
+int main() {
+    std::string s;
+    std::cin >> s;
+
+    int n = s.length();
+    int left = 0;
+    int right = n - 1;
+    int hugs = 0;
+
+    while (left < right) {
+        if (s[left] != s[right]) {
+            hugs++;
+        }
+        left++;
+        right--;
+    }
+
+    std::cout << hugs << std::endl;
+
+    return 0;
+}
+```
+
+This solution works as follows:
+
+1. Read the input string `s`.
+2. Initialize two pointers, `left` and `right`, pointing to the start and end of the string respectively.
+3. Initialize a counter `hugs` to keep track of the number of changes needed.
+4. Use a while loop to iterate until `left` is less than `right`.
+5. If the characters at `left` and `right` are different, increment the `hugs` counter.
+6. Move both pointers towards each other.
+7. Print the final value of `hugs`.
+
+This solution has a time complexity of O(n), where n is the length of the string, and it uses a constant amount of extra space. The weighted instruction count is low because it involves simple arithmetic operations and comparisons, which do not require complex instructions like multiplication or division.

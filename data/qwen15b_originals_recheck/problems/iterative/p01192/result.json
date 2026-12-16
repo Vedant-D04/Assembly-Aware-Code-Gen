@@ -1,0 +1,19 @@
+{
+  "method": "iterative",
+  "problem_id": "p01192",
+  "historical_status": "compile_error",
+  "tokens": {
+    "input_tokens": 7447,
+    "generated_tokens": 2151,
+    "model_calls": 4,
+    "skipped_prompt_tokens": 0
+  },
+  "human": {
+    "submission_id": "s134309108",
+    "weighted_count": 119.0
+  },
+  "source_sha256": "0fd59852c3ea75af3803b134296c796d55319b87ff96f1bf93180c227aea9723",
+  "historical_result_sha256": "b643286a9cb517d4177d4683d97ace687bc174a30480a38d3ffaa0e57d1f738e",
+  "status": "compile_error",
+  "compiler_error": "/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_iterative/problems/p01192/final/solution.cpp: In function \u2018bool canUseCubicNumbers(std::vector<int>&, int)\u2019:\n/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_iterative/problems/p01192/final/solution.cpp:21:13: error: \u2018sqrt\u2019 was not declared in this scope\n   21 |         if (sqrt(i) * sqrt(i) * sqrt(i) == i) {\n      |             ^~~~\n/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_iterative/problems/p01192/final/solution.cpp: In function \u2018void solve(int, const std::vector<int>&)\u2019:\n/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_iterative/problems/p01192/final/solution.cpp:36:36: error: binding reference of type \u2018std::vector<int>&\u2019 to \u2018const std::vector<int>\u2019 discards qualifiers\n   36 |     bool canPay = canPayWithGreedy(coins, t);\n      |                                    ^~~~~\n/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_iterative/problems/p01192/final/solution.cpp:7:36: note:   initializing argument 1 of \u2018bool canPayWithGreedy(std::vector<int>&, int)\u2019\n    7 | bool canPayWithGreedy(vector<int>& coins, int target) {\n      |                       ~~~~~~~~~~~~~^~~~~\n/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_iterative/problems/p01192/final/solution.cpp:37:43: error: binding reference of type \u2018std::vector<int>&\u2019 to \u2018const std::vector<int>\u2019 discards qualifiers\n   37 |     bool canUseCubic = canUseCubicNumbers(coins, t);\n      |                                           ^~~~~\n/home/vp2852/Assembly-Aware-Code-Gen/data/qwen15b_iterative/problems/p01192/final/solution.cpp:18:38: note:   initializing argument 1 of \u2018bool canUseCubicNumbers(std::vector<int>&, int)\u2019\n   18 | bool canUseCubicNumbers(vector<int>& coins, int target) {\n      |                         ~~~~~~~~~~~~~^~~~~\n"
+}

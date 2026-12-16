@@ -1,0 +1,18 @@
+```cpp
+#include <iostream>
+
+int main() {
+    int M;
+    std::cin >> M;
+
+    // Calculate the number of hours until New Year at M o'clock on 30th, December
+    int hours_until_new_year = 24 - M + 30;
+
+    // Print the result
+    std::cout << hours_until_new_year << std::endl;
+
+    return 0;
+}
+```
+
+This solution calculates the number of hours until New Year at M o'clock on 30th, December by subtracting M from 24 and adding 30. It then prints the result. This approach ensures that the calculation is straightforward and avoids unnecessary operations. The weighted count is low because it involves simple arithmetic operations without any branching or complex calculations.

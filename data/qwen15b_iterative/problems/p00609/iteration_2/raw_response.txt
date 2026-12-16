@@ -1,0 +1,64 @@
+The provided C++17 solution addresses the original problem by reading the input, sorting the points, and then calculating the total fighting power based on the distance between each combat plane and the closest energy bullet. Here's the complete solution:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+#include <numeric>
+
+using namespace std;
+
+// Define a simple point structure
+struct Point {
+    int x, y;
+};
+
+// Comparator for sorting points
+bool comparePoints(const Point& p1, const Point& p2) {
+    return p1.x < p2.x || (p1.x == p2.x && p1.y < p2.y);
+}
+
+int main() {
+    while (true) {
+        int AN, BN, R;
+        cin >> AN >> BN >> R;
+        if (AN == 0 && BN == 0) break;
+
+        // Read and store the points
+        vector<Point> combatPlanes(AN);
+        vector<Point> energyBullets(BN);
+
+        for (int i = 0; i < AN; ++i) {
+            cin >> combatPlanes[i].x >> combatPlanes[i].y;
+        }
+
+        for (int i = 0; i < BN; ++i) {
+            cin >> energyBullets[i].x >> energyBullets[i].y;
+        }
+
+        // Sort the points
+        sort(combatPlanes.begin(), combatPlanes.end(), comparePoints);
+        sort(energyBullets.begin(), energyBullets.end(), comparePoints);
+
+        // Calculate the total fighting power
+        int fightingPower = accumulate(combatPlanes.begin(), combatPlanes.end(), 0,
+                                     [&](int acc, const auto& p) {
+                                         int dx = p.x - energyBullets[0].x;
+                                         int dy = p.y - energyBullets[0].y;
+                                         return acc + (dx * dx + dy * dy <= 4 * R * R);
+                                     });
+
+        cout << fightingPower << endl;
+    }
+
+    return 0;
+}
+```
+
+### Explanation:
+1. **Point Structure**: We define a `Point` struct to represent the coordinates of the combat planes and energy bullets.
+2. **Comparator Function**: The `comparePoints` function is used to sort the points based on their x-coordinates first, and then by their y-coordinates if the x-coordinates are equal.
+3. **Main Loop**: The program reads the number of combat planes and energy bullets, sorts them, and then calculates the total fighting power using the `accumulate` function.
+4. **Accumulate Function**: The `accumulate` function iterates over the sorted combat planes, calculates the distance between each plane and the closest energy bullet, and sums up these distances to get the total fighting power.
+
+This solution ensures that the program correctly processes the input and produces the expected output.

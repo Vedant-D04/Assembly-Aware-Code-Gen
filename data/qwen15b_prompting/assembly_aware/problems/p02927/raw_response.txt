@@ -1,0 +1,24 @@
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int M, D;
+    cin >> M >> D;
+    
+    int productDays = 0;
+    for (int m = 1; m <= M; ++m) {
+        for (int d = 1; d <= D; ++d) {
+            if (d >= 2 && d % 10 >= 2 && d / 10 * d % 10 == m) {
+                ++productDays;
+            }
+        }
+    }
+    
+    cout << productDays << endl;
+    
+    return 0;
+}
+```
+
+This solution iterates through all possible dates in the given range and checks if they satisfy the conditions for being a Product Day. If they do, it increments the `productDays` counter. Finally, it prints the total count of Product Days. This approach ensures that we efficiently count all valid Product Days without unnecessary operations.

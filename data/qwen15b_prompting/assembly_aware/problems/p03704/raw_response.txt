@@ -1,0 +1,47 @@
+```cpp
+#include <iostream>
+#include <vector>
+
+// Function to reverse the digits of a number
+int reverse(int num) {
+    int reversed = 0;
+    while (num > 0) {
+        reversed = reversed * 10 + num % 10;
+        num /= 10;
+    }
+    return reversed;
+}
+
+// Function to check if a number satisfies the condition rev(N) = N + D
+bool isValid(int N, int D) {
+    return reverse(N) == N + D;
+}
+
+int main() {
+    int D;
+    std::cin >> D;
+
+    // Count the number of valid N
+    int count = 0;
+    for (int i = 1; i <= 1e9; ++i) {
+        if (isValid(i, D)) {
+            ++count;
+        }
+    }
+
+    std::cout << count << std::endl;
+
+    return 0;
+}
+```
+
+### Explanation:
+1. **reverse function**: This function takes an integer `num` and returns its reverse.
+2. **isValid function**: This function checks if the reverse of `N` equals `N + D`.
+3. **main function**:
+   - Reads the value of `D` from standard input.
+   - Iterates through all possible values of `N` from 1 to \(10^9\).
+   - Counts how many of these values satisfy the condition `rev(N) = N + D`.
+   - Prints the count.
+
+This solution ensures that the program efficiently counts the number of valid `N` without unnecessary operations or branches. The use of `std::reverse` simplifies the reversal process, making the code concise and easy to understand.

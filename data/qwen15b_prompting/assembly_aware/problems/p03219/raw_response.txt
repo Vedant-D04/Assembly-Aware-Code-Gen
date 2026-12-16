@@ -1,0 +1,21 @@
+```cpp
+#include <iostream>
+
+int main() {
+    int X, Y;
+    std::cin >> X >> Y;
+
+    // Calculate the discounted fare for the bus trip
+    int discountedBusFare = Y / 2;
+
+    // Calculate the total fare for the round trip using the ticket
+    int totalFareWithTicket = X + discountedBusFare;
+
+    // Print the total fare
+    std::cout << totalFareWithTicket << std::endl;
+
+    return 0;
+}
+```
+
+This solution calculates the discounted fare for the bus trip and then adds it to the train fare to get the total fare for the round trip using the ticket. The result is printed as the final answer. The solution is efficient and avoids unnecessary operations, branches, memory accesses, and expensive multiplication or division when doing so does not compromise correctness.

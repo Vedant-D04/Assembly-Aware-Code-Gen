@@ -1,0 +1,38 @@
+```cpp
+#include <iostream>
+#include <vector>
+
+int main() {
+    int N, M;
+    std::cin >> N >> M;
+
+    std::vector<std::vector<int>> food_likes(N, std::vector<int>(M));
+
+    for (int i = 0; i < N; ++i) {
+        int K;
+        std::cin >> K;
+        for (int j = 0; j < K; ++j) {
+            std::cin >> food_likes[i][j];
+        }
+    }
+
+    int common_likes = 0;
+    for (int j = 0; j < M; ++j) {
+        bool found = true;
+        for (int i = 0; i < N && found; ++i) {
+            if (!std::count(food_likes[i].begin(), food_likes[i].end(), j)) {
+                found = false;
+            }
+        }
+        if (found) {
+            ++common_likes;
+        }
+    }
+
+    std::cout << common_likes << std::endl;
+
+    return 0;
+}
+```
+
+This solution first reads the input values for `N` and `M`, then constructs a vector of vectors `food_likes` where each inner vector represents the foods liked by each person. It then iterates through each column (representing a food) and checks if it is liked by all `N` people. If it is, the counter `common_likes` is incremented. Finally, it prints the value of `common_likes`. This approach ensures that the solution is efficient and handles all constraints correctly.
