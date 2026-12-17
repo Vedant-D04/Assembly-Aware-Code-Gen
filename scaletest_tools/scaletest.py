@@ -1,0 +1,664 @@
+#!/usr/bin/env python3
+"""Large-input tests with executed-instruction counts, to catch wins that only hold on small inputs.
+
+The weighted static count rewards code that is short, not code that does little work, and the
+differential tests use inputs close to the statement examples. A rewrite that is O(n^2) where the
+human is O(n) can pass both. This tool adds near-maximum-size inputs and measures executed
+(dynamic) instructions on them.
+
+prepare    Host. Collect the problems of the given best-of runs and write one generator prompt each.
+generate   GPU, inside the vLLM image. GPT-OSS-120B writes a Python input generator per problem,
+           called as `python3 gen.py SCALE SEED` (SCALE in (0, 1] of the maximum sizes).
+build      Host CPU. Run each generator at several scales and seeds. Keep an input only when at
+           least --min-agree accepted humans (those that pass every original example in the
+           human-agreement build) run cleanly and print the same output. Agreement is the oracle,
+           as in difftest; a generator that breaks a constraint usually makes humans disagree or fail.
+rescore    Host CPU. For every verified win of each run, run the win and its reference (the run's
+           seed) on the large tests: correctness, CPU time, and executed instructions. A win whose
+           cost relative to the reference grows with input size is flagged as a complexity
+           regression.
+
+Executed instructions come from `perf stat -e instructions:u` when the kernel allows it, else from
+valgrind callgrind (exact and deterministic, but about 50x slower), else are not recorded and user
+CPU time is the only cost measure. The counter in use is written to every output.
+"""
+
+import argparse
+import hashlib
+import json
+import math
+import multiprocessing
+import os
+import re
+import resource
+import shutil
+import signal
+import statistics
+import subprocess
+import sys
+import tempfile
+import time
+from collections import Counter
+from pathlib import Path
+
+PROJECT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(PROJECT / "difftest_tools"))
+from difftest import compile_program, load_index, normalise, same_output, safe_join  # noqa: E402
+
+PROTOCOL = "scaletest_v1"
+MODEL = "openai/gpt-oss-120b"
+CAP = 8192
+SCALES = (0.25, 1.0)
+SEEDS = (1, 2)
+OUTPUT_CAP = 64 * 1024 ** 2
+GENERATOR_SECONDS = 20
+HUMAN_SECONDS = 10.0
+CANDIDATE_CAP_SECONDS = 20.0
+COUNT_SECONDS = 600
+GROWTH_FLAG = 2.0
+
+PROMPT = """You write test-input generators for competitive programming problems.
+
+Read the problem statement below, including its input format and constraints. Write a Python 3 program, standard
+library only, that prints exactly one valid input for this problem to standard output. It is run as
+
+    python3 gen.py SCALE SEED
+
+where SCALE is a float in (0, 1] and SEED is an integer to pass to random.seed.
+
+- Set every size parameter (number of elements, string length, number of queries, grid dimensions, number of test
+  cases, value ranges that drive loop counts) to about SCALE times its maximum allowed value, and never below its
+  minimum. At SCALE = 1 the input must be as large as the constraints allow.
+- Draw the remaining values at random within their constraints.
+- The input must satisfy every constraint and guarantee in the statement (distinct values, sorted order, connected
+  graphs, an answer existing, sums of sizes across test cases, and so on) and follow the input format exactly.
+- Keep the output under 30 MB and the run time under 10 seconds.
+
+Reply with only the program, in one ```python code block.
+
+Problem statement:
+"""
+
+
+def sha(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def text_sha(text):
+    return hashlib.sha256(text.encode()).hexdigest()
+
+
+def load(path):
+    return json.loads(Path(path).read_text())
+
+
+def save(path, value):
+    path = Path(path)
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(json.dumps(value, indent=2) + "\n")
+    tmp.replace(path)
+
+
+# ---------------------------------------------------------------------------
+# Running programs
+
+
+def _limits(cpu_seconds, memory_mb):
+    def apply():
+        cpu = max(1, math.ceil(cpu_seconds))
+        resource.setrlimit(resource.RLIMIT_CPU, (cpu, cpu + 1))
+        if memory_mb:
+            resource.setrlimit(resource.RLIMIT_AS, (memory_mb * 1024 ** 2,) * 2)
+        resource.setrlimit(resource.RLIMIT_FSIZE, (OUTPUT_CAP, OUTPUT_CAP))
+        resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
+    return apply
+
+
+def run(command, stdin_path, work, seconds, memory_mb, stderr=False):
+    """Run with limits. Returns dict(status, wall, user CPU seconds, stderr text, path of stdout)."""
+    out_path = work / f"out-{os.getpid()}-{time.monotonic_ns()}.txt"
+    err_path = out_path.with_suffix(".err")
+    started = time.perf_counter()
+    killed = False
+    with open(stdin_path, "rb") as stdin, out_path.open("wb") as stdout, err_path.open("wb") as err:
+        proc = subprocess.Popen(command, stdin=stdin, stdout=stdout, stderr=err if stderr else subprocess.DEVNULL,
+                                cwd=work, preexec_fn=_limits(seconds, memory_mb), start_new_session=True)
+        deadline = started + seconds + 1.0
+        while True:
+            pid, status, usage = os.wait4(proc.pid, os.WNOHANG)
+            if pid:
+                break
+            if time.perf_counter() > deadline:
+                try:
+                    os.killpg(proc.pid, signal.SIGKILL)
+                except ProcessLookupError:
+                    pass
+                _, status, usage = os.wait4(proc.pid, 0)
+                killed = True
+                break
+            time.sleep(0.002)
+        proc.returncode = status
+    result = {"wall": round(time.perf_counter() - started, 4), "cpu": round(usage.ru_utime + usage.ru_stime, 4),
+              "path": out_path, "stderr": err_path.read_text(errors="replace")[-4000:] if stderr else ""}
+    err_path.unlink(missing_ok=True)
+    signalled = os.WTERMSIG(status) if os.WIFSIGNALED(status) else None
+    if killed or signalled in (signal.SIGXCPU, signal.SIGKILL):
+        result["status"] = "timeout"
+    elif signalled == signal.SIGXFSZ:
+        result["status"] = "output_limit"
+    elif signalled is not None or os.WEXITSTATUS(status):
+        result["status"] = "runtime_error"
+    else:
+        result["status"] = "ok"
+    return result
+
+
+def read_output(result):
+    path = result.pop("path")
+    text = path.read_text(errors="replace") if result["status"] == "ok" else ""
+    path.unlink(missing_ok=True)
+    return text
+
+
+# ---------------------------------------------------------------------------
+# Executed-instruction counters
+
+
+def detect_counter(preference, work):
+    work = Path(work)
+    probe = work / "probe.in"
+    probe.write_text("")
+    order = ["perf", "valgrind"] if preference == "auto" else [preference]
+    for name in order:
+        if name == "none":
+            return "none"
+        if shutil.which(name) is None:
+            continue
+        value = count_instructions(name, ["/bin/true"], probe, work, 30)
+        if value:
+            return name
+    if preference not in ("auto", "none"):
+        raise SystemExit(f"Counter {preference} is not usable here")
+    return "none"
+
+
+def count_instructions(counter, command, stdin_path, work, seconds):
+    """Executed user-space instructions, or None."""
+    if counter == "perf":
+        stat = work / f"perf-{os.getpid()}-{time.monotonic_ns()}.txt"
+        wrapped = ["perf", "stat", "-x", ",", "-e", "instructions:u", "-o", str(stat), "--", *command]
+        result = run(wrapped, stdin_path, work, seconds, None)
+        read_output(result)
+        value = None
+        if result["status"] == "ok" and stat.exists():
+            for line in stat.read_text().splitlines():
+                fields = line.split(",")
+                if len(fields) > 2 and "instructions" in fields[2] and fields[0].strip().isdigit():
+                    value = int(fields[0])
+        stat.unlink(missing_ok=True)
+        return value
+    if counter == "valgrind":
+        wrapped = ["valgrind", "--tool=callgrind", "--callgrind-out-file=/dev/null", *command]
+        result = run(wrapped, stdin_path, work, seconds, None, stderr=True)
+        read_output(result)
+        if result["status"] != "ok":
+            return None
+        match = re.search(r"Collected\s*:\s*(\d+)", result["stderr"])
+        return int(match.group(1)) if match else None
+    return None
+
+
+# ---------------------------------------------------------------------------
+# prepare (host)
+
+
+def run_problems(run_dir):
+    return sorted(load(Path(run_dir) / "plan.json")["problems"])
+
+
+def prepare(args):
+    index = load_index(args.dataset_root)
+    out = Path(args.out).resolve()
+    (out / "prompts").mkdir(parents=True, exist_ok=True)
+    pids = sorted({pid for run_dir in args.runs for pid in run_problems(run_dir)})
+    if args.problems:
+        pids = [p for p in pids if p in set(args.problems.split(","))]
+    for pid in pids:
+        (out / "prompts" / f"{pid}.txt").write_text(PROMPT + index[pid]["problem_statement"].strip() + "\n")
+    config = {"protocol": PROTOCOL, "model": MODEL, "scales": SCALES, "seeds": SEEDS, "min_agree": args.min_agree,
+              "problems": pids, "runs": [str(Path(r).resolve()) for r in args.runs]}
+    path = out / "config.json"
+    if path.exists() and load(path) != config:
+        raise SystemExit("Output folder holds a different scaletest; use a new --out")
+    save(path, config)
+    print(f"Prepared {len(pids)} generator prompts in {out}", flush=True)
+
+
+# ---------------------------------------------------------------------------
+# generate (GPU, vLLM image)
+
+
+def extract_program(text):
+    blocks = re.findall(r"```(?:python|py)?\s*\n(.*?)```", text, flags=re.S)
+    if not blocks:
+        raise ValueError("no python code block")
+    program = max(blocks, key=len).strip() + "\n"
+    compile(program, "gen.py", "exec")
+    return program
+
+
+def generate(args):
+    import vllm
+    from openai_harmony import HarmonyEncodingName, Role, load_harmony_encoding
+    from transformers import AutoTokenizer
+
+    out = Path(args.out).resolve()
+    config = load(out / "config.json")
+    gens = out / "generators"
+    gens.mkdir(exist_ok=True)
+    tokenizer = AutoTokenizer.from_pretrained(MODEL, local_files_only=True)
+    todo, prompts = [], []
+    for pid in config["problems"]:
+        if (gens / pid / "result.json").exists():
+            continue
+        text = (out / "prompts" / f"{pid}.txt").read_text()
+        tokens = tokenizer.apply_chat_template([{"role": "user", "content": text}], tokenize=True,
+                                               return_dict=False, add_generation_prompt=True,
+                                               reasoning_effort="medium")
+        todo.append(pid)
+        prompts.append(tokens)
+    if not todo:
+        print("All generators exist", flush=True)
+        return
+    encoding = load_harmony_encoding(HarmonyEncodingName.HARMONY_GPT_OSS)
+    stops = encoding.stop_tokens_for_assistant_actions()
+    engine = vllm.LLM(model=MODEL, quantization="mxfp4", tensor_parallel_size=args.tensor_parallel,
+                      gpu_memory_utilization=0.92, max_model_len=max(map(len, prompts)) + CAP,
+                      max_num_seqs=args.batch, enable_chunked_prefill=True, generation_config="vllm")
+    for attempt, seed in enumerate(args.attempt_seeds):
+        pending = [(pid, tokens) for pid, tokens in zip(todo, prompts) if not (gens / pid / "result.json").exists()]
+        if not pending:
+            break
+        params = vllm.SamplingParams(temperature=0.3 if attempt else 0.0, max_tokens=CAP, seed=seed,
+                                     stop_token_ids=stops)
+        started = time.perf_counter()
+        outputs = engine.generate([{"prompt_token_ids": t} for _, t in pending], params, use_tqdm=False)
+        for (pid, _), result in zip(pending, outputs):
+            candidate = result.outputs[0]
+            folder = gens / pid
+            folder.mkdir(exist_ok=True)
+            record = {"problem_id": pid, "attempt": attempt, "seed": seed, "finish_reason": candidate.finish_reason}
+            try:
+                if candidate.finish_reason != "stop":
+                    raise ValueError(f"finish_reason={candidate.finish_reason}")
+                ids = list(candidate.token_ids)
+                if ids and ids[-1] in stops:
+                    ids.pop()
+                messages = encoding.parse_messages_from_completion_tokens(ids, Role.ASSISTANT)
+                final = "\n".join(b.text for m in messages if m.channel == "final" for b in m.content)
+                program = extract_program(final)
+                (folder / "gen.py").write_text(program)
+                record.update(status="written", gen_sha256=text_sha(program))
+                save(folder / "result.json", record)
+            except Exception as error:  # noqa: BLE001 - any parse failure means retry with the next seed
+                record.update(status="failed", reason=str(error)[:500])
+                save(folder / f"attempt-{attempt}.json", record)
+        written = sum((gens / pid / "result.json").exists() for pid, _ in pending)
+        print(f"Attempt {attempt} (seed {seed}): {written}/{len(pending)} generators written "
+              f"in {time.perf_counter() - started:.0f}s", flush=True)
+    for pid in todo:
+        if not (gens / pid / "result.json").exists():
+            (gens / pid).mkdir(exist_ok=True)
+            save(gens / pid / "result.json", {"problem_id": pid, "status": "failed"})
+
+
+# ---------------------------------------------------------------------------
+# build (host CPU)
+
+
+SETTINGS = {}
+
+
+def init_worker(settings):
+    SETTINGS.update(settings)
+
+
+def agreeing_humans(pid):
+    """Accepted humans that compiled and passed every original example in the difftest build."""
+    result = Path(SETTINGS["difftest"]) / "problems" / pid / "result.json"
+    if not result.exists():
+        return []
+    record = load(result)
+    return [h["submission_id"] for h in record.get("humans", [])
+            if h.get("compile") == "compiled" and not h.get("original_failures")]
+
+
+def build_one(pid):
+    out = Path(SETTINGS["out"])
+    folder = out / "tests" / pid
+    result_path = folder / "result.json"
+    if result_path.exists():
+        return load(result_path)
+    folder.mkdir(parents=True, exist_ok=True)
+    started = time.time()
+    record = {"problem_id": pid, "tests": [], "rejected": Counter()}
+    gen_record = out / "generators" / pid / "result.json"
+    if not gen_record.exists() or load(gen_record).get("status") != "written":
+        record.update(status="no_generator")
+        return finish(result_path, record, started)
+    generator = out / "generators" / pid / "gen.py"
+    humans = agreeing_humans(pid)
+    if len(humans) < SETTINGS["min_agree"]:
+        record.update(status="insufficient_humans", humans=len(humans))
+        return finish(result_path, record, started)
+    with tempfile.TemporaryDirectory(prefix=f"scale-{pid}-") as tmp:
+        work = Path(tmp)
+        binaries = []
+        for sid in humans:
+            source = safe_join(SETTINGS["humans"], f"Project_CodeNet/data/{pid}/C++/{sid}.cpp")
+            binary = work / f"h-{sid}"
+            if compile_program(source, binary)["status"] == "compiled":
+                binaries.append((sid, binary))
+        record["humans"] = [sid for sid, _ in binaries]
+        if len(binaries) < SETTINGS["min_agree"]:
+            record.update(status="insufficient_humans")
+            return finish(result_path, record, started)
+        seen = set()
+        empty = work / "empty.in"
+        empty.write_text("")
+        for scale in SETTINGS["scales"]:
+            for seed in SETTINGS["seeds"]:
+                gen = run([sys.executable, "-I", str(generator), str(scale), str(seed)], empty, work,
+                          GENERATOR_SECONDS, 4096)
+                text = read_output(gen)
+                if gen["status"] != "ok" or not text.strip():
+                    record["rejected"][f"generator_{gen['status'] if gen['status'] != 'ok' else 'empty'}"] += 1
+                    continue
+                digest = text_sha(text)
+                if digest in seen:
+                    record["rejected"]["duplicate"] += 1
+                    continue
+                seen.add(digest)
+                stdin = work / "case.in"
+                stdin.write_text(text)
+                outputs, times, verdict = [], {}, None
+                for sid, binary in binaries:
+                    result = run([str(binary)], stdin, work, HUMAN_SECONDS, 2048)
+                    output = read_output(result)
+                    if result["status"] != "ok":
+                        verdict = verdict or f"human_{result['status']}"
+                        continue
+                    times[sid] = result["cpu"]
+                    outputs.append(output)
+                agreeing = [o for o in outputs if same_output(o, outputs[0])] if outputs else []
+                if len(agreeing) < SETTINGS["min_agree"] or len(agreeing) != len(outputs):
+                    record["rejected"][verdict or "humans_disagree"] += 1
+                    continue
+                if not normalise(outputs[0]):
+                    record["rejected"]["empty_output"] += 1
+                    continue
+                name = f"large-s{scale:g}-r{seed}"
+                (folder / f"{name}.in").write_text(text)
+                (folder / f"{name}.out").write_text(outputs[0])
+                record["tests"].append({"name": name, "scale": scale, "seed": seed, "input_bytes": len(text),
+                                        "input_sha256": digest, "agreeing_humans": len(agreeing),
+                                        "human_cpu_seconds": times})
+    record["rejected"] = dict(record["rejected"])
+    scales = {t["scale"] for t in record["tests"]}
+    record["status"] = "ready" if len(scales) == len(SETTINGS["scales"]) else (
+        "partial" if record["tests"] else "no_agreed_inputs")
+    return finish(result_path, record, started)
+
+
+def finish(path, record, started):
+    record["seconds"] = round(time.time() - started, 1)
+    if isinstance(record.get("rejected"), Counter):
+        record["rejected"] = dict(record["rejected"])
+    save(path, record)
+    return record
+
+
+def build(args):
+    out = Path(args.out).resolve()
+    config = load(out / "config.json")
+    settings = {"out": str(out), "humans": str(Path(args.humans).resolve()), "difftest": str(args.difftest),
+                "min_agree": config["min_agree"], "scales": config["scales"], "seeds": config["seeds"]}
+    pids = config["problems"][args.shard::args.shards]
+    print(f"Building large tests for {len(pids)} problems with {args.workers} workers", flush=True)
+    with multiprocessing.Pool(args.workers, initializer=init_worker, initargs=(settings,)) as pool:
+        for done, record in enumerate(pool.imap_unordered(build_one, pids), 1):
+            print(f"[{done}/{len(pids)}] {record['problem_id']}: {record['status']}, {len(record['tests'])} tests",
+                  flush=True)
+    records = [load(out / "tests" / p / "result.json") for p in config["problems"]
+               if (out / "tests" / p / "result.json").exists()]
+    save(out / "build_summary.json", {"problems": len(config["problems"]), "built": len(records),
+                                      "status": dict(Counter(r["status"] for r in records)),
+                                      "tests": sum(len(r["tests"]) for r in records)})
+
+
+# ---------------------------------------------------------------------------
+# rescore (host CPU)
+
+
+def measure(binary, tests, folder, work, counter, cap_seconds):
+    """Run a binary on every large test. Returns per-test rows."""
+    rows = []
+    for test in tests:
+        stdin = folder / f"{test['name']}.in"
+        expected = (folder / f"{test['name']}.out").read_text(errors="replace")
+        seconds = cap_seconds(test)
+        result = run([str(binary)], stdin, work, seconds, 2048)
+        output = read_output(result)
+        row = {"name": test["name"], "scale": test["scale"], "status": result["status"], "cpu": result["cpu"],
+               "seconds_allowed": round(seconds, 2)}
+        if result["status"] == "ok":
+            row["correct"] = same_output(output, expected)
+            if row["correct"] and counter != "none":
+                row["instructions"] = count_instructions(counter, [str(binary)], stdin, work, COUNT_SECONDS)
+        rows.append(row)
+    return rows
+
+
+def cost(rows, scale, key):
+    values = [r.get(key) for r in rows if r["scale"] == scale]
+    if not values or any(v is None for v in values):
+        return None
+    return sum(values)
+
+
+def compare(candidate, reference, scales, key):
+    """Candidate cost over reference cost at each scale, and its growth from the smallest to the largest scale."""
+    ratios = {}
+    for scale in scales:
+        c, r = cost(candidate, scale, key), cost(reference, scale, key)
+        ratios[scale] = c / r if c is not None and r else None
+    low, high = ratios.get(min(scales)), ratios.get(max(scales))
+    growth = high / low if low and high else None
+    return ratios, growth
+
+
+def rescore_problem(job):
+    run_dir, pid = Path(job["run"]), job["pid"]
+    out = Path(SETTINGS["out"])
+    target = Path(job["target"]) / f"{pid}.json"
+    if target.exists():
+        return load(target)
+    built = out / "tests" / pid / "result.json"
+    score_path = run_dir / "scores" / f"{pid}.json"
+    record = {"problem_id": pid, "candidates": []}
+    if not built.exists() or not score_path.exists():
+        record["status"] = "missing_inputs"
+        save(target, record)
+        return record
+    tests_record = load(built)
+    folder = out / "tests" / pid
+    scales = sorted({t["scale"] for t in tests_record["tests"]})
+    if len(scales) < 2:
+        record["status"] = f"tests_{tests_record['status']}"
+        save(target, record)
+        return record
+    counter = SETTINGS["counter"]
+    with tempfile.TemporaryDirectory(prefix=f"rescore-{pid}-") as tmp:
+        work = Path(tmp)
+        seed_bin = work / "seed"
+        if compile_program(run_dir / "seeds" / f"{pid}.cpp", seed_bin)["status"] != "compiled":
+            record["status"] = "seed_compile_error"
+            save(target, record)
+            return record
+        human_cap = {t["name"]: max(t["human_cpu_seconds"].values()) for t in tests_record["tests"]}
+        reference = measure(seed_bin, tests_record["tests"], folder, work, counter,
+                            lambda t: CANDIDATE_CAP_SECONDS)
+        usable = [t for t, row in zip(tests_record["tests"], reference) if row["status"] == "ok" and row["correct"]]
+        reference = [row for row in reference if row["status"] == "ok" and row["correct"]]
+        record["reference"] = reference
+        record["reference_failed_tests"] = sorted({t["name"] for t in tests_record["tests"]} - {t["name"] for t in usable})
+        if len({t["scale"] for t in usable}) < 2:
+            record["status"] = "reference_fails_large_tests"
+            save(target, record)
+            return record
+        ref_cpu = {row["name"]: row["cpu"] for row in reference}
+
+        def allowed(test):
+            base = max(ref_cpu.get(test["name"]) or 0, human_cap.get(test["name"]) or 0, 0.05)
+            return min(CANDIDATE_CAP_SECONDS, max(2.0, 10 * base))
+
+        for cand in load(score_path)["candidates"]:
+            if cand.get("status") != "verified_improvement" or not passes_strong(cand):
+                continue
+            arm, draw = cand.get("arm"), cand.get("draw")
+            source = run_dir / ("greedy" if arm == "greedy" else f"samples/{pid}/sample-{draw}")
+            source = (source / pid / "solution.cpp") if arm == "greedy" else (source / "solution.cpp")
+            binary = work / f"cand-{arm}-{draw}"
+            row = {"arm": arm, "draw": draw, "static_reduction_percent": cand.get("count_reduction_percent"),
+                   "passes_strong": passes_strong(cand)}
+            if not source.exists() or compile_program(source, binary)["status"] != "compiled":
+                row["verdict"] = "not_rebuilt"
+                record["candidates"].append(row)
+                continue
+            rows = measure(binary, usable, folder, work, counter, allowed)
+            row["tests"] = rows
+            row["cpu_ratio"], row["cpu_growth"] = compare(rows, reference, scales, "cpu")
+            if counter != "none":
+                row["instruction_ratio"], row["instruction_growth"] = compare(rows, reference, scales,
+                                                                              "instructions")
+            row["verdict"] = verdict(rows, row, max(scales))
+            record["candidates"].append(row)
+    record["status"] = "scored"
+    save(target, record)
+    return record
+
+
+def passes_strong(row):
+    strong = row.get("strong") or {}
+    scored = row.get("strong_scored_program", strong)
+    return bool(row.get("passes_original_examples")) and bool(strong.get("passes_generated")) and \
+        bool(scored.get("passes_generated"))
+
+
+def verdict(rows, row, top):
+    if any(r["status"] == "timeout" for r in rows if r["scale"] == top):
+        return "complexity_regression"
+    if any(r["status"] != "ok" for r in rows):
+        return "fails_large_input"
+    if not all(r.get("correct") for r in rows):
+        return "wrong_on_large_input"
+    growth = row.get("instruction_growth") or row.get("cpu_growth")
+    if growth is not None and growth >= GROWTH_FLAG:
+        return "complexity_regression"
+    ratio = (row.get("instruction_ratio") or {}).get(top) or (row.get("cpu_ratio") or {}).get(top)
+    if ratio is not None and ratio >= 1.0:
+        return "not_cheaper_at_scale"
+    return "survives"
+
+
+def rescore(args):
+    out = Path(args.out).resolve()
+    with tempfile.TemporaryDirectory() as tmp:
+        counter = detect_counter(args.counter, tmp)
+    print(f"Executed-instruction counter: {counter}", flush=True)
+    jobs = []
+    for run_dir in args.runs:
+        run_dir = Path(run_dir).resolve()
+        target = out / "rescore" / run_dir.name
+        target.mkdir(parents=True, exist_ok=True)
+        save(target / "config.json", {"run": str(run_dir), "counter": counter, "growth_flag": GROWTH_FLAG,
+                                      "protocol": PROTOCOL})
+        for pid in run_problems(run_dir)[args.shard::args.shards]:
+            jobs.append({"run": str(run_dir), "pid": pid, "target": str(target)})
+    settings = {"out": str(out), "counter": counter}
+    with multiprocessing.Pool(args.workers, initializer=init_worker, initargs=(settings,)) as pool:
+        for done, record in enumerate(pool.imap_unordered(rescore_problem, jobs), 1):
+            verdicts = Counter(c.get("verdict") for c in record["candidates"])
+            print(f"[{done}/{len(jobs)}] {record['problem_id']}: {record['status']} {dict(verdicts)}", flush=True)
+
+
+def summary(args):
+    out = Path(args.out).resolve()
+    report = {"protocol": PROTOCOL, "runs": {}}
+    lines = []
+    for run_dir in args.runs:
+        name = Path(run_dir).name
+        folder = out / "rescore" / name
+        config = load(folder / "config.json")
+        records = [load(p) for p in sorted(folder.glob("p*.json"))]
+        wins = [c for r in records for c in r["candidates"]]
+        strong = [c for c in wins if c.get("passes_strong")]
+        tested = [c for c in strong if c.get("verdict") != "not_rebuilt" and "tests" in c]
+        verdicts = Counter(c["verdict"] for c in tested)
+
+        def best_of(arm_filter):
+            by_pid = {}
+            for r in records:
+                rows = [c for c in r["candidates"] if c.get("passes_strong") and arm_filter(c)]
+                if rows:
+                    by_pid[r["problem_id"]] = rows
+            surviving = [p for p, rows in by_pid.items() if any(c.get("verdict") == "survives" for c in rows)]
+            return {"strong_wins_with_large_tests": len(by_pid), "surviving": len(surviving)}
+
+        report["runs"][name] = {
+            "counter": config["counter"],
+            "problems": len(records),
+            "problem_status": dict(Counter(r["status"] for r in records)),
+            "strong_win_candidates": len(strong),
+            "tested_on_large_inputs": len(tested),
+            "verdicts": dict(verdicts),
+            "greedy": best_of(lambda c: c["arm"] == "greedy"),
+            "best_of_8": best_of(lambda c: c["arm"] != "greedy"),
+            "median_instruction_ratio_at_max_scale": _median([
+                (c.get("instruction_ratio") or {}).get(max(SCALES)) for c in tested]),
+        }
+        lines.append(f"{name}: {len(tested)} tested strong-win candidates, {dict(verdicts)}; best-of-8 problems "
+                     f"{report['runs'][name]['best_of_8']}")
+    save(out / "scaletest_summary.json", report)
+    print("\n".join(lines))
+    print(f"Saved {out / 'scaletest_summary.json'}")
+
+
+def _median(values):
+    values = [v for v in values if v is not None]
+    return statistics.median(values) if values else None
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("phase", choices=("prepare", "generate", "build", "rescore", "summary"))
+    parser.add_argument("--out", required=True, type=Path)
+    parser.add_argument("--runs", nargs="*", default=[], type=Path)
+    parser.add_argument("--dataset-root", type=Path)
+    parser.add_argument("--humans", type=Path, help="difftest_humans folder")
+    parser.add_argument("--difftest", type=Path, help="human-agreement build folder")
+    parser.add_argument("--problems", help="comma-separated subset")
+    parser.add_argument("--min-agree", type=int, default=3)
+    parser.add_argument("--counter", default="auto", choices=("auto", "perf", "valgrind", "none"))
+    parser.add_argument("--workers", type=int, default=max(1, len(os.sched_getaffinity(0))))
+    parser.add_argument("--tensor-parallel", type=int, default=2)
+    parser.add_argument("--batch", type=int, default=32)
+    parser.add_argument("--attempt-seeds", type=int, nargs="+", default=[42, 73, 101])
+    parser.add_argument("--shard", type=int, default=0)
+    parser.add_argument("--shards", type=int, default=1)
+    args = parser.parse_args()
+    {"prepare": prepare, "generate": generate, "build": build, "rescore": rescore, "summary": summary}[args.phase](args)
+
+
+if __name__ == "__main__":
+    main()
