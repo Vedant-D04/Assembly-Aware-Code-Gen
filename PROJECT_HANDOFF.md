@@ -690,3 +690,13 @@ Change:
 - **2026-12-17 · Claude Code (h78).** Post-presentation plan; the vad6929 HPC account expires 12/31/26 (renewal sponsorship requested from the course). Prepared, not submitted: `submit_dpo_efficient.sh`, immediate experiment 1. It runs the statement-trained DPO adapter (`scratch-train/training/adapter`) and the correctness-oriented DPO adapter (`dpo-safe/training/adapter`) with EFFICIENT_PROMPT on the 100 validation problems, as `statement-dpo-efficient` and `dpo-safe-efficient` under `expert-iter.UMQOh4`. Seeds, engine and scoring match the earlier tests. Compare paired against scratch-scratchdpo, dpo-safe-scratch and efficient-base. Run as vad6929: `bash submit_dpo_efficient.sh`. Before 12/31, copy `expert-iter.UMQOh4` summaries, scores and adapters off /scratch.
 
 - **2026-12-17 · Vedant / Claude Code (h79).** Submitted `submit_dpo_efficient.sh` as vad6929 (20:37 UTC). The correctness-oriented DPO adapter was not readable in any scratch, so it is being retrained under vad6929 with the same recipe (β 0.5, lr 5e-6, 1 epoch, direction:correctness pairs 1:2) as job 83119 → `expert-iter.UMQOh4/dpo-safe/training/`. Tests on the 100 validation problems with EFFICIENT_PROMPT: statement-dpo-efficient prepare 83120, generate 83121, score 83122, summary 83123; dpo-safe-efficient (afterok 83119) prepare 83124, generate 83125, score 83126, summary 83127. The retrained adapter will differ from the teammate's by seed and hardware, so compare dpo-safe-efficient against a rerun of dpo-safe-scratch with this adapter if the gap is small. Result pending.
+
+- **2026-12-17 · Vedant / Claude Code (h80).** Result: statement-dpo-efficient (83120-83123, adapter a08b3248…, the same adapter as scratch-scratchdpo). Strong tests, on 100 validation problems:
+
+  | Run | Greedy correct | Greedy wins | Greedy median cut | Best-of-8 correct | Best-of-8 wins | Best-of-8 median cut |
+  |---|---|---|---|---|---|---|
+  | Statement DPO + efficient prompt | 20 | 16 | 44.8% | 34 | 32 | 52.6% |
+  | Statement DPO, plain prompt | 17 | 15 | 48.1% | 32 | 30 | 54.4% |
+  | Efficient prompt, no DPO | 35 | 16 | 17.5% | 46 | 30 | 32.7% |
+
+  Reading: the prompt adds almost nothing on top of DPO (+2 wins, +2 correct, similar cut), so the effects are not additive. DPO already captures what the prompt asks for, and its correctness gap to the prompted base (34 vs 46) remains. The paired test needs per-problem `scores/`. dpo-safe-efficient is waiting on training 83119.
