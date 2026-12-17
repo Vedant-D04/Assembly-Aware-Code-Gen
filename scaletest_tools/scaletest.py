@@ -256,7 +256,7 @@ def generate(args):
     config = load(out / "config.json")
     gens = out / "generators"
     gens.mkdir(exist_ok=True)
-    tokenizer = AutoTokenizer.from_pretrained(MODEL, local_files_only=True)
+    tokenizer = AutoTokenizer.from_pretrained(MODEL)
     todo, prompts = [], []
     for pid in config["problems"]:
         if (gens / pid / "result.json").exists():

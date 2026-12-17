@@ -7,9 +7,10 @@
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=120G
-#SBATCH --time=03:00:00
+#SBATCH --time=04:00:00
 #SBATCH --output=logs/scaletest-gen-%j.out
 # GPT-OSS-120B writes one input generator per problem (scaletest_tools/scaletest.py generate).
+# Online: the HF cache was deleted on 12/12, so the first run re-downloads the weights (~65 GB) into $teacher/cache/huggingface.
 set -euo pipefail
 umask 077
 cd "$SLURM_SUBMIT_DIR"
@@ -19,7 +20,6 @@ teacher="$work/gptoss120b"
 out="${1:?Pass the scaletest output folder}"
 export SINGULARITYENV_CUDA_VISIBLE_DEVICES="${CUDA_VISIBLE_DEVICES:?Slurm did not set GPU visibility}"
 export SINGULARITYENV_HF_HOME="$teacher/cache/huggingface"
-export SINGULARITYENV_HF_HUB_OFFLINE=1
 export SINGULARITYENV_VLLM_CACHE_ROOT="$teacher/cache/vllm"
 export SINGULARITYENV_VLLM_MXFP4_USE_MARLIN=1
 export SINGULARITYENV_VLLM_WORKER_MULTIPROC_METHOD=spawn
