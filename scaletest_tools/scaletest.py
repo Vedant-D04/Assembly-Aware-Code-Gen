@@ -48,8 +48,8 @@ from difftest import compile_program, load_index, normalise, same_output, safe_j
 PROTOCOL = "scaletest_v1"
 MODEL = "openai/gpt-oss-120b"
 CAP = 8192
-SCALES = (0.25, 1.0)
-SEEDS = (1, 2)
+SCALES = [0.25, 1.0]
+SEEDS = [1, 2]
 OUTPUT_CAP = 64 * 1024 ** 2
 GENERATOR_SECONDS = 20
 HUMAN_SECONDS = 10.0
@@ -625,7 +625,7 @@ def summary(args):
             "greedy": best_of(lambda c: c["arm"] == "greedy"),
             "best_of_8": best_of(lambda c: c["arm"] != "greedy"),
             "median_instruction_ratio_at_max_scale": _median([
-                (c.get("instruction_ratio") or {}).get(max(SCALES)) for c in tested]),
+                (c.get("instruction_ratio") or {}).get(str(max(SCALES))) for c in tested]),  # JSON keys are strings
         }
         lines.append(f"{name}: {len(tested)} tested strong-win candidates, {dict(verdicts)}; best-of-8 problems "
                      f"{report['runs'][name]['best_of_8']}")
