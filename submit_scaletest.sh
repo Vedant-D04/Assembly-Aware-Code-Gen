@@ -1,7 +1,8 @@
 #!/bin/bash
 # Large-input tests with executed-instruction counts (valgrind) for every scored validation run.
 # Chain: prepare (here, seconds) -> generate (2x A100, GPT-OSS-120B) -> build -> rescore -> summary (CPU).
-# Usage (as vad6929): bash submit_scaletest.sh
+# Usage (as vad6929): bash submit_scaletest.sh   (or GEN_JOB=<id> bash submit_scaletest.sh)
+# CPU jobs use 16 CPUs / 16G: n2c48m24 rejects 32 CPUs or 32G+.
 set -euo pipefail
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
 unset SBATCH_EXPORT SBATCH_GET_USER_ENV SLURM_GET_USER_ENV SBATCH_HOLD SBATCH_DEPENDENCY
@@ -20,11 +21,12 @@ done
 (( ${#runs[@]} )) || { echo "no scored runs found" >&2; exit 1; }
 mkdir -p logs "$out"
 export PYTHONPATH="$PWD/difftest_tools:$PWD"
-python3 scaletest_tools/scaletest.py prepare --out "$out" --dataset-root "$PWD/grpo_inputs" --runs "${runs[@]}"
+[[ -n "${GEN_JOB:-}" ]] || python3 scaletest_tools/scaletest.py prepare --out "$out" --dataset-root "$PWD/grpo_inputs" --runs "${runs[@]}"
 k=--kill-on-invalid-dep=yes
 sub() { local id; id=$(sbatch --parsable "$@"); [[ -n "$id" ]] || exit 1; echo "${id%%;*}"; }
-g=$(sub nyu_scaletest_generate.sbatch "$out")
+# GEN_JOB=<id> reuses a generate job that is already queued or running.
+if [[ -n "${GEN_JOB:-}" ]]; then g=$GEN_JOB; else g=$(sub nyu_scaletest_generate.sbatch "$out"); fi
 b=$(sub $k --dependency=afterok:$g nyu_scaletest_cpu.sbatch build "$out")
-r=$(sub $k --dependency=afterok:$b --time=06:00:00 --cpus-per-task=48 nyu_scaletest_cpu.sbatch rescore "$out" "${runs[@]}")
+r=$(sub $k --dependency=afterok:$b --time=08:00:00 nyu_scaletest_cpu.sbatch rescore "$out" "${runs[@]}")
 s=$(sub $k --dependency=afterany:$r --time=00:20:00 --cpus-per-task=1 nyu_scaletest_cpu.sbatch summary "$out" "${runs[@]}")
 echo "scaletest ($(id -un), ${#runs[@]} runs): generate $g, build $b, rescore $r, summary $s" | tee -a "$out/jobs.txt"

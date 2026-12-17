@@ -2,8 +2,8 @@
 #SBATCH --job-name=scaletest-cpu
 #SBATCH --account=csci_ga_3033-2026fa
 #SBATCH --partition=n2c48m24
-#SBATCH --cpus-per-task=32
-#SBATCH --mem=48G
+#SBATCH --cpus-per-task=16
+#SBATCH --mem=16G
 #SBATCH --time=04:00:00
 #SBATCH --output=logs/scaletest-cpu-%j.out
 # Host CPU, outside Singularity. Usage: sbatch nyu_scaletest_cpu.sbatch PHASE OUT [RUN ...]
