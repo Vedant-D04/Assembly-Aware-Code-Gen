@@ -15,7 +15,18 @@ Reward per sample (correctness gates everything; runtime uses the verifier gate,
   truncated, no program                                   -0.1
 Copies are never scored below broken programs, so escaping the copy penalty by breaking code does not pay.
 
-Advantage: reward minus the group mean over the problem's 8 samples (no std scaling). Groups with equal
+Dynamic reward (--reward dynamic --pool-dir DIR), after arXiv 2508.20124, which also rewards CPU instruction counts:
+  broken (truncated, invalid output, no program, does not compile)          -1
+  compiles but fails any test (originals, human-agreement, large inputs)      0
+  correct everywhere                     1 + min-max of C = -ln(executed instructions / seed's) at full scale over
+                                         the group's correct samples, with the top capped at min(2, 1 + max C - min C)
+DIR is a scaletest pool folder for this run (scaletest.py pool --pool-name ...): it holds, per problem, the
+large-input measurements of every strong-correct program keyed by text sha256. Problems with no measured
+large tests are skipped. No partial test credit (arXiv 2605.02944 finds it no better than pass/fail).
+
+Advantage (--advantage): "mean" (default for human_gap) is reward minus the group mean; "rloo" is reward minus the
+mean of the other samples; "grpo" divides by the group std. Before that change the default was "mean":
+reward minus the group mean over the problem's 8 samples (no std scaling). Groups with equal
 rewards carry no signal and are skipped.
 
 Update: one pass over the samples, each a single-sequence pass (same memory as the SFT and DPO runs).
@@ -64,6 +75,68 @@ def reward(row, seed, human_best):
     return -0.1, "other"
 
 
+BROKEN_STATUSES = ("response_truncated", "invalid_output", "no_program")
+
+
+def dynamic_rewards(pid, rows, folders, pool_dir):
+    """Per-sample rewards from executed instructions on the large inputs, or None when unmeasured."""
+    path = pool_dir / f"{pid}.json"
+    if not path.exists():
+        return None
+    record = bestof.load(path)
+    if record.get("status") != "scored":
+        return None
+    top = str(record["top_scale"])
+    values, kinds, scores = [], [], []
+    for (arm, draw, folder), row in zip(folders, rows):
+        source = folder / "solution.cpp"
+        compiled = row.get("passes_original_examples") or row.get("status") in ("original_example_fail", "cleanup_failed")
+        if not source.exists() or row.get("status") in BROKEN_STATUSES or not compiled:
+            values.append(-1.0)
+            kinds.append("broken")
+            continue
+        if not bestof.passes_strong(row):
+            values.append(0.0)
+            kinds.append("fails_tests")
+            continue
+        program = record["programs"].get(dpo_sha(source.read_text()))
+        if program is None:
+            raise ValueError(f"Strong-correct sample missing from the pool: {pid} draw {draw}")
+        ratio = (program.get("instruction_ratio") or {}).get(top)
+        rows_ok = program.get("tests") and all(t["status"] == "ok" and t.get("correct") for t in program["tests"])
+        if not rows_ok or ratio is None or ratio <= 0:
+            values.append(0.0)
+            kinds.append("fails_large_input")
+            continue
+        values.append(None)
+        kinds.append("correct")
+        scores.append(-math.log(ratio))
+    if scores:
+        low, high = min(scores), max(scores)
+        top_value = min(2.0, 1.0 + high - low)
+        it = iter(scores)
+        for i, v in enumerate(values):
+            if v is None:
+                c = next(it)
+                values[i] = 1.0 if high == low else 1.0 + (c - low) * (top_value - 1.0) / (high - low)
+    return values, kinds
+
+
+def dpo_sha(text):
+    import hashlib
+    return hashlib.sha256(text.encode()).hexdigest()
+
+
+def advantages(values, mode):
+    n, mean = len(values), sum(values) / len(values)
+    if mode == "rloo":
+        return [(v - (sum(values) - v) / (n - 1)) for v in values]
+    if mode == "grpo":
+        std = (sum((v - mean) ** 2 for v in values) / n) ** 0.5
+        return [(v - mean) / (std + 1e-4) for v in values]
+    return [v - mean for v in values]
+
+
 def build_groups(args):
     run = args.bestof_run
     prepared, plan = bestof.load(run / "prepared.json"), bestof.load(run / "plan.json")
@@ -72,15 +145,24 @@ def build_groups(args):
     groups, kinds, skipped = [], Counter(), Counter()
     for pid in sorted(plan["problems"]):
         score = bestof.load(run / "scores" / f"{pid}.json")
-        human = bestof.load(args.humans_dir / f"{pid}.json")
-        if human.get("seed_count", score["seed_count"]) != score["seed_count"]:
-            raise ValueError(f"Human checks were made against a different seed: {pid}")
-        hb = best_human(human)
+        if args.reward != "dynamic":
+            human = bestof.load(args.humans_dir / f"{pid}.json")
+            if human.get("seed_count", score["seed_count"]) != score["seed_count"]:
+                raise ValueError(f"Human checks were made against a different seed: {pid}")
         prompt = plan["problems"][pid]["retry_prompt"]
+        folders = bestof.candidate_folders(run, pid)[1:]  # samples only, not greedy
+        rows = score["candidates"][1:]
+        if args.reward == "dynamic":
+            result = dynamic_rewards(pid, rows, folders, args.pool_dir)
+            if result is None:
+                skipped["no_large_tests"] += 1
+                continue
+            pairs = list(zip(*result))
+        else:
+            hb = best_human(human)
+            pairs = [reward(row, score["seed_count"], hb) for row in rows]
         members = []
-        folders = bestof.candidate_folders(run, pid)
-        for (arm, draw, folder), row in zip(folders[1:], score["candidates"][1:]):  # samples only, not greedy
-            value, kind = reward(row, score["seed_count"], hb)
+        for (arm, draw, folder), (value, kind) in zip(folders, pairs):
             kinds[kind] += 1
             raw = folder / "raw_response.txt"
             members.append({"problem_id": pid, "draw": draw, "reward": value, "kind": kind,
@@ -89,9 +171,8 @@ def build_groups(args):
         if len(set(values)) <= 1:
             skipped["equal_rewards"] += 1
             continue
-        mean = sum(values) / len(values)
-        for m in members:
-            m["advantage"] = m["reward"] - mean
+        for m, a in zip(members, advantages(values, args.advantage)):
+            m["advantage"] = a
         groups.append(members)
     return groups, kinds, skipped
 
@@ -223,6 +304,8 @@ def train(args):
             log.flush()
             if step % 5 == 0 or step == total_steps:
                 print(json.dumps(entry), flush=True)
+            if args.save_every and step % args.save_every == 0 and step < total_steps:
+                model.save_pretrained(str(out / "checkpoint"))  # partial progress if the job is killed
             window = []
     changed = any(not torch.equal(p.detach().cpu(), before[n]) for n, p in model.named_parameters() if n in before)
     if not changed:
@@ -238,10 +321,12 @@ def train(args):
     }
     packages = {k: importlib.metadata.version(k) for k in ("torch", "transformers", "peft")}
     bestof.save(out / "sft_metadata.json", {
-        "status": "completed", "training_method": "grpo_single_step_human_gap_reward",
+        "status": "completed", "training_method": ("grpo_step_dynamic_instruction_reward" if args.reward == "dynamic"
+                                                    else "grpo_single_step_human_gap_reward"),
         "model": bestof.MODEL, "revision": bestof.REVISION, "provenance": provenance,
         "config": {"learning_rate": args.learning_rate, "epsilon": args.epsilon, "accumulation": args.accumulation,
-                   "token_cap": args.token_cap, "optimizer_steps": step, "runtime_bound": dpo.RUNTIME_BOUND},
+                   "token_cap": args.token_cap, "optimizer_steps": step,
+                   "reward": args.reward, "pool_dir": str(args.pool_dir), "advantage": args.advantage, "runtime_bound": dpo.RUNTIME_BOUND},
         "adapter_parameters_changed": changed, "packages": packages, "elapsed_s": round(time.time() - started),
         "max_gpu_memory_allocated_gib": peak()})
     print(f"Saved {out / 'adapter'} after {step} steps, peak {peak():.1f} GiB", flush=True)
@@ -250,7 +335,12 @@ def train(args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--bestof-run", type=Path, required=True, help="Scored training best-of-8 from the parent")
-    parser.add_argument("--humans-dir", type=Path, required=True, help="Human checks on the same seeds")
+    parser.add_argument("--humans-dir", type=Path, help="Human checks on the same seeds (human_gap reward)")
+    parser.add_argument("--reward", choices=("human_gap", "dynamic"), default="human_gap")
+    parser.add_argument("--pool-dir", type=Path, help="dynamic reward: scaletest pool folder for this run")
+    parser.add_argument("--advantage", choices=("mean", "rloo", "grpo"), default=None,
+                        help="default: rloo for the dynamic reward, mean for human_gap")
+    parser.add_argument("--save-every", type=int, default=25, help="optimizer steps between checkpoints")
     parser.add_argument("--parent-adapter", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True, help="Writes adapter/, sft_metadata.json, groups.json")
     parser.add_argument("--learning-rate", type=float, default=2e-6)
@@ -258,7 +348,14 @@ def main():
     parser.add_argument("--accumulation", type=int, default=16)
     parser.add_argument("--token-cap", type=int, default=4096)
     parser.add_argument("--dry-run", action="store_true", help="Only compute rewards and groups")
-    train(parser.parse_args())
+    args = parser.parse_args()
+    if args.advantage is None:
+        args.advantage = "rloo" if args.reward == "dynamic" else "mean"
+    if args.reward == "dynamic" and not args.pool_dir:
+        parser.error("--reward dynamic needs --pool-dir")
+    if args.reward == "human_gap" and not args.humans_dir:
+        parser.error("--reward human_gap needs --humans-dir")
+    train(args)
 
 
 if __name__ == "__main__":

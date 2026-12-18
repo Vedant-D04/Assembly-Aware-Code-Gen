@@ -610,6 +610,9 @@ def summary(args):
     for run_dir in args.runs:
         name = Path(run_dir).name
         folder = out / "rescore" / name
+        if not (folder / "config.json").exists():  # e.g. a later RL round that did not finish
+            lines.append(f"{name}: not rescored")
+            continue
         config = load(folder / "config.json")
         records = [load(p) for p in sorted(folder.glob("p*.json"))]
         wins = [c for r in records for c in r["candidates"]]
@@ -702,7 +705,7 @@ def pool_programs(pid):
 
 def pool_problem(pid):
     out = Path(SETTINGS["out"])
-    target = out / "pool" / f"{pid}.json"
+    target = out / SETTINGS.get("pool_name", "pool") / f"{pid}.json"
     if target.exists():
         return load(target)
     run = Path(SETTINGS["run"])
@@ -772,18 +775,19 @@ def pool(args):
     with tempfile.TemporaryDirectory() as tmp:
         counter = detect_counter(args.counter, tmp)
     print(f"Executed-instruction counter: {counter}", flush=True)
-    (out / "pool").mkdir(parents=True, exist_ok=True)
-    settings = {"out": str(out), "counter": counter, "run": str(run),
+    name = args.pool_name
+    (out / name).mkdir(parents=True, exist_ok=True)
+    settings = {"out": str(out), "counter": counter, "run": str(run), "pool_name": name,
                 "refine_dirs": [str(Path(d).resolve()) for d in args.refine_dirs],
                 "humans_dir": str(args.humans_dir), "min_humans": str(args.min_humans),
                 "diff_humans": str(args.diff_humans)}
-    save(out / "pool" / "config.json", {**settings, "protocol": PROTOCOL, "growth_flag": GROWTH_FLAG})
+    save(out / name / "config.json", {**settings, "protocol": PROTOCOL, "growth_flag": GROWTH_FLAG})
     pids = run_problems(run)[args.shard::args.shards]
     with multiprocessing.Pool(args.workers, initializer=init_worker, initargs=(settings,)) as workers:
         for done, record in enumerate(workers.imap_unordered(pool_problem, pids), 1):
             verdicts = Counter(p.get("verdict") for p in record["programs"].values())
             print(f"[{done}/{len(pids)}] {record['problem_id']}: {record['status']} {dict(verdicts)}", flush=True)
-    records = [load(p) for p in sorted((out / "pool").glob("p*.json"))]
+    records = [load(p) for p in sorted((out / name).glob("p*.json"))]
     programs = [p for r in records for p in r["programs"].values()]
     ratios = [(p.get("instruction_ratio") or {}).get(str(max(SCALES))) for p in programs]
     report = {"problems": len(records), "problem_status": dict(Counter(r["status"] for r in records)),
@@ -791,7 +795,7 @@ def pool(args):
               "real_cut_2pct": sum(1 for r in ratios if r is not None and r < 0.98),
               "problems_with_real_cut": sum(any(((p.get("instruction_ratio") or {}).get(str(max(SCALES))) or 9) < 0.98
                                                 for p in r["programs"].values()) for r in records)}
-    save(out / "pool_summary.json", report)
+    save(out / ("pool_summary.json" if name == "pool" else f"{name}_summary.json"), report)
     print(json.dumps(report, indent=1), flush=True)
 
 
@@ -992,6 +996,7 @@ def main():
     parser.add_argument("--per-problem", type=int, default=4, help="profile: answers per problem")
     parser.add_argument("--refine-dirs", nargs="*", default=[], type=Path, help="pool: scored refine rounds")
     parser.add_argument("--humans-dir", type=Path, help="pool: dpo.py humans/ checks for the run's problems")
+    parser.add_argument("--pool-name", default="pool", help="pool: output subfolder (one per measured run)")
     parser.add_argument("--min-humans", type=Path, help="pool: extracted dpo_humans folder")
     parser.add_argument("--diff-humans", type=Path, help="pool: extracted difftest_humans folder")
     args = parser.parse_args()
