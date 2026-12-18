@@ -748,3 +748,15 @@ Change:
   Resubmitted (h90): dyn-safe-efficient generate 83901, score 83902, summary 83903; dyn-statement-efficient 83904-83906; rescore 83907, summary 83908.
   Training pool, best real win per problem (360 problems): median cut 52.4%; 2-10% 83, 10-50% 92, ≥50% 185. Best program from humans 288, refine rounds 46, samples 23, greedy 3, so the model itself has a real win on only 72 training problems; the chosen answers are mostly human programs.
   83901 was held by Slurm (user_env_retrieval_failed_requeued_held, a system hold users cannot release; likely the same cause as the overnight cancellations). Cancelled 83901-83903, 83907, 83908 and resubmitted dyn-safe-efficient: generate 83911, score 83912, summary 83913; rescore 83914 (afterok 83913 and 83906), summary 83915.
+
+- **2026-12-18 · Vedant / Claude Code (h91).** Dynamic DPO results (validation; static strong tests: correct / wins / median cut; real = per-problem ≥2% fewer executed instructions on large inputs, greedy / best of 8):
+  | Run | Greedy static | Bo8 static | Real greedy | Real bo8 |
+  |---|---|---|---|---|
+  | efficient-base-v2 (no DPO) | 34/13/15.2 | 48/32/36.1 | 4 | 9 |
+  | dyn-safe-efficient | 33/15/21.4 | 50/31/40.5 | 5 | 9 |
+  | dyn-safe-scratch | 37/11/23.9 | 52/22/10.4 | 1 | 4 |
+  | dyn-statement-efficient | 9/7/51.9 | 32/18/54.1 | 0 | 6 |
+  | dyn-statement-scratch | 28/11/39.5 | 43/21/37.6 | 2 | 4 |
+  | statement-dpo-efficient (old) | 20/16/44.8 | 34/32/52.6 | 3 | 12 |
+  | dpo-safe-efficient (old) | 33/22/24.9 | 49/33/40.8 | 7 | 9 |
+  Dynamic labels did not raise real wins: dyn-safe matches the efficient prompt alone (9), dyn-statement lost greedy correctness (9 correct). Likely cause: 288 of 360 chosen answers were human programs, off the model's own distribution. The efficient prompt alone is as strong as any DPO model on real wins. Jobs: 83904-83906, 83911-83915 completed.
