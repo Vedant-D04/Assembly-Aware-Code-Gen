@@ -639,9 +639,154 @@ def _median(values):
     return statistics.median(values) if values else None
 
 
+# ---------------------------------------------------------------------------
+# pool (host CPU): measure the DPO training pool, so pairs can be labelled by executed work
+
+
+def pool_programs(pid):
+    """Every strong-correct program dpo.py could put in a pair for this problem, keyed by text sha256.
+
+    Mirrors dpo.build_pairs: best-of candidates, refine rounds, and checked human programs."""
+    run = Path(SETTINGS["run"])
+    out = {}
+
+    def strong(row):
+        st = row.get("strong") or {}
+        scored = row.get("strong_scored_program", st)
+        return bool(row.get("passes_original_examples")) and bool(st.get("passes_generated")) and \
+            bool(scored.get("passes_generated"))
+
+    def add(text, source, row):
+        if strong(row):
+            out.setdefault(text_sha(text), {"text": text, "from": source, "static_status": row.get("status"),
+                                            "weighted_count": row.get("weighted_count")})
+
+    score_path = run / "scores" / f"{pid}.json"
+    if score_path.exists():
+        for row in load(score_path)["candidates"]:
+            arm, draw = row.get("arm"), row.get("draw")
+            path = (run / "greedy" / pid / "solution.cpp") if arm == "greedy" else \
+                (run / "samples" / pid / f"sample-{draw}" / "solution.cpp")
+            if path.exists():
+                add(path.read_text(), f"{arm}-{draw}", row)
+    for refine_dir in SETTINGS["refine_dirs"]:
+        refine_dir = Path(refine_dir)
+        items = load(refine_dir / "refine.json")["items"].get(pid, [])
+        scores = refine_dir / "scores" / f"{pid}.json"
+        if not items or not scores.exists():
+            continue
+        for item, row in zip(items, load(scores)["candidates"]):
+            path = refine_dir / "cand" / pid / item["key"] / "solution.cpp"
+            if path.exists():
+                add(path.read_text(), f"refine-{item['key']}", row)
+    human_path = Path(SETTINGS["humans_dir"]) / f"{pid}.json"
+    if human_path.exists():
+        for row in load(human_path)["candidates"]:
+            root = Path(SETTINGS["min_humans"] if row["kind"] == "lowest_count" else SETTINGS["diff_humans"])
+            path = root / f"Project_CodeNet/data/{pid}/C++/{row['submission_id']}.cpp"
+            if path.exists():
+                add(path.read_text(errors="replace"), f"human-{row['kind']}-{row['submission_id']}", row)
+    return out
+
+
+def pool_problem(pid):
+    out = Path(SETTINGS["out"])
+    target = out / "pool" / f"{pid}.json"
+    if target.exists():
+        return load(target)
+    run = Path(SETTINGS["run"])
+    record = {"problem_id": pid, "programs": {}}
+    built = out / "tests" / pid / "result.json"
+    if not built.exists():
+        record["status"] = "missing_tests"
+        save(target, record)
+        return record
+    tests_record = load(built)
+    folder = out / "tests" / pid
+    scales = sorted({t["scale"] for t in tests_record["tests"]})
+    if len(scales) < 2:
+        record["status"] = f"tests_{tests_record['status']}"
+        save(target, record)
+        return record
+    counter = SETTINGS["counter"]
+    with tempfile.TemporaryDirectory(prefix=f"pool-{pid}-") as tmp:
+        work = Path(tmp)
+        seed_bin = work / "seed"
+        if compile_program(run / "seeds" / f"{pid}.cpp", seed_bin)["status"] != "compiled":
+            record["status"] = "seed_compile_error"
+            save(target, record)
+            return record
+        human_cap = {t["name"]: max(t["human_cpu_seconds"].values()) for t in tests_record["tests"]}
+        reference = measure(seed_bin, tests_record["tests"], folder, work, counter, lambda t: CANDIDATE_CAP_SECONDS)
+        usable = [t for t, row in zip(tests_record["tests"], reference) if row["status"] == "ok" and row["correct"]]
+        reference = [row for row in reference if row["status"] == "ok" and row["correct"]]
+        record["reference"] = reference
+        if len({t["scale"] for t in usable}) < 2:
+            record["status"] = "reference_fails_large_tests"
+            save(target, record)
+            return record
+        ref_cpu = {row["name"]: row["cpu"] for row in reference}
+
+        def allowed(test):
+            base = max(ref_cpu.get(test["name"]) or 0, human_cap.get(test["name"]) or 0, 0.05)
+            return min(CANDIDATE_CAP_SECONDS, max(2.0, 10 * base))
+
+        for number, (digest, program) in enumerate(sorted(pool_programs(pid).items())):
+            source = work / f"p{number}.cpp"
+            source.write_text(program.pop("text"))
+            binary = work / f"p{number}"
+            if compile_program(source, binary)["status"] != "compiled":
+                program["verdict"] = "not_rebuilt"
+                record["programs"][digest] = program
+                continue
+            rows = measure(binary, usable, folder, work, counter, allowed)
+            program["tests"] = rows
+            program["cpu_ratio"], program["cpu_growth"] = compare(rows, reference, scales, "cpu")
+            if counter != "none":
+                program["instruction_ratio"], program["instruction_growth"] = compare(rows, reference, scales,
+                                                                                      "instructions")
+            program["verdict"] = verdict(rows, program, max(scales))
+            record["programs"][digest] = program
+    record["status"] = "scored"
+    record["top_scale"] = max(scales)
+    save(target, record)
+    return record
+
+
+def pool(args):
+    out = Path(args.out).resolve()
+    if len(args.runs) != 1:
+        raise SystemExit("pool takes exactly one --runs (the scored training best-of run)")
+    run = Path(args.runs[0]).resolve()
+    with tempfile.TemporaryDirectory() as tmp:
+        counter = detect_counter(args.counter, tmp)
+    print(f"Executed-instruction counter: {counter}", flush=True)
+    (out / "pool").mkdir(parents=True, exist_ok=True)
+    settings = {"out": str(out), "counter": counter, "run": str(run),
+                "refine_dirs": [str(Path(d).resolve()) for d in args.refine_dirs],
+                "humans_dir": str(args.humans_dir), "min_humans": str(args.min_humans),
+                "diff_humans": str(args.diff_humans)}
+    save(out / "pool" / "config.json", {**settings, "protocol": PROTOCOL, "growth_flag": GROWTH_FLAG})
+    pids = run_problems(run)[args.shard::args.shards]
+    with multiprocessing.Pool(args.workers, initializer=init_worker, initargs=(settings,)) as workers:
+        for done, record in enumerate(workers.imap_unordered(pool_problem, pids), 1):
+            verdicts = Counter(p.get("verdict") for p in record["programs"].values())
+            print(f"[{done}/{len(pids)}] {record['problem_id']}: {record['status']} {dict(verdicts)}", flush=True)
+    records = [load(p) for p in sorted((out / "pool").glob("p*.json"))]
+    programs = [p for r in records for p in r["programs"].values()]
+    ratios = [(p.get("instruction_ratio") or {}).get(str(max(SCALES))) for p in programs]
+    report = {"problems": len(records), "problem_status": dict(Counter(r["status"] for r in records)),
+              "programs": len(programs), "verdicts": dict(Counter(p.get("verdict") for p in programs)),
+              "real_cut_2pct": sum(1 for r in ratios if r is not None and r < 0.98),
+              "problems_with_real_cut": sum(any(((p.get("instruction_ratio") or {}).get(str(max(SCALES))) or 9) < 0.98
+                                                for p in r["programs"].values()) for r in records)}
+    save(out / "pool_summary.json", report)
+    print(json.dumps(report, indent=1), flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("phase", choices=("prepare", "generate", "build", "rescore", "summary"))
+    parser.add_argument("phase", choices=("prepare", "generate", "build", "rescore", "summary", "pool"))
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--runs", nargs="*", default=[], type=Path)
     parser.add_argument("--dataset-root", type=Path)
@@ -656,8 +801,13 @@ def main():
     parser.add_argument("--attempt-seeds", type=int, nargs="+", default=[42, 73, 101])
     parser.add_argument("--shard", type=int, default=0)
     parser.add_argument("--shards", type=int, default=1)
+    parser.add_argument("--refine-dirs", nargs="*", default=[], type=Path, help="pool: scored refine rounds")
+    parser.add_argument("--humans-dir", type=Path, help="pool: dpo.py humans/ checks for the run's problems")
+    parser.add_argument("--min-humans", type=Path, help="pool: extracted dpo_humans folder")
+    parser.add_argument("--diff-humans", type=Path, help="pool: extracted difftest_humans folder")
     args = parser.parse_args()
-    {"prepare": prepare, "generate": generate, "build": build, "rescore": rescore, "summary": summary}[args.phase](args)
+    {"prepare": prepare, "generate": generate, "build": build, "rescore": rescore, "summary": summary,
+     "pool": pool}[args.phase](args)
 
 
 if __name__ == "__main__":

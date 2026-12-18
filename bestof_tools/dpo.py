@@ -257,6 +257,8 @@ def build_pairs(args, tokenizer):
     if prepared.get("split") != "training":
         raise ValueError("Preference data must come from the training split")
     pairs, report = [], {}
+    dynamic = getattr(args, "dynamic_pool", None)
+    win_ratio = getattr(args, "dynamic_win_ratio", 0.98)
 
     def fits(pid, prompt, answer):
         record = {"problem_id": pid, "prompt": prompt, "solution": answer}
@@ -271,8 +273,53 @@ def build_pairs(args, tokenizer):
         if human.get("seed_count", score["seed_count"]) != score["seed_count"]:
             raise ValueError(f"Human checks were made against a different seed: {pid}")
         prompt = plan["problems"][pid]["retry_prompt"]
-        chosen_pool, direction, unchanged, correctness = [], [], [], []
+        chosen_pool, direction, unchanged, correctness, static_only = [], [], [], [], []
         texts = set()
+        pool_record = None
+        if dynamic:
+            pool_path = dynamic / "pool" / f"{pid}.json"
+            pool_record = bestof.load(pool_path) if pool_path.exists() else {"status": "missing"}
+            if pool_record.get("status") != "scored":
+                report[pid] = {"status": f"no_large_tests ({pool_record.get('status')})"}
+                continue
+
+        def dynamic_entry(text):
+            return pool_record["programs"].get(hashlib.sha256(text.encode()).hexdigest())
+
+        def dynamic_ratio(text):
+            entry = dynamic_entry(text)
+            if not entry or entry.get("verdict") not in ("survives", "not_cheaper_at_scale"):
+                return None
+            return (entry.get("instruction_ratio") or {}).get(str(pool_record["top_scale"]))
+
+        def classify(text, source, row):
+            """Static labels by default; with --dynamic-pool, strong-correct programs are labelled by executed
+            instructions on the large tests relative to the seed."""
+            if dynamic and bestof.passes_strong(row):
+                entry = dynamic_entry(text)
+                if entry is None or entry.get("verdict") == "not_rebuilt":
+                    return
+                verdict = entry.get("verdict")
+                ratio = (entry.get("instruction_ratio") or {}).get(str(pool_record["top_scale"]))
+                source = {**source, "instruction_ratio": ratio, "verdict": verdict}
+                if verdict in ("fails_large_input", "wrong_on_large_input"):
+                    correctness.append((text, source))
+                elif verdict == "complexity_regression":
+                    direction.append((text, source))
+                elif ratio is not None and ratio <= win_ratio:
+                    chosen_pool.append((ratio, text, source))
+                elif ratio is not None:  # no real gain (above the win ratio)
+                    (static_only if bestof.is_win(row) else direction).append((text, source))
+                return
+            if not dynamic and is_real_win(row):
+                chosen_pool.append((row["weighted_count"], text, source))
+            elif not dynamic and bestof.passes_strong(row) and row["status"] == "weighted_count_increased":
+                direction.append((text, source))
+            elif row["status"] in ("weighted_count_unchanged", "no_patch") and bestof.passes_originals(row):
+                unchanged.append((text, source))
+            elif row["status"] in CORRECTNESS_FAIL or (score["difftest_ready"] and bestof.passes_originals(row)
+                                                       and not bestof.passes_strong(row)):
+                correctness.append((text, source))
         if getattr(args, "prompt_mode", "rewrite") == "scratch":
             # Teach lean code from the problem statement alone: same verified programs, statement-only prompt,
             # and the ordinary (seed) human program as the first "correct but heavier" rejected answer.
@@ -289,15 +336,7 @@ def build_pairs(args, tokenizer):
                 continue
             texts.add(text)
             source = {"from": f"{arm}-{draw}", "status": row["status"]}
-            if is_real_win(row):
-                chosen_pool.append((row["weighted_count"], text, source))
-            elif bestof.passes_strong(row) and row["status"] == "weighted_count_increased":
-                direction.append((text, source))
-            elif row["status"] in ("weighted_count_unchanged", "no_patch") and bestof.passes_originals(row):
-                unchanged.append((text, source))
-            elif row["status"] in CORRECTNESS_FAIL or (score["difftest_ready"] and bestof.passes_originals(row)
-                                                       and not bestof.passes_strong(row)):
-                correctness.append((text, source))
+            classify(text, source, row)
         # Expert iteration: answers from compiler-feedback rounds, relabeled to the single-shot prompt.
         for refine_dir in getattr(args, "refine_dirs", None) or []:
             refine = bestof.load(refine_dir / "refine.json")
@@ -314,16 +353,19 @@ def build_pairs(args, tokenizer):
                     continue
                 texts.add(text)
                 source = {"from": f"refine-{item['key']}", "status": row["status"]}
-                if is_real_win(row):
-                    chosen_pool.append((row["weighted_count"], text, source))
-                elif bestof.passes_strong(row) and row["status"] == "weighted_count_increased":
-                    direction.append((text, source))
-                elif row["status"] in ("weighted_count_unchanged", "no_patch") and bestof.passes_originals(row):
-                    unchanged.append((text, source))
-                elif row["status"] in CORRECTNESS_FAIL or (score["difftest_ready"] and bestof.passes_originals(row)
-                                                           and not bestof.passes_strong(row)):
-                    correctness.append((text, source))
+                classify(text, source, row)
         for row in human["candidates"]:
+            if dynamic:
+                if not bestof.passes_strong(row):
+                    continue
+                kind, sid = row["kind"], row["submission_id"]
+                root = args.min_humans if kind == "lowest_count" else args.diff_humans
+                path_text = (root / f"Project_CodeNet/data/{pid}/C++/{sid}.cpp").read_text(errors="replace")
+                ratio = dynamic_ratio(path_text)
+                if ratio is not None and ratio <= win_ratio:
+                    chosen_pool.append((ratio, path_text, {"from": f"human-{kind}-{sid}", "status": row["status"],
+                                                           "instruction_ratio": ratio}))
+                continue
             if is_real_win(row):  # recomputed, so the bound can change after the human checks
                 kind, sid = row["kind"], row["submission_id"]
                 root = args.min_humans if kind == "lowest_count" else args.diff_humans
@@ -334,7 +376,8 @@ def build_pairs(args, tokenizer):
                 chosen_pool.append((row["weighted_count"], path_text, {"from": f"human-{kind}-{sid}",
                                                                        "status": row["status"]}))
         if not chosen_pool:
-            report[pid] = {"status": "no_chosen", "direction": len(direction), "correctness": len(correctness)}
+            report[pid] = {"status": "no_chosen", "direction": len(direction), "correctness": len(correctness),
+                           "static_only": len(static_only)}
             continue
         chosen = None
         for count, text, source in sorted(chosen_pool, key=lambda c: (c[0], c[2]["from"])):
@@ -346,7 +389,8 @@ def build_pairs(args, tokenizer):
             continue
         count, chosen_text, chosen_source = chosen
         picked = []
-        for kind, pool, limit in (("direction", direction, args.direction_pairs),
+        for kind, pool, limit in (("static_only", static_only, getattr(args, "static_only_pairs", 0)),
+                                  ("direction", direction, args.direction_pairs),
                                   ("unchanged", unchanged, getattr(args, "unchanged_pairs", 0)),
                                   ("correctness", correctness, args.correctness_pairs)):
             taken = 0
@@ -360,7 +404,8 @@ def build_pairs(args, tokenizer):
             pairs.append({"problem_id": pid, "kind": kind, "prompt": prompt, "chosen": code_block(chosen_text),
                           "rejected": code_block(text), "chosen_from": chosen_source["from"],
                           "rejected_from": source["from"], "rejected_status": source["status"],
-                          "chosen_weighted_count": count, "seed_count": score["seed_count"]})
+                          "chosen_weighted_count": None if dynamic else count,
+                          "chosen_instruction_ratio": count if dynamic else None, "seed_count": score["seed_count"]})
         report[pid] = {"status": "paired" if picked else "chosen_but_no_rejected",
                        "chosen_from": chosen_source["from"], "pairs": Counter(k for k, _, _ in picked)}
     return pairs, report
@@ -400,7 +445,10 @@ def train(args):
         "rules": {"runtime_bound": RUNTIME_BOUND, "token_cap": args.token_cap, "direction_pairs": args.direction_pairs,
                   "unchanged_pairs": args.unchanged_pairs, "humans_dir": str(args.humans_dir or args.out / "humans"),
                   "refine_dirs": [str(d) for d in args.refine_dirs], "prompt_mode": args.prompt_mode,
-                  "correctness_pairs": args.correctness_pairs, "answer_format": "single cpp code block"},
+                  "correctness_pairs": args.correctness_pairs, "answer_format": "single cpp code block",
+                  "dynamic_pool": str(args.dynamic_pool) if args.dynamic_pool else None,
+                  "dynamic_win_ratio": args.dynamic_win_ratio if args.dynamic_pool else None,
+                  "static_only_pairs": args.static_only_pairs},
         "problem_status": dict(statuses), "chosen_source": dict(chosen_from), "pair_kinds": dict(kinds),
         # Parent ids plus every problem with a pair; bestof prepare checks these against validation seeds.
         "selected_training_ids": sorted({*parent_meta["provenance"]["selected_training_ids"],
@@ -577,6 +625,13 @@ def main():
     p.add_argument("--epochs", type=int, default=2)
     p.add_argument("--accumulation", type=int, default=8)
     p.add_argument("--pairs-only", action="store_true")
+    p.add_argument("--dynamic-pool", type=Path,
+                   help="scaletest output folder with pool/: label strong-correct programs by executed instructions "
+                        "on large inputs instead of the static weighted count")
+    p.add_argument("--dynamic-win-ratio", type=float, default=0.98,
+                   help="chosen needs executed instructions <= this fraction of the seed's at the top scale")
+    p.add_argument("--static-only-pairs", type=int, default=0,
+                   help="with --dynamic-pool: also reject static wins whose executed instructions are above --dynamic-win-ratio")
     args = parser.parse_args()
     {"pack": pack, "humans": humans, "ceiling": ceiling, "train": train}[args.phase](args)
 

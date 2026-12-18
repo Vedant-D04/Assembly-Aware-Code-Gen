@@ -730,3 +730,9 @@ Change:
   | val-typical-base | 6 / 19 (6.3%) | 19 / 57 (6.4%) |
   | dpo-typical | 5 / 17 (43.7%) | 12 / 29 (41.4%) |
   From the statement, DPO goes from 0 to 6-12 real wins. In the rewrite setting the base has more real wins (19 vs 12) but they are small (median 6% vs 41%). Overall only about a third of strong static wins are real.
+
+- **2026-12-18 · Vedant / Claude Code (h89).** Dynamic DPO prepared (`submit_dynamic_dpo.sh`, not yet submitted).
+  - `scaletest.py pool`: for each training problem of `train-bestof`, measures every strong-correct program dpo.py can pair (best-of candidates, refine1/refine2, checked humans) against the seed on large inputs (valgrind). Output `scaletest/train-v1/pool/<pid>.json`, keyed by program text sha256.
+  - `dpo.py train --dynamic-pool DIR [--dynamic-win-ratio 0.98] [--static-only-pairs N]`: strong-correct programs are labelled by executed instructions at the top scale. Chosen = ≤0.98 of the seed's (lowest ratio first, humans included, any static status). Rejected: `static_only` (static win, no real gain), `direction` (no real gain or complexity regression), `correctness` (static failures plus wrong/failing on large inputs). Problems without large tests are skipped. Without the flag, behaviour is unchanged (checked on a synthetic problem). The chosen-NLL term (alpha 1.0) was already in dpo.py.
+  - Chain: prepare → generate → build → pool (16 CPUs, 8h) → train dyn-safe (correctness recipe: β 0.5, lr 5e-6, 1 epoch, direction 1, correctness 2, static_only 1) and dyn-statement (statement recipe: scratch prompt, unchanged 1, lr 1e-5, 1 epoch, static_only 1), both fresh LoRA → validation tests (efficient and plain prompt for each) → rescore on scaletest/v1 → summary over all 12 runs.
+  - `nyu_scaletest_cpu.sbatch` passes `$SCALETEST_EXTRA` through for pool flags.

@@ -7,7 +7,8 @@
 #SBATCH --time=04:00:00
 #SBATCH --output=logs/scaletest-cpu-%j.out
 # Host CPU, outside Singularity. Usage: sbatch nyu_scaletest_cpu.sbatch PHASE OUT [RUN ...]
-# PHASE is build, rescore or summary. Resumable: finished problems are skipped.
+# PHASE is build, rescore, summary or pool. Resumable: finished problems are skipped.
+# SCALETEST_EXTRA (exported) adds flags, e.g. the pool phase's --refine-dirs/--humans-dir/--min-humans/--diff-humans.
 set -euo pipefail
 umask 077
 cd "$SLURM_SUBMIT_DIR"
@@ -18,4 +19,4 @@ export PYTHONPATH="$PWD/difftest_tools:$PWD"
 g++ --version | head -n 1; valgrind --version || true
 python3 -u scaletest_tools/scaletest.py "$phase" --out "$out" --humans "$PWD/difftest_humans" \
   --difftest "$work/difftest/human-agreement-v1" --workers "${SLURM_CPUS_PER_TASK:-4}" \
-  ${runs:+--runs "${runs[@]}"}
+  ${runs:+--runs "${runs[@]}"} ${SCALETEST_EXTRA:-}
