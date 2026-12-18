@@ -213,7 +213,14 @@ def count_instructions(counter, command, stdin_path, work, seconds):
 
 
 def run_problems(run_dir):
+    if (Path(run_dir) / "refine.json").exists():  # a refine round (bestof_tools/refine.py)
+        return sorted(load(Path(run_dir) / "refine.json")["seed_count"])
     return sorted(load(Path(run_dir) / "plan.json")["problems"])
+
+
+def seed_dir(run_dir):
+    refine = Path(run_dir) / "refine.json"
+    return (Path(load(refine)["seed_run"]) if refine.exists() else Path(run_dir)) / "seeds"
 
 
 def prepare(args):
@@ -501,7 +508,7 @@ def rescore_problem(job):
     with tempfile.TemporaryDirectory(prefix=f"rescore-{pid}-") as tmp:
         work = Path(tmp)
         seed_bin = work / "seed"
-        if compile_program(run_dir / "seeds" / f"{pid}.cpp", seed_bin)["status"] != "compiled":
+        if compile_program(seed_dir(run_dir) / f"{pid}.cpp", seed_bin)["status"] != "compiled":
             record["status"] = "seed_compile_error"
             save(target, record)
             return record
@@ -526,8 +533,12 @@ def rescore_problem(job):
             if cand.get("status") != "verified_improvement" or not passes_strong(cand):
                 continue
             arm, draw = cand.get("arm"), cand.get("draw")
-            source = run_dir / ("greedy" if arm == "greedy" else f"samples/{pid}/sample-{draw}")
-            source = (source / pid / "solution.cpp") if arm == "greedy" else (source / "solution.cpp")
+            if "key" in cand:  # refine round
+                arm, draw = "refine", cand["key"]
+                source = run_dir / "cand" / pid / cand["key"] / "solution.cpp"
+            else:
+                source = run_dir / ("greedy" if arm == "greedy" else f"samples/{pid}/sample-{draw}")
+                source = (source / pid / "solution.cpp") if arm == "greedy" else (source / "solution.cpp")
             binary = work / f"cand-{arm}-{draw}"
             row = {"arm": arm, "draw": draw, "static_reduction_percent": cand.get("count_reduction_percent"),
                    "passes_strong": passes_strong(cand)}
@@ -784,9 +795,186 @@ def pool(args):
     print(json.dumps(report, indent=1), flush=True)
 
 
+# ---------------------------------------------------------------------------
+# profile (host CPU): execution-profile feedback for a refine round (bestof_tools/refine.py --profile)
+
+PROFILE_COMPILE = ["g++", "-std=c++17", "-O3", "-g"]
+
+
+def line_costs(callgrind_out, source_name):
+    """Executed instructions per line of the program's own source (inclusive of non-inlined calls), and the total."""
+    costs, total, fl, fi = Counter(), 0, None, None
+    for raw in open(callgrind_out, errors="replace"):
+        line = raw.rstrip("\n")
+        if line.startswith(("summary:", "totals:")):
+            total = max(total, int(line.split()[1]))
+        elif line.startswith("fl="):
+            fl = fi = line[3:]
+        elif line.startswith(("fi=", "fe=")):
+            fi = line[3:]
+        elif line.startswith("fn="):
+            fi = fl
+        elif line[:1].isdigit():
+            parts = line.split()
+            if len(parts) >= 2 and (fi or "").endswith(source_name):
+                costs[int(parts[0])] += int(parts[1])
+    return costs, total
+
+
+def profile_note(text, rows, scales, hot, total, own, timed_out, wrong, seconds):
+    top = max(scales)
+    if wrong:
+        return ("It prints a wrong answer on a large valid input (near the maximum sizes). Fix the behavior on "
+                "large inputs first, then make it do less work.")
+    if timed_out:
+        return (f"On a large valid input (near the maximum sizes) it did not finish within {seconds:g} seconds, "
+                "so its work grows too fast with the input size. Use a better algorithm or data structure.")
+    low = sum(r.get("instructions") or 0 for r in rows if r["scale"] == min(scales))
+    high = sum(r.get("instructions") or 0 for r in rows if r["scale"] == top)
+    lines = text.splitlines()
+    parts = [f"Execution profile on large valid inputs: at the maximum sizes it executed {high:,} machine "
+             f"instructions; at a quarter of the maximum sizes it executed {low:,}"]
+    if low:
+        growth = high / low
+        shape = (" (faster than the input grows: likely quadratic or worse)" if growth > 6 else
+                 " (roughly linear)" if growth <= 5 else "")
+        parts[0] += f", so its work grew {growth:.1f}x for 4x larger inputs{shape}."
+    else:
+        parts[0] += "."
+    shown = [(n, c) for n, c in hot.most_common(5) if total and c / total >= 0.01]
+    if shown:
+        parts.append("Lines that execute the most instructions (including the non-inlined functions they call):")
+        for number, cost in shown:
+            code = lines[number - 1].strip() if 0 < number <= len(lines) else "?"
+            parts.append(f"  line {number} ({100 * cost / total:.0f}%): {code[:160]}")
+    if total:
+        parts.append(f"{100 * (1 - own / total):.0f}% of the instructions run inside library code "
+                     "(input/output, containers, sorting, startup) or inlined library templates.")
+    return "\n".join(parts)
+
+
+def profile_problem(pid):
+    out = Path(SETTINGS["out"])
+    run = Path(SETTINGS["run"])
+    target = out / f"profile-{run.name}" / f"{pid}.json"
+    if target.exists():
+        return load(target)
+    record = {"problem_id": pid, "items": []}
+    built = out / "tests" / pid / "result.json"
+    score_path = run / "scores" / f"{pid}.json"
+    if not built.exists() or not score_path.exists():
+        record["status"] = "missing_inputs"
+        save(target, record)
+        return record
+    tests_record = load(built)
+    folder = out / "tests" / pid
+    scales = sorted({t["scale"] for t in tests_record["tests"]})
+    if len(scales) < 2:
+        record["status"] = f"tests_{tests_record['status']}"
+        save(target, record)
+        return record
+
+    def strong(row):
+        st = row.get("strong") or {}
+        scored = row.get("strong_scored_program", st)
+        return bool(row.get("passes_original_examples")) and bool(st.get("passes_generated")) and \
+            bool(scored.get("passes_generated"))
+
+    answers, seen = [], set()
+    for row in load(score_path)["candidates"]:
+        arm, draw = row.get("arm"), row.get("draw")
+        path = (run / "greedy" / pid / "solution.cpp") if arm == "greedy" else \
+            (run / "samples" / pid / f"sample-{draw}" / "solution.cpp")
+        if not strong(row) or not path.exists():
+            continue
+        text = path.read_text()
+        if text in seen:
+            continue
+        seen.add(text)
+        win = row.get("status") == "verified_improvement"
+        answers.append((0 if win else 1, row.get("weighted_count") or 0, str(path.parent), text))
+    answers.sort()
+    answers = answers[:SETTINGS["per_problem"]]
+    if not answers:
+        record["status"] = "no_correct_answer"
+        save(target, record)
+        return record
+    counter = SETTINGS["counter"]
+    with tempfile.TemporaryDirectory(prefix=f"profile-{pid}-") as tmp:
+        work = Path(tmp)
+        seed_bin = work / "seed"
+        if compile_program(run / "seeds" / f"{pid}.cpp", seed_bin)["status"] != "compiled":
+            record["status"] = "seed_compile_error"
+            save(target, record)
+            return record
+        reference = measure(seed_bin, tests_record["tests"], folder, work, counter, lambda t: CANDIDATE_CAP_SECONDS)
+        usable = [t for t, row in zip(tests_record["tests"], reference) if row["status"] == "ok" and row["correct"]]
+        # One input per scale keeps feedback simple; the first seed at each scale.
+        picked = {}
+        for t in usable:
+            picked.setdefault(t["scale"], t)
+        usable = [picked[k] for k in sorted(picked)]
+        if len(usable) < 2:
+            record["status"] = "reference_fails_large_tests"
+            save(target, record)
+            return record
+        ref_cpu = {row["name"]: row["cpu"] for row in reference}
+        for number, (_, _, parent, text) in enumerate(answers):
+            source = work / f"a{number}.cpp"
+            source.write_text(text)
+            binary, debug = work / f"a{number}", work / f"a{number}-g"
+            if compile_program(source, binary)["status"] != "compiled":
+                continue
+            seconds = min(CANDIDATE_CAP_SECONDS, max(2.0, 10 * max(ref_cpu.get(t["name"]) or 0.05 for t in usable)))
+            rows = measure(binary, usable, folder, work, counter, lambda t: seconds)
+            timed_out = any(r["status"] == "timeout" for r in rows)
+            wrong = any(r["status"] == "ok" and not r.get("correct") for r in rows)
+            hot, total, own = Counter(), 0, 0
+            if not timed_out and not wrong and counter == "valgrind":
+                proc = subprocess.run([*PROFILE_COMPILE, str(source), "-o", str(debug)], capture_output=True,
+                                      timeout=120)
+                if proc.returncode == 0:
+                    out_file = work / f"cg-{number}.out"
+                    top_test = usable[-1]
+                    with open(folder / f"{top_test['name']}.in", "rb") as stdin:
+                        try:
+                            subprocess.run(["valgrind", "--tool=callgrind", f"--callgrind-out-file={out_file}",
+                                            "--compress-pos=no", "--compress-strings=no", str(debug)],
+                                           stdin=stdin, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                                           timeout=COUNT_SECONDS)
+                        except subprocess.TimeoutExpired:
+                            pass
+                    if out_file.exists():
+                        hot, total = line_costs(out_file, source.name)
+                        own = sum(hot.values())
+            note = profile_note(text, rows, scales, hot, total, min(own, total), timed_out, wrong, seconds)
+            record["items"].append({"parent": parent, "text_sha256": text_sha(text), "note": note,
+                                    "rows": rows, "hot_lines": hot.most_common(5), "total": total})
+    record["status"] = "profiled"
+    save(target, record)
+    return record
+
+
+def profile(args):
+    out = Path(args.out).resolve()
+    if len(args.runs) != 1:
+        raise SystemExit("profile takes exactly one --runs (the scored best-of run to refine)")
+    with tempfile.TemporaryDirectory() as tmp:
+        counter = detect_counter(args.counter, tmp)
+    run = Path(args.runs[0]).resolve()
+    (out / f"profile-{run.name}").mkdir(parents=True, exist_ok=True)
+    settings = {"out": str(out), "counter": counter, "run": str(run), "per_problem": args.per_problem}
+    save(out / f"profile-{run.name}" / "config.json", {**settings, "protocol": PROTOCOL})
+    pids = run_problems(run)[args.shard::args.shards]
+    with multiprocessing.Pool(args.workers, initializer=init_worker, initargs=(settings,)) as workers:
+        for done, record in enumerate(workers.imap_unordered(profile_problem, pids), 1):
+            print(f"[{done}/{len(pids)}] {record['problem_id']}: {record['status']} {len(record['items'])} items",
+                  flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("phase", choices=("prepare", "generate", "build", "rescore", "summary", "pool"))
+    parser.add_argument("phase", choices=("prepare", "generate", "build", "rescore", "summary", "pool", "profile"))
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--runs", nargs="*", default=[], type=Path)
     parser.add_argument("--dataset-root", type=Path)
@@ -801,13 +989,14 @@ def main():
     parser.add_argument("--attempt-seeds", type=int, nargs="+", default=[42, 73, 101])
     parser.add_argument("--shard", type=int, default=0)
     parser.add_argument("--shards", type=int, default=1)
+    parser.add_argument("--per-problem", type=int, default=4, help="profile: answers per problem")
     parser.add_argument("--refine-dirs", nargs="*", default=[], type=Path, help="pool: scored refine rounds")
     parser.add_argument("--humans-dir", type=Path, help="pool: dpo.py humans/ checks for the run's problems")
     parser.add_argument("--min-humans", type=Path, help="pool: extracted dpo_humans folder")
     parser.add_argument("--diff-humans", type=Path, help="pool: extracted difftest_humans folder")
     args = parser.parse_args()
     {"prepare": prepare, "generate": generate, "build": build, "rescore": rescore, "summary": summary,
-     "pool": pool}[args.phase](args)
+     "pool": pool, "profile": profile}[args.phase](args)
 
 
 if __name__ == "__main__":

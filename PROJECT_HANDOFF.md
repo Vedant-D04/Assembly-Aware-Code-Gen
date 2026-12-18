@@ -760,3 +760,9 @@ Change:
   | statement-dpo-efficient (old) | 20/16/44.8 | 34/32/52.6 | 3 | 12 |
   | dpo-safe-efficient (old) | 33/22/24.9 | 49/33/40.8 | 7 | 9 |
   Dynamic labels did not raise real wins: dyn-safe matches the efficient prompt alone (9), dyn-statement lost greedy correctness (9 correct). Likely cause: 288 of 360 chosen answers were human programs, off the model's own distribution. The efficient prompt alone is as strong as any DPO model on real wins. Jobs: 83904-83906, 83911-83915 completed.
+
+- **2026-12-18 · Vedant / Claude Code (h92).** Next direction: on-policy DPO dropped (the model's own real wins cover only ~72 training problems). Prepared execution-profile feedback at test time, then GRPO with an executed-instruction reward.
+  - `scaletest.py profile --runs SOURCE`: per validation problem, up to 4 strong-correct answers of SOURCE (static wins first) are run on one large input per scale; callgrind at full size gives per-line executed instructions (own source lines, inclusive of non-inlined calls). Writes `scaletest/v1/profile-<source>/<pid>.json` with a plain-language note (instructions at 1/4 and full size, growth, top 5 lines with %, share in library code; or wrong/timeout on large input).
+  - `refine.py prepare --profile DIR`: one feedback prompt per profiled answer (original prompt + previous answer + profile note + PROFILE_INSTRUCTION). Generate/score/summary unchanged.
+  - `scaletest.py rescore` now accepts refine rounds (seeds from refine.json seed_run, candidates cand/<pid>/<key>); the inspector reports a separate `refine` arm.
+  - `submit_profile_refine.sh` (zip `nyu_profile_refine.zip`): sources efficient-base-v2 (no adapter) and statement-dpo-efficient (scratch-train adapter), runs profile → refine prepare/generate/score/summary → rescore on scaletest/v1. Tested locally on a synthetic problem (profile notes, refine prepare, refine rescore).

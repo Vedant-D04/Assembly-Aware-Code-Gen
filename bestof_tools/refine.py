@@ -33,6 +33,10 @@ REFINE_PROMPT_LIMIT = 6144
 REFINE_COMPLETION_LIMIT = 2048
 RUNTIME_BOUND = float(os.environ.get("DPO_RUNTIME_BOUND", "1.025"))
 CORRECT_NOT_WIN = ("weighted_count_unchanged", "weighted_count_increased", "no_patch")
+PROFILE_INSTRUCTION = ("Write a faster version that executes fewer instructions on large inputs. Keep the output "
+                       "identical for every valid input. Focus on the hot lines: if the work grows faster than the "
+                       "input, use a better algorithm or data structure; otherwise make the hot loops and input/output "
+                       "cheaper. Return only the complete C++17 program in one cpp code block.")
 INSTRUCTION = ("Write an improved version. Keep the output identical for every valid input, keep runtime within "
                "2.5% of the starting program, and make the weighted count lower than the starting count. "
                "Return only the complete C++17 program in one cpp code block.")
@@ -138,7 +142,34 @@ def prepare(args):
         raise ValueError(f"{len(missing)} problems are not scored in {source}, e.g. {missing[:5]}")
     round_number = previous + 1
     items, wins_before, kinds = {}, set(prior), Counter()
-    for pid in ids:
+    if getattr(args, "profile", None):
+        # Execution-profile feedback (scaletest_tools/scaletest.py profile): the answers and notes come from there.
+        for pid in ids:
+            answers, score, _ = source_answers(source, pid)
+            by_folder = {str(folder): (row, original) for folder, row, original in answers}
+            for folder, row, original in answers:
+                if real_win(row):
+                    wins_before.add(pid)
+            path = args.profile / f"{pid}.json"
+            if not path.exists():
+                continue
+            chosen = []
+            for entry in bestof.load(path).get("items", []):
+                row, original = by_folder[entry["parent"]]
+                text = (Path(entry["parent"]) / "solution.cpp").read_text()
+                prompt = (f"{original}\n\nYour previous answer:\n```cpp\n{text.strip()}\n```\n\n"
+                          f"Feedback from running it on large inputs:\n{entry['note']}\n\n{PROFILE_INSTRUCTION}")
+                slot = len(chosen)
+                t = tier(row, score["difftest_ready"])
+                chosen.append({"key": f"r{round_number}-{slot}", "slot": slot, "prompt": prompt,
+                               "original_prompt": original, "parent": entry["parent"],
+                               "parent_status": row.get("status"), "parent_tier": t,
+                               "parent_count": row.get("weighted_count"),
+                               "sample_seed": item_seed(pid, round_number, slot)})
+                kinds[t] += 1
+            if chosen:
+                items[pid] = chosen
+    for pid in ([] if getattr(args, "profile", None) else ids):
         answers, score, _ = source_answers(source, pid)
         ready = score["difftest_ready"]
         seed_count = score["seed_count"]
@@ -178,7 +209,8 @@ def prepare(args):
         if chosen:
             items[pid] = chosen
     args.run.mkdir(parents=True, exist_ok=False)
-    refine = {**bestof.fingerprints(args), "round": round_number, "source": str(source), "seed_run": str(seed_run),
+    refine = {**bestof.fingerprints(args), "round": round_number,
+              "feedback": "execution_profile" if getattr(args, "profile", None) else "compiler_tests_count", "source": str(source), "seed_run": str(seed_run),
               "split": split, "per_problem": args.per_problem, "prior_win_ids": sorted(wins_before),
               "seed_sha256": {pid: seed_plan["problems"][pid]["seed_sha256"] for pid in ids},
               "seed_count": {pid: seed_plan["problems"][pid]["seed_count"] for pid in ids}, "items": items}
@@ -347,6 +379,7 @@ def main():
         parser.add_argument("--" + name, type=Path)
     parser.add_argument("--split", default="validation", choices=("training", "validation"))
     parser.add_argument("--per-problem", type=int, default=4)
+    parser.add_argument("--profile", type=Path, help="prepare: scaletest profile-<run> folder (execution-profile feedback)")
     parser.add_argument("--tensor-parallel", type=int, default=2)
     parser.add_argument("--chunk", type=int, default=25)
     parser.add_argument("--shard", type=int, default=0)

@@ -19,7 +19,7 @@ for run in sorted((out / "rescore").iterdir()):
     if not run.is_dir():
         continue
     buckets, statics, rows_seen, examples = Counter(), [], 0, []
-    per_problem = {"greedy": {}, "best_of_8": {}}  # pid -> best (lowest) executed-instruction ratio among strong wins
+    per_problem = {"greedy": {}, "best_of_8": {}, "refine": {}}  # pid -> best (lowest) executed-instruction ratio among strong wins
     for f in sorted(run.glob("p*.json")):
         r = json.loads(f.read_text())
         for row in r.get("reference", []):
@@ -30,7 +30,7 @@ for run in sorted((out / "rescore").iterdir()):
             if ratio is None:
                 continue
             rows_seen += 1
-            arm = "greedy" if c["arm"] == "greedy" else "best_of_8"
+            arm = c["arm"] if c["arm"] in ("greedy", "refine") else "best_of_8"
             best = per_problem[arm].get(r["problem_id"])
             per_problem[arm][r["problem_id"]] = ratio if best is None else min(best, ratio)
             edges = [(0.5, "<0.5"), (0.9, "0.5-0.9"), (0.98, "0.9-0.98"), (1.02, "0.98-1.02 (same)"), (1.1, "1.02-1.1")]
@@ -44,6 +44,8 @@ for run in sorted((out / "rescore").iterdir()):
     print("  executed-instruction ratio vs seed at scale 1.0: " + ", ".join(f"{k}: {buckets[k]}" for k in order))
     print("  examples of 'same':", examples)
     for arm, best in per_problem.items():
+        if not best:
+            continue
         real = [v for v in best.values() if v < 0.98]
         print(f"  {arm} per problem: {len(best)} problems with a strong static win; real (>=2% fewer executed): "
               f"{len(real)}; >=10%: {sum(v < 0.9 for v in real)}; >=50%: {sum(v < 0.5 for v in real)}; "
