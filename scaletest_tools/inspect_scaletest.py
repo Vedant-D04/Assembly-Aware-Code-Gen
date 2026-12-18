@@ -19,6 +19,7 @@ for run in sorted((out / "rescore").iterdir()):
     if not run.is_dir():
         continue
     buckets, statics, rows_seen, examples = Counter(), [], 0, []
+    per_problem = {"greedy": {}, "best_of_8": {}}  # pid -> best (lowest) executed-instruction ratio among strong wins
     for f in sorted(run.glob("p*.json")):
         r = json.loads(f.read_text())
         for row in r.get("reference", []):
@@ -29,6 +30,9 @@ for run in sorted((out / "rescore").iterdir()):
             if ratio is None:
                 continue
             rows_seen += 1
+            arm = "greedy" if c["arm"] == "greedy" else "best_of_8"
+            best = per_problem[arm].get(r["problem_id"])
+            per_problem[arm][r["problem_id"]] = ratio if best is None else min(best, ratio)
             edges = [(0.5, "<0.5"), (0.9, "0.5-0.9"), (0.98, "0.9-0.98"), (1.02, "0.98-1.02 (same)"), (1.1, "1.02-1.1")]
             buckets[next((name for edge, name in edges if ratio < edge), ">1.1")] += 1
             statics.append(c.get("static_reduction_percent") or 0)
@@ -39,6 +43,11 @@ for run in sorted((out / "rescore").iterdir()):
     print(f"\n{run.name}: {rows_seen} candidates, median static cut {med(statics)}%")
     print("  executed-instruction ratio vs seed at scale 1.0: " + ", ".join(f"{k}: {buckets[k]}" for k in order))
     print("  examples of 'same':", examples)
+    for arm, best in per_problem.items():
+        real = [v for v in best.values() if v < 0.98]
+        print(f"  {arm} per problem: {len(best)} problems with a strong static win; real (>=2% fewer executed): "
+              f"{len(real)}; >=10%: {sum(v < 0.9 for v in real)}; >=50%: {sum(v < 0.5 for v in real)}; "
+              f"median cut among real: {med([round(100 * (1 - v), 1) for v in real])}%")
 
 tops = [statistics.median(v) for v in ref_top.values()]
 print(f"\nseed program executed instructions at scale 1.0: median {med(tops):,} min {min(tops, default=0):,} "
