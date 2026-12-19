@@ -343,29 +343,48 @@ def build(source_text, work, name):
     return binary, None
 
 
-def count_in_function(binary, scale, work, name):
-    """Instructions executed inside the target (and what it calls), and in the whole run."""
+def count_in_function(task):
+    """Executed instructions inside the target function (and what it calls) at the top scale, or None."""
     from scaletest import read_output, run
+    binary = Path(task["binary"])
+    work = binary.parent
     stdin = work / "empty.in"
     stdin.touch()
-    toggle = ["valgrind", "--tool=callgrind", "--callgrind-out-file=/dev/null", f"--toggle-collect={name}(*",
-              str(binary), str(scale)]
-    whole = ["valgrind", "--tool=callgrind", "--callgrind-out-file=/dev/null", str(binary), str(scale)]
-    values = {}
-    for key, command in (("function", toggle), ("whole", whole)):
-        result = run(command, stdin, work, COUNT_SECONDS, None, stderr=True)
-        read_output(result)
-        match = re.search(r"Collected\s*:\s*(\d+)", result["stderr"]) if result["status"] == "ok" else None
-        values[key] = int(match.group(1)) if match else None
-    return values
+    command = ["valgrind", "--tool=callgrind", "--callgrind-out-file=/dev/null", f"--toggle-collect={task['target']}(*",
+               str(binary), str(max(SCALES))]
+    result = run(command, stdin, work, COUNT_SECONDS, None, stderr=True)
+    read_output(result)
+    match = re.search(r"Collected\s*:\s*(\d+)", result["stderr"]) if result["status"] == "ok" else None
+    return {**task, "function": int(match.group(1)) if match and int(match.group(1)) > 0 else None,
+            "count_status": result["status"]}
+
+
+def oracle_for(passing):
+    """Per scale: the output most passing answers print. With 2+ distinct answers that ran, it needs 2 votes and a
+    strict majority ("majority"); a single distinct answer that passes the asserts is its own oracle ("single")."""
+    oracle, kinds = {}, {}
+    for scale in SCALES:
+        outputs = Counter(p["large"][str(scale)]["output"] for p in passing.values()
+                          if p["large"][str(scale)]["status"] == "ok")
+        ran = sum(outputs.values())
+        if not outputs:
+            continue
+        value, votes = outputs.most_common(1)[0]
+        if ran == 1 and SETTINGS.get("single_oracle", True):
+            oracle[str(scale)], kinds[str(scale)] = value, "single"
+        elif votes >= 2 and votes * 2 > ran:
+            oracle[str(scale)], kinds[str(scale)] = value, "majority"
+    return oracle, kinds
 
 
 def score_problem(pid):
+    """Tests and large-input runs for one problem. Returns (record, count tasks); binaries stay in OUT/work/PID
+    until the counts are done, so the counts can run in parallel across problems and answers."""
     from scaletest import read_output, run
     out = Path(SETTINGS["out"])
-    target = out / "scores" / f"{pid}.json"
+    target = out / SETTINGS["scores_name"] / f"{pid}.json"
     if target.exists():
-        return load(target)
+        return load(target), []
     row = SETTINGS["rows"][pid]
     driver_path = out / "drivers" / pid / "driver.cpp"
     driver = driver_path.read_text() if driver_path.exists() else None
@@ -382,66 +401,74 @@ def score_problem(pid):
             if code:
                 programs.setdefault(digest, {"code": code})
     record = {"problem": pid, "dataset": row["dataset"], "driver": "present" if driver else "missing"}
-    with tempfile.TemporaryDirectory(prefix=f"mb-{pid}-") as tmp:
-        work = Path(tmp)
-        stdin = work / "empty.in"
-        stdin.touch()
-        for number, (digest, program) in enumerate(sorted(programs.items())):
-            binary, error = build(assemble(row, program["code"]), work, f"t{number}")
-            if binary is None:
-                program["status"] = "compile_error"
-                program["error"] = error
-                continue
-            result = run([str(binary)], stdin, work, TEST_SECONDS, 2048)
-            read_output(result)
-            program["status"] = "passes_tests" if result["status"] == "ok" else f"fails_tests_{result['status']}"
-            if program["status"] != "passes_tests" or not driver:
-                continue
-            binary, error = build(assemble(row, program["code"], driver), work, f"d{number}")
-            program["driver_built"] = binary is not None
-            if binary is None:
-                program["driver_error"] = error
-                continue
-            program["binary"] = str(binary)
-            program["large"] = {}
-            for scale in SCALES:
-                result = run([str(binary), str(scale)], stdin, work, DRIVER_SECONDS, 2048)
-                text = read_output(result)
-                program["large"][str(scale)] = {"status": result["status"], "cpu": result["cpu"],
-                                                "output": text.strip()[:200] if result["status"] == "ok" else None}
-        passing = {d: p for d, p in programs.items() if p.get("status") == "passes_tests" and p.get("large")}
-        oracle = {}
+    work = out / "work" / pid
+    shutil.rmtree(work, ignore_errors=True)
+    work.mkdir(parents=True)
+    stdin = work / "empty.in"
+    stdin.touch()
+    for number, (digest, program) in enumerate(sorted(programs.items())):
+        binary, error = build(assemble(row, program["code"]), work, f"t{number}")
+        if binary is None:
+            program["status"] = "compile_error"
+            program["error"] = error
+            continue
+        result = run([str(binary)], stdin, work, TEST_SECONDS, 2048)
+        read_output(result)
+        binary.unlink(missing_ok=True)
+        program["status"] = "passes_tests" if result["status"] == "ok" else f"fails_tests_{result['status']}"
+        if program["status"] != "passes_tests" or not driver:
+            continue
+        binary, error = build(assemble(row, program["code"], driver), work, f"d{number}")
+        program["driver_built"] = binary is not None
+        if binary is None:
+            program["driver_error"] = error
+            continue
+        program["binary"] = str(binary)
+        program["large"] = {}
         for scale in SCALES:
-            outputs = Counter(p["large"][str(scale)]["output"] for p in passing.values()
-                              if p["large"][str(scale)]["status"] == "ok")
-            ran = sum(outputs.values())
-            if outputs:
-                value, votes = outputs.most_common(1)[0]
-                if votes >= 2 and votes * 2 > ran:
-                    oracle[str(scale)] = value
-        record["oracle"] = {"scales_with_oracle": sorted(oracle), "passing_with_driver": len(passing)}
-        for digest, program in passing.items():
-            large = program["large"]
-            if len(oracle) < len(SCALES):
-                program["large_verdict"] = "no_oracle"
-            elif any(large[s]["status"] == "timeout" for s in oracle):
-                program["large_verdict"] = "timeout"
-            elif any(large[s]["status"] != "ok" for s in oracle):
-                program["large_verdict"] = "fails_large_input"
-            elif any(large[s]["output"] != oracle[s] for s in oracle):
-                program["large_verdict"] = "wrong_on_large_input"
-            else:
-                program["large_verdict"] = "correct"
-                if SETTINGS["counter"] == "valgrind":
-                    program["instructions"] = count_in_function(Path(program["binary"]), max(SCALES), work,
-                                                                row["target"])
-        for program in programs.values():
+            result = run([str(binary), str(scale)], stdin, work, DRIVER_SECONDS, 2048)
+            text = read_output(result)
+            program["large"][str(scale)] = {"status": result["status"], "cpu": result["cpu"],
+                                            "output": text.strip()[:200] if result["status"] == "ok" else None}
+    passing = {d: p for d, p in programs.items() if p.get("status") == "passes_tests" and p.get("large")}
+    oracle, kinds = oracle_for(passing)
+    record["oracle"] = {"scales_with_oracle": sorted(oracle), "kinds": kinds, "passing_with_driver": len(passing),
+                        "passing": sum(p.get("status") == "passes_tests" for p in programs.values())}
+    tasks = []
+    reuse = SETTINGS.get("reuse_counts", {}).get(pid, {})
+    for digest, program in passing.items():
+        large = program["large"]
+        if len(oracle) < len(SCALES):
+            program["large_verdict"] = "no_oracle"
+        elif any(large[s]["status"] == "timeout" for s in oracle):
+            program["large_verdict"] = "timeout"
+        elif any(large[s]["status"] != "ok" for s in oracle):
+            program["large_verdict"] = "fails_large_input"
+        elif any(large[s]["output"] != oracle[s] for s in oracle):
+            program["large_verdict"] = "wrong_on_large_input"
+        else:
+            program["large_verdict"] = "correct"
+            if digest in reuse:
+                program["instructions"] = {"function": reuse[digest], "reused": True}
+            elif SETTINGS["counter"] == "valgrind":
+                tasks.append({"pid": pid, "digest": digest, "binary": program["binary"], "target": row["target"]})
+    for program in programs.values():
+        program.pop("code", None)
+        if not any(t["digest"] is not None and program.get("binary") == t["binary"] for t in tasks):
             program.pop("binary", None)
-            program.pop("code", None)
     record["programs"] = programs
     record["answers"] = answers
-    save(target, record)
-    return record
+    if not tasks:
+        finish(record)
+    return record, tasks
+
+
+def finish(record):
+    out = Path(SETTINGS["out"])
+    for program in record["programs"].values():
+        program.pop("binary", None)
+    save(out / SETTINGS["scores_name"] / f"{record['problem']}.json", record)
+    shutil.rmtree(out / "work" / record["problem"], ignore_errors=True)
 
 
 def score(args):
@@ -462,13 +489,39 @@ def score(args):
         shutil.copy(real, pch / "stdc++.h")
         subprocess.run([*COMPILE, "-x", "c++-header", str(pch / "stdc++.h"), "-o", str(pch / "stdc++.h.gch")],
                        check=True)
+    reuse = {}
+    if args.reuse_counts:  # an earlier scores folder: same answers and drivers give the same counts
+        for path in Path(args.reuse_counts).glob("*.json"):
+            record = load(path)
+            reuse[record["problem"]] = {d: p["instructions"]["function"] for d, p in record["programs"].items()
+                                        if (p.get("instructions") or {}).get("function")}
+        print(f"Reusing counts for {sum(map(len, reuse.values()))} answers from {args.reuse_counts}", flush=True)
     settings = {"out": str(out), "rows": rows, "arms": config["arms"], "counter": counter,
-                "pch_header": str(pch / "stdc++.h")}
+                "pch_header": str(pch / "stdc++.h"), "scores_name": args.scores_name, "reuse_counts": reuse,
+                "single_oracle": not args.majority_only}
+    save(out / f"{args.scores_name}-config.json", {"protocol": PROTOCOL, "single_oracle": not args.majority_only,
+                                                    "reuse_counts": str(args.reuse_counts), "counter": counter})
     pids = sorted(rows)[args.shard::args.shards]
+    pending, tasks = {}, []
     with multiprocessing.Pool(args.workers, initializer=init_worker, initargs=(settings,)) as pool:
-        for done, record in enumerate(pool.imap_unordered(score_problem, pids), 1):
+        for done, (record, todo) in enumerate(pool.imap_unordered(score_problem, pids), 1):
             verdicts = Counter(p.get("large_verdict", p.get("status")) for p in record["programs"].values())
-            print(f"[{done}/{len(pids)}] {record['problem']}: {dict(verdicts)}", flush=True)
+            print(f"[{done}/{len(pids)}] {record['problem']}: {dict(verdicts)}; counts to run {len(todo)}", flush=True)
+            if todo:
+                pending[record["problem"]] = (record, len(todo))
+                tasks += todo
+        print(f"Counting {len(tasks)} answers on {args.workers} workers", flush=True)
+        left = {pid: n for pid, (_, n) in pending.items()}
+        init_worker(settings)
+        for done, result in enumerate(pool.imap_unordered(count_in_function, tasks), 1):
+            record = pending[result["pid"]][0]
+            record["programs"][result["digest"]]["instructions"] = {"function": result["function"],
+                                                                    "count_status": result["count_status"]}
+            left[result["pid"]] -= 1
+            if left[result["pid"]] == 0:
+                finish(record)
+            if done % 100 == 0 or done == len(tasks):
+                print(f"counted {done}/{len(tasks)}", flush=True)
 
 
 # ---------------------------------------------------------------------------
@@ -484,7 +537,7 @@ def summary(args):
     out = Path(args.out).resolve()
     config = load(out / "config.json")
     reference = args.reference or config["reference_arm"]
-    records = [load(p) for p in sorted((out / "scores").glob("*.json"))]
+    records = [load(p) for p in sorted((out / args.scores_name).glob("*.json"))]
     report = {"protocol": PROTOCOL, "reference_arm": reference, "problems_scored": len(records), "arms": {}}
 
     def arm_rows(record, name):
@@ -516,7 +569,14 @@ def summary(args):
                     == len(SCALES)
                 ref_rows = arm_rows(record, reference)
                 ref = status(record, ref_rows[0]) if ref_rows else {}
+                both_pass = greedy.get("status") == "passes_tests" and ref.get("status") == "passes_tests"
+                stats["both_greedy_pass_tests"] += both_pass
+                same_text = both_pass and rows[0]["program"] == ref_rows[0]["program"]
+                stats["greedy_identical_to_reference"] += same_text
                 ref_cost = _instr(ref) if ref.get("large_verdict") == "correct" else None
+                if both_pass and not same_text and not (ref_cost and greedy.get("large_verdict") == "correct"
+                                                         and _instr(greedy)):
+                    stats["greedy_both_pass_but_unmeasured"] += 1
                 if not ref_cost:
                     continue
                 if greedy.get("large_verdict") == "correct" and _instr(greedy):
@@ -539,14 +599,34 @@ def summary(args):
             report["arms"].setdefault(name, {})[dataset] = entry
             if dataset == "all":
                 g, b = entry["greedy_vs_reference_greedy"], entry["best_of_8_vs_reference_greedy"]
+                g0 = entry["greedy_vs_reference_greedy"]
+                same = entry.get("greedy_identical_to_reference", 0)
+                measured_ties = g0["compared"] - g0["real_wins_lt_0.98"] - g0["losses_gt_1.02"]
+                lines.append(f"{name:28s} greedy, problems where it and {reference} both pass the tests: "
+                             f"{entry.get('both_greedy_pass_tests', 0)} = leaner {g0['real_wins_lt_0.98']} + "
+                             f"slower {g0['losses_gt_1.02']} + same code {same} + measured tie "
+                             f"{measured_ties - min(same, measured_ties)} + unmeasured "
+                             f"{entry.get('greedy_both_pass_but_unmeasured', 0)}")
                 lines.append(f"{name:28s} pass@1 {entry.get('greedy_passes_tests', 0)}/{entry.get('problems', 0)}  "
                              f"any@8 {entry.get('any_of_8_passes_tests', 0)}  large-correct {entry.get('greedy_correct_large', 0)} | "
                              f"greedy vs {reference}: n={g['compared']} median {g['median_ratio']} real {g['real_wins_lt_0.98']} "
                              f">=50% {g['cut_ge_50pct']} losses {g['losses_gt_1.02']} | best-of-8: real {b['real_wins_lt_0.98']} "
                              f"median cut {b['median_cut_among_real_wins_pct']}%")
-    save(out / "summary.json", report)
+    coverage = Counter()
+    for record in records:
+        coverage["problems"] += 1
+        coverage["driver_present"] += record["driver"] == "present"
+        progs = record["programs"].values()
+        coverage["some_answer_passes_tests"] += any(p.get("status") == "passes_tests" for p in progs)
+        coverage["driver_builds_for_a_passing_answer"] += any(p.get("driver_built") for p in progs)
+        kinds = record.get("oracle", {}).get("kinds", {})
+        coverage["oracle_" + ("+".join(sorted(set(kinds.values()))) if len(kinds) == len(SCALES) else "none")] += 1
+        coverage["has_a_measured_answer"] += any(_instr(p) for p in progs)
+    report["coverage"] = dict(coverage)
+    save(out / f"summary-{args.scores_name}.json" if args.scores_name != "scores" else out / "summary.json", report)
+    print("coverage:", json.dumps(dict(coverage)))
     print("\n".join(lines))
-    print(f"Saved {out / 'summary.json'}")
+    print(f"Saved {out / (f'summary-{args.scores_name}.json' if args.scores_name != 'scores' else 'summary.json')}")
 
 
 def main():
@@ -559,6 +639,9 @@ def main():
     parser.add_argument("--batch", type=int, default=64)
     parser.add_argument("--workers", type=int, default=max(1, len(os.sched_getaffinity(0))))
     parser.add_argument("--problems", help="score: comma-separated subset")
+    parser.add_argument("--scores-name", default="scores", help="score/summary: scores subfolder")
+    parser.add_argument("--reuse-counts", type=Path, help="score: earlier scores folder whose counts to reuse")
+    parser.add_argument("--majority-only", action="store_true", help="score: no single-answer oracle (v1 rule)")
     parser.add_argument("--shard", type=int, default=0)
     parser.add_argument("--shards", type=int, default=1)
     args = parser.parse_args()
