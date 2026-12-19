@@ -324,6 +324,10 @@ def assemble(row, code, driver=None):
         parts.append(tests[1:] if tests.startswith("}") else tests)
     else:
         name = row["target"]
+        # Drivers often redeclare the target ("std::vector<long> unique(std::vector<long> l);"), which the macro
+        # below would turn into a conflicting declaration: drop such prototypes (v2 fix; 7,864 driver build errors).
+        driver = re.sub(r"(?m)^[ \t]*(?:static[ \t]+|extern[ \t]+|inline[ \t]+)*[\w:<>,\*&\s]+?\b" + re.escape(name)
+                        + r"[ \t]*\([^;{}]*\)[ \t]*;[ \t]*$", "", driver)
         # Called through a volatile pointer: never inlined, so callgrind can count inside the function only.
         parts += [f"static auto* volatile __target_fn = &{name};", f"#define {name} (*__target_fn)", driver]
     return "\n".join(parts) + "\n"
