@@ -24,6 +24,11 @@ DIR is a scaletest pool folder for this run (scaletest.py pool --pool-name ...):
 large-input measurements of every strong-correct program keyed by text sha256. Problems with no measured
 large tests are skipped. No partial test credit (arXiv 2605.02944 finds it no better than pass/fail).
 
+Speed-weighted reward (--reward speed --pool-dir DIR), anchored on the seed instead of the group, so correct-but-not-
+leaner answers score below leaner ones even when the whole group is correct (r = instructions / seed's at full scale):
+  broken -1 | fails any test 0 | correct, slower (r > 1.02) 0.25 | correct, same (0.98-1.02) 0.5
+  correct and leaner (r < 0.98)          1 + min(1, log2(1/r)): a 2% cut is ~1.03, a 50% cut or more is 2
+
 Advantage (--advantage): "mean" (default for human_gap) is reward minus the group mean; "rloo" is reward minus the
 mean of the other samples; "grpo" divides by the group std. Before that change the default was "mean":
 reward minus the group mean over the problem's 8 samples (no std scaling). Groups with equal
@@ -78,7 +83,16 @@ def reward(row, seed, human_best):
 BROKEN_STATUSES = ("response_truncated", "invalid_output", "no_program")
 
 
-def dynamic_rewards(pid, rows, folders, pool_dir):
+def speed_value(ratio):
+    """Speed reward for a correct program, anchored on the seed (ratio = its executed instructions / seed's)."""
+    if ratio > 1.02:
+        return 0.25
+    if ratio >= 0.98:
+        return 0.5
+    return 1.0 + min(1.0, -math.log2(ratio))
+
+
+def dynamic_rewards(pid, rows, folders, pool_dir, mode="dynamic"):
     """Per-sample rewards from executed instructions on the large inputs, or None when unmeasured."""
     path = pool_dir / f"{pid}.json"
     if not path.exists():
@@ -107,6 +121,10 @@ def dynamic_rewards(pid, rows, folders, pool_dir):
         if not rows_ok or ratio is None or ratio <= 0:
             values.append(0.0)
             kinds.append("fails_large_input")
+            continue
+        if mode == "speed":
+            values.append(speed_value(ratio))
+            kinds.append("leaner" if ratio < 0.98 else "slower" if ratio > 1.02 else "same_speed")
             continue
         values.append(None)
         kinds.append("correct")
@@ -145,15 +163,15 @@ def build_groups(args):
     groups, kinds, skipped = [], Counter(), Counter()
     for pid in sorted(plan["problems"]):
         score = bestof.load(run / "scores" / f"{pid}.json")
-        if args.reward != "dynamic":
+        if args.reward == "human_gap":
             human = bestof.load(args.humans_dir / f"{pid}.json")
             if human.get("seed_count", score["seed_count"]) != score["seed_count"]:
                 raise ValueError(f"Human checks were made against a different seed: {pid}")
         prompt = plan["problems"][pid]["retry_prompt"]
         folders = bestof.candidate_folders(run, pid)[1:]  # samples only, not greedy
         rows = score["candidates"][1:]
-        if args.reward == "dynamic":
-            result = dynamic_rewards(pid, rows, folders, args.pool_dir)
+        if args.reward in ("dynamic", "speed"):
+            result = dynamic_rewards(pid, rows, folders, args.pool_dir, args.reward)
             if result is None:
                 skipped["no_large_tests"] += 1
                 continue
@@ -321,7 +339,9 @@ def train(args):
     }
     packages = {k: importlib.metadata.version(k) for k in ("torch", "transformers", "peft")}
     bestof.save(out / "sft_metadata.json", {
-        "status": "completed", "training_method": ("grpo_step_dynamic_instruction_reward" if args.reward == "dynamic"
+        "status": "completed", "training_method": ({"dynamic": "grpo_step_dynamic_instruction_reward",
+                                                     "speed": "grpo_step_speed_weighted_reward"}[args.reward]
+                                                    if args.reward in ("dynamic", "speed")
                                                     else "grpo_single_step_human_gap_reward"),
         "model": bestof.MODEL, "revision": bestof.REVISION, "provenance": provenance,
         "config": {"learning_rate": args.learning_rate, "epsilon": args.epsilon, "accumulation": args.accumulation,
@@ -336,7 +356,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--bestof-run", type=Path, required=True, help="Scored training best-of-8 from the parent")
     parser.add_argument("--humans-dir", type=Path, help="Human checks on the same seeds (human_gap reward)")
-    parser.add_argument("--reward", choices=("human_gap", "dynamic"), default="human_gap")
+    parser.add_argument("--reward", choices=("human_gap", "dynamic", "speed"), default="human_gap")
     parser.add_argument("--pool-dir", type=Path, help="dynamic reward: scaletest pool folder for this run")
     parser.add_argument("--advantage", choices=("mean", "rloo", "grpo"), default=None,
                         help="default: rloo for the dynamic reward, mean for human_gap")
@@ -350,9 +370,9 @@ def main():
     parser.add_argument("--dry-run", action="store_true", help="Only compute rewards and groups")
     args = parser.parse_args()
     if args.advantage is None:
-        args.advantage = "rloo" if args.reward == "dynamic" else "mean"
-    if args.reward == "dynamic" and not args.pool_dir:
-        parser.error("--reward dynamic needs --pool-dir")
+        args.advantage = "mean" if args.reward == "human_gap" else "rloo"
+    if args.reward != "human_gap" and not args.pool_dir:
+        parser.error(f"--reward {args.reward} needs --pool-dir")
     if args.reward == "human_gap" and not args.humans_dir:
         parser.error("--reward human_gap needs --humans-dir")
     train(args)
