@@ -12,6 +12,7 @@
 # MultiPL-E benchmark GPU phases (bench_tools/multipl_bench.py). Usage:
 #   sbatch nyu_bench_gpu.sbatch drivers OUT                 GPT-OSS-120B writes the stress drivers
 #   sbatch nyu_bench_gpu.sbatch generate OUT ARM [ARM ...]  prepare (arms whose adapter exists now), then Qwen answers
+#   sbatch nyu_bench_gpu.sbatch teacher OUT NAME:gptoss:efficient  prepare, then GPT-OSS-120B answers (stronger model)
 set -euo pipefail
 umask 077
 cd "$SLURM_SUBMIT_DIR"
@@ -31,6 +32,12 @@ if [[ "$phase" == drivers ]]; then
   export SINGULARITYENV_VLLM_CACHE_ROOT="$work/gptoss120b/cache/vllm"
   export SINGULARITYENV_VLLM_MXFP4_USE_MARLIN=1
   "${py[@]}" drivers --out "$out"
+elif [[ "$phase" == teacher ]]; then  # GPT-OSS-120B answers: sbatch nyu_bench_gpu.sbatch teacher OUT NAME:gptoss:efficient
+  export SINGULARITYENV_HF_HOME="$work/gptoss120b/cache/huggingface"
+  export SINGULARITYENV_VLLM_CACHE_ROOT="$work/gptoss120b/cache/vllm"
+  export SINGULARITYENV_VLLM_MXFP4_USE_MARLIN=1
+  python3 -u bench_tools/multipl_bench.py prepare --out "$out" --reference base-plain --arms "$@"
+  "${py[@]}" teacher --out "$out" --batch 256
 else
   export SINGULARITYENV_HF_HOME="$work/cache/huggingface"
   export SINGULARITYENV_HF_HUB_OFFLINE=1
