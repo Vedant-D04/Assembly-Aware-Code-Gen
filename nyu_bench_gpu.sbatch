@@ -37,7 +37,7 @@ elif [[ "$phase" == teacher ]]; then  # GPT-OSS-120B answers: sbatch nyu_bench_g
   export SINGULARITYENV_VLLM_CACHE_ROOT="$work/gptoss120b/cache/vllm"
   export SINGULARITYENV_VLLM_MXFP4_USE_MARLIN=1
   python3 -u bench_tools/multipl_bench.py prepare --out "$out" --reference base-plain --arms "$@"
-  "${py[@]}" teacher --out "$out" --batch 256
+  "${py[@]}" teacher --out "$out" --batch 64
 else
   export SINGULARITYENV_HF_HOME="$work/cache/huggingface"
   export SINGULARITYENV_HF_HUB_OFFLINE=1
