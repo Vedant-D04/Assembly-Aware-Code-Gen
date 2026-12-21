@@ -825,3 +825,4 @@ Change:
   - MultiPL-E scores-v4 (measured 426; oracle majority 426, single 10). pass@1: rl-s1 400, rl-s2 393 (rl-r3 398, base-plain 396). Greedy vs base-plain (both pass / leaner / slower / tie / unmeasured; ≥50%): rl-s1 369/98/27/189/51, 35; rl-s2 368/99/21/200/46, 35; rl-r3 368/101/30/179/48, 36. Best of 8 real wins: rl-s1 159 (41.0%), rl-s2 162 (41.7%), rl-r3 158 (41.6%). Earlier arms unchanged from v3 within ±1.
   - CodeNet validation (scaletest/v1, surviving best-of-8 problems): dpo-safe-efficient 20, rl-r1 16, rl-r2 11, rs-r1 11, rs-r2 12 (rl-r3-val listed "not rescored").
   - Reading: the speed reward cut slower greedy answers (30 → 21, about a third fewer) but did not add leaner ones or deepen cuts. No real efficiency gain over rl-dynamic round 3.
+  - backup_results.sh: summaries/scores now found up to depth 6 (RL round folders) and rl-speed pools included; nyu_backup.zip rebuilt.

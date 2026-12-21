@@ -11,10 +11,10 @@ list=$(mktemp)
   find sft/runs -path '*/training/adapter' -type d
   find sft/runs -path '*/training/*' -maxdepth 6 \( -name 'sft_metadata.json' -o -name 'train_log.jsonl' \
        -o -name 'groups.json' -o -name 'pairs*.json' \)
-  find sft/runs -maxdepth 4 \( -name '*summary*.json' -o -name 'jobs.txt' -o -name 'prepared.json' -o -name 'plan.json' \)
-  find sft/runs -maxdepth 4 -type d \( -name scores -o -name greedy -o -name samples \)
+  find sft/runs -maxdepth 6 \( -name '*summary*.json' -o -name 'jobs.txt' -o -name 'prepared.json' -o -name 'plan.json' \)
+  find sft/runs -maxdepth 6 -type d \( -name scores -o -name greedy -o -name samples \)
   find scaletest -maxdepth 2 \( -name '*.json' -o -name 'jobs.txt' \)
-  find scaletest -maxdepth 2 -type d \( -name rescore -o -name generators -o -name 'pool*' -o -name 'rl-round*' \
+  find scaletest -maxdepth 2 -type d \( -name rescore -o -name generators -o -name 'pool*' -o -name 'rl-round*' -o -name 'rl-speed-round*' \
        -o -name 'profile-*' \)
   find bench -maxdepth 2 \( -name '*.json' -o -name 'jobs.txt' \)
   find bench -maxdepth 2 -type d \( -name gen -o -name drivers -o -name 'scores*' \)
