@@ -633,9 +633,69 @@ def summary(args):
     print(f"Saved {out / (f'summary-{args.scores_name}.json' if args.scores_name != 'scores' else 'summary.json')}")
 
 
+def headroom(args):
+    """How much of the best known cut each arm's greedy answer reaches. Best known = the leanest answer that is
+    correct on the large inputs, from any arm (all greedy + sample answers). Reads a scores folder only."""
+    out = Path(args.out).resolve()
+    config = load(out / "config.json")
+    reference = args.reference or config["reference_arm"]
+    records = [load(p) for p in sorted((out / args.scores_name).glob("*.json"))]
+    names = [a["name"] for a in config["arms"]]
+
+    def greedy_of(record, name):
+        rows = [a for a in record["answers"] if a["arm"] == name and a["draw"] == 0] or \
+               sorted([a for a in record["answers"] if a["arm"] == name], key=lambda a: a["draw"])[:1]
+        if not rows or not rows[0]["program"]:
+            return None
+        p = record["programs"].get(rows[0]["program"]) or {}
+        return _instr(p) if p.get("large_verdict") == "correct" else None
+
+    base = Counter()
+    per = {n: {"improvable": 0, "measured": 0, "reaches_best": 0, "tie_but_improvable": 0, "captured": []}
+           for n in names}
+    best_cuts = []
+    for record in records:
+        ref = greedy_of(record, reference)
+        if not ref:
+            continue
+        costs = [_instr(p) for p in record["programs"].values() if p.get("large_verdict") == "correct" and _instr(p)]
+        best = min(costs)
+        base["reference_measured"] += 1
+        improvable = best / ref < 0.98
+        base["improvable"] += improvable
+        if improvable:
+            best_cuts.append(1 - best / ref)
+        for n in names:
+            g = greedy_of(record, n)
+            if not g or not improvable:
+                continue
+            e = per[n]
+            e["improvable"] += 1
+            e["reaches_best"] += g / best <= 1.02
+            e["tie_but_improvable"] += 0.98 <= g / ref <= 1.02
+            e["captured"].append(max(0.0, min(1.0, (ref - g) / (ref - best))))
+    report = {"reference_arm": reference, "scores": args.scores_name, **base,
+              "median_best_known_cut_pct": round(100 * statistics.median(best_cuts), 1) if best_cuts else None,
+              "best_known_cut_ge_50pct": sum(c >= 0.5 for c in best_cuts), "arms": {}}
+    print(f"{reference} greedy measured on {base['reference_measured']} problems; a leaner correct answer exists "
+          f"(any arm, <0.98) on {base['improvable']}; median best-known cut {report['median_best_known_cut_pct']}%, "
+          f">=50% on {report['best_known_cut_ge_50pct']}")
+    for n in names:
+        e = per[n]
+        cap = e.pop("captured")
+        e["median_share_of_best_cut_pct"] = round(100 * statistics.median(cap), 1) if cap else None
+        e["mean_share_of_best_cut_pct"] = round(100 * sum(cap) / len(cap), 1) if cap else None
+        report["arms"][n] = e
+        print(f"{n:22s} improvable & measured {e['improvable']:4d}  reaches best (within 2%) {e['reaches_best']:4d}  "
+              f"same as {reference} although improvable {e['tie_but_improvable']:4d}  share of best cut: median "
+              f"{e['median_share_of_best_cut_pct']}% mean {e['mean_share_of_best_cut_pct']}%")
+    save(out / f"headroom-{args.scores_name}.json", report)
+    print(f"Saved {out / f'headroom-{args.scores_name}.json'}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("phase", choices=("prepare", "generate", "drivers", "score", "summary"))
+    parser.add_argument("phase", choices=("prepare", "generate", "drivers", "score", "summary", "headroom"))
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--arms", nargs="*", default=[], help="prepare: NAME:ADAPTER|none:plain|efficient")
     parser.add_argument("--reference", help="arm whose greedy answer is the efficiency reference")
@@ -649,7 +709,7 @@ def main():
     parser.add_argument("--shard", type=int, default=0)
     parser.add_argument("--shards", type=int, default=1)
     args = parser.parse_args()
-    {"prepare": prepare, "generate": generate, "drivers": drivers, "score": score, "summary": summary}[args.phase](args)
+    {"prepare": prepare, "generate": generate, "drivers": drivers, "score": score, "summary": summary, "headroom": headroom}[args.phase](args)
 
 
 if __name__ == "__main__":
