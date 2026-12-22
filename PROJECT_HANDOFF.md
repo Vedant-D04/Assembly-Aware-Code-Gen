@@ -859,3 +859,4 @@ Change:
   - Leaner answers vs base-plain, share with no construct change ("same constructs"): rl-r3 45%, distill 32%, GPT-OSS 39%. Distill more often: fewer loops 19% (rl-r3 15%), added bit ops 15% (9%), dropped to_string 11% (6%), dropped set/map 9% (5%).
   - Code similarity to GPT-OSS's greedy answer (difflib, median): base 0.238, rl-r3 0.285, distill 0.295, so distill does not copy the teacher's code; only 19 of 95 distill wins land within 5% of GPT-OSS's count.
   - Reading: the techniques transferred across datasets (drop string/containers, reserve, early exit, fewer loops), not the CodeNet surface style (C arrays, fast I/O) or the teacher's text.
+- **2026-12-22 13:38 ET (h133).** All backups are on Vedant's Mac in efficient_ai_project: backup-assembly-aware.tgz (3.01 GB, gzip OK), backup-distill.tgz (1,287,896,151 bytes = all 5 parts), backup-extra.tgz (OK), analysis.tgz. NYU course access ends 12/23; nothing further is planned on the cluster.
