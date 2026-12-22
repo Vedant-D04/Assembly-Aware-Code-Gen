@@ -130,6 +130,10 @@ def select(run, pool_dir, tokenizer, cap):
             ratio = (program.get("instruction_ratio") or {}).get(top)
             tests_ok = program.get("tests") and all(t["status"] == "ok" and t.get("correct") for t in program["tests"])
             if tests_ok and ratio is not None and 0 < ratio < 0.98:
+                arm, _, draw = str(program["from"]).partition("-")  # the pool drops the text; read it back
+                path = run / "greedy" / pid / "solution.cpp" if arm == "greedy" else \
+                    run / "samples" / pid / f"sample-{draw}" / "solution.cpp"
+                program = {**program, "text": path.read_text()}
                 options.append((ratio, len(program["text"]), digest, program))
         if not options:
             report[pid] = {"status": "no_lean_teacher_answer", "status_pool": record.get("status")}
